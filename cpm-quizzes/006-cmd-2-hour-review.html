@@ -277,12 +277,11 @@ footer b{color:#fff}
     <a class="home-link" href="index.html">&larr; Back to course hub</a>
     <div class="eyebrow">006-CMD &nbsp;/&nbsp; Lessons 1&ndash;6</div>
     <h1>Construction Planning<span>&amp; Scheduling</span></h1>
-    <p><b>Two-hour review session &mdash; the same clock you get in the exam room.</b> Twelve timed blocks: one on
-    how the paper is built, one on the single chain that joins all six lessons, then a block per lesson weighted to
-    what it is actually worth, and finally a clinic on the test memo itself &mdash; the twenty-five multiple-choice
-    questions and all eleven short questions, with the mark split and an answer skeleton for each. Six charts carry
-    the parts that are hard to hold in words: where the marks sit, the planning chain, the critical path and float,
-    levelling against smoothing, the earned-value gap, and the risk matrix.</p>
+    <p><b>Two-hour review session &mdash; the same clock you get in the exam room.</b> Eleven timed blocks: one on
+    the single chain that joins all six lessons, then a block per lesson, and finally a clinic on the test memo
+    itself &mdash; the twenty-five multiple-choice questions and all eleven short questions, with the mark split
+    and an answer skeleton for each. Five charts carry the parts that are hard to hold in words: the planning
+    chain, the critical path and float, levelling against smoothing, the earned-value gap, and the risk matrix.</p>
     <div class="paper-map">
       <div class="pm"><div class="k">Section A</div><div class="v">25</div><div class="n">Multiple choice &middot; 25 marks</div></div>
       <div class="pm"><div class="k">Section B</div><div class="v">11</div><div class="n">Short questions &middot; 55 marks</div></div>
@@ -297,7 +296,7 @@ footer b{color:#fff}
     <div class="clock mono" id="clock">0:00:00</div>
     <div class="now">
       <b id="now-title">Not started &mdash; press Start when the session begins</b>
-      <span id="now-sub">120 minutes total &middot; 12 blocks</span>
+      <span id="now-sub">120 minutes total &middot; 11 blocks</span>
     </div>
     <button id="btn-start" onclick="toggleTimer()">Start</button>
     <button class="secondary" onclick="resetTimer()">Reset</button>
@@ -310,8 +309,8 @@ footer b{color:#fff}
 
   <div class="agenda">
     <h2>Session plan &mdash; 2 hours</h2>
-    <p class="lede">An opening on the mark map, a block on how the six lessons connect, six lesson blocks sized to
-    their marks, one break, then a clinic on each half of the memo. Every block carries the lesson content, a
+    <p class="lede">A block on how the six lessons connect, six lesson blocks, one break, then a clinic on each
+    half of the memo. Every block carries the lesson content, a
     <b>Check yourself</b> set you answer before revealing, and a <b>Discussion</b> box for the room. Timings are a
     guide &mdash; the bar above tracks where you should be, and <b>Jump to now</b> scrolls to the block you are
     meant to be in.</p>
@@ -324,81 +323,9 @@ footer b{color:#fff}
     </div>
   </div>
 
-  <!-- ============ 0. OPENING ============ -->
-  <section class="seg" id="seg-0">
-    <div class="seg-head"><span class="seg-time">0:00 &ndash; 0:05</span><span class="seg-dur">5 min</span></div>
-    <h2>Opening &mdash; where the eighty marks actually are</h2>
-    <p class="source">Framing for Lessons 1&ndash;6 and the 006-CMD test memorandum</p>
-
-    <div class="block">
-      <div class="block-label">The two sections, and what each one rewards</div>
-      <div class="tbl-wrap">
-        <table class="grid">
-          <tr><th style="width:24%">Section</th><th style="width:13%">Marks</th><th style="width:16%">Share</th><th>What it rewards</th></tr>
-          <tr><td><b>A</b> &mdash; 25 multiple choice</td><td class="num">25</td><td class="num">31%</td>
-              <td>Recognition, one mark each, no partial credit. The distractors are mostly built from obvious
-              negations &mdash; "ignoring potential risks", "limits stakeholder involvement", "increases project
-              costs". Finish this section fast and bank the minutes for Section B.</td></tr>
-          <tr><td><b>B</b> &mdash; 11 short questions</td><td class="num">55</td><td class="num">69%</td>
-              <td>Recall of named lists, and the ability to <i>contrast</i> two things that sound alike: CPM against
-              PDM, levelling against smoothing, verification against control, qualitative against quantitative risk
-              analysis. Marks are allocated per point, so the bracketed number is an instruction.</td></tr>
-          <tr><td><b>Total</b></td><td class="num"><b>80</b></td><td class="num">100%</td>
-              <td>120 minutes. That is <b>1.5 minutes per mark</b>. Section A at 20&ndash;25 minutes leaves
-              95&ndash;100 minutes for 55 marks of writing.</td></tr>
-        </table>
-      </div>
-    </div>
-
-    <div class="block">
-      <div class="block-label">Figure 1 &mdash; marks by lesson, across both sections</div>
-      <div class="fig">
-        <div class="fig-title">Lesson 1 is worth 3 marks. Lessons 3, 4 and 6 are worth 53 between them.</div>
-        <div class="fig-sub">Every question in the memorandum traced back to the lesson document that teaches it, then
-        totalled. This is the single most useful thing to know before you revise: the introduction lesson is almost
-        unexaminable, and three lessons carry two thirds of the paper.</div>
-        <div class="legend">
-          <div class="li"><span class="sw" style="background:var(--c1)"></span>Section A &mdash; multiple choice</div>
-          <div class="li"><span class="sw" style="background:var(--c2)"></span>Section B &mdash; short questions</div>
-        </div>
-        <div class="fig-scroll"><svg id="figMarks" viewBox="0 0 720 300" style="min-width:560px" role="img"
-          aria-label="Stacked bar chart of exam marks by lesson. Lesson 3 is 18 marks, Lesson 6 is 18, Lesson 4 is 17, Lesson 5 is 14, Lesson 2 is 10, Lesson 1 is 3."></svg></div>
-        <div class="fig-note"><b>How to use it.</b> If you have two hours to revise, give Lessons 3, 4 and 6 about
-        twenty minutes each, Lesson 5 fifteen, Lesson 2 ten, and read Lesson 1 once for the vocabulary. The table
-        below the clinic blocks lists which question sits where, so you can check the mapping yourself.</div>
-      </div>
-    </div>
-
-    <div class="block">
-      <div class="block-label">The exam-room plan, in four sentences</div>
-      <ol>
-        <li><b>Minutes 0&ndash;25.</b> All of Section A. Circle an answer for every question even if you are unsure
-            &mdash; there is no penalty, and roughly half the options can be eliminated as explicit negations.</li>
-        <li><b>Minutes 25&ndash;35.</b> Read all eleven Section B questions and write the mark number beside each.
-            Note the two pairs that overlap (Q3 with Q8, Q5 with Q10) so you do not write the same answer twice.</li>
-        <li><b>Minutes 35&ndash;110.</b> Answer Section B, highest marks first: Q5 (7), Q2 (6), Q6 (6), Q10 (6),
-            then the fives, then the fours, then Q1 (3) last.</li>
-        <li><b>Minutes 110&ndash;120.</b> Go back to any question where you wrote fewer bullet points than the mark
-            allocation asked for.</li>
-      </ol>
-    </div>
-
-    <div class="discuss">
-      <div class="dl">Discussion &mdash; open the session with this</div>
-      <ul>
-        <li>Look at Figure 1. Why would an examiner give the introduction lesson three marks and the resources
-            lesson seventeen? What does that tell you about what the module thinks the skill actually is?</li>
-        <li>Of the eighty marks, how many can you earn without ever drawing a network diagram or doing arithmetic?
-            (Answer: all eighty. There is no calculation question on this paper &mdash; but you cannot explain float,
-            SPI or levelling in words without understanding the arithmetic behind them.)</li>
-      </ul>
-      <p class="how">Two minutes, whole room, before anyone opens a note.</p>
-    </div>
-  </section>
-
   <!-- ============ 1. THE SPINE ============ -->
   <section class="seg" id="seg-1">
-    <div class="seg-head"><span class="seg-time">0:05 &ndash; 0:13</span><span class="seg-dur">8 min</span></div>
+    <div class="seg-head"><span class="seg-time">0:00 &ndash; 0:08</span><span class="seg-dur">8 min</span></div>
     <h2>The spine &mdash; how the six lessons are one chain</h2>
     <p class="source">Lessons 1&ndash;6 read as a single process, not six topics</p>
     <span class="exam">Pays off in Section B Q2, Q4, Q7, Q9, Q11</span>
@@ -411,7 +338,7 @@ footer b{color:#fff}
     </div>
 
     <div class="block">
-      <div class="block-label">Figure 2 &mdash; the planning chain, and where each lesson sits on it</div>
+      <div class="block-label">Figure 1 &mdash; the planning chain, and where each lesson sits on it</div>
       <div class="fig">
         <div class="fig-title">One chain: authorise &rarr; scope &rarr; sequence &rarr; resource &rarr; baseline &rarr; control</div>
         <div class="fig-sub">Lesson 1 is the vocabulary and the five phases that frame everything. Lessons 2 to 5 are
@@ -580,7 +507,7 @@ footer b{color:#fff}
     <div class="discuss">
       <div class="dl">Discussion</div>
       <ul>
-        <li>Pick any stage in Figure 2 and delete it. What is the first thing that goes wrong, and at which later
+        <li>Pick any stage in Figure 1 and delete it. What is the first thing that goes wrong, and at which later
             stage does the damage actually show up? (Deleting stage 5 is the interesting one &mdash; nothing goes
             wrong until the crew does not exist in week 9.)</li>
         <li>The dashed amber arrow is the only loop on the diagram. Why is change control the one stage that writes
@@ -592,7 +519,7 @@ footer b{color:#fff}
 
   <!-- ============ 2. LESSON 1 ============ -->
   <section class="seg" id="seg-2">
-    <div class="seg-head"><span class="seg-time">0:13 &ndash; 0:23</span><span class="seg-dur">10 min</span></div>
+    <div class="seg-head"><span class="seg-time">0:08 &ndash; 0:18</span><span class="seg-dur">10 min</span></div>
     <h2>Lesson 1 &mdash; Introduction to planning &amp; scheduling</h2>
     <p class="source">Overview of construction project management &middot; importance of planning and scheduling &middot; key terminologies and concepts</p>
     <span class="exam">Section A Q1, Q9, Q18</span><span class="worth">3 marks of 80</span>
@@ -708,7 +635,7 @@ footer b{color:#fff}
 
   <!-- ============ 3. LESSON 2 ============ -->
   <section class="seg" id="seg-3">
-    <div class="seg-head"><span class="seg-time">0:23 &ndash; 0:34</span><span class="seg-dur">11 min</span></div>
+    <div class="seg-head"><span class="seg-time">0:18 &ndash; 0:29</span><span class="seg-dur">11 min</span></div>
     <h2>Lesson 2 &mdash; Project initiation &amp; scope definition</h2>
     <p class="source">Project initiation process &middot; defining scope and objectives &middot; the WBS &middot; scope verification and control</p>
     <span class="exam">Section A Q2, Q11 &middot; Section B Q1 (3), Q7 (5)</span><span class="worth">10 marks of 80</span>
@@ -834,7 +761,7 @@ footer b{color:#fff}
 
   <!-- ============ 4. LESSON 3 ============ -->
   <section class="seg" id="seg-4">
-    <div class="seg-head"><span class="seg-time">0:34 &ndash; 0:48</span><span class="seg-dur">14 min</span></div>
+    <div class="seg-head"><span class="seg-time">0:29 &ndash; 0:43</span><span class="seg-dur">14 min</span></div>
     <h2>Lesson 3 &mdash; Scheduling techniques &amp; software</h2>
     <p class="source">Critical Path Method and its applications &middot; Precedence Diagram Method &middot; scheduling software &middot; creating and managing schedules</p>
     <span class="exam">Section A Q3, Q4, Q10, Q14, Q19, Q21 &middot; Section B Q2 (6), Q6 (6)</span><span class="worth">18 marks of 80 &mdash; the biggest block</span>
@@ -846,7 +773,7 @@ footer b{color:#fff}
     </div>
 
     <div class="block">
-      <div class="block-label">Figure 3 &mdash; a critical path, and what float looks like</div>
+      <div class="block-label">Figure 2 &mdash; a critical path, and what float looks like</div>
       <div class="fig">
         <div class="fig-title">Eight activities, two paths, one of them critical</div>
         <div class="fig-sub">An activity-on-node network with the forward and backward pass filled in. The critical
@@ -1042,7 +969,7 @@ footer b{color:#fff}
       <div class="block-label">Check yourself &mdash; Lesson 3</div>
       <div class="revealall"><button onclick="revealAll(this)">Reveal all answers in this block</button></div>
       <div class="qa">
-        <div class="q">In Figure 3, roofing has 3 days of float. Roofing is delayed by 4 days. What is the new project duration, and what else has changed?</div>
+        <div class="q">In Figure 2, roofing has 3 days of float. Roofing is delayed by 4 days. What is the new project duration, and what else has changed?</div>
         <div class="a"><b>57 days</b> &mdash; one day longer. Roofing's EF becomes 43, so drywall now starts at 43
         instead of 42, pushing everything after it by one day. And <b>the critical path has changed</b>: it now runs
         through roofing, not electrical, and electrical rough-in has acquired one day of float. This is the point
@@ -1074,11 +1001,11 @@ footer b{color:#fff}
     <div class="discuss">
       <div class="dl">Discussion</div>
       <ul>
-        <li>Figure 3 has one activity with float. On a real 400-activity house schedule, roughly what fraction of
+        <li>Figure 2 has one activity with float. On a real 400-activity house schedule, roughly what fraction of
             activities sit on the critical path &mdash; and what does that tell you about where a superintendent
             should spend attention?</li>
         <li>The lesson offers <b>fast-tracking</b> and <b>crashing</b> as ways to shorten a project. Take the network
-            in Figure 3 and cut four days off it. Which activity do you attack, which method do you use, and what new
+            in Figure 2 and cut four days off it. Which activity do you attack, which method do you use, and what new
             risk have you just created?</li>
       </ul>
       <p class="how">Five minutes in pairs on the second one &mdash; it is the best discussion in the session.</p>
@@ -1087,7 +1014,7 @@ footer b{color:#fff}
 
   <!-- ============ 5. BREAK ============ -->
   <section class="seg break" id="seg-5">
-    <div class="seg-head"><span class="seg-time">0:48 &ndash; 0:53</span><span class="seg-dur">5 min</span></div>
+    <div class="seg-head"><span class="seg-time">0:43 &ndash; 0:48</span><span class="seg-dur">5 min</span></div>
     <h2>Break</h2>
     <div class="block">
       <p>Five minutes. Before you stand up, write down from memory: the <b>four dependency types</b> with one example
@@ -1097,7 +1024,7 @@ footer b{color:#fff}
 
   <!-- ============ 6. LESSON 4 ============ -->
   <section class="seg" id="seg-6">
-    <div class="seg-head"><span class="seg-time">0:53 &ndash; 1:05</span><span class="seg-dur">12 min</span></div>
+    <div class="seg-head"><span class="seg-time">0:48 &ndash; 1:00</span><span class="seg-dur">12 min</span></div>
     <h2>Lesson 4 &mdash; Resource allocation &amp; optimisation</h2>
     <p class="source">Resource management &middot; levelling and smoothing &middot; optimisation under resource constraints &middot; case studies</p>
     <span class="exam">Section A Q5, Q12, Q17, Q24 &middot; Section B Q3 (4), Q8 (4), Q11 (5)</span><span class="worth">17 marks of 80</span>
@@ -1105,11 +1032,11 @@ footer b{color:#fff}
     <div class="block">
       <p>Seventeen marks, and <b>eight of them turn on one distinction</b>: levelling against smoothing. The paper
       asks it twice &mdash; once as a multiple choice (A17) and once as a four-mark contrast (B8) &mdash; and the two
-      keyed answers do not say the same thing. Figure 4 is the version to carry into the room.</p>
+      keyed answers do not say the same thing. Figure 3 is the version to carry into the room.</p>
     </div>
 
     <div class="block">
-      <div class="block-label">Figure 4 &mdash; the same 56 crew-weeks, scheduled three ways</div>
+      <div class="block-label">Figure 3 &mdash; the same 56 crew-weeks, scheduled three ways</div>
       <div class="fig">
         <div class="fig-title">Levelling buys capacity with time. Smoothing protects time and may not reach capacity.</div>
         <div class="fig-sub">One carpentry crew requirement of 56 crew-weeks across an eight-week window, with eight crews available. The left panel is the raw resource histogram straight out of the CPM schedule &mdash; it
@@ -1233,7 +1160,7 @@ footer b{color:#fff}
         <div class="a"><b>Levelling &mdash; smoothing cannot help you.</b> Smoothing only moves activities inside
         their float, and critical activities have none. Levelling reschedules regardless, which is why the lesson
         says it may extend the duration and may change the critical path. This is the exact situation in the middle
-        panel of Figure 4.</div>
+        panel of Figure 3.</div>
         <button onclick="toggleQA(this)">Show answer</button>
       </div>
       <div class="qa">
@@ -1256,7 +1183,7 @@ footer b{color:#fff}
     <div class="discuss">
       <div class="dl">Discussion</div>
       <ul>
-        <li>In Figure 4, levelling costs one week. On a project with $8,000/week of general conditions and a
+        <li>In Figure 3, levelling costs one week. On a project with $8,000/week of general conditions and a
             $2,000/day liquidated-damages clause, what is the real decision &mdash; and what third option have we not
             drawn? (Hire a second crew. Why is that not always available?)</li>
         <li>The lesson says levelling "may change the critical path". Why is a superintendent who does not know the
@@ -1268,7 +1195,7 @@ footer b{color:#fff}
 
   <!-- ============ 7. LESSON 5 ============ -->
   <section class="seg" id="seg-7">
-    <div class="seg-head"><span class="seg-time">1:05 &ndash; 1:18</span><span class="seg-dur">13 min</span></div>
+    <div class="seg-head"><span class="seg-time">1:00 &ndash; 1:13</span><span class="seg-dur">13 min</span></div>
     <h2>Lesson 5 &mdash; Schedule monitoring &amp; control</h2>
     <p class="source">Establishing baseline schedules &middot; progress tracking and reporting &middot; EVM for schedule performance &middot; change control procedures</p>
     <span class="exam">Section A Q6, Q8, Q16, Q22, Q23 &middot; Section B Q4 (5), Q9 (4)</span><span class="worth">14 marks of 80</span>
@@ -1299,7 +1226,7 @@ footer b{color:#fff}
     </div>
 
     <div class="block">
-      <div class="block-label">Figure 5 &mdash; the earned value gap at the data date</div>
+      <div class="block-label">Figure 4 &mdash; the earned value gap at the data date</div>
       <div class="fig">
         <div class="fig-title">SPI 0.78 at month 6: the project has done 54% of the work it planned to have done 69% of</div>
         <div class="fig-sub">Planned Value is the curve the approved baseline promised. Earned Value is how much of
@@ -1325,7 +1252,7 @@ footer b{color:#fff}
       <div class="calc">
         <h3>EVM schedule calculator</h3>
         <p class="hint">Enter the two values an exam question would give you. Everything else is derived. Try
-        EV&nbsp;54 / PV&nbsp;69 to reproduce Figure 5, then try EV&nbsp;72 / PV&nbsp;69 to see what "ahead of
+        EV&nbsp;54 / PV&nbsp;69 to reproduce Figure 4, then try EV&nbsp;72 / PV&nbsp;69 to see what "ahead of
         schedule" looks like.</p>
         <div class="inputs">
           <div><label for="evEV">Earned value (EV)</label><input id="evEV" type="number" value="54" step="any" oninput="calcEVM()"></div>
@@ -1419,7 +1346,7 @@ footer b{color:#fff}
     <div class="discuss">
       <div class="dl">Discussion</div>
       <ul>
-        <li>Figure 5 shows SPI 0.78 at month 6. You are the PM. Name the three corrective actions the lesson offers,
+        <li>Figure 4 shows SPI 0.78 at month 6. You are the PM. Name the three corrective actions the lesson offers,
             and say which one you would actually take on a school that must open in September.</li>
         <li>A CCB that meets monthly on a project with weekly site decisions. What happens in practice, and what is
             that called?</li>
@@ -1430,7 +1357,7 @@ footer b{color:#fff}
 
   <!-- ============ 8. LESSON 6 ============ -->
   <section class="seg" id="seg-8">
-    <div class="seg-head"><span class="seg-time">1:18 &ndash; 1:28</span><span class="seg-dur">10 min</span></div>
+    <div class="seg-head"><span class="seg-time">1:13 &ndash; 1:23</span><span class="seg-dur">10 min</span></div>
     <h2>Lesson 6 &mdash; Risk management &amp; project communication</h2>
     <p class="source">Identifying and assessing risk &middot; risk mitigation strategies &middot; communication strategies &middot; final presentations and review</p>
     <span class="exam">Section A Q7, Q13, Q15, Q20, Q25 &middot; Section B Q5 (7), Q10 (6)</span><span class="worth">18 marks of 80 &mdash; tied for the biggest</span>
@@ -1459,7 +1386,7 @@ footer b{color:#fff}
     </div>
 
     <div class="block">
-      <div class="block-label">Figure 6 &mdash; likelihood &times; impact, and what each band obliges you to do</div>
+      <div class="block-label">Figure 5 &mdash; likelihood &times; impact, and what each band obliges you to do</div>
       <div class="fig">
         <div class="fig-title">The probability&ndash;impact chart the lesson calls a risk matrix</div>
         <div class="fig-sub">Likelihood down the side, impact across the top, the product in each cell. The lesson's
@@ -1520,7 +1447,7 @@ footer b{color:#fff}
     <div class="block">
       <div class="block-label">Five risk assessment tools &mdash; the Section B Q10 answer, which asks for two</div>
       <ul>
-        <li><b>Risk matrices</b> &mdash; categorise by likelihood and impact (Figure 6). <i>Qualitative.</i></li>
+        <li><b>Risk matrices</b> &mdash; categorise by likelihood and impact (Figure 5). <i>Qualitative.</i></li>
         <li><b>Monte Carlo simulation</b> &mdash; computer simulation predicting the likelihood of different outcomes,
             accounting for uncertainty in both duration and cost, giving a <b>range</b>. <i>Quantitative.</i></li>
         <li><b>SWOT analysis</b> &mdash; strengths, weaknesses, opportunities, threats; internal and external factors.</li>
@@ -1590,7 +1517,7 @@ footer b{color:#fff}
     <div class="discuss">
       <div class="dl">Discussion</div>
       <ul>
-        <li>Place these four on Figure 6 and defend your cells: a January concrete pour in Ontario; discovering
+        <li>Place these four on Figure 5 and defend your cells: a January concrete pour in Ontario; discovering
             asbestos in a 1960s school; the electrical subcontractor going insolvent; a two-week permit delay.</li>
         <li>The lesson lists documentation as a <i>communication</i> strategy, not an administrative one. Why? What
             dispute does version control actually prevent?</li>
@@ -1601,7 +1528,7 @@ footer b{color:#fff}
 
   <!-- ============ 9. SECTION A CLINIC ============ -->
   <section class="seg" id="seg-9">
-    <div class="seg-head"><span class="seg-time">1:28 &ndash; 1:39</span><span class="seg-dur">11 min</span></div>
+    <div class="seg-head"><span class="seg-time">1:23 &ndash; 1:34</span><span class="seg-dur">11 min</span></div>
     <h2>Section A clinic &mdash; the twenty-five multiple choice questions</h2>
     <p class="source">25 marks &middot; 31% of the paper &middot; one mark each, no partial credit</p>
 
@@ -1684,7 +1611,7 @@ footer b{color:#fff}
 
   <!-- ============ 10. SECTION B CLINIC ============ -->
   <section class="seg" id="seg-10">
-    <div class="seg-head"><span class="seg-time">1:39 &ndash; 1:58</span><span class="seg-dur">19 min</span></div>
+    <div class="seg-head"><span class="seg-time">1:34 &ndash; 1:58</span><span class="seg-dur">24 min</span></div>
     <h2>Section B clinic &mdash; all eleven short questions, answered</h2>
     <p class="source">55 marks &middot; 69% of the paper &middot; marks allocated per point</p>
 
@@ -2104,8 +2031,8 @@ footer b{color:#fff}
   <div class="wrap">
     <b>006-CMD Construction Planning &amp; Scheduling.</b> A two-hour review session built from the six lesson
     documents and the 006-CMD test memorandum. Content and terminology follow the lesson sources. The network in
-    Figure 3, the resource histograms in Figure 4, the earned-value curves in Figure 5 and the 5&times;5 banding in
-    Figure 6 are illustrative teaching examples, not quotations from the lessons. Where the memorandum's keyed answer
+    Figure 2, the resource histograms in Figure 3, the earned-value curves in Figure 4 and the 5&times;5 banding in
+    Figure 5 are illustrative teaching examples, not quotations from the lessons. Where the memorandum's keyed answer
     and the lesson text disagree, both are shown and flagged. Press Ctrl+P to print it as study notes with every
     answer and skeleton open.
   </div>
@@ -2113,7 +2040,6 @@ footer b{color:#fff}
 
 <script>
 const SEGMENTS = [
-  {id:'seg-0',  title:'Opening — where the eighty marks are',            mins:5},
   {id:'seg-1',  title:'The spine — how the six lessons are one chain',   mins:8},
   {id:'seg-2',  title:'Lesson 1 — Introduction to planning & scheduling',mins:10},
   {id:'seg-3',  title:'Lesson 2 — Project initiation & scope definition',mins:11},
@@ -2123,7 +2049,7 @@ const SEGMENTS = [
   {id:'seg-7',  title:'Lesson 5 — Schedule monitoring & control',        mins:13},
   {id:'seg-8',  title:'Lesson 6 — Risk management & communication',      mins:10},
   {id:'seg-9',  title:'Section A clinic — the 25 multiple choice questions', mins:11},
-  {id:'seg-10', title:'Section B clinic — all eleven short questions',   mins:19},
+  {id:'seg-10', title:'Section B clinic — all eleven short questions',   mins:24},
   {id:'seg-11', title:'Close — what to do next',                         mins:2}
 ];
 
@@ -2284,65 +2210,7 @@ function barPathV(x, y, w, h, r){          /* grows upwards; y is the top */
        + ' H'+(x+w-r)+' Q'+(x+w)+' '+y+' '+(x+w)+' '+(y+r)+' V'+(y+h)+' Z';
 }
 
-/* ---- Figure 1 — marks by lesson, Section A stacked with Section B ---- */
-const MARKS = [
-  {l:'Lesson 1',  n:'Introduction',        a:3, b:0},
-  {l:'Lesson 2',  n:'Initiation & scope',  a:2, b:8},
-  {l:'Lesson 3',  n:'Techniques & software',a:6, b:12},
-  {l:'Lesson 4',  n:'Resources',           a:4, b:13},
-  {l:'Lesson 5',  n:'Monitoring & control',a:5, b:9},
-  {l:'Lesson 6',  n:'Risk & communication',a:5, b:13}
-];
-
-(function buildMarks(){
-  const svg = document.getElementById('figMarks');
-  if(!svg) return;
-  const X0 = 150, SC = 27, BH = 22, PITCH = 38, Y0 = 48;
-  const yTop = 34, yBot = Y0 + MARKS.length*PITCH - (PITCH-BH) + 6;
-
-  /* gridlines and tick labels, recessive */
-  [0,6,12,18].forEach(t=>{
-    const x = X0 + t*SC;
-    svg.appendChild(el('line', {x1:x, y1:yTop, x2:x, y2:yBot, stroke:'var(--c-grid)', 'stroke-width':1}));
-    svg.appendChild(el('text', {x:x, y:yTop-8, 'text-anchor':'middle', class:'ct'}, t));
-  });
-  svg.appendChild(el('text', {x:X0, y:yTop-24, class:'ct lbl'}, 'Marks'));
-
-  MARKS.forEach((d,i)=>{
-    const y = Y0 + i*PITCH, total = d.a + d.b;
-    const wa = d.a*SC, wb = d.b*SC;
-
-    svg.appendChild(el('text', {x:X0-12, y:y+11, 'text-anchor':'end', class:'ct',
-      style:'font-weight:600;fill:var(--ink)'}, d.l));
-    svg.appendChild(el('text', {x:X0-12, y:y+24, 'text-anchor':'end', class:'ct'}, d.n));
-
-    /* Section A segment — square right edge when Section B follows it, and 2px
-       narrower so the surface gap does not push the bar past its own value */
-    if(wa > 0){
-      const lastA = (wb === 0);
-      const paw = lastA ? wa : wa - 2;
-      const pa = el('path', {d: lastA ? barPathH(X0, y, paw, BH, 4)
-                                      : 'M'+X0+' '+y+' h'+paw+' v'+BH+' h'+(-paw)+' Z',
-                             fill:'var(--c1)', class:'bar'});
-      svg.appendChild(tip(pa, d.l+' — Section A: '+d.a+(d.a===1?' mark':' marks')));
-      if(paw >= 26) svg.appendChild(el('text', {x:X0+paw/2, y:y+15, 'text-anchor':'middle',
-        class:'ct val', style:'fill:#fff'}, d.a));
-    }
-    /* Section B segment, after a 2px surface gap */
-    if(wb > 0){
-      const xb = X0 + wa;
-      const pb = el('path', {d: barPathH(xb, y, wb, BH, 4), fill:'var(--c2)', class:'bar'});
-      svg.appendChild(tip(pb, d.l+' — Section B: '+d.b+' marks'));
-      if(wb >= 26) svg.appendChild(el('text', {x:xb+wb/2, y:y+15, 'text-anchor':'middle',
-        class:'ct val', style:'fill:#fff'}, d.b));
-    }
-    /* direct label: the total, the number the figure is actually about */
-    svg.appendChild(el('text', {x:X0+wa+wb+9, y:y+15, class:'ct val'},
-      total + ' marks'));
-  });
-})();
-
-/* ---- Figure 4 — three resource histograms, one capacity line ---- */
+/* ---- Figure 3 — three resource histograms, one capacity line ---- */
 const CAP = 8;
 const RES = {
   figResA: {d:[4,7,11,12,6,3,9,4],      max:12},
@@ -2393,7 +2261,7 @@ Object.keys(RES).forEach(id=>{
   svg.appendChild(el('text', {x:X0-22, y:12, class:'ct lbl', style:'font-size:10px'}, 'Crews'));
 });
 
-/* ---- Figure 5 — planned value against earned value ---- */
+/* ---- Figure 4 — planned value against earned value ---- */
 const PV = [0,5,13,24,38,54,69,81,90,96,100];   /* months 0..10 */
 const EV = [0,4,11,20,30,42,54];                 /* months 0..6 — the data date */
 const DD = 6;
