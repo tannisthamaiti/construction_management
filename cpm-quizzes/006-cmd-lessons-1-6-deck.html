@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>006-CMD — Construction Planning &amp; Scheduling, Lessons 1–6</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy:   #1e2b3a;   /* header / footer band            */
+    --navy2:  #16212e;   /* darker panels / circles         */
+    --orange: #e5842b;   /* primary accent                  */
+    --orange-d:#cf7420;
+    --blue:   #40617f;   /* secondary accent (alt cards)    */
+    --cream:  #f4efe6;   /* sidebar / example boxes         */
+    --green:  #2f8b5b;   /* construction-example accent     */
+    --green-d:#2c7a4d;
+    --bg:     #eef0f2;   /* slide body background           */
+    --ink:    #1e2b3a;   /* headings on light               */
+    --body:   #3a4653;   /* body copy on light              */
+    --muted:  #9aa6b2;   /* footer text                     */
+    --line:   #e1e5ea;
+  }
+  html, body { background: #333; }
+  body {
+    font-family: 'Lato', 'Segoe UI', system-ui, sans-serif;
+    display: flex; flex-direction: column; align-items: center;
+    gap: 20px; padding: 24px 0; color: var(--ink);
+  }
+  /* One slide = one 16:9 page */
+  .slide {
+    position: relative;
+    width: 1280px; height: 720px;
+    background: var(--bg);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.45);
+  }
+
+  /* ---------- HEADER BAND (content slides) ---------- */
+  .hdr {
+    background: var(--navy);
+    border-bottom: 4px solid var(--orange);
+    padding: 24px 56px 26px;
+    display: flex; gap: 18px; align-items: stretch;
+  }
+  .hdr .bar { width: 6px; background: var(--orange); border-radius: 2px; flex: none; }
+  .hdr .kick { color: var(--orange); font-size: 13px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+  .hdr h3 { color: #fff; font-size: 30px; font-weight: 900; line-height: 1.12; margin-top: 4px; }
+
+  /* ---------- BODY ---------- */
+  .body { flex: 1; padding: 30px 56px; display: grid; grid-template-columns: 1fr; gap: 30px; align-content: start; }
+  .body.two { grid-template-columns: 1.42fr 1fr; }
+  .lead { font-size: 19px; line-height: 1.6; color: var(--body); max-width: 1050px; }
+  .lead b, .lead strong { color: var(--ink); }
+
+  ul.pts { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-top: 16px; }
+  ul.pts > li { position: relative; padding-left: 28px; font-size: 17.5px; line-height: 1.5; color: var(--body); }
+  ul.pts > li::before { content: ''; position: absolute; left: 0; top: 8px; width: 11px; height: 11px; background: var(--orange); }
+  ul.pts > li b, ul.pts > li strong { color: var(--navy); }
+
+  .note { margin-top: 20px; background: var(--cream); border-left: 5px solid var(--orange);
+          padding: 14px 18px; font-size: 16px; line-height: 1.5; color: var(--body); }
+
+  /* Canadian construction-example box */
+  .exbox { background: var(--cream); border-left: 5px solid var(--green); padding: 22px 24px; align-self: start; }
+  .exbox .lbl { color: var(--green-d); font-size: 12.5px; font-weight: 900; letter-spacing: .09em; text-transform: uppercase; margin-bottom: 12px; }
+  .exbox p { color: #3d4753; font-size: 16px; line-height: 1.58; }
+  .exbox p + p { margin-top: 10px; }
+
+  /* orange "at a glance"-style box variant */
+  .exbox.amber { border-left-color: var(--orange); }
+  .exbox.amber .lbl { color: var(--orange-d); }
+
+  /* ---------- CARDS ---------- */
+  .cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+  .cards.two  { grid-template-columns: repeat(2,1fr); }
+  .cards.six  { grid-template-columns: repeat(3,1fr); gap: 18px; }
+  .card { background: #fff; border: 1px solid var(--line); border-top: 5px solid var(--orange); padding: 22px 22px; }
+  .card.alt { border-top-color: var(--blue); }
+  .card .h { color: var(--navy); font-size: 19px; font-weight: 900; margin-bottom: 8px; }
+  .card p { color: #45526a; font-size: 15.5px; line-height: 1.5; }
+  .cards.six .card { padding: 18px 18px; }
+  .cards.six .card .h { font-size: 17.5px; }
+  .cards.six .card p { font-size: 14.5px; line-height: 1.45; }
+
+  /* objective card with numbered circle */
+  .ocard { background: #fff; border: 1px solid var(--line); border-top: 5px solid var(--orange); padding: 26px 24px; }
+  .ocard .circ { width: 66px; height: 66px; border-radius: 50%; background: var(--navy); color: var(--orange);
+                 font-weight: 900; font-size: 22px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+  .ocard .k { color: var(--orange); font-size: 12px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+  .ocard h4 { color: var(--navy); font-size: 21px; font-weight: 900; margin: 4px 0 8px; }
+  .ocard p { color: #45526a; font-size: 15.5px; line-height: 1.5; }
+  .cards.six .ocard { padding: 18px 20px; }
+  .cards.six .ocard .circ { width: 46px; height: 46px; font-size: 16px; margin-bottom: 10px; }
+  .cards.six .ocard h4 { font-size: 18px; }
+  .cards.six .ocard p { font-size: 14.5px; line-height: 1.45; }
+
+  /* ---------- ROADMAP / RECAP ROWS ---------- */
+  .rows { display: flex; flex-direction: column; gap: 16px; }
+  .rmrow { display: flex; gap: 22px; align-items: center; background: #fff; border: 1px solid var(--line);
+           border-left: 5px solid var(--orange); padding: 18px 26px; }
+  .rmrow .num { width: 52px; height: 52px; border-radius: 50%; background: var(--orange); color: #fff;
+                font-weight: 900; font-size: 21px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .rmrow .txt h4 { color: var(--navy); font-size: 20px; font-weight: 900; margin-bottom: 3px; }
+  .rmrow .txt p { color: #45526a; font-size: 16px; line-height: 1.45; }
+  .rmrow .txt p b { color: var(--navy); }
+
+  /* ---------- FLOW ---------- */
+  .flow { display: flex; align-items: stretch; gap: 0; }
+  .flow .step { flex: 1; background: #fff; border: 1px solid var(--line); border-top: 5px solid var(--orange); padding: 20px 14px; text-align: center; }
+  .flow .step .s-h { color: var(--navy); font-weight: 900; font-size: 18px; }
+  .flow .step .s-p { color: #45526a; font-size: 13.5px; margin-top: 6px; line-height: 1.4; }
+  .flow .arrow { display: flex; align-items: center; padding: 0 10px; color: var(--orange); font-size: 26px; font-weight: 900; }
+
+  /* ---------- TABLE ---------- */
+  table.mat { width: 100%; border-collapse: collapse; font-size: 15.5px; background: #fff; }
+  table.mat th, table.mat td { text-align: left; padding: 13px 16px; vertical-align: top; }
+  table.mat th { color: #fff; background: var(--navy); font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; font-weight: 900; }
+  table.mat td { border-bottom: 1px solid var(--line); }
+  table.mat td:first-child { font-weight: 900; color: var(--navy); border-left: 5px solid var(--orange); }
+  table.mat tr:nth-child(even) td { background: #f6f8fa; }
+  table.mat tr:nth-child(even) td:first-child { border-left-color: var(--blue); }
+
+  /* ---------- FOOTER ---------- */
+  .foot { margin-top: auto; background: var(--navy); position: relative; padding: 12px 56px;
+          display: flex; justify-content: space-between; align-items: center; }
+  .foot::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: var(--orange); }
+  .foot .l { color: var(--muted); font-size: 12.5px; letter-spacing: .02em; }
+  .foot .r { color: var(--orange); font-weight: 900; font-size: 13px; }
+
+  /* ---------- COVER ---------- */
+  .cover { flex-direction: row; }
+  .cover .left { width: 38%; background: var(--navy2); position: relative; padding: 56px 48px; display: flex; flex-direction: column; }
+  .cover .left .bars { display: flex; flex-direction: column; gap: 7px; margin-bottom: 90px; }
+  .cover .left .bars span { height: 7px; border-radius: 2px; }
+  .cover .left .bars span:nth-child(1) { width: 130px; background: var(--orange); }
+  .cover .left .bars span:nth-child(2) { width: 90px;  background: var(--blue); }
+  .cover .left .lesson { color: #8b98a6; font-size: 40px; font-weight: 900; letter-spacing: .04em; line-height: 1; }
+  .cover .left .num { color: var(--orange); font-size: 92px; font-weight: 900; line-height: .95; }
+  .cover .left .foot2 { margin-top: auto; color: #fff; }
+  .cover .left .foot2 .a { font-size: 17px; font-weight: 900; letter-spacing: .1em; }
+  .cover .left .foot2 .b { font-size: 17px; font-weight: 900; letter-spacing: .1em; color: #b9c3cd; }
+  .cover .right { width: 62%; background: var(--navy); padding: 84px 70px; display: flex; flex-direction: column; }
+  .cover .right .eyebrow { color: var(--orange); font-size: 22px; font-weight: 900; }
+  .cover .right h1 { color: #fff; font-size: 62px; font-weight: 900; line-height: 1.05; margin-top: 8px; letter-spacing: -.5px; }
+  .cover .right .lede { color: #b7c1cc; font-size: 19px; line-height: 1.6; margin-top: 28px; max-width: 620px; }
+  .cover .right .rule { width: 220px; height: 4px; background: var(--orange); margin: 40px 0 16px; }
+  .cover .right .tag { color: #cdd6df; font-size: 14px; font-weight: 900; letter-spacing: .02em; }
+
+  /* ---------- SECTION DIVIDER ---------- */
+  .section { background: var(--navy); justify-content: center; }
+  .section .si { padding: 0 80px; }
+  .section .slabel { color: #6f7d8b; font-size: 15px; font-weight: 900; letter-spacing: .22em; text-transform: uppercase; margin-bottom: 26px; }
+  .section .band { position: relative; border-top: 3px solid var(--orange); border-bottom: 3px solid var(--orange); padding: 46px 0; }
+  .section .snum { position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 150px; font-weight: 900; color: var(--orange); line-height: 1; }
+  .section .stitle { margin-left: 300px; color: #fff; font-size: 44px; font-weight: 900; line-height: 1.08; }
+  .section .ssub { margin-left: 300px; color: var(--orange); font-size: 19px; font-weight: 700; margin-top: 12px; }
+
+  @media print {
+    html, body { background: #fff; }
+    body { display: block; padding: 0; gap: 0; }
+    .slide { box-shadow: none; page-break-after: always; break-after: page; }
+    .slide:last-child { page-break-after: auto; }
+  }
+  @page { size: 1280px 720px; margin: 0; }
+</style>
+</head>
+<body>
+<style>.hub-back{max-width:1100px;margin:0 auto;padding:12px 16px;box-sizing:border-box;width:100%;font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;z-index:5}.hub-back a{color:inherit;opacity:.85;text-decoration:none;border-bottom:1px solid currentColor}.hub-back a:hover,.hub-back a:focus-visible{opacity:1}@media print{.hub-back{display:none}}</style>
+<nav class="hub-back" aria-label="Course hub"><a href="index.html">&larr; Back to course hub</a></nav>
+
+<div id="deck"></div>
+<script>
+const COURSE = "006-CMD Construction Planning &amp; Scheduling";
+
+const slides = [
+  { type:"cover" },
+
+  { type:"goals", sec:"Overview", h:"What you will be able to do", kick:"Lesson Goals",
+    grid:"six",
+    cards:[
+      ["01","Lesson 1","Foundations","Explain construction project management, why planning and scheduling matter, and the key terminology."],
+      ["02","Lesson 2","Initiation &amp; Scope","Run the initiation process, define scope with SMART objectives, and build a WBS."],
+      ["03","Lesson 3","Techniques &amp; Software","Apply the Critical Path Method and the Precedence Diagram Method, and choose scheduling software."],
+      ["04","Lesson 4","Resources","Manage resources, and distinguish resource leveling from resource smoothing."],
+      ["05","Lesson 5","Monitoring &amp; Control","Set a baseline, track progress, measure performance with EVM, and control change."],
+      ["06","Lesson 6","Risk &amp; Communication","Identify, assess and mitigate risk, and communicate effectively with stakeholders."]
+    ] },
+
+  // ---------------- PART 1 ----------------
+  { type:"section", n:"01", part:"Part One", title:"Foundations, Scope &amp; the WBS",
+    sub:"Lessons 1 and 2 — what CPM is, how projects are initiated, and how scope is defined and controlled", sec:"Foundations" },
+
+  { type:"content", sec:"Lesson 1", tag:"Lesson 1 · Overview", h:"What construction project management is",
+    lead:"Construction project management (CPM) is the process of planning, coordinating and managing a build from the initial concept and design through to final delivery — integrating tasks, managing multiple teams and overseeing every stage.",
+    pts:[ ["The core responsibility","deliver the project within the agreed timeframe, budget and scope while maintaining high-quality standards."],
+          ["Timely completion","develop and maintain schedules, mitigate delays and meet milestones to avoid cost overruns."],
+          ["Budget management","estimate cost, secure funding, track expenses and control material, labour, permit and equipment costs."],
+          ["Quality, compliance and safety","inspect against design specifications, building codes and safety regulations."],
+          ["Risk and stakeholder communication","identify financial, safety and legal risks; keep clients, consultants and trades aligned."] ],
+    ex:"On a Toronto mid-rise, the project manager holds all four constraints at once — a fixed occupancy date, a fixed budget, an agreed scope of work, and Ontario Building Code compliance verified at every inspection stage." },
+
+  { type:"flow", sec:"Lesson 1", tag:"Lesson 1 · Phases", h:"The five phases of construction project management",
+    lead:"Every project moves through five phases. Monitoring &amp; Controlling is the one most often missed — it is a distinct phase that runs concurrently with Execution, not a part of it.",
+    steps:[ ["Initiation","Define scope, purpose, goals and feasibility. Assess risks, resources and budget. Obtain approvals and permits."],
+            ["Planning","Develop the detailed plan: timelines, resource allocation, cost estimates and risk strategies. Build the schedule."],
+            ["Execution","Construction begins. Coordinate resources, oversee subcontractors and manage day-to-day operations."],
+            ["Monitoring &amp; Controlling","Runs concurrently with execution. Track progress against the plan using KPIs and adjust."],
+            ["Closing","Finalise the work, confirm deliverables, complete inspections, document lessons learned and hand over."] ],
+    note:"Exam trap: Procurement is an activity within a project, not one of the five named phases." },
+
+  { type:"grid", sec:"Lesson 1", tag:"Lesson 1 · Terminology", h:"The vocabulary the whole module rests on",
+    grid:"six",
+    cards:[
+      ["Critical Path Method","Identifies the longest sequence of tasks that must finish on time for the project to meet its deadline. It sets the minimum project duration."],
+      ["Float / Slack","The time a task can be delayed without affecting the project completion date. Tasks with zero float are critical."],
+      ["Dependencies","The relationships that dictate task order — FS, SS, FF and SF. Understanding them is essential to accurate scheduling."],
+      ["Gantt chart","A bar chart on a timeline. Each bar is a task; its length is the duration. Shows dependencies, dates and progress at a glance."],
+      ["Milestones","Significant markers signalling completion of a critical phase, task or deliverable — used to review performance and confirm progress."],
+      ["Work Breakdown Structure","A hierarchical decomposition of the total scope into smaller, manageable work packages, each with tasks, resources and deadlines."]
+    ] },
+
+  { type:"content", sec:"Lesson 2", tag:"Lesson 2 · Initiation", h:"The project initiation process",
+    lead:"Initiation is where a project becomes official. Three activities carry it:",
+    pts:[ ["Develop the project charter","a formal document, issued by the sponsor or senior leadership, that authorises the project and commits funding."],
+          ["Charter components","objectives, high-level scope, stakeholders, assumptions and constraints, and the sponsor and team."],
+          ["Identify stakeholders","internal (team, department heads, leadership) and external (clients, suppliers, regulators), then categorise them by influence, interest and the engagement required."],
+          ["Stakeholder analysis","examine each stakeholder's needs and concerns, and tailor communication and involvement to them."],
+          ["Define the PM's authority","what the project manager can decide alone — resourcing, timeline changes, spend — and what needs higher approval."] ],
+    ex:"On a municipal transit contract, the charter is the sponsor's sign-off that commits the capital budget; the PM's spending authority is set at a defined threshold, above which the steering committee must approve." },
+
+  { type:"content", sec:"Lesson 2", tag:"Lesson 2 · Scope &amp; Objectives", h:"Defining scope, and setting SMART objectives",
+    lead:"Scope sets the boundaries of the work — what is included and what is excluded — which is what prevents scope creep. Objectives make success measurable.",
+    pts:[ ["Scope covers five things","deliverables, the WBS, exclusions, constraints and assumptions."],
+          ["Exclusions matter as much as inclusions","naming what is <i>not</i> in the project prevents misunderstandings and creep."],
+          ["SMART objectives","Specific (clear and unambiguous), Measurable (criteria to track progress), Achievable (realistic for the resources and time), Relevant (aligned to the wider goals), Time-bound (a clear deadline)."],
+          ["Prioritise","not all objectives are equal — rank them by urgency, impact and dependency."] ],
+    ex:"\"Complete the structural frame to Level 6 by the end of Month 8, within the approved frame budget\" is SMART. \"Build the frame quickly\" is neither specific, measurable nor time-bound." },
+
+  { type:"content", sec:"Lesson 2", tag:"Lesson 2 · WBS", h:"The Work Breakdown Structure",
+    lead:"The WBS breaks the entire project scope into smaller, manageable components so that nothing critical is overlooked. It is the foundation for scheduling, costing, assigning responsibility and identifying risk.",
+    pts:[ ["Decompose deliverables","split high-level deliverables into detailed tasks, continuing until each is small enough to assign to one person and finish in a reasonable time."],
+          ["Organise work packages","the work package is the smallest unit that can be individually assigned, tracked and completed — with defined scope, resources, timeline and deliverables."],
+          ["Clarify each package","state what is to be accomplished, how long it should take, and what resources it needs."],
+          ["Balance the level of detail","too broad is vague; too granular is unmanageable."] ],
+    ex:"On a warehouse build, \"Envelope\" decomposes to \"Install roof membrane\", which becomes a work package with its own crew, three-day duration and inspection hold point." },
+
+  { type:"table", sec:"Lesson 2", tag:"Lesson 2 · Scope Control", h:"Scope verification vs scope control",
+    cols:["Aspect","Scope verification","Scope control"],
+    rows:[
+      ["Purpose","Confirm deliverables align with the defined requirements and stakeholder expectations.","Manage changes systematically so that scope creep does not occur."],
+      ["Key activities","Review deliverables against the original scope; engage stakeholders for review; obtain formal sign-off; document approvals and rejections.","Monitor performance against the scope baseline; evaluate change requests; route them through formal change control."],
+      ["Timing","Backward-looking — checks work already produced.","Continuous — runs throughout the project."],
+      ["Governance","Formal presentations, walkthroughs or testing, ending in written acceptance.","Change request forms, impact assessment, and a change control board (CCB) or governance body."],
+      ["Outcome","Accepted deliverables and a documented record.","An updated scope baseline and a project stopped from drifting."]
+    ] },
+
+  // ---------------- PART 2 ----------------
+  { type:"section", n:"02", part:"Part Two", title:"Building &amp; Optimizing the Schedule",
+    sub:"Lessons 3 and 4 — CPM, PDM, scheduling software, and getting the most out of constrained resources", sec:"Scheduling" },
+
+  { type:"content", sec:"Lesson 3", tag:"Lesson 3 · CPM", h:"The Critical Path Method",
+    lead:"CPM identifies the longest sequence of dependent tasks in a project — the critical path — and that path determines the minimum time needed to complete the project.",
+    pts:[ ["Critical path","the sequence of tasks that must be completed on time to prevent delays to the whole project."],
+          ["Dependencies","the relationships that dictate the order in which tasks must be performed."],
+          ["Slack / float","the amount of time a task can be delayed without affecting the overall project timeline."],
+          ["What it is good for","realistic deadlines, pinpointing critical activities, directing resources to where they matter, and risk and contingency planning."],
+          ["Where it falls short","it becomes complex on large projects, depends on accurate duration estimates, and ignores resource constraints unless paired with resource leveling."] ],
+    ex:"On a highway overpass, excavation, pier construction, girder erection and deck pour form the critical path — landscaping has float and can slip without moving the opening date." },
+
+  { type:"grid", sec:"Lesson 3", tag:"Lesson 3 · PDM", h:"The Precedence Diagram Method and its four dependency types",
+    lead:"PDM graphically represents relationships between tasks: each activity is a node (a rectangle) and arrows connect them to show sequence. It typically forms the basis of the critical path method.",
+    grid:"two",
+    cards:[
+      ["Finish-to-Start (FS)","Task B cannot start until Task A is completed. You cannot paint a wall until the wall is built. The most common dependency in project schedules."],
+      ["Start-to-Start (SS)","Task B cannot start until Task A starts; both then run in parallel. Pouring concrete and levelling the poured concrete begin together."],
+      ["Finish-to-Finish (FF)","Task B cannot finish until Task A is finished. Writing a report and proofreading it must conclude together."],
+      ["Start-to-Finish (SF)","Task B cannot finish until Task A starts. A security shift cannot end until the next shift begins. Rarely used."]
+    ],
+    note:"PDM also makes overlaps and bottlenecks visible, helps identify the critical path, and communicates the timeline to stakeholders." },
+
+  { type:"table", sec:"Lesson 3", tag:"Lesson 3 · Software", h:"Choosing scheduling software",
+    cols:["Criterion","Primavera P6","Microsoft Project"],
+    rows:[
+      ["Best suited to","Large-scale, complex projects in construction, engineering and energy — the industry standard.","Smaller to mid-sized projects, and teams already working in the Office suite."],
+      ["Standout features","Resource leveling, built-in risk analysis, multi-project scheduling, comprehensive reporting.","Intuitive Gantt charts, straightforward task tracking, template-based reports."],
+      ["Scale","Excels with thousands of tasks and extensive project portfolios.","Comfortable at team and department scale."],
+      ["Collaboration","Enterprise reporting on progress, resource usage and budget adherence.","Integrates with Microsoft Teams and SharePoint for real-time collaboration."],
+      ["Trade-off","Feature-rich but complex — suits experienced project managers on high-stakes work.","Accessible and quick to learn, with less depth in resource and risk analysis."]
+    ] },
+
+  { type:"flow", sec:"Lesson 4", tag:"Lesson 4 · Resource Management", h:"The resource management cycle",
+    lead:"Resource management runs as a continuous loop across the project, not as a one-time allocation exercise.",
+    steps:[ ["Planning","Identify the resources each task needs, estimate quantities using the WBS and historical data, and align them to the timeline."],
+            ["Allocation","Prioritise critical-path tasks, distribute resources across phases to avoid bottlenecks, and rebalance over-allocation."],
+            ["Monitoring","Track deployment with Gantt charts and dashboards, watch utilisation metrics, and measure productivity against plan."],
+            ["Adjusting","Reallocate dynamically when delays or supply disruptions hit, use contingency buffers, and involve stakeholders in the call."] ],
+    note:"The recurring challenges are skilled-labour deficits, material availability, cost overruns, and delays from lead times or unforeseen site conditions." },
+
+  { type:"table", sec:"Lesson 4", tag:"Lesson 4 · Leveling vs Smoothing", h:"Resource leveling vs resource smoothing",
+    cols:["Aspect","Resource leveling","Resource smoothing"],
+    rows:[
+      ["Objective","Balance resource demand with resource availability.","Reduce fluctuations in resource demand."],
+      ["Impact on schedule","May extend the project duration.","Keeps the project duration fixed."],
+      ["Critical path impact","May change the critical path, because tasks are rescheduled.","No impact — critical-path tasks are left untouched."],
+      ["Focus","Prioritises resource constraints; deadlines are secondary.","Prioritises timeline adherence, using the float in non-critical tasks."],
+      ["Applicability","Used when resources are severely constrained.","Used when some task flexibility (slack) exists."]
+    ],
+    note:"Note for the exam: the Test Memorandum's multiple-choice answer states that smoothing is cost-focused and leveling is time-focused. Its own short-answer model answer gives the definitions above, which are the ones to use in Section B. Recognise both wordings." },
+
+  { type:"grid", sec:"Lesson 4", tag:"Lesson 4 · Optimization", h:"Optimizing the schedule under resource constraints",
+    lead:"Optimization balances the timeframe, the budget and resource availability — a time-cost trade-off that needs analytical technique as well as judgement.",
+    grid:"two",
+    cards:[
+      ["Critical Path Method","Identifies the critical tasks driving completion, determines earliest and latest start and finish times, and exposes the float available for reallocating resources."],
+      ["PERT","Uses optimistic, pessimistic and most-likely estimates to build a probabilistic timeline. Suited to projects with real uncertainty in durations."],
+      ["Linear programming","Mathematical models that distribute resources to minimise cost and maximise efficiency. Ideal where capacities are fixed and demands compete."],
+      ["Heuristic methods","Rule-of-thumb and iterative approaches — genetic algorithms, simulated annealing, priority-based scheduling — for problems too complex to solve exactly."]
+    ] },
+
+  // ---------------- PART 3 ----------------
+  { type:"section", n:"03", part:"Part Three", title:"Controlling &amp; Protecting the Schedule",
+    sub:"Lessons 5 and 6 — baselines, earned value, change control, risk and stakeholder communication", sec:"Control" },
+
+  { type:"content", sec:"Lesson 5", tag:"Lesson 5 · Baseline", h:"Establishing a baseline, and tracking against it",
+    lead:"The baseline is the approved schedule, frozen as the standard against which all progress is measured. Without it, \"behind schedule\" has no meaning.",
+    pts:[ ["Build it","list tasks from the WBS, estimate realistic durations, establish dependencies, and set milestones and deadlines."],
+          ["Align it","to project objectives, to resource availability, and to stakeholder expectations — with buffer time built in for the unforeseen."],
+          ["Approve it","secure formal sign-off from stakeholders; only then does it become the benchmark."],
+          ["Track against it","compare actual progress to plan daily, weekly or bi-weekly, using status updates, daily logs and team check-ins."],
+          ["Report it","milestones achieved, tasks remaining, and key metrics — completion rate, resource utilisation, budget adherence and time deviation — shown on dashboards and Gantt charts."] ],
+    ex:"A site superintendent's weekly update rolls into the master schedule; a two-week slip on steel delivery shows against the baseline immediately, while there is still time to resequence." },
+
+  { type:"content", sec:"Lesson 5", tag:"Lesson 5 · EVM", h:"Earned Value Management for schedule performance",
+    lead:"EVM turns progress into numbers by comparing the value of work actually completed against the value of work planned.",
+    pts:[ ["Planned Value (PV)","the value of the work that was scheduled to be complete by a given date — the baseline cost of work scheduled."],
+          ["Earned Value (EV)","the value of the work actually completed by that date, expressed in planned-cost terms."],
+          ["Schedule Variance (SV) = EV − PV","positive means ahead of schedule; negative means behind."],
+          ["Schedule Performance Index (SPI) = EV ÷ PV","1.0 is exactly on schedule, above 1.0 is ahead, below 1.0 is behind."],
+          ["Trend analysis","tracking SPI over time shows whether performance is improving or deteriorating, and supports an Estimate to Complete (ETC) and early corrective action."] ],
+    ex:"Worked example: by the end of Month 4, PV = $400,000 of work was scheduled and EV = $340,000 was actually earned. SV = −$60,000 and SPI = 0.85 — the project has delivered 85% of the planned work and is behind schedule." },
+
+  { type:"content", sec:"Lesson 5", tag:"Lesson 5 · Change Control", h:"Implementing change control",
+    lead:"Changes are inevitable; uncontrolled changes are not. A formal procedure is what separates an approved scope change from scope creep.",
+    pts:[ ["Define the process","set out how a change is initiated, evaluated and approved — submit a request, assess it, obtain approval."],
+          ["Set evaluation criteria","assess every change against its effect on timeline, budget, resources and quality, so decisions are consistent."],
+          ["Use a Change Control Board","key stakeholders — project managers, team leads, finance, operations, QA — with the authority to approve, reject or modify."],
+          ["Document everything","record the reason, the adjustment and the expected impact; track status in a central log as an audit trail."],
+          ["Update and communicate","revise the timeline, budget and resource plans, then inform every affected stakeholder."] ],
+    ex:"An owner-requested change to the lobby finish goes to the CCB with a cost and schedule impact assessment attached; approved, the baseline is reissued and the trades are notified the same week." },
+
+  { type:"grid", sec:"Lesson 6", tag:"Lesson 6 · Risk Identification", h:"The risks that threaten a construction schedule",
+    lead:"Risk assessment weighs likelihood (the probability it occurs) against impact (the severity if it does), plotted on a risk matrix so the high-likelihood, high-impact quadrant gets urgent attention.",
+    grid:"six",
+    cards:[
+      ["Delays","Caused by poor management or communication, late deliveries and unforeseen technical issues — raising both cost and duration."],
+      ["Cost overruns","Actual costs exceed budget through scope changes, material price hikes, labour shortages or estimating error."],
+      ["Resource shortages","Labour, material or equipment shortfalls from supply chain disruption, strikes or limited availability."],
+      ["Weather conditions","Storms, heavy rain and extreme heat or cold delay outdoor work and create safety hazards."],
+      ["Regulatory issues","Changes in law, permit delays or building-code compliance problems that force plan adjustments."],
+      ["Unforeseen site conditions","Poor soil, hidden structural defects or contamination found after work starts, forcing redesign."]
+    ],
+    note:"Assessment tools: risk matrices, Monte Carlo simulation (quantitative), SWOT analysis, expert judgment, and a risk register kept live throughout the project." },
+
+  { type:"grid", sec:"Lesson 6", tag:"Lesson 6 · Risk Response", h:"The four ways to respond to a risk",
+    grid:"two",
+    cards:[
+      ["Avoid","Change the plan or approach so the risk cannot occur — for example switching to alternative suppliers where shortages are likely."],
+      ["Reduce (mitigate)","Lower the probability or the impact — schedule work around the weather, add resources, or confirm regulatory compliance in advance."],
+      ["Transfer","Shift responsibility to another party through insurance, contracts, subcontracting or outsourcing to those better equipped to carry it."],
+      ["Accept","Where the risk is minor or unavoidable, accept it and plan for it — budgeting extra time for weather delays, for instance."]
+    ],
+    note:"Backed by preventive measures (careful planning, reliable suppliers, realistic timelines), contingency planning (backup budgets, standby resources, time buffers) and continuous monitoring — because new risks emerge as the project progresses." },
+
+  { type:"content", sec:"Lesson 6", tag:"Lesson 6 · Communication &amp; Review", h:"Communication, and closing the loop",
+    lead:"Clear communication keeps stakeholders aligned and reduces the risks caused by misunderstanding. The project review turns one project's experience into the next project's advantage.",
+    pts:[ ["Clear channels","choose the right medium, define how often updates happen, and give stakeholders access to the documents they need."],
+          ["Regular updates","scheduled progress meetings, written reports, and real-time tracking tools."],
+          ["Stakeholder engagement","feedback loops, inclusive decision-making, and active expectation management."],
+          ["Documentation","meeting minutes, project logs and version control — the record that resolves disputes."],
+          ["Final review","summarise inception, execution and completion; review risks and their mitigation; capture lessons learned on process, communication, decision-making and team dynamics; then apply that feedback to future projects."] ],
+    ex:"A post-project review on a completed school build finds that weekly written reports worked but that supplier lead times were consistently underestimated — the next tender builds in longer procurement float." },
+
+  { type:"grid", sec:"Recap", tag:"Recap", h:"Six lessons, six takeaways",
+    grid:"six",
+    cards:[
+      ["1 · Foundations","CPM delivers a project within timeframe, budget, scope and quality, across five phases — and Monitoring &amp; Controlling runs alongside Execution."],
+      ["2 · Initiation &amp; Scope","The charter authorises the project; SMART objectives make it measurable; the WBS decomposes it into work packages."],
+      ["3 · Techniques","CPM finds the longest path and the float; PDM shows how activities relate through FS, SS, FF and SF links."],
+      ["4 · Resources","Leveling fixes over-allocation and may extend the end date. Smoothing keeps the end date and works within float."],
+      ["5 · Control","Freeze a baseline, track against it, and measure with SV and SPI. Route every change through formal change control."],
+      ["6 · Risk &amp; Communication","Identify, assess by likelihood and impact, then avoid, reduce, transfer or accept — and keep everyone informed throughout."]
+    ] }
+];
+
+/* ---------- helpers ---------- */
+function esc(s){ return String(s); }
+function ptsHtml(pts){ return '<ul class="pts">'+pts.map(p=>Array.isArray(p)?`<li><b>${esc(p[0])}</b> — ${esc(p[1])}</li>`:`<li>${esc(p)}</li>`).join('')+'</ul>'; }
+function exHtml(text, label){ return `<div class="exbox"><div class="lbl">${label||'Construction Example · Canada'}</div><p>${esc(text)}</p></div>`; }
+function foot(i, sec){ return `<div class="foot"><span class="l">006-CMD &nbsp;•&nbsp; Construction Planning &amp; Scheduling, Lessons 1&ndash;6 &nbsp;|&nbsp; ${esc(sec||'')}</span><span class="r">${String(i+1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}</span></div>`; }
+function hdr(tag, h){ return `<div class="hdr"><div class="bar"></div><div><div class="kick">${esc(tag)}</div><h3>${esc(h)}</h3></div></div>`; }
+function gclassOf(g){ return g==="two" ? "cards two" : (g==="six" ? "cards six" : "cards"); }
+
+function render(s, i){
+  const sec = s.sec || "";
+
+  if(s.type==="cover") return `<section class="slide cover">
+    <div class="left">
+      <div class="bars"><span></span><span></span></div>
+      <div class="lesson">LESSONS</div>
+      <div class="num">1&ndash;6</div>
+      <div class="foot2"><div class="a">CONSTRUCTION</div><div class="b">006-CMD</div></div>
+    </div>
+    <div class="right">
+      <div class="eyebrow">Construction Planning &amp;</div>
+      <h1>Scheduling</h1>
+      <p class="lede">A revision pass across all six lessons — from what construction project management is, through scope and the WBS, CPM and PDM, resource leveling and smoothing, earned value and change control, to risk and stakeholder communication.</p>
+      <div class="rule"></div>
+      <div class="tag">Lessons 1&ndash;6 &nbsp;•&nbsp; Exam Revision Deck</div>
+    </div>
+  </section>`;
+
+  if(s.type==="goals") return `<section class="slide">
+    ${hdr(s.kick||"Lesson Goals", s.h)}
+    <div class="body"><div class="${gclassOf(s.grid)}">
+      ${s.cards.map(c=>`<div class="ocard"><div class="circ">${esc(c[0])}</div><div class="k">${esc(c[1])}</div><h4>${esc(c[2])}</h4><p>${esc(c[3])}</p></div>`).join('')}
+    </div></div>${foot(i,sec)}</section>`;
+
+  if(s.type==="section") return `<section class="slide section"><div class="si">
+      <div class="slabel">${esc(s.part||'Section')}</div>
+      <div class="band">
+        <div class="snum">${esc(s.n)}</div>
+        <div class="stitle">${esc(s.title)}</div>
+        <div class="ssub">${esc(s.sub||'')}</div>
+      </div>
+    </div></section>`;
+
+  if(s.type==="content"){
+    const two = !!s.ex;
+    return `<section class="slide">
+      ${hdr(s.tag, s.h)}
+      <div class="body ${two?'two':''}">
+        <div>
+          ${s.lead?`<p class="lead">${esc(s.lead)}</p>`:''}
+          ${s.pts?ptsHtml(s.pts):''}
+          ${s.note?`<div class="note">${esc(s.note)}</div>`:''}
+        </div>
+        ${s.ex?exHtml(s.ex):''}
+      </div>${foot(i,sec)}</section>`;
+  }
+
+  if(s.type==="flow") return `<section class="slide">
+      ${hdr(s.tag, s.h)}
+      <div class="body">
+        ${s.lead?`<p class="lead">${esc(s.lead)}</p>`:''}
+        <div class="flow">${s.steps.map((st,idx)=>`<div class="step"><div class="s-h">${esc(st[0])}</div><div class="s-p">${esc(st[1])}</div></div>${idx<s.steps.length-1?'<div class="arrow">&rarr;</div>':''}`).join('')}</div>
+        ${s.note?`<div class="note">${esc(s.note)}</div>`:''}
+        ${s.ex?exHtml(s.ex):''}
+      </div>${foot(i,sec)}</section>`;
+
+  if(s.type==="grid") return `<section class="slide">
+      ${hdr(s.tag, s.h)}
+      <div class="body">
+        ${s.lead?`<p class="lead">${esc(s.lead)}</p>`:''}
+        <div class="${gclassOf(s.grid)}" style="margin-top:6px">${s.cards.map((c,idx)=>`<div class="card ${idx%2?'alt':''}"><div class="h">${esc(c[0])}</div><p>${esc(c[1])}</p></div>`).join('')}</div>
+        ${s.note?`<div class="note">${esc(s.note)}</div>`:''}
+      </div>${foot(i,sec)}</section>`;
+
+  if(s.type==="table") return `<section class="slide">
+      ${hdr(s.tag, s.h)}
+      <div class="body"><table class="mat">
+      <thead><tr>${s.cols.map((c,idx)=>`<th${idx===0?' style="width:18%"':''}>${esc(c)}</th>`).join('')}</tr></thead>
+      <tbody>${s.rows.map(r=>`<tr>${r.map(cell=>`<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+      ${s.note?`<div class="note">${esc(s.note)}</div>`:''}
+      </div>${foot(i,sec)}</section>`;
+
+  return '';
+}
+
+document.getElementById('deck').innerHTML = slides.map(render).join('');
+document.title = `006-CMD — Construction Planning & Scheduling, Lessons 1–6 (${slides.length} slides)`;
+</script>
+<nav class="hub-back" aria-label="Course hub"><a href="index.html">&larr; Back to course hub</a></nav>
+</body>
+</html>

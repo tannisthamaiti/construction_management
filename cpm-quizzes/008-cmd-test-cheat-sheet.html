@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>008-CMD Test Cheat Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#071633;
+  --field:#0D2350;
+  --sky:#9FCCE8;
+  --sky-deep:#4E8FBF;
+  --sky-soft:#E7F0F8;
+  --paper:#F5F7FA;
+  --card:#FFFFFF;
+  --rule:#D6DEE8;
+  --muted:#5B6B84;
+  --bad:#C2453A;
+  --bad-soft:#FBEDEC;
+  --good:#1F7A5C;
+  --good-soft:#E9F5F0;
+  --shadow:0 1px 2px rgba(7,22,51,.06),0 8px 24px rgba(7,22,51,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:'Oswald',system-ui,sans-serif;font-weight:700;letter-spacing:.01em;margin:0;line-height:1.12}
+.mono{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+a{color:var(--sky-deep)}
+
+.hero{background:var(--ink);color:#fff;padding:40px 0 34px;border-bottom:6px solid var(--sky)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+.home-link{display:inline-block;font-family:'Oswald',system-ui,sans-serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);text-decoration:none;border:1px solid rgba(159,204,232,.45);border-radius:2px;padding:6px 13px;margin-bottom:22px;transition:background .15s,color .15s}
+.home-link:hover{background:var(--sky);color:var(--ink)}
+.home-link.on-paper{color:var(--sky-deep);border-color:var(--rule);margin-bottom:0}
+.home-link.on-paper:hover{background:var(--field);border-color:var(--field);color:#fff}
+.eyebrow{font-family:'Oswald',sans-serif;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--sky);font-weight:600}
+.hero h1{font-size:clamp(28px,4.6vw,46px);text-transform:uppercase;margin:12px 0 0}
+.hero h1 span{display:block;color:var(--sky)}
+.hero .sub{color:#C8D7E6;margin:14px 0 0;font-size:16px;max-width:66ch}
+
+/* ---------- cover block ---------- */
+.shell{max-width:1000px;margin:0 auto;padding:26px 24px 40px}
+.cover{background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:22px 24px;margin-bottom:22px;box-shadow:var(--shadow)}
+.cover h2{font-size:19px;text-transform:uppercase;letter-spacing:.05em}
+.fields{display:flex;gap:26px;flex-wrap:wrap;margin:14px 0 18px}
+.field{font-size:14.5px}
+.field .lab{font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block}
+.field .val{font-weight:600}
+.field .blank{display:inline-block;min-width:170px;border-bottom:1px solid var(--rule);height:1.3em}
+
+table.marks{width:100%;border-collapse:collapse;font-size:14.5px;max-width:620px}
+table.marks th,table.marks td{border:1px solid var(--rule);padding:8px 12px;text-align:left}
+table.marks th{background:var(--field);color:#fff;font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:11.5px}
+table.marks td.num{text-align:right;font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+table.marks td.achieved{font-weight:600;color:var(--sky-deep)}
+table.marks tr.total td{font-weight:700;background:#FAFCFD}
+table.marks tr.pct td{background:#FAFCFD}
+
+/* ---------- sections ---------- */
+.section{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--sky-deep);border-radius:3px;padding:22px 26px;margin-bottom:22px;box-shadow:var(--shadow);scroll-margin-top:20px}
+.section-head .tag{display:inline-block;font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;background:var(--sky-soft);color:var(--sky-deep);padding:3px 10px;border-radius:2px;margin-bottom:8px}
+.section-head h2{font-size:24px;text-transform:uppercase;letter-spacing:.03em}
+.rubric{font-size:14.5px;color:var(--muted);margin:8px 0 0;max-width:76ch}
+.split{display:block;margin-top:5px;font-size:13.5px;font-weight:400;color:var(--muted)}
+
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0 18px;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+.controls button{
+  font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--rule);background:#fff;color:var(--muted);padding:6px 13px;border-radius:2px;cursor:pointer;
+}
+.controls button:hover{border-color:var(--sky-deep);color:var(--sky-deep);background:var(--sky-soft)}
+
+.q{padding:16px 0;border-bottom:1px solid var(--rule)}
+.q:last-child{border-bottom:none}
+.q-head{display:flex;gap:11px;align-items:baseline}
+.q-num{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--sky-deep);flex-shrink:0}
+.q-text{margin:0;font-size:15.5px;font-weight:600}
+.q-marks{margin-left:auto;flex-shrink:0;font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--sky-soft);padding:2px 9px;border-radius:2px}
+.q-sub{margin-left:auto;flex-shrink:0;font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#8A5A00;background:#FBF2E0;padding:2px 9px;border-radius:2px}
+.q-sub + .q-marks{margin-left:7px}
+.q-note{font-size:13.5px;color:var(--muted);font-style:italic;margin:5px 0 0 33px}
+
+.opts{list-style:none;margin:11px 0 0 33px;padding:0;display:grid;gap:6px}
+.opt{
+  width:100%;display:flex;gap:10px;align-items:baseline;text-align:left;
+  border:1px solid var(--rule);background:#fff;border-radius:2px;padding:8px 12px;
+  font-family:inherit;font-size:14.5px;color:inherit;cursor:pointer;transition:border-color .12s,background .12s;
+}
+.opt:hover:not(:disabled){border-color:var(--sky-deep);background:var(--sky-soft)}
+.opt:disabled{cursor:default}
+.opt .letter{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--muted);flex-shrink:0;min-width:2.2em}
+.opt.correct{border-color:var(--good);background:var(--good-soft)}
+.opt.correct .letter{color:var(--good)}
+.opt.incorrect{border-color:var(--bad);background:var(--bad-soft)}
+.opt.incorrect .letter{color:var(--bad)}
+.verdict{margin:10px 0 0 33px;font-size:14px;border-left:3px solid var(--rule);padding-left:11px}
+.verdict.ok{border-left-color:var(--good);color:var(--good)}
+.verdict.no{border-left-color:var(--bad);color:var(--bad)}
+
+.answerbox{
+  width:calc(100% - 33px);margin:11px 0 0 33px;min-height:96px;resize:vertical;
+  font-family:inherit;font-size:14.5px;line-height:1.55;color:inherit;
+  border:1px solid var(--rule);border-radius:2px;padding:10px 12px;background:#FBFCFD;
+}
+.answerbox:focus{outline:2px solid var(--sky-deep);outline-offset:-1px;background:#fff}
+.b-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:11px 0 0 33px}
+.b-actions button{
+  font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--sky-deep);background:#fff;color:var(--sky-deep);padding:6px 13px;border-radius:2px;cursor:pointer;
+}
+.b-actions button:hover{background:var(--sky-soft)}
+.selfmark{margin-left:auto;display:flex;align-items:center;gap:7px;font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.selfmark input{
+  width:66px;font-family:'IBM Plex Mono',monospace;font-size:14px;text-align:right;
+  border:1px solid var(--rule);border-radius:2px;padding:5px 8px;color:inherit;background:#fff;
+}
+.reveal{display:none;margin:13px 0 0 33px;border-left:3px solid var(--sky);background:#FAFCFD;padding:13px 16px;border-radius:0 2px 2px 0}
+.reveal.show{display:block}
+.reveal h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky-deep);margin-bottom:8px}
+.reveal p{font-size:14.5px;margin:0 0 9px}
+.reveal p:last-child{margin-bottom:0}
+.reveal ul{margin:0 0 9px;padding-left:20px;font-size:14.5px}
+.reveal ul ul{margin-top:5px}
+.reveal li{margin-bottom:5px}
+.reveal .lead{font-family:'Oswald',sans-serif;letter-spacing:.06em;text-transform:uppercase;font-size:13px;color:var(--field);margin:12px 0 6px;font-weight:700}
+.reveal .lead:first-child{margin-top:0}
+.reveal p.ex{font-size:13.5px;color:var(--muted);background:var(--sky-soft);padding:7px 11px;border-radius:2px}
+
+.endpaper{text-align:center;font-family:'Oswald',sans-serif;letter-spacing:.2em;text-transform:uppercase;font-size:13px;color:var(--muted);padding:8px 0 4px}
+.bottom-nav{max-width:1000px;margin:0 auto;padding:6px 24px 30px}
+footer{background:var(--ink);color:#A9BDD4;padding:30px 0;font-size:13px;border-top:6px solid var(--sky)}
+footer b{color:#fff}
+
+@media print{
+  .controls,.b-actions,.home-link,.hero{display:none}
+  .reveal{display:block}
+  .answerbox{display:none}
+  .section,.cover{page-break-inside:avoid;box-shadow:none;border-left-width:1px}
+  body{background:#fff}
+}
+@media (max-width:640px){
+  .section,.cover{padding:18px 16px}
+  .opts,.verdict,.answerbox,.b-actions,.reveal,.q-note{margin-left:0}
+  .answerbox{width:100%}
+}
+</style>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="home-link" href="index.html">&larr; Back to course hub</a>
+    <div class="eyebrow">Construction Management Diploma &middot; Test Cheat Sheet</div>
+    <h1>Construction<span>Finance</span></h1>
+    <p class="sub">Test cheat sheet (008-CMD). Every question, option, keyed answer and model answer on this page is
+    reproduced exactly as it appears in the Construction Finance test memorandum. 120 minutes, 80 marks.</p>
+  </div>
+</header>
+
+<div class="shell">
+
+  <section class="section" id="section-a">
+    <div class="section-head">
+      <span class="tag">Section A</span>
+      <h2>Multiple choice questions</h2>
+      <p class="rubric">Read the following questions carefully and select the best answer. Circle the correct answer.
+      <b>25 marks.</b></p>
+    </div>
+    <div class="controls">
+      <button type="button" id="a-showall">Show all answers</button>
+      <button type="button" id="a-reset">Clear section A</button>
+    </div>
+    <div id="a-list"></div>
+  </section>
+
+  <section class="section" id="section-b">
+    <div class="section-head">
+      <span class="tag">Section B</span>
+      <h2>Short questions</h2>
+      <p class="rubric">Answer ALL of the following questions. Write your answer, then reveal the sample answer. <b>55 marks.</b></p>
+    </div>
+    <div class="controls">
+      <button type="button" id="b-models-on">Show all sample answers</button>
+      <button type="button" id="b-models-off">Hide all sample answers</button>
+      <button type="button" id="b-reset">Clear section B</button>
+    </div>
+    <div id="b-list"></div>
+  </section>
+
+  <p class="endpaper">[End of paper]</p>
+
+</div>
+
+<div class="bottom-nav"><a class="home-link on-paper" href="index.html">&larr; Back to course hub</a></div>
+
+<footer>
+  <div class="wrap">
+    <b>008-CMD Construction Finance &mdash; Test Cheat Sheet.</b>
+    Questions, options, keyed answers and model answers follow the test memorandum: Section A is 25 multiple choice
+    questions worth 25 marks, Section B is 6 short questions worth 55 marks, 80 marks in total over 120 minutes.
+    Two changes have been made to the paper. In the memorandum, Section A questions 21 to 25 repeat earlier questions
+    word for word &mdash; 21 repeats 11, 22 repeats 9, 23 repeats 10, 24 repeats 14 and 25 repeats 15 &mdash; so those
+    five, along with the memorandum's 5S Methodology question at number 11, have been replaced with questions drawn
+    from the 008-CMD lesson documents: the definition of cash flow (Lesson 1), hard and soft costs (Lesson 1), the Cost Performance Index
+    (Lesson 4), job order against process costing (Lesson 3), the working capital formula (Lesson 7) and Net Present
+    Value (Lesson 8), each with a short explanation attached. The remaining questions are the memorandum's own,
+    unaltered, and stay on lean construction; note that questions 4 and 17 are the same stem asked in opposite
+    directions. In Section B, the memorandum's five-mark question on Pull Planning is replaced with a five-mark
+    question on contingency budgets.
+    Press Ctrl+P to print the paper with every model answer shown.
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   Section A — 25 multiple choice questions, 1 mark each.
+   Questions, options and keyed answers as per the test memorandum.
+   ============================================================ */
+const sectionA = [
+ {q:"Which of the following is a key benefit of implementing lean construction techniques?",
+  o:["Increased project costs","Decreased project efficiency","Improved project quality","Higher levels of waste"],
+  a:2,
+  ans:"C) Improved project quality"},
+
+ {q:"Lean construction is best described as:",
+  o:["A traditional and inefficient approach to project management","A modern and innovative method focused on maximizing value and minimizing waste","A complex system that adds unnecessary steps to the construction process","A rigid framework that does not allow for flexibility in project execution"],
+  a:1,
+  ans:"B) A modern and innovative method focused on maximizing value and minimizing waste"},
+
+ {q:"What is the primary goal of lean construction?",
+  o:["Maximizing waste","Minimizing value","Maximizing value and minimizing waste","Maximizing project duration"],
+  a:2,
+  ans:"C) Maximizing value and minimizing waste"},
+
+ {q:"Which of the following is NOT a common challenge faced by construction contractors when implementing lean practices?",
+  o:["Resistance to change","Lack of employee training","Increased project efficiency","Difficulty in measuring performance"],
+  a:2,
+  ans:"C) Increased project efficiency"},
+
+ {q:"Target Value Design (TVD) is a concept in lean construction that focuses on:",
+  o:["Maximizing project costs","Minimizing project quality","Achieving project goals within a specified budget","Ignoring project constraints"],
+  a:2,
+  ans:"C) Achieving project goals within a specified budget"},
+
+ {q:"Lean construction techniques aim to:",
+  o:["Increase project waste","Decrease project efficiency","Improve project delivery and reduce waste","Ignore project schedules"],
+  a:2,
+  ans:"C) Improve project delivery and reduce waste"},
+
+ {q:"Which of the following is a common benefit of lean construction?",
+  o:["Higher levels of waste","Lower project quality","Improved project safety","Increased project delays"],
+  a:2,
+  ans:"C) Improved project safety"},
+
+ {q:"The Last Planner System is a lean construction technique that focuses on:",
+  o:["Maximizing project delays","Minimizing project efficiency","Collaborative project planning and scheduling","Ignoring project constraints"],
+  a:2,
+  ans:"C) Collaborative project planning and scheduling"},
+
+ {q:"Lean construction principles are based on:",
+  o:["Maximizing value and minimizing waste","Maximizing waste and minimizing value","Increasing project complexity","Ignoring project stakeholders"],
+  a:0,
+  ans:"A) Maximizing value and minimizing waste"},
+
+ {q:"Which of the following is NOT a lean construction technique?",
+  o:["Value Stream Mapping","5S Methodology","Traditional Project Management","Pull Planning"],
+  a:2,
+  ans:"C) Traditional Project Management"},
+
+ {q:"Cash flow in a construction project is best defined as:",
+  o:["The profit left at the end of the project",
+     "The movement of money in and out of a project",
+     "The total value of the signed contract",
+     "The money held back by the client until completion"],
+  a:1,
+  ans:"B) The movement of money in and out of a project",
+  exp:"Lesson 1: <b>cash flow is the movement of money in and out of a project.</b> It matters because it ensures timely payments to workers, suppliers and subcontractors; its common challenges are delayed payments, cost overruns and economic conditions."},
+
+ {q:"Lean construction aims to improve project delivery by:",
+  o:["Increasing project costs","Decreasing project quality","Maximizing value and minimizing waste","Ignoring project schedules"],
+  a:2,
+  ans:"C) Maximizing value and minimizing waste"},
+
+ {q:"Which of the following is a key principle of lean construction?",
+  o:["Maximizing waste","Minimizing value","Continuous improvement","Ignoring project stakeholders"],
+  a:2,
+  ans:"C) Continuous improvement"},
+
+ {q:"The concept of &ldquo;flow&rdquo; in lean construction refers to:",
+  o:["Maximizing project delays","Minimizing project efficiency","Smooth and uninterrupted project progress","Ignoring project constraints"],
+  a:2,
+  ans:"C) Smooth and uninterrupted project progress"},
+
+ {q:"Lean construction techniques focus on:",
+  o:["Increasing project waste","Decreasing project efficiency","Eliminating waste and improving project efficiency","Ignoring project quality"],
+  a:2,
+  ans:"C) Eliminating waste and improving project efficiency"},
+
+ {q:"The concept of &ldquo;pull planning&rdquo; in lean construction is based on:",
+  o:["Maximizing project delays","Minimizing project efficiency","Collaborative project scheduling based on actual project needs","Ignoring project constraints"],
+  a:2,
+  ans:"C) Collaborative project scheduling based on actual project needs"},
+
+ {q:"Which of the following is a common challenge faced by construction contractors when implementing lean practices?",
+  o:["Resistance to change","Lack of employee training","Decreased project efficiency","Difficulty in measuring performance"],
+  a:0,
+  ans:"A) Resistance to change"},
+
+ {q:"Lean construction principles emphasize:",
+  o:["Maximizing waste","Minimizing value","Continuous improvement and waste reduction","Ignoring project schedules"],
+  a:2,
+  ans:"C) Continuous improvement and waste reduction"},
+
+ {q:"The concept of &ldquo;value stream mapping&rdquo; in lean construction is used to:",
+  o:["Increase project waste","Decrease project efficiency","Identify and eliminate waste in project processes","Ignore project stakeholders"],
+  a:2,
+  ans:"C) Identify and eliminate waste in project processes"},
+
+ {q:"Lean construction techniques aim to:",
+  o:["Improve project safety","Increase project delays","Minimize waste and maximize value","Ignore project constraints"],
+  a:2,
+  ans:"C) Minimize waste and maximize value"},
+
+ {q:"Permits, design fees and insurance are classified as which type of project cost?",
+  o:["Soft costs","Hard costs","Contingencies","Variable costs"],
+  a:0,
+  ans:"A) Soft costs",
+  exp:"Lesson 1 splits project costs into <b>hard costs</b> (materials, labor, equipment), <b>soft costs</b> (permits, design fees, insurance) and <b>contingencies</b> (unforeseen expenses)."},
+
+ {q:"What is the formula for the Cost Performance Index (CPI), and what does a CPI below 1 indicate?",
+  o:["CPI = EV &ndash; AC; below 1 means the project is ahead of schedule",
+     "CPI = EV / PV; below 1 means the project is behind schedule",
+     "CPI = AC / EV; below 1 means the project is under budget",
+     "CPI = EV / AC; below 1 means cost efficiency is unfavourable"],
+  a:3,
+  ans:"D) CPI = EV / AC; below 1 means cost efficiency is unfavourable",
+  exp:"Lesson 4: <b>CPI = EV / AC.</b> A CPI above 1 is favourable cost efficiency, below 1 is unfavourable. <b>SPI = EV / PV</b> is the schedule measure, where below 1 means behind schedule."},
+
+ {q:"Which cost accounting system treats each construction project as a separate &ldquo;job&rdquo;?",
+  o:["Process costing","Job order costing","Standard costing","Marginal costing"],
+  a:1,
+  ans:"B) Job order costing",
+  exp:"Lesson 3: <b>job order costing tracks costs for specific, custom projects &mdash; each construction project is treated as a separate &ldquo;job.&rdquo;</b> It suits unique work such as a residential build or a bridge. Process costing is the other system: it averages costs over identical units, so it suits repetitive, standardized output such as precast concrete or asphalt production."},
+
+ {q:"How is working capital calculated?",
+  o:["Current assets &divide; current liabilities",
+     "Total assets &ndash; total liabilities",
+     "Current assets &ndash; current liabilities",
+     "Revenue &ndash; direct costs"],
+  a:2,
+  ans:"C) Current assets &ndash; current liabilities",
+  exp:"Lesson 7: <b>Working Capital = Current Assets &ndash; Current Liabilities.</b> Positive working capital shows the company can cover its short-term obligations; negative working capital signals a liquidity problem. Current assets &divide; current liabilities is the <b>working capital ratio</b> (the current ratio)."},
+
+ {q:"In capital budgeting, what does a positive Net Present Value (NPV) indicate?",
+  o:["The discount rate was set too high",
+     "That the project will add value to the company",
+     "That the payback period is under one year",
+     "That the project's internal rate of return is zero"],
+  a:1,
+  ans:"B) That the project will add value to the company",
+  exp:"Lesson 8: NPV is the difference between the present value of cash inflows and outflows over a project's lifespan, and <b>a positive NPV indicates that a project will add value to the company.</b> The IRR is the discount rate at which NPV equals zero."}
+];
+
+/* ============================================================
+   Section B — 6 short questions, 55 marks.
+   Questions and model answers as per the test memorandum.
+   ============================================================ */
+const sectionB = [
+ {m:14,
+  q:"Construction projects are inherently risky, and financial risks are some of the most significant concerns. Identify two common financial risks encountered in construction projects and explain how they can impact the project's outcome. <span class=\"split\">(6 marks for identifying the risk, 8 marks for the impact explanation)</span>",
+  model:`<div class="lead">Two common financial risks in construction projects are:</div>
+<ul>
+  <li><b>Cost Overruns:</b> This occurs when the final project expenses exceed the initial budget. Causes can include
+  inaccurate estimates, unforeseen site conditions, changes in design or scope, delays, and material price
+  fluctuations. Cost overruns can lead to reduced profits, project delays, cash flow problems, and even project
+  cancellation.</li>
+  <li><b>Project Delays:</b> Delays can be caused by factors like bad weather, labor shortages, subcontractor issues,
+  permitting problems, and material delivery delays. Delays can have a domino effect, increasing labor costs,
+  incurring additional holding costs for equipment and materials, and potentially leading to penalties for missed
+  deadlines. This can significantly impact the project's profitability and damage the contractor's reputation.</li>
+</ul>
+<div class="lead">Explanation of Impact:</div>
+<p>Both cost overruns and project delays can have a severe financial impact on a construction project. They can:</p>
+<ul>
+  <li><b>Reduce Profit Margins:</b> Increased costs due to overruns and delays eat into the project's profit margin,
+  potentially leading to losses.</li>
+  <li><b>Cash Flow Problems:</b> Unexpected expenses and delays can strain cash flow, making it difficult to pay bills
+  and meet payroll. This can lead to financial instability and even bankruptcy in extreme cases.</li>
+  <li><b>Contractual Disputes:</b> Cost overruns and delays can lead to disputes with clients over who bears the
+  additional costs. Resolving these disputes can be expensive and time-consuming.</li>
+  <li><b>Project Failure:</b> In severe cases, financial strain caused by cost overruns and delays can lead to project
+  abandonment or even the bankruptcy of the construction company.</li>
+</ul>`},
+
+ {m:10,
+  q:"Discuss the key principles of Lean Construction and their impact on project management in the construction industry. Provide examples of how Lean Construction techniques such as Value Stream Mapping and Last Planner System can improve project outcomes. Evaluate the challenges and benefits of implementing Lean Construction in construction projects.",
+  model:`<p>Lean Construction is a methodology that aims to <b>maximize value and minimize waste</b> in construction
+projects. The key principles of Lean Construction include <b>continuous improvement, waste elimination, and value
+creation.</b> By applying Lean Construction techniques such as Value Stream Mapping, project managers can identify
+inefficiencies in the construction process and streamline workflows to enhance productivity. For example, Value Stream
+Mapping helps visualize the flow of materials and information, allowing stakeholders to optimize processes and
+eliminate non-value-added activities.</p>
+<p>Similarly, the Last Planner System is another Lean Construction technique that focuses on collaborative planning and
+scheduling. By involving all project participants in the planning process, the Last Planner System improves
+communication, coordination, and accountability, leading to more efficient project execution. For instance, by creating
+short interval schedules through Pull Planning, teams can adapt to changing conditions and address potential
+bottlenecks in real-time, resulting in improved project outcomes.</p>
+<p>While Lean Construction offers numerous benefits such as cost savings, improved quality, and enhanced project
+efficiency, it also presents challenges. Implementing Lean Construction requires a cultural shift within organizations,
+as well as strong leadership and commitment from all project stakeholders. Resistance to change, lack of expertise in
+Lean principles, and initial investment costs can pose obstacles to successful implementation. However, the long-term
+benefits of Lean Construction, including reduced project delays, increased customer satisfaction, and sustainable
+growth, outweigh the challenges and justify the adoption of Lean practices in construction projects.</p>`},
+
+ {m:12,
+  q:"A construction company is considering two alternative building materials for a project: Material A is known for its durability and lower maintenance costs, but has a higher initial purchase price. Material B is less expensive upfront but may require more frequent replacements. Using the concept of Life Cycle Costing (LCC), explain how a financial tool can help the company make an informed decision about which material to choose. <span class=\"split\">(2 marks &mdash; definition of LCC, 6 marks &mdash; how LCC software assists, 4 marks &mdash; benefits)</span>",
+  model:`<p><b>Life Cycle Costing (LCC) software is a valuable financial tool</b> that can assist the construction company
+in this scenario. LCC software allows users to factor in not just the initial purchase price of a material, but also
+all future costs associated with it throughout its lifespan.</p>
+<div class="lead">Here's how LCC software can help make an informed decision:</div>
+<ul>
+  <li><b>Data Input:</b> The software allows entering the initial cost of each material (A &amp; B), along with
+  estimated replacement costs and frequency for Material B. Additional factors like maintenance costs and energy
+  efficiency (if relevant) can also be included.</li>
+  <li><b>Cost Analysis:</b> The software uses the entered data to calculate the total cost of ownership for each
+  material over a chosen period (e.g., lifespan of the building). This provides a more comprehensive picture than just
+  looking at the initial price.</li>
+  <li><b>Decision Support:</b> By comparing the LCC results for Material A and B, the company can see which option has
+  a lower overall cost in the long run. Even though Material A might have a higher upfront cost, the lower maintenance
+  needs may translate to significant savings compared to the frequent replacements needed for Material B.</li>
+</ul>
+<div class="lead">Benefits:</div>
+<p>Using LCC software helps the company make a financially sound decision by considering all relevant costs. This can
+lead to:</p>
+<ul>
+  <li>Reduced long-term project expenses</li>
+  <li>Improved resource allocation</li>
+  <li>Enhanced project sustainability through choosing materials with lower overall environmental impact</li>
+</ul>`},
+
+ {m:8,
+  q:"Examine the concept of Target Value Design (TVD) in Lean Construction and its significance in project cost control and management. Discuss the steps involved in implementing TVD, from setting a strict budget to aligning design decisions with cost targets. Evaluate the impact of TVD on project outcomes and stakeholder collaboration.",
+  model:`<p>Target Value Design (TVD) is a fundamental aspect of Lean Construction that focuses on <b>aligning project
+goals with budget constraints</b> to control costs and enhance project efficiency. In TVD, the project owner sets a
+strict budget that the design and construction teams must adhere to throughout the project lifecycle. By dividing the
+budget among different design disciplines and ensuring that design decisions align with cost targets, TVD promotes
+cost-effective decision-making and fosters collaboration among stakeholders.</p>
+<p>The implementation of TVD involves several steps, including <b>setting a target cost, conducting value engineering
+studies, and actively managing owner contingency logs.</b> By engaging all project participants in the TVD process,
+from the project owner to the design engineers and major subcontractors, teams can work together to achieve
+cost-effective design solutions that meet project objectives within budget constraints. TVD encourages early
+collaboration, proactive cost management, and value-driven decision-making, leading to successful project outcomes and
+stakeholder satisfaction.</p>`},
+
+ {m:5,
+  q:"Explain the purpose of a contingency budget in a construction project, state the standard contingency percentage used in Canada, and give two examples of what it covers. <span class=\"split\">(2 marks &mdash; purpose, 1 mark &mdash; percentage, 2 marks &mdash; examples)</span>",
+  model:`<div class="lead">Purpose:</div>
+<p>A contingency budget is <b>a reserve fund set aside to cover unforeseen costs or risks during the project.</b> It
+helps mitigate risks and ensures that the project remains financially viable even when unexpected issues arise. It is
+also part of risk assessment during budget preparation: funds are set aside for unforeseen expenses, with the amount
+determined by project complexity and risk analysis.</p>
+<div class="lead">Standard contingency percentage (Canada):</div>
+<p><b>Typically ranges from 5% to 10%,</b> depending on project complexity and risk factors.</p>
+<div class="lead">What it covers &mdash; any two of:</div>
+<ul>
+  <li>Potential changes in scope</li>
+  <li>Material price increases</li>
+  <li>Unforeseen site conditions</li>
+</ul>
+<p>A detailed (definitive) budget includes contingency funds, allowances for unforeseen costs and escalation
+provisions alongside its direct and indirect costs.</p>`},
+
+ {m:6,
+  q:"Financial management in construction projects differs from general financial management. Identify two key skills required for effective financial management specific to construction projects and briefly explain their importance. <span class=\"split\">(3 marks per skill identified)</span>",
+  model:`<div class="lead">Two key skills for financial management in construction projects are:</div>
+<ul>
+  <li><b>Cost Estimating and Control:</b> This involves accurately estimating project costs at the outset, including
+  materials, labor, equipment, and overhead. It also involves continuously monitoring and controlling project
+  expenditures to ensure they stay within budget. Strong cost estimating and control skills are crucial to prevent cost
+  overruns, a major financial risk in construction projects.</li>
+  <li><b>Cash Flow Management:</b> Construction projects often involve uneven cash flow, with significant outlays at the
+  beginning for materials and labor, followed by staged payments from the client as milestones are reached. Effective
+  cash flow management ensures there are sufficient funds available to pay bills and meet ongoing project expenses
+  throughout the construction cycle.</li>
+</ul>`}
+];
+
+/* ============================================================
+   Render and behaviour
+   ============================================================ */
+const LETTERS = ["A","B","C","D","E"];
+const answered = new Array(sectionA.length).fill(null);
+const bMarks   = new Array(sectionB.length).fill(0);
+
+function el(tag, cls, html){
+  const n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(html !== undefined) n.innerHTML = html;
+  return n;
+}
+
+const aList = document.getElementById("a-list");
+sectionA.forEach((item, i) => {
+  const wrap = el("div","q");
+  const head = el("div","q-head");
+  head.appendChild(el("span","q-num", String(i+1) + "."));
+  head.appendChild(el("p","q-text", item.q));
+  head.appendChild(el("span","q-marks","1 mark"));
+  wrap.appendChild(head);
+
+  const ul = el("ul","opts");
+  item.o.forEach((opt, j) => {
+    const li = document.createElement("li");
+    const btn = el("button","opt");
+    btn.type = "button";
+    btn.appendChild(el("span","letter", item.labels ? item.labels[j] : LETTERS[j] + "."));
+    btn.appendChild(el("span","opt-text", opt));
+    btn.addEventListener("click", () => choose(i, j));
+    li.appendChild(btn);
+    ul.appendChild(li);
+  });
+  wrap.appendChild(ul);
+
+  const v = el("div","verdict");
+  v.style.display = "none";
+  wrap.appendChild(v);
+  if(item.exp) wrap.appendChild(el("div","reveal explain","<h4>Explanation &mdash; each term</h4>" + item.exp));
+  aList.appendChild(wrap);
+});
+
+function choose(i, j){
+  if(answered[i] !== null) return;
+  answered[i] = j;
+  paintA(i);
+  updateMarks();
+}
+
+function paintA(i, forceReveal){
+  const item = sectionA[i];
+  const wrap = aList.children[i];
+  const btns = wrap.querySelectorAll(".opt");
+  const picked = answered[i];
+  if(!(forceReveal || picked !== null)) return;
+
+  btns.forEach((b, j) => {
+    b.disabled = true;
+    b.classList.remove("correct","incorrect");
+    if(j === item.a) b.classList.add("correct");
+    if(picked !== null && j === picked && j !== item.a) b.classList.add("incorrect");
+  });
+
+  const v = wrap.querySelector(".verdict");
+  v.style.display = "block";
+  const ok = picked === item.a;
+  v.className = "verdict " + (picked === null ? "" : (ok ? "ok" : "no"));
+  const lead = picked === null ? "" : (ok ? "<b>Correct.</b> " : "<b>Not quite.</b> ");
+  v.innerHTML = lead + "<b>Answer:</b> " + item.ans;
+  const ex = wrap.querySelector(".explain");
+  if(ex) ex.classList.add("show");
+}
+
+document.getElementById("a-showall").addEventListener("click", () => {
+  sectionA.forEach((_, i) => paintA(i, true));
+});
+document.getElementById("a-reset").addEventListener("click", () => {
+  sectionA.forEach((_, i) => {
+    answered[i] = null;
+    const wrap = aList.children[i];
+    wrap.querySelectorAll(".opt").forEach(b => {
+      b.disabled = false;
+      b.classList.remove("correct","incorrect");
+    });
+    const v = wrap.querySelector(".verdict");
+    v.style.display = "none";
+    v.innerHTML = "";
+    const ex = wrap.querySelector(".explain");
+    if(ex) ex.classList.remove("show");
+  });
+  updateMarks();
+});
+
+const bList = document.getElementById("b-list");
+sectionB.forEach((item, i) => {
+  const wrap = el("div","q");
+
+  const head = el("div","q-head");
+  head.appendChild(el("span","q-num", String(i+1) + "."));
+  head.appendChild(el("p","q-text", item.q));
+  head.appendChild(el("span","q-marks","(" + item.m + ")"));
+  wrap.appendChild(head);
+
+  if(item.note) wrap.appendChild(el("p","q-note", item.note));
+
+  const ta = el("textarea","answerbox");
+  ta.placeholder = "Write your answer here before revealing the sample answer.";
+  ta.setAttribute("aria-label","Answer to short question " + (i+1));
+  wrap.appendChild(ta);
+
+  const acts = el("div","b-actions");
+  const mb = el("button",null,"Show sample answer"); mb.type = "button";
+  acts.appendChild(mb);
+
+  wrap.appendChild(acts);
+
+  const model = el("div","reveal model",
+      "<h4>Sample answer &mdash; " + item.m + " marks</h4>" + item.model);
+  wrap.appendChild(model);
+
+  mb.addEventListener("click", () => {
+    model.classList.toggle("show");
+    mb.textContent = model.classList.contains("show") ? "Hide sample answer" : "Show sample answer";
+  });
+
+  bList.appendChild(wrap);
+});
+
+function bulkReveal(on){
+  document.querySelectorAll("#b-list .reveal.model").forEach(r => r.classList.toggle("show", on));
+  document.querySelectorAll("#b-list .b-actions button").forEach(btn => {
+    btn.textContent = on ? "Hide sample answer" : "Show sample answer";
+  });
+}
+document.getElementById("b-models-on").addEventListener("click", () => bulkReveal(true));
+document.getElementById("b-models-off").addEventListener("click",() => bulkReveal(false));
+document.getElementById("b-reset").addEventListener("click", () => {
+  document.querySelectorAll("#b-list .answerbox").forEach(t => t.value = "");
+  bMarks.fill(0);
+  bulkReveal(false);
+  updateMarks();
+});
+
+function updateMarks(){}
+</script>
+
+</body>
+</html>

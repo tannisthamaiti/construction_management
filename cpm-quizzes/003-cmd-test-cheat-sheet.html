@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>003-CMD Test Cheat Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#071633;
+  --field:#0D2350;
+  --sky:#9FCCE8;
+  --sky-deep:#4E8FBF;
+  --sky-soft:#E7F0F8;
+  --paper:#F5F7FA;
+  --card:#FFFFFF;
+  --rule:#D6DEE8;
+  --muted:#5B6B84;
+  --bad:#C2453A;
+  --bad-soft:#FBEDEC;
+  --good:#1F7A5C;
+  --good-soft:#E9F5F0;
+  --shadow:0 1px 2px rgba(7,22,51,.06),0 8px 24px rgba(7,22,51,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:'Oswald',system-ui,sans-serif;font-weight:700;letter-spacing:.01em;margin:0;line-height:1.12}
+.mono{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+a{color:var(--sky-deep)}
+
+.hero{background:var(--ink);color:#fff;padding:40px 0 34px;border-bottom:6px solid var(--sky)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+.home-link{display:inline-block;font-family:'Oswald',system-ui,sans-serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);text-decoration:none;border:1px solid rgba(159,204,232,.45);border-radius:2px;padding:6px 13px;margin-bottom:22px;transition:background .15s,color .15s}
+.home-link:hover{background:var(--sky);color:var(--ink)}
+.home-link.on-paper{color:var(--sky-deep);border-color:var(--rule);margin-bottom:0}
+.home-link.on-paper:hover{background:var(--field);border-color:var(--field);color:#fff}
+.eyebrow{font-family:'Oswald',sans-serif;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--sky);font-weight:600}
+.hero h1{font-size:clamp(28px,4.6vw,46px);text-transform:uppercase;margin:12px 0 0}
+.hero h1 span{display:block;color:var(--sky)}
+.hero .sub{color:#C8D7E6;margin:14px 0 0;font-size:16px;max-width:66ch}
+
+/* ---------- cover block ---------- */
+.shell{max-width:1000px;margin:0 auto;padding:26px 24px 40px}
+.cover{background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:22px 24px;margin-bottom:22px;box-shadow:var(--shadow)}
+.cover h2{font-size:19px;text-transform:uppercase;letter-spacing:.05em}
+.fields{display:flex;gap:26px;flex-wrap:wrap;margin:14px 0 18px}
+.field{font-size:14.5px}
+.field .lab{font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block}
+.field .val{font-weight:600}
+.field .blank{display:inline-block;min-width:170px;border-bottom:1px solid var(--rule);height:1.3em}
+
+table.marks{width:100%;border-collapse:collapse;font-size:14.5px;max-width:620px}
+table.marks th,table.marks td{border:1px solid var(--rule);padding:8px 12px;text-align:left}
+table.marks th{background:var(--field);color:#fff;font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:11.5px}
+table.marks td.num{text-align:right;font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+table.marks td.achieved{font-weight:600;color:var(--sky-deep)}
+table.marks tr.total td{font-weight:700;background:#FAFCFD}
+table.marks tr.pct td{background:#FAFCFD}
+
+/* ---------- sections ---------- */
+.section{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--sky-deep);border-radius:3px;padding:22px 26px;margin-bottom:22px;box-shadow:var(--shadow);scroll-margin-top:20px}
+.section-head .tag{display:inline-block;font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;background:var(--sky-soft);color:var(--sky-deep);padding:3px 10px;border-radius:2px;margin-bottom:8px}
+.section-head h2{font-size:24px;text-transform:uppercase;letter-spacing:.03em}
+.rubric{font-size:14.5px;color:var(--muted);margin:8px 0 0;max-width:76ch}
+
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0 18px;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+.controls button{
+  font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--rule);background:#fff;color:var(--muted);padding:6px 13px;border-radius:2px;cursor:pointer;
+}
+.controls button:hover{border-color:var(--sky-deep);color:var(--sky-deep);background:var(--sky-soft)}
+
+.q{padding:16px 0;border-bottom:1px solid var(--rule)}
+.q:last-child{border-bottom:none}
+.q-head{display:flex;gap:11px;align-items:baseline}
+.q-num{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--sky-deep);flex-shrink:0}
+.q-text{margin:0;font-size:15.5px;font-weight:600}
+.q-marks{margin-left:auto;flex-shrink:0;font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--sky-soft);padding:2px 9px;border-radius:2px}
+.q-sub{margin-left:auto;flex-shrink:0;font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#8A5A00;background:#FBF2E0;padding:2px 9px;border-radius:2px}
+.q-sub + .q-marks{margin-left:7px}
+.q-note{font-size:13.5px;color:var(--muted);font-style:italic;margin:5px 0 0 33px}
+
+.opts{list-style:none;margin:11px 0 0 33px;padding:0;display:grid;gap:6px}
+.opt{
+  width:100%;display:flex;gap:10px;align-items:baseline;text-align:left;
+  border:1px solid var(--rule);background:#fff;border-radius:2px;padding:8px 12px;
+  font-family:inherit;font-size:14.5px;color:inherit;cursor:pointer;transition:border-color .12s,background .12s;
+}
+.opt:hover:not(:disabled){border-color:var(--sky-deep);background:var(--sky-soft)}
+.opt:disabled{cursor:default}
+.opt .letter{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--muted);flex-shrink:0;min-width:2.2em}
+.opt.correct{border-color:var(--good);background:var(--good-soft)}
+.opt.correct .letter{color:var(--good)}
+.opt.incorrect{border-color:var(--bad);background:var(--bad-soft)}
+.opt.incorrect .letter{color:var(--bad)}
+.verdict{margin:10px 0 0 33px;font-size:14px;border-left:3px solid var(--rule);padding-left:11px}
+.verdict.ok{border-left-color:var(--good);color:var(--good)}
+.verdict.no{border-left-color:var(--bad);color:var(--bad)}
+
+.answerbox{
+  width:calc(100% - 33px);margin:11px 0 0 33px;min-height:96px;resize:vertical;
+  font-family:inherit;font-size:14.5px;line-height:1.55;color:inherit;
+  border:1px solid var(--rule);border-radius:2px;padding:10px 12px;background:#FBFCFD;
+}
+.answerbox:focus{outline:2px solid var(--sky-deep);outline-offset:-1px;background:#fff}
+.b-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:11px 0 0 33px}
+.b-actions button{
+  font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--sky-deep);background:#fff;color:var(--sky-deep);padding:6px 13px;border-radius:2px;cursor:pointer;
+}
+.b-actions button:hover{background:var(--sky-soft)}
+.selfmark{margin-left:auto;display:flex;align-items:center;gap:7px;font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.selfmark input{
+  width:66px;font-family:'IBM Plex Mono',monospace;font-size:14px;text-align:right;
+  border:1px solid var(--rule);border-radius:2px;padding:5px 8px;color:inherit;background:#fff;
+}
+.reveal{display:none;margin:13px 0 0 33px;border-left:3px solid var(--sky);background:#FAFCFD;padding:13px 16px;border-radius:0 2px 2px 0}
+.reveal.show{display:block}
+.reveal h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky-deep);margin-bottom:8px}
+.reveal p{font-size:14.5px;margin:0 0 9px}
+.reveal p:last-child{margin-bottom:0}
+.reveal ul{margin:0 0 9px;padding-left:20px;font-size:14.5px}
+.reveal ul ul{margin-top:5px}
+.reveal li{margin-bottom:5px}
+.reveal .lead{font-family:'Oswald',sans-serif;letter-spacing:.06em;text-transform:uppercase;font-size:13px;color:var(--field);margin:12px 0 6px;font-weight:700}
+.reveal .lead:first-child{margin-top:0}
+.reveal p.ex{font-size:13.5px;color:var(--muted);background:var(--sky-soft);padding:7px 11px;border-radius:2px}
+
+.endpaper{text-align:center;font-family:'Oswald',sans-serif;letter-spacing:.2em;text-transform:uppercase;font-size:13px;color:var(--muted);padding:8px 0 4px}
+.bottom-nav{max-width:1000px;margin:0 auto;padding:6px 24px 30px}
+footer{background:var(--ink);color:#A9BDD4;padding:30px 0;font-size:13px;border-top:6px solid var(--sky)}
+footer b{color:#fff}
+
+@media print{
+  .controls,.b-actions,.home-link,.hero{display:none}
+  .reveal{display:block}
+  .answerbox{display:none}
+  .section,.cover{page-break-inside:avoid;box-shadow:none;border-left-width:1px}
+  body{background:#fff}
+}
+@media (max-width:640px){
+  .section,.cover{padding:18px 16px}
+  .opts,.verdict,.answerbox,.b-actions,.reveal,.q-note{margin-left:0}
+  .answerbox{width:100%}
+}
+</style>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="home-link" href="index.html">&larr; Back to course hub</a>
+    <div class="eyebrow">Construction Management Diploma &middot; Test Cheat Sheet</div>
+    <h1>Business<span>Communication</span></h1>
+    <p class="sub">Test cheat sheet (003-CMD). Every question, option, keyed answer and model answer on this page is
+    reproduced exactly as it appears in the Business Communication test, apart from Section A questions 6, 9 and 14.</p>
+  </div>
+</header>
+
+<div class="shell">
+
+  <section class="section" id="section-a">
+    <div class="section-head">
+      <span class="tag">Section A</span>
+      <h2>Multiple choice questions</h2>
+      <p class="rubric">Read the following questions carefully and select the best answer. Circle the correct answer.
+      <b>15 marks.</b></p>
+    </div>
+    <div class="controls">
+      <button type="button" id="a-showall">Show all answers</button>
+      <button type="button" id="a-reset">Clear section A</button>
+    </div>
+    <div id="a-list"></div>
+  </section>
+
+  <section class="section" id="section-b">
+    <div class="section-head">
+      <span class="tag">Section B</span>
+      <h2>Short questions</h2>
+      <p class="rubric">Answer ALL of the following questions. Write your answer, then reveal the sample answer. <b>65 marks.</b></p>
+    </div>
+    <div class="controls">
+      <button type="button" id="b-models-on">Show all sample answers</button>
+      <button type="button" id="b-models-off">Hide all sample answers</button>
+      <button type="button" id="b-reset">Clear section B</button>
+    </div>
+    <div id="b-list"></div>
+  </section>
+
+  <p class="endpaper">[End of paper]</p>
+
+</div>
+
+<div class="bottom-nav"><a class="home-link on-paper" href="index.html">&larr; Back to course hub</a></div>
+
+<footer>
+  <div class="wrap">
+    <b>003-CMD Business Communication &mdash; Test Cheat Sheet.</b>
+    Questions, options, keyed answers and sample answers are reproduced without alteration,
+    including Section B question 3, which lists seven purposes for a six-mark question, and question 9,
+    where it gives four bullet points for the five steps of the communication process.
+    Section A question 6 replaces the test's mail merge and file merge question with a
+    question on the To, Cc and Bcc fields drawn from Lesson 3 (E-mail, short messages and memos). Question 9 replaces
+    the test's question on how many strategies an effective argument uses with a question on the four qualities of a
+    winning proposal drawn from Lesson 4 (Writing proposals). Question 14 replaces the test's question on flip charts
+    with a question on the types of workplace writings drawn from Lesson 2 (Business writing).
+    Press Ctrl+P to print the paper with every sample answer shown.
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   Section A — 15 multiple choice questions, 1 mark each.
+   Questions, options and keyed answers as per the test paper.
+   ============================================================ */
+const sectionA = [
+ {q:"All the following are types of nonverbal behavior except __________.",
+  o:["personal appearance","eye contact","facial expressions","word usage"],
+  a:3},
+
+ {q:"The four elements of effective communication are:",
+  o:["Accurate, Clear, Concise and Simple","Direct, Authoritative, Persuasive and Clear","Accurate, Practical, Deliverable and Persuasive","Factual, Practical, Concise &amp; Clear and Persuasive"],
+  a:3},
+
+ {q:"What are the three key pieces of developing a strong paragraph?",
+  o:["Topic sentence, supporting sentences and organized details","Topic sentence, supporting sentences and transitions","Topic sentence, description sentences and details","Main idea, transitions, and use of pronouns"],
+  a:1},
+
+ {q:"What is a term for when someone tells a presenter the areas that need improvement through suggestions?",
+  o:["Opinion","Critical feedback","Summaries","Viewership"],
+  a:1},
+
+ {q:"What is the best reason to send emails in a business environment?",
+  o:["To fire someone","To reprimand someone","To communicate emotions","To send detailed information"],
+  a:3},
+
+ {q:"A site coordinator needs to e-mail the same project update to 40 subcontractors. Each subcontractor must receive it directly, but no one should see the other recipients' e-mail addresses. Which address field should the coordinator use?",
+  o:["To","Cc","Bcc","Subject"],
+  a:2},
+
+ {q:"Which type of persuasive strategy uses the credibility of the author or source to support a call for action?",
+  o:["Pathos","Lathos","Ethos","Persuasion"],
+  a:2,
+  exp:`<p>Persuasion rests on three classic strategies, often called the <b>rhetorical appeals</b>, first set out by the
+Greek philosopher Aristotle: <b>ethos</b>, <b>pathos</b> and <b>logos</b>. The question describes an appeal to the
+<i>credibility</i> of the author or source, which is ethos.</p>
+<div class="lead">C. Ethos &mdash; credibility (correct)</div>
+<p>From the Greek for &ldquo;character.&rdquo; Ethos persuades by convincing the audience that the writer or source is
+trustworthy, qualified and fair, so the audience believes the message because of <i>who</i> is saying it. It is built
+through expertise, experience, credentials, reputation, citing reliable sources and a professional, error-free tone.</p>
+<p class="ex"><b>Construction example:</b> &ldquo;As a firm that has delivered 40 LEED-certified buildings in Ontario
+over 20 years, we recommend&hellip;&rdquo; or quoting the Ontario Building Code or a licensed structural engineer to
+support a design change.</p>
+<div class="lead">A. Pathos &mdash; emotion</div>
+<p>From the Greek for &ldquo;suffering&rdquo; or &ldquo;experience.&rdquo; Pathos persuades by appealing to the
+audience&rsquo;s emotions, values and feelings &mdash; pride, fear, sympathy, hope, a sense of belonging. It is built
+through stories, vivid language, images and connecting the message to what the audience cares about.</p>
+<p class="ex"><b>Construction example:</b> a safety talk that tells the story of a worker injured by a fall, asking the
+crew to think about getting home to their families, so they wear their harnesses.</p>
+<div class="lead">B. Lathos &mdash; not a real strategy (distractor)</div>
+<p>&ldquo;Lathos&rdquo; is not a rhetorical term. It is a made-up option designed to look like <b>logos</b>, the third
+strategy. <b>Logos</b> (Greek for &ldquo;word&rdquo; or &ldquo;reason&rdquo;) persuades through logic and evidence:
+facts, statistics, data, cost comparisons, cause-and-effect reasoning and clear step-by-step argument.</p>
+<p class="ex"><b>Construction example (logos):</b> &ldquo;Switching to precast panels cuts the schedule by 3 weeks and
+saves $85,000 in site labour, as shown in the attached cost comparison.&rdquo;</p>
+<div class="lead">D. Persuasion &mdash; the goal, not a strategy</div>
+<p>Persuasion is the overall aim of convincing an audience to believe something or take action. Ethos, pathos and logos
+are the <i>strategies</i> used to achieve it, so &ldquo;persuasion&rdquo; is too broad to be the answer. (Lesson 2 notes
+that workplace writing is generally persuasive writing &mdash; a r&eacute;sum&eacute; persuades an employer, a findings
+report persuades employees to follow procedures.)</p>
+<div class="lead">How to remember them</div>
+<ul>
+  <li><b>Ethos = Ethics / Expert</b> &mdash; trust the speaker.</li>
+  <li><b>Pathos = Passion / Sympathy</b> &mdash; feel the message.</li>
+  <li><b>Logos = Logic</b> &mdash; follow the evidence.</li>
+</ul>
+<p>An effective argument usually combines <b>all three</b>: a credible source (ethos) presenting solid evidence (logos)
+in a way the audience cares about (pathos).</p>`},
+
+ {q:"Which of the following elements should be included as part of a proper email closing statement?",
+  o:["The sender's contact information","A LinkedIn invitation","A hyperlink to an interesting article","An invitation to meet"],
+  a:0},
+
+ {q:"A contractor is preparing a proposal to renovate a client's office building. To back up its claims, the contractor includes cost comparisons, safety statistics from past projects and a carefully thought-out project plan. Which quality of a winning proposal does this demonstrate?",
+  o:["Targeted","Well-substantiated","Organized","Persuasive"],
+  a:1},
+
+ {q:"Which of the following is NOT a suggestion for giving constructive feedback?",
+  o:["Provide direct, honest and specific feedback.","Give a positive feedback sandwich.","Criticize only behavior and not personal traits.","Never let the recipient give feedback."],
+  a:3},
+
+ {q:"What characteristic defines an informational report?",
+  o:["It provides opinions without analysis or recommendations.","It offers data, facts, and feedback with analysis or recommendations.","It provides just raw data, tables and related visual elements.","It offers data, facts, and feedback without analysis or recommendations."],
+  a:3},
+
+ {q:"Which of the following is NOT an example of a team communication tool?",
+  o:["Email","Facebook","Video Conferencing","Face to face Meetings"],
+  a:1},
+
+ {q:"Why is it important to ask questions after communicating?",
+  o:["To see if anyone was paying attention.","To make sure everyone understands the information.","To reprimand people who did not pay attention.","To provide a memory test on employees."],
+  a:1},
+
+ {q:"A project manager is preparing for a pre-construction meeting with the client and subcontractors. They need a software-generated visual slide show that hosts the agenda and bulleted points on the schedule and site logistics to support the discussion. Which type of workplace writing should they prepare?",
+  o:["Manual","Memorandum","PowerPoint","Contract"],
+  a:2},
+
+ {q:"Sender is to encode as receiver is to _____.",
+  o:["decipher","listen","understand","decode"],
+  a:3}
+];
+sectionA.forEach(item => {
+  const L = "ABCD"[item.a];
+  item.ans = L + " &mdash; " + item.o[item.a];
+});
+
+/* ============================================================
+   Section B — 10 short questions, 65 marks.
+   Model answers as per the test paper.
+   ============================================================ */
+const sectionB = [
+ {m:8,
+  q:"The causes of misunderstandings in communication are referred to as barriers. Write a definition for a communication barrier and identify the five categories of barriers.",
+  model:`<p><b>A communication barrier is defined as any factor, which hampers or prevents the smooth flow of the message
+from the sender to the receiver.</b></p>
+<ul>
+  <li>Frame of reference barriers</li>
+  <li>Perceptual barriers</li>
+  <li>Noise barriers</li>
+  <li>Medium barriers</li>
+  <li>Feedback barrier</li>
+</ul>`},
+
+ {m:5,
+  q:"Provide guidelines for developing your own individual e-mail style.",
+  model:`<ul>
+  <li>Keep the style brief and to the point</li>
+  <li>Use simple words and simple syntax</li>
+  <li>Use an attention-grabbing subject line</li>
+  <li>Organize message in terms of descending importance</li>
+  <li>Pay attention to grammar</li>
+</ul>`},
+
+ {m:6,
+  q:"List six (6) main purposes of a report.",
+  model:`<ul>
+  <li>Helps in decision making</li>
+  <li>Inform</li>
+  <li>Recommend actions</li>
+  <li>Persuade</li>
+  <li>Analyze statistics and data</li>
+  <li>Record facts</li>
+  <li>Provide a permanent record</li>
+</ul>`},
+
+ {m:8,
+  q:"Discuss the benefits and risks of using social media networks in a business.",
+  model:`<div class="lead">Social networking sites enable businesses to:</div>
+<ul>
+  <li>connect with customers and employees</li>
+  <li>share news, exchange ideas</li>
+  <li>boost their brand images.</li>
+  <li>many businesses also run private social networks behind corporate firewalls.</li>
+</ul>
+<div class="lead">The risks of social media use in business include:</div>
+<ul>
+  <li>productivity losses</li>
+  <li>leaked trade secrets</li>
+  <li>angry Internet audiences</li>
+  <li>security breaches and damaging employee posts</li>
+</ul>`},
+
+ {m:5,
+  q:"Explain how to respond to negative post and reviews online.",
+  model:`<ul>
+  <li>verify the situation</li>
+  <li>respond quickly and constructively</li>
+  <li>consider giving freebies such as refunds or discounts</li>
+  <li>learn to improve by considering people who made negative comments as real-time focus groups</li>
+  <li>be prepared to accept the inevitable and move on.</li>
+</ul>`},
+
+ {m:6,
+  q:"Compare the component of formal and informal proposals.",
+  model:`<ul>
+  <li>Components of informal proposals often include an introduction; a background and purpose statement; a proposal,
+  plan, and schedule; staffing requirements; a budget showing project costs; and a conclusion.</li>
+  <li>Formal proposals often include additional components, such as a letter of transmittal, a title page, a table of
+  contents, and an appendix.</li>
+</ul>`},
+
+ {m:4,
+  q:"Identify the four (4) phases of team development.",
+  model:`<ul>
+  <li>Forming</li>
+  <li>Storming</li>
+  <li>Norming</li>
+  <li>Performing</li>
+</ul>`},
+
+ {m:10,
+  q:"Discuss five common dimensions of culture and understand how culture affects communication and the use of social media and communication technology.",
+  model:`<ul>
+  <li>Culture is a complex system of values, traits, and customs shared by a society; culture molds the way we think,
+  behave, and communicate both offline and online.</li>
+  <li>Culture can be described using key dimensions such as context, individualism, time orientation, power distance,
+  and communication style.</li>
+  <li>Today&rsquo;s communicators need to be aware of low- and high-context cultures, individualistic versus collectivist
+  societies, differing attitudes toward time, clashing perceptions of power, and varying reliance on the written
+  word.</li>
+</ul>`},
+
+ {m:5,
+  q:"Discuss the five steps in the communication process.",
+  model:`<ul>
+  <li>A sender encodes (selects) words or symbols to express an idea in a message.</li>
+  <li>The message travels over a channel (such as an e-mail, website, tweet, letter, or smartphone call).</li>
+  <li>&ldquo;Noise&rdquo; (loud sounds, misspelled words, or other distractions) may interfere with the transmission.</li>
+  <li>The receiver decodes (interprets) the message and may respond with feedback.</li>
+</ul>`},
+
+ {m:8,
+  q:"Explain the importance of nonverbal communication and of improving your nonverbal communication skills.",
+  model:`<ul>
+  <li>Be aware of nonverbal cues such as eye contact, facial expression, and posture that send silent, highly believable
+  messages.</li>
+  <li>Understand that how you use time, space, and territory is interpreted by the receiver, who also &ldquo;reads&rdquo;
+  the eye appeal of your business documents and your personal appearance.</li>
+  <li>Build solid nonverbal skills by keeping eye contact, maintaining good posture, reducing physical barriers,
+  improving your decoding skills, and probing for more information.</li>
+  <li>Interpret nonverbal meanings in context, learn about other cultures, and understand the impact of
+  appearance&mdash;of documents, your office space, and yourself.</li>
+</ul>`}
+];
+
+/* ============================================================
+   Render and behaviour
+   ============================================================ */
+const LETTERS = ["A","B","C","D","E"];
+const answered = new Array(sectionA.length).fill(null);
+const bMarks   = new Array(sectionB.length).fill(0);
+
+function el(tag, cls, html){
+  const n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(html !== undefined) n.innerHTML = html;
+  return n;
+}
+
+const aList = document.getElementById("a-list");
+sectionA.forEach((item, i) => {
+  const wrap = el("div","q");
+  const head = el("div","q-head");
+  head.appendChild(el("span","q-num", String(i+1) + "."));
+  head.appendChild(el("p","q-text", item.q));
+  head.appendChild(el("span","q-marks","1 mark"));
+  wrap.appendChild(head);
+
+  const ul = el("ul","opts");
+  item.o.forEach((opt, j) => {
+    const li = document.createElement("li");
+    const btn = el("button","opt");
+    btn.type = "button";
+    btn.appendChild(el("span","letter", item.labels ? item.labels[j] : LETTERS[j] + "."));
+    btn.appendChild(el("span","opt-text", opt));
+    btn.addEventListener("click", () => choose(i, j));
+    li.appendChild(btn);
+    ul.appendChild(li);
+  });
+  wrap.appendChild(ul);
+
+  const v = el("div","verdict");
+  v.style.display = "none";
+  wrap.appendChild(v);
+  if(item.exp) wrap.appendChild(el("div","reveal explain","<h4>Explanation &mdash; each term</h4>" + item.exp));
+  aList.appendChild(wrap);
+});
+
+function choose(i, j){
+  if(answered[i] !== null) return;
+  answered[i] = j;
+  paintA(i);
+  updateMarks();
+}
+
+function paintA(i, forceReveal){
+  const item = sectionA[i];
+  const wrap = aList.children[i];
+  const btns = wrap.querySelectorAll(".opt");
+  const picked = answered[i];
+  if(!(forceReveal || picked !== null)) return;
+
+  btns.forEach((b, j) => {
+    b.disabled = true;
+    b.classList.remove("correct","incorrect");
+    if(j === item.a) b.classList.add("correct");
+    if(picked !== null && j === picked && j !== item.a) b.classList.add("incorrect");
+  });
+
+  const v = wrap.querySelector(".verdict");
+  v.style.display = "block";
+  const ok = picked === item.a;
+  v.className = "verdict " + (picked === null ? "" : (ok ? "ok" : "no"));
+  const lead = picked === null ? "" : (ok ? "<b>Correct.</b> " : "<b>Not quite.</b> ");
+  v.innerHTML = lead + "<b>Answer:</b> " + item.ans;
+  const ex = wrap.querySelector(".explain");
+  if(ex) ex.classList.add("show");
+}
+
+document.getElementById("a-showall").addEventListener("click", () => {
+  sectionA.forEach((_, i) => paintA(i, true));
+});
+document.getElementById("a-reset").addEventListener("click", () => {
+  sectionA.forEach((_, i) => {
+    answered[i] = null;
+    const wrap = aList.children[i];
+    wrap.querySelectorAll(".opt").forEach(b => {
+      b.disabled = false;
+      b.classList.remove("correct","incorrect");
+    });
+    const v = wrap.querySelector(".verdict");
+    v.style.display = "none";
+    v.innerHTML = "";
+    const ex = wrap.querySelector(".explain");
+    if(ex) ex.classList.remove("show");
+  });
+  updateMarks();
+});
+
+const bList = document.getElementById("b-list");
+sectionB.forEach((item, i) => {
+  const wrap = el("div","q");
+
+  const head = el("div","q-head");
+  head.appendChild(el("span","q-num", String(i+1) + "."));
+  head.appendChild(el("p","q-text", item.q));
+  head.appendChild(el("span","q-marks","(" + item.m + ")"));
+  wrap.appendChild(head);
+
+  if(item.note) wrap.appendChild(el("p","q-note", item.note));
+
+  const ta = el("textarea","answerbox");
+  ta.placeholder = "Write your answer here before revealing the sample answer.";
+  ta.setAttribute("aria-label","Answer to short question " + (i+1));
+  wrap.appendChild(ta);
+
+  const acts = el("div","b-actions");
+  const mb = el("button",null,"Show sample answer"); mb.type = "button";
+  acts.appendChild(mb);
+
+  wrap.appendChild(acts);
+
+  const model = el("div","reveal model",
+      "<h4>Sample answer &mdash; " + item.m + " marks</h4>" + item.model);
+  wrap.appendChild(model);
+
+  mb.addEventListener("click", () => {
+    model.classList.toggle("show");
+    mb.textContent = model.classList.contains("show") ? "Hide sample answer" : "Show sample answer";
+  });
+
+  bList.appendChild(wrap);
+});
+
+function bulkReveal(on){
+  document.querySelectorAll("#b-list .reveal.model").forEach(r => r.classList.toggle("show", on));
+  document.querySelectorAll("#b-list .b-actions button").forEach(btn => {
+    btn.textContent = on ? "Hide sample answer" : "Show sample answer";
+  });
+}
+document.getElementById("b-models-on").addEventListener("click", () => bulkReveal(true));
+document.getElementById("b-models-off").addEventListener("click",() => bulkReveal(false));
+document.getElementById("b-reset").addEventListener("click", () => {
+  document.querySelectorAll("#b-list .answerbox").forEach(t => t.value = "");
+  bMarks.fill(0);
+  bulkReveal(false);
+  updateMarks();
+});
+
+function updateMarks(){}
+</script>
+
+</body>
+</html>

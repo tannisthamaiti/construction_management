@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assignment · Section 1 — Understanding the Ontario Building Code (In-Class Writing Workshop)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0d1b3e; --navy-mid: #152347; --navy-light: #1e3060;
+    --accent: #5b9cf6; --accent-glow: rgba(91,156,246,0.18);
+    --gold: #f0c040; --green: #3ecf8e; --red: #f06565;
+    --white: #ffffff; --off-white: #e8eef8; --muted: #8fa3c8;
+    --card-bg: rgba(255,255,255,0.04); --border: rgba(91,156,246,0.2);
+  }
+  body { font-family: 'Inter', sans-serif; background: var(--navy); color: var(--off-white); min-height: 100vh; }
+  .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #1a2f6e 100%); padding: 56px 24px 40px; text-align: center; position: relative; overflow: hidden; border-bottom: 1px solid var(--border); }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(91,156,246,0.12) 0%, transparent 70%); pointer-events: none; }
+  .hero-eyebrow { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(28px, 5vw, 46px); font-weight: 800; line-height: 1.06; color: var(--white); margin-bottom: 14px; }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub { font-size: 15px; color: var(--muted); max-width: 620px; margin: 0 auto 26px; line-height: 1.6; }
+  .pill-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 22px; }
+  .pill { font-size: 12px; font-weight: 600; color: var(--off-white); border: 1px solid var(--border); border-radius: 20px; padding: 6px 14px; background: rgba(255,255,255,0.03); }
+  .pill b { color: var(--gold); }
+  .home-link { display: inline-block; font-size: 13px; color: var(--muted); text-decoration: none; border: 1px solid var(--border); padding: 6px 16px; border-radius: 20px; transition: color .2s, border-color .2s; }
+  .home-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  .stepper { position: sticky; top: 0; z-index: 50; background: rgba(13,27,62,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 14px 24px; }
+  .stepper-inner { max-width: 900px; margin: 0 auto; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .step-chip { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--muted); border: 1px solid var(--border); border-radius: 20px; padding: 6px 14px; background: rgba(255,255,255,0.03); cursor: pointer; transition: color .2s, border-color .2s, background .2s; text-decoration: none; }
+  .step-chip:hover { color: var(--accent); border-color: var(--accent); }
+  .step-chip .n { font-family: 'Syne', sans-serif; font-weight: 800; width: 20px; height: 20px; border-radius: 50%; background: var(--accent-glow); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 11px; }
+  .step-chip.done { color: var(--green); border-color: rgba(62,207,142,0.4); }
+  .step-chip.done .n { background: rgba(62,207,142,0.2); color: var(--green); }
+
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+  .section { padding: 46px 0 8px; }
+  .sec-head { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+  .sec-badge { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 14px; width: 34px; height: 34px; border-radius: 10px; background: var(--accent-glow); border: 1px solid var(--border); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .sec-head h2 { font-family: 'Syne', sans-serif; font-size: clamp(21px, 3.4vw, 29px); font-weight: 800; color: var(--white); line-height: 1.1; }
+  .sec-intro { font-size: 14px; color: var(--muted); line-height: 1.65; margin: 6px 0 22px; }
+  .sec-intro strong { color: var(--off-white); }
+
+  .panel { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 24px 26px; margin-bottom: 18px; }
+  .panel h3 { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; color: var(--white); margin-bottom: 12px; display: flex; align-items: center; gap: 9px; }
+  .panel p { font-size: 14px; color: var(--off-white); line-height: 1.65; margin-bottom: 10px; }
+  .panel p.muted { color: var(--muted); }
+  .panel p:last-child { margin-bottom: 0; }
+  ul.lst { list-style: none; display: flex; flex-direction: column; gap: 9px; margin: 6px 0 4px; }
+  ul.lst li { font-size: 14px; line-height: 1.55; color: var(--off-white); padding-left: 26px; position: relative; }
+  ul.lst li::before { content: '▸'; position: absolute; left: 6px; color: var(--accent); }
+  ul.lst li b { color: var(--accent); }
+
+  /* command-verb cards */
+  .verb-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 6px; }
+  @media (max-width: 720px) { .verb-grid { grid-template-columns: 1fr; } }
+  .verb { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; border-top: 3px solid var(--accent); }
+  .verb .vk { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .verb h4 { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 800; color: var(--white); margin-bottom: 8px; }
+  .verb small { font-size: 12.5px; color: var(--muted); line-height: 1.55; display: block; }
+  .verb .mk { font-size: 11px; color: var(--gold); font-weight: 700; margin-top: 8px; display: block; }
+
+  /* brief table */
+  .brief-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 6px; }
+  @media (max-width: 620px) { .brief-grid { grid-template-columns: 1fr; } }
+  .brief { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  .brief h4 { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: var(--gold); margin-bottom: 6px; }
+  .brief small { font-size: 12.5px; color: var(--muted); line-height: 1.55; display: block; }
+
+  /* checklist */
+  .check-list { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+  .check-item { display: flex; align-items: flex-start; gap: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(91,156,246,0.15); border-radius: 10px; padding: 12px 14px; cursor: pointer; transition: border-color .18s, background .18s; }
+  .check-item:hover { border-color: var(--accent); }
+  .check-item.checked { border-color: var(--green); background: rgba(62,207,142,0.07); }
+  .check-item input { width: 18px; height: 18px; margin-top: 1px; accent-color: var(--green); cursor: pointer; flex-shrink: 0; }
+  .check-item label { font-size: 14px; line-height: 1.5; cursor: pointer; }
+  .check-item label b { color: var(--accent); }
+
+  /* scaffold blocks */
+  .scaffold { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; margin-bottom: 18px; }
+  .scaffold-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+  .scaffold h3 { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; color: var(--white); }
+  .wordtarget { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); background: rgba(240,192,64,0.1); border: 1px solid rgba(240,192,64,0.3); border-radius: 20px; padding: 4px 12px; }
+  .cover { font-size: 13px; color: var(--muted); line-height: 1.6; margin: 8px 0 14px; }
+  .starters { background: rgba(91,156,246,0.06); border: 1px dashed var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; }
+  .starters .st-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .starters ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .starters li { font-size: 13px; color: var(--off-white); line-height: 1.5; font-style: italic; padding-left: 18px; position: relative; }
+  .starters li::before { content: '“'; position: absolute; left: 2px; color: var(--accent); font-size: 16px; font-family: Georgia, serif; }
+  .field-label { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; margin: 6px 0 6px; display: block; }
+  .field { width: 100%; background: rgba(255,255,255,0.03); border: 1px solid rgba(91,156,246,0.15); border-radius: 10px; padding: 12px 14px; color: var(--off-white); font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.55; transition: border-color .18s; }
+  .field:focus { outline: none; border-color: var(--accent); }
+  textarea.field { min-height: 120px; resize: vertical; }
+  .wc { font-size: 12px; color: var(--muted); margin-top: 6px; text-align: right; }
+  .wc b { color: var(--green); }
+
+  /* referencing example */
+  .ref-ex { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 8px; padding: 12px 15px; margin: 8px 0; font-size: 13px; line-height: 1.6; color: var(--off-white); }
+  .ref-ex b { color: var(--gold); }
+  .ref-ex code { font-family: 'Inter', sans-serif; background: rgba(91,156,246,0.12); padding: 1px 6px; border-radius: 4px; color: var(--accent); }
+  .warn { background: rgba(240,101,101,0.08); border: 1px solid rgba(240,101,101,0.35); border-radius: 10px; padding: 14px 16px; font-size: 13.5px; line-height: 1.6; color: var(--off-white); }
+  .warn b { color: var(--red); }
+
+  /* rubric */
+  .rubric { display: flex; flex-direction: column; gap: 10px; }
+  .rub-item { display: flex; align-items: flex-start; gap: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(91,156,246,0.15); border-radius: 10px; padding: 12px 14px; cursor: pointer; transition: border-color .18s, background .18s; }
+  .rub-item:hover { border-color: var(--accent); }
+  .rub-item.checked { border-color: var(--green); background: rgba(62,207,142,0.07); }
+  .rub-item input { width: 18px; height: 18px; margin-top: 1px; accent-color: var(--green); cursor: pointer; flex-shrink: 0; }
+  .rub-item label { font-size: 13.5px; line-height: 1.5; cursor: pointer; }
+  .rub-item .rm { font-size: 11px; color: var(--gold); font-weight: 700; }
+
+  .btn { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; border: none; border-radius: 11px; padding: 14px 30px; cursor: pointer; transition: opacity .2s, transform .15s; }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), #3b7de8); color: var(--white); }
+  .btn-primary:hover { opacity: .92; transform: translateY(-2px); }
+  .btn-ghost { background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--off-white); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+  .save-note { font-size: 12px; color: var(--green); margin-left: 4px; opacity: 0; transition: opacity .3s; }
+  .save-note.show { opacity: 1; }
+
+  .wrapup { background: linear-gradient(135deg, var(--navy-mid), var(--navy-light)); border: 1px solid var(--accent); border-radius: 18px; padding: 32px 30px; margin: 24px 0 64px; }
+  .wrapup h2 { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 800; color: var(--white); margin-bottom: 14px; }
+  footer { padding: 24px; text-align: center; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">Major Assignment · Guided In-Class Writing Workshop</div>
+  <h1>Section 1 — Understanding the<br><span>Ontario Building Code</span></h1>
+  <p class="hero-sub">A step-by-step scaffold for writing the first component of the <em>Project Control in Construction</em> assignment. We build it together in class: decode the task, gather your material, draft each part with sentence starters, then reference and self-check against the 15-mark rubric.</p>
+  <div class="pill-row">
+    <span class="pill">Assignment weight: <b>40%</b></span>
+    <span class="pill">This component: <b>15 marks</b></span>
+    <span class="pill">Suggested length: <b>~500 words</b></span>
+  </div>
+  <a class="home-link" href="index.html">← Back to course hub</a>
+</div>
+
+<div class="stepper">
+  <div class="stepper-inner">
+    <a class="step-chip" id="chip-1" href="#step1"><span class="n">1</span> Decode the Task</a>
+    <a class="step-chip" id="chip-2" href="#step2"><span class="n">2</span> Gather Material</a>
+    <a class="step-chip" id="chip-3" href="#step3"><span class="n">3</span> Draft the 3 Parts</a>
+    <a class="step-chip" id="chip-4" href="#step4"><span class="n">4</span> Reference &amp; Cite</a>
+    <a class="step-chip" id="chip-5" href="#step5"><span class="n">5</span> Self-Check &amp; Export</a>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ───────── STEP 1 ───────── -->
+  <div class="section" id="step1">
+    <div class="sec-head"><div class="sec-badge">1</div><h2>Decode what Section 1 is asking</h2></div>
+    <p class="sec-intro">Before writing a word, be clear on <strong>your role</strong> and <strong>the three moves</strong> this component demands. You are a <strong>building code consultant</strong> hired to check a firm's project against the <strong>2012 Ontario Building Code</strong>. Section 1 shows the client you truly understand the Code before you assess their plans.</p>
+
+    <div class="panel">
+      <h3>🎯 The three things this component must do</h3>
+      <p class="muted">Component 1 is worth <strong style="color:var(--gold)">15 marks</strong>, split across three tasks. Notice the <strong>command verb</strong> in each — it tells you the depth expected.</p>
+      <div class="verb-grid">
+        <div class="verb">
+          <div class="vk">Task 1 · Describe</div>
+          <h4>Structure &amp; Organization</h4>
+          <small>Lay out how the 2012 OBC Compendium <b style="color:var(--accent)">Volume 1 &amp; 2</b> is organised — Parts and Divisions A / B / C.</small>
+          <span class="mk">Depth: factual, well-ordered</span>
+        </div>
+        <div class="verb">
+          <div class="vk">Task 2 · Explain</div>
+          <h4>Definitions &amp; Concepts</h4>
+          <small>Make clear the <b style="color:var(--accent)">key terms</b> — building, occupancy classification, fire-resistance rating, barrier-free design, loads, environmental separation.</small>
+          <span class="mk">Depth: clarify + show why they matter</span>
+        </div>
+        <div class="verb">
+          <div class="vk">Task 3 · Analyze</div>
+          <h4>Categories &amp; Requirements</h4>
+          <small>Break down the <b style="color:var(--accent)">regulatory requirements</b> for different building categories and compare what changes between them.</small>
+          <span class="mk">Depth: compare, don't just list</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>📋 The whole-assignment rules (keep these in view)</h3>
+      <p class="muted">Section 1 lives inside a larger document. These non-negotiables apply to the finished assignment:</p>
+      <div class="brief-grid">
+        <div class="brief"><h4>Length</h4><small>2000 words total. Aim ~500 for this component so the other three fit.</small></div>
+        <div class="brief"><h4>Required parts</h4><small>Title page, table of contents, list of figures, introduction, body, conclusion, appendices, references.</small></div>
+        <div class="brief"><h4>Quotes</h4><small>Max 10% direct quotes, in quotation marks. Everything else in your own words.</small></div>
+        <div class="brief"><h4>Referencing</h4><small>Every source cited correctly in a recognised style (we use APA 7th).</small></div>
+      </div>
+      <p class="muted" style="margin-top:12px;font-size:12.5px;">Today we focus only on the <strong style="color:var(--off-white)">body text for Component 1</strong>. You'll slot it into the full document later.</p>
+    </div>
+  </div>
+
+  <!-- ───────── STEP 2 ───────── -->
+  <div class="section" id="step2">
+    <div class="sec-head"><div class="sec-badge">2</div><h2>Gather your material — tick as you confirm each fact</h2></div>
+    <p class="sec-intro">You can't write clearly about the Code until the facts are straight. Work from your Lesson 2 notes and the OBC Compendium contents page. Tick each item once you can state it <strong>in your own words</strong> — that is your anti-plagiarism test.</p>
+
+    <div class="panel">
+      <h3>✅ Material checklist</h3>
+      <div class="check-list" id="mat-checks">
+        <div class="check-item"><input type="checkbox" id="m1"><label for="m1">I can say what <b>Volume 1</b> holds (main provisions — design, construction &amp; occupancy standards) vs <b>Volume 2</b> (supplementary tables, diagrams &amp; specifications).</label></div>
+        <div class="check-item"><input type="checkbox" id="m2"><label for="m2">I can name several <b>Parts</b> (e.g. Part 1 Scope &amp; Definitions, Part 3 Fire Protection/Safety/Accessibility, Part 4 Structural Design, Part 5 Environmental Separation, Part 6 HVAC, Part 9 Housing &amp; Small Buildings).</label></div>
+        <div class="check-item"><input type="checkbox" id="m3"><label for="m3">I can explain the three <b>Divisions</b>: A (Objectives), B (Code Requirements), C (Administrative Provisions).</label></div>
+        <div class="check-item"><input type="checkbox" id="m4"><label for="m4">I can define at least four <b>key terms</b> (building, occupancy classification, fire-resistance rating, barrier-free design, load types, environmental separation).</label></div>
+        <div class="check-item"><input type="checkbox" id="m5"><label for="m5">I can list the <b>occupancy groups</b>: C (Residential), F (Industrial), A (Assembly), I (Institutional).</label></div>
+        <div class="check-item"><input type="checkbox" id="m6"><label for="m6">I can describe requirements for at least two <b>building categories</b> (e.g. Residential/Part 9 vs Commercial &amp; Industrial/Part 3, High-Hazard F-1, Public-use).</label></div>
+        <div class="check-item"><input type="checkbox" id="m7"><label for="m7">I have <b>one construction example</b> ready to make each part concrete (a house, a mall, a chemical plant, a school…).</label></div>
+      </div>
+      <p class="muted" style="margin-top:12px;font-size:12.5px;">Aim to tick all seven before drafting. If one won't tick, that's exactly the point to revisit in your notes.</p>
+    </div>
+  </div>
+
+  <!-- ───────── STEP 3 ───────── -->
+  <div class="section" id="step3">
+    <div class="sec-head"><div class="sec-badge">3</div><h2>Draft the three parts — write directly into each box</h2></div>
+    <p class="sec-intro">Write one paragraph per task using the <strong>P-E-E-L</strong> shape: <strong>Point</strong> (topic sentence) → <strong>Explain</strong> → <strong>Evidence/Example</strong> → <strong>Link</strong> back to compliance. Use the sentence starters to begin, then make them your own. Everything you type saves automatically in this browser.</p>
+
+    <!-- 3.1 -->
+    <div class="scaffold">
+      <div class="scaffold-top"><h3>3.1 · Describe the Structure &amp; Organization</h3><span class="wordtarget">~150 words</span></div>
+      <p class="cover"><b style="color:var(--off-white)">Cover:</b> the two volumes and what each contains; that Volume 1 is organised into Parts; and that each Part splits into Divisions A (Objectives), B (Requirements) and C (Administrative Provisions). Name a few Parts to show breadth.</p>
+      <div class="starters">
+        <div class="st-label">Sentence starters</div>
+        <ul>
+          <li>The 2012 Ontario Building Code Compendium is published in two volumes, each serving a distinct purpose…</li>
+          <li>Volume 1 sets out the main provisions governing…, while Volume 2 supplements these with…</li>
+          <li>Within Volume 1, the Code is arranged into Parts such as… and each Part is further divided into Divisions A, B and C, which respectively address…</li>
+        </ul>
+      </div>
+      <label class="field-label" for="d1">Your paragraph</label>
+      <textarea class="field draft" id="d1" data-target="150" placeholder="Write your 'structure & organization' paragraph here…"></textarea>
+      <div class="wc" id="wc-d1">0 words</div>
+    </div>
+
+    <!-- 3.2 -->
+    <div class="scaffold">
+      <div class="scaffold-top"><h3>3.2 · Explain the Key Definitions &amp; Concepts</h3><span class="wordtarget">~180 words</span></div>
+      <p class="cover"><b style="color:var(--off-white)">Cover:</b> define the essential terms and — crucially — say <em>why each matters for compliance</em>. Don't just list; connect each term to a real design decision. Group them logically (what a building is → how it's classified → how it's protected → how it carries loads → how it's separated from the environment).</p>
+      <div class="starters">
+        <div class="st-label">Sentence starters</div>
+        <ul>
+          <li>Several core concepts underpin any reading of the Code. A “building” is defined as…</li>
+          <li>Occupancy classification groups buildings by intended use and risk — for example Group C (residential) or Group A (assembly) — which in turn determines…</li>
+          <li>A fire-resistance rating expresses, in hours, how long an element resists fire; this directly governs…</li>
+          <li>Structures must resist dead, live and environmental loads, meaning the designer must…</li>
+        </ul>
+      </div>
+      <label class="field-label" for="d2">Your paragraph</label>
+      <textarea class="field draft" id="d2" data-target="180" placeholder="Write your 'key definitions & concepts' paragraph here…"></textarea>
+      <div class="wc" id="wc-d2">0 words</div>
+    </div>
+
+    <!-- 3.3 -->
+    <div class="scaffold">
+      <div class="scaffold-top"><h3>3.3 · Analyze the Categories &amp; Their Requirements</h3><span class="wordtarget">~170 words</span></div>
+      <p class="cover"><b style="color:var(--off-white)">Cover:</b> take two or three building categories and <em>compare</em> what the Code demands of each — and why the differences exist. Analysis = explaining the reason a requirement is stricter for one category than another (risk, occupant load, hazard).</p>
+      <div class="starters">
+        <div class="st-label">Sentence starters</div>
+        <ul>
+          <li>The Code tailors its requirements to the risk profile of each building category…</li>
+          <li>Residential buildings under Part 9 focus on…, whereas commercial and industrial buildings under Part 3 additionally require…</li>
+          <li>High-hazard occupancies (Group F-1) go further still, demanding…, because…</li>
+          <li>This graduation of requirements shows that compliance is not one-size-fits-all; rather, it scales with…</li>
+        </ul>
+      </div>
+      <label class="field-label" for="d3">Your paragraph</label>
+      <textarea class="field draft" id="d3" data-target="170" placeholder="Write your 'categories & requirements' paragraph here…"></textarea>
+      <div class="wc" id="wc-d3">0 words</div>
+      <div class="wc" id="wc-total" style="margin-top:10px;font-weight:600;">Component total: <b>0</b> / ~500 words</div>
+    </div>
+  </div>
+
+  <!-- ───────── STEP 4 ───────── -->
+  <div class="section" id="step4">
+    <div class="sec-head"><div class="sec-badge">4</div><h2>Reference correctly &amp; avoid plagiarism</h2></div>
+    <p class="sec-intro">The brief is strict: <strong>no copying</strong>, even when referenced, unless it's a direct quote in quotation marks — and quotes must stay under <strong>10%</strong> of the assignment. Paraphrase in your own words, then cite the source.</p>
+
+    <div class="panel">
+      <h3>📚 APA 7th — what a citation looks like</h3>
+      <p class="muted">Cite the Building Code and any secondary sources. In APA, use an <strong>in-text citation</strong> where you use the idea, and a matching entry in the <strong>reference list</strong>.</p>
+      <div class="ref-ex"><b>In-text (paraphrase):</b> The Compendium organises the Code's technical requirements into Parts within Division B <code>(Ontario, 2012)</code>.</div>
+      <div class="ref-ex"><b>In-text (direct quote, &lt;10%):</b> A building is “any structure … used or intended for supporting or sheltering any use or occupancy” <code>(Ontario, 2012, p. XX)</code>.</div>
+      <div class="ref-ex"><b>Reference list:</b> Ontario. (2012). <i>Building code: O. Reg. 332/12</i>. Queen's Printer for Ontario.</div>
+      <p class="muted" style="margin-top:10px;font-size:12.5px;">Check your own edition for exact publisher/page details; the pattern is what matters. Need a refresher? See the <a href="apa-citation.html" style="color:var(--accent);">APA Citation tutorial</a>.</p>
+    </div>
+
+    <div class="panel">
+      <h3>🖼️ Don't forget the List of Figures</h3>
+      <p>The assignment requires a <strong>list of figures</strong>. Section 1 is the natural place to include one — for example a simple diagram of the <strong>Volume → Part → Division</strong> hierarchy, or a table comparing occupancy groups. Label it (e.g. <em>Figure 1: Organisation of the OBC 2012 Compendium</em>) and refer to it in your text.</p>
+      <label class="field-label" for="fig">Jot your figure idea for Section 1</label>
+      <input class="field draft" id="fig" placeholder="e.g. Figure 1 — a hierarchy diagram of Volumes, Parts and Divisions…">
+    </div>
+
+    <div class="panel">
+      <h3>⚠️ The paraphrase test</h3>
+      <div class="warn"><b>Before you submit:</b> close your sources, cover the original, and re-read each of your paragraphs. If a sentence still matches the source wording, rewrite it in plain language or turn it into a properly quoted &amp; cited quote. Copied-but-referenced text still breaks the rules.</div>
+    </div>
+  </div>
+
+  <!-- ───────── STEP 5 ───────── -->
+  <div class="section" id="step5">
+    <div class="sec-head"><div class="sec-badge">5</div><h2>Self-check against the 15-mark rubric, then export</h2></div>
+    <p class="sec-intro">Tick each criterion honestly. Aim to satisfy every one before you consider Component 1 done — then export your draft to keep working in your document.</p>
+
+    <div class="panel">
+      <h3>🏅 Marking self-check (15 marks)</h3>
+      <div class="rubric" id="rubric">
+        <div class="rub-item"><input type="checkbox" id="r1"><label for="r1"><span class="rm">[Task 1]</span> I <b>described</b> both volumes, the Parts, and Divisions A/B/C clearly and in order.</label></div>
+        <div class="rub-item"><input type="checkbox" id="r2"><label for="r2"><span class="rm">[Task 2]</span> I <b>explained</b> the key terms <em>and</em> said why each matters for compliance.</label></div>
+        <div class="rub-item"><input type="checkbox" id="r3"><label for="r3"><span class="rm">[Task 3]</span> I <b>analysed</b> at least two building categories and <em>compared</em> their requirements.</label></div>
+        <div class="rub-item"><input type="checkbox" id="r4"><label for="r4"><span class="rm">[Evidence]</span> Every part is grounded with a concrete <b>construction example</b>.</label></div>
+        <div class="rub-item"><input type="checkbox" id="r5"><label for="r5"><span class="rm">[Academic]</span> It's in my <b>own words</b>, sources are <b>cited</b> (APA), and quotes stay under 10%.</label></div>
+        <div class="rub-item"><input type="checkbox" id="r6"><label for="r6"><span class="rm">[Format]</span> A <b>figure</b> is planned and referred to, and the writing flows as connected paragraphs (not bullet lists).</label></div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="exportDraft()">⬇ Export my Section 1 draft</button>
+      <button class="btn btn-ghost" onclick="clearAll()">Reset everything</button>
+      <span class="save-note" id="save-note">Saved ✓</span>
+    </div>
+  </div>
+
+  <div class="wrapup">
+    <h2>🎒 Leave class with</h2>
+    <ul class="lst">
+      <li>Three drafted paragraphs (<b>structure</b>, <b>definitions</b>, <b>categories</b>) totalling ~500 words.</li>
+      <li>One <b>figure idea</b> for your List of Figures, plus at least one <b>APA citation</b> drafted.</li>
+      <li>A completed <b>rubric self-check</b> — and a clear plan to write Components 2–4 the same way.</li>
+    </ul>
+    <p style="margin-top:14px;color:var(--muted);font-size:13.5px;line-height:1.6;">Hit <b style="color:var(--off-white)">Export my Section 1 draft</b> to download everything as a text file, then paste it into your assignment document.</p>
+  </div>
+</div>
+
+<footer>Construction Project Management · Major Assignment · Section 1 — Understanding the Ontario Building Code</footer>
+
+<script>
+/* ============ STORAGE ============ */
+const KEY = 'obc-assignment-s1-v1';
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { store = {}; }
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e) {}
+  const n = document.getElementById('save-note');
+  if (n) { n.classList.add('show'); clearTimeout(window._st); window._st = setTimeout(() => n.classList.remove('show'), 1200); }
+}
+function countWords(s) { s = (s||'').trim(); return s ? s.split(/\s+/).length : 0; }
+
+/* ============ checklists (material + rubric) ============ */
+const matIds = ['m1','m2','m3','m4','m5','m6','m7'];
+const rubIds = ['r1','r2','r3','r4','r5','r6'];
+function wireChecks(ids, groupKey, itemClass) {
+  store[groupKey] = store[groupKey] || {};
+  ids.forEach(id => {
+    const box = document.getElementById(id);
+    box.checked = !!store[groupKey][id];
+    box.closest('.' + itemClass).classList.toggle('checked', box.checked);
+    box.addEventListener('change', () => {
+      store[groupKey][id] = box.checked;
+      box.closest('.' + itemClass).classList.toggle('checked', box.checked);
+      save(); refreshChips();
+    });
+  });
+}
+wireChecks(matIds, 'material', 'check-item');
+wireChecks(rubIds, 'rubric', 'rub-item');
+
+/* ============ drafts + word counts ============ */
+const draftEls = Array.from(document.querySelectorAll('.draft'));
+store.drafts = store.drafts || {};
+function updateTotal() {
+  let total = 0;
+  ['d1','d2','d3'].forEach(id => total += countWords(store.drafts[id]));
+  const t = document.getElementById('wc-total');
+  if (t) {
+    const cls = total > 620 ? 'var(--red)' : (total >= 380 ? 'var(--green)' : 'var(--gold)');
+    t.innerHTML = 'Component total: <b style="color:' + cls + '">' + total + '</b> / ~500 words';
+  }
+}
+draftEls.forEach(el => {
+  const id = el.id;
+  el.value = store.drafts[id] || '';
+  const wcEl = document.getElementById('wc-' + id);
+  const target = el.dataset.target ? parseInt(el.dataset.target, 10) : null;
+  function refreshWc() {
+    if (!wcEl) return;
+    const w = countWords(el.value);
+    if (target) {
+      const col = w > target * 1.4 ? 'var(--red)' : (w >= target * 0.6 ? 'var(--green)' : 'var(--muted)');
+      wcEl.innerHTML = '<b style="color:' + col + '">' + w + '</b> / ~' + target + ' words';
+    } else {
+      wcEl.innerHTML = '<b>' + w + '</b> words';
+    }
+  }
+  refreshWc();
+  el.addEventListener('input', () => {
+    store.drafts[id] = el.value; save();
+    refreshWc(); updateTotal(); refreshChips();
+  });
+});
+updateTotal();
+
+/* ============ progress chips ============ */
+function refreshChips() {
+  const s2 = matIds.filter(id => store.material && store.material[id]).length >= 5;
+  const drafted = ['d1','d2','d3'].filter(id => countWords(store.drafts[id]) > 20).length;
+  const s3 = drafted >= 3;
+  const s5 = rubIds.filter(id => store.rubric && store.rubric[id]).length >= 5;
+  document.getElementById('chip-2').classList.toggle('done', s2);
+  document.getElementById('chip-3').classList.toggle('done', s3);
+  document.getElementById('chip-5').classList.toggle('done', s5);
+}
+refreshChips();
+
+/* ============ export & reset ============ */
+function exportDraft() {
+  const d = store.drafts || {};
+  const L = [];
+  L.push('MAJOR ASSIGNMENT — SECTION 1: UNDERSTANDING THE ONTARIO BUILDING CODE');
+  L.push('=====================================================================');
+  L.push('(Draft body text for Component 1 · 15 marks · target ~500 words)');
+  L.push('');
+  L.push('3.1  STRUCTURE & ORGANIZATION OF THE 2012 OBC COMPENDIUM (VOL 1 & 2)');
+  L.push('-----------------------------------------------------------------');
+  L.push(d.d1 || '(not written yet)');
+  L.push('');
+  L.push('3.2  KEY DEFINITIONS, TERMINOLOGY & CONCEPTS');
+  L.push('-----------------------------------------------------------------');
+  L.push(d.d2 || '(not written yet)');
+  L.push('');
+  L.push('3.3  CATEGORIES OF BUILDINGS & THEIR REGULATORY REQUIREMENTS');
+  L.push('-----------------------------------------------------------------');
+  L.push(d.d3 || '(not written yet)');
+  L.push('');
+  let total = countWords(d.d1) + countWords(d.d2) + countWords(d.d3);
+  L.push('WORD COUNT (this component): ' + total + ' / ~500');
+  L.push('');
+  L.push('FIGURE IDEA: ' + (d.fig || '(none)'));
+  L.push('');
+  L.push('SELF-CHECK (15-mark rubric):');
+  const rl = {
+    r1: 'Task 1 — described volumes, Parts, Divisions A/B/C',
+    r2: 'Task 2 — explained key terms AND their compliance relevance',
+    r3: 'Task 3 — analysed & compared 2+ building categories',
+    r4: 'Grounded each part with a construction example',
+    r5: 'Own words + APA citations + quotes under 10%',
+    r6: 'Figure planned & referred to; flows as paragraphs'
+  };
+  rubIds.forEach(id => L.push('  [' + ((store.rubric && store.rubric[id]) ? 'x' : ' ') + '] ' + rl[id]));
+  L.push('');
+  L.push('REMINDER: Paste into your full assignment document (title page, table of');
+  L.push('contents, list of figures, introduction, body, conclusion, appendices,');
+  L.push('references). Keep total assignment to 2000 words; quotes under 10%.');
+  const blob = new Blob([L.join('\n')], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Assignment-Section1-OBC-draft.txt';
+  a.click();
+}
+function clearAll() {
+  if (!confirm('Clear all your checklist ticks and drafted paragraphs?')) return;
+  store = {}; try { localStorage.removeItem(KEY); } catch(e) {}
+  location.reload();
+}
+</script>
+</body>
+</html>

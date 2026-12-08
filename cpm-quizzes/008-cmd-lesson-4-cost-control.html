@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4: Cost Control Techniques</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E1B2C;
+  --paper:#EDEFF3;
+  --card:#FFFFFF;
+  --rule:#C7CEDA;
+  --steel:#5B7C99;   /* Planned Value */
+  --hivis:#F2B705;   /* Earned Value */
+  --signal:#E8503A;  /* Actual Cost */
+  --good:#2E7D5B;
+  --muted:#5A6676;
+  --sans:"Barlow","Helvetica Neue",Arial,sans-serif;
+  --cond:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important;animation:none!important}}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:17px;line-height:1.55;
+  font-variant-numeric:tabular-nums;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+a{color:var(--ink)}
+
+/* ---------- masthead ---------- */
+.mast{background:var(--ink);color:#fff;padding:38px 0 34px}
+.mast .kicker{font-family:var(--cond);font-size:19px;letter-spacing:.04em;color:var(--hivis);margin:0 0 6px}
+.home-link{display:inline-block;font-family:var(--cond);font-size:17px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--hivis);text-decoration:none;border:1px solid #35496380;border-radius:2px;padding:6px 13px;margin-bottom:20px;
+  transition:background .15s,color .15s}
+.home-link:hover{background:var(--hivis);color:var(--ink);border-color:var(--hivis)}
+.home-link.on-paper{color:var(--muted);border-color:var(--rule);margin:0}
+.home-link.on-paper:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.bottom-nav{padding:24px 0 8px}
+.mast h1{font-family:var(--cond);font-weight:700;text-transform:uppercase;
+  font-size:clamp(40px,8vw,78px);line-height:.92;margin:0 0 14px;letter-spacing:-.01em}
+.mast p{margin:0;max-width:60ch;color:#C6D0DE}
+.goals{display:grid;gap:0;margin-top:26px;border-top:1px solid #2A3C55}
+.goals div{border-bottom:1px solid #2A3C55;padding:12px 0;display:flex;gap:14px;align-items:baseline}
+.goals b{font-family:var(--cond);font-size:22px;color:var(--hivis);min-width:104px}
+.goals span{color:#DCE4EE}
+
+/* ---------- nav ---------- */
+nav.rail{position:sticky;top:0;z-index:20;background:rgba(237,239,243,.94);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav.rail ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto}
+nav.rail a{display:block;padding:13px 14px;text-decoration:none;font-family:var(--cond);
+  font-size:19px;white-space:nowrap;color:var(--muted);border-bottom:3px solid transparent}
+nav.rail a:hover{color:var(--ink)}
+nav.rail a.on{color:var(--ink);border-bottom-color:var(--hivis)}
+
+/* ---------- sections ---------- */
+section{padding:56px 0 10px}
+h2{font-family:var(--cond);font-weight:700;text-transform:uppercase;
+  font-size:clamp(28px,4.4vw,44px);line-height:1;margin:0 0 6px}
+h2 .no{color:var(--hivis);margin-right:10px}
+.lede{max-width:64ch;color:var(--muted);margin:0 0 26px}
+h3{font-family:var(--cond);font-weight:600;font-size:24px;margin:0 0 8px;line-height:1.1}
+p{max-width:66ch}
+ul.tight{margin:8px 0 0;padding-left:20px}
+ul.tight li{margin-bottom:5px}
+
+/* ---------- control room ---------- */
+.room{background:var(--ink);color:#fff;border-radius:4px;overflow:hidden;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:34px 34px}
+.room-head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
+  align-items:center;padding:18px 22px;border-bottom:1px solid #2A3C55}
+.room-head h3{color:#fff;margin:0}
+.scen{display:flex;gap:6px}
+.scen button{font-family:var(--cond);font-size:17px;background:transparent;color:#B9C6D6;
+  border:1px solid #35496380;padding:6px 12px;border-radius:2px;cursor:pointer}
+.scen button[aria-pressed="true"]{background:var(--hivis);color:var(--ink);border-color:var(--hivis);font-weight:600}
+.chartbox{padding:8px 12px 0}
+svg.chart{width:100%;height:auto;display:block}
+.sliderbox{padding:6px 22px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.sliderbox label{font-family:var(--cond);font-size:20px;color:#C6D0DE;white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:200px;height:4px;
+  background:#354963;border-radius:2px;outline-offset:4px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;
+  background:var(--hivis);border:3px solid var(--ink);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;
+  background:var(--hivis);border:3px solid var(--ink);cursor:pointer}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#2A3C55;border-top:1px solid #2A3C55}
+.tile{background:var(--ink);padding:16px 18px}
+.tile .lab{font-family:var(--cond);font-size:18px;color:#8FA3BA}
+.tile .val{font-family:var(--cond);font-size:34px;line-height:1.05;margin:2px 0 2px}
+.tile .say{font-size:14px;line-height:1.35;color:#C6D0DE}
+.pos{color:#67D19B}.neg{color:#FF8C74}
+.forecast{display:flex;flex-wrap:wrap;gap:26px;padding:16px 22px 20px;border-top:1px solid #2A3C55;
+  font-size:15px;color:#C6D0DE}
+.forecast b{font-family:var(--cond);font-size:22px;color:#fff;display:block}
+@media(max-width:720px){.tiles{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- generic panels ---------- */
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* steps */
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0}
+ol.steps li{counter-increment:s;display:flex;gap:16px;padding:14px 0;border-top:1px solid var(--rule)}
+ol.steps li:last-child{border-bottom:1px solid var(--rule)}
+ol.steps li::before{content:counter(s);font-family:var(--cond);font-size:26px;color:var(--hivis);
+  line-height:1;min-width:26px}
+ol.steps b{display:block;font-family:var(--cond);font-size:21px;font-weight:600}
+ol.steps span{color:var(--muted);font-size:15.5px}
+
+/* formula */
+.fmla{font-family:var(--cond);font-size:22px;background:#E3E8F0;border-left:3px solid var(--steel);
+  padding:6px 12px;display:inline-block;margin:6px 0}
+
+/* calculator */
+.calc label{display:block;font-family:var(--cond);font-size:20px;margin-bottom:2px}
+.calc .row{margin-bottom:14px}
+.calc input[type=number]{width:100%;padding:9px 10px;font-family:var(--sans);font-size:16px;
+  border:1px solid var(--rule);border-radius:3px;font-variant-numeric:tabular-nums;background:#fff}
+.readout{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.readout div{background:#fff;padding:12px 14px}
+.readout .lab{font-family:var(--cond);font-size:18px;color:var(--muted)}
+.readout .val{font-family:var(--cond);font-size:30px;line-height:1.1}
+.verdict{margin-top:14px;padding:12px 14px;border-left:3px solid var(--hivis);background:#FDF6E0;font-size:15.5px}
+
+/* bars */
+.bar{margin:10px 0}
+.bar .top{display:flex;justify-content:space-between;font-family:var(--cond);font-size:19px}
+.bar .track{height:16px;background:#E0E5EC;border-radius:2px;overflow:hidden}
+.bar .fill{height:100%}
+
+/* techniques */
+.tech{border-top:1px solid var(--rule)}
+.tech:last-of-type{border-bottom:1px solid var(--rule)}
+.tech button{width:100%;text-align:left;background:none;border:0;padding:15px 0;cursor:pointer;
+  font-family:var(--cond);font-size:23px;color:var(--ink);display:flex;justify-content:space-between;gap:12px}
+.tech button .sign{color:var(--hivis);font-size:26px;line-height:1}
+.tech .body{display:none;padding:0 0 18px}
+.tech.open .body{display:block}
+.tech .eg{background:#E3E8F0;padding:10px 14px;font-size:15.5px;margin-top:10px;border-radius:3px}
+
+/* match exercise + quiz */
+.choice{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--rule);
+  border-radius:3px;padding:11px 14px;margin-bottom:8px;font-family:var(--sans);font-size:16px;cursor:pointer}
+.choice:hover{border-color:var(--steel)}
+.choice.right{border-color:var(--good);background:#EAF6F0}
+.choice.wrong{border-color:var(--signal);background:#FDEDE9}
+.fb{font-size:15.5px;margin-top:6px;min-height:1.4em}
+.fb.ok{color:var(--good)}.fb.no{color:var(--signal)}
+.q{padding:18px 0;border-top:1px solid var(--rule)}
+.q p.qt{font-family:var(--cond);font-size:22px;margin:0 0 10px}
+.score{font-family:var(--cond);font-size:26px;margin-top:14px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--steel);outline-offset:2px}
+
+footer{background:var(--ink);color:#8FA3BA;margin-top:60px;padding:24px 0;font-size:14px}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <a class="home-link" href="index.html">&larr; Back to course hub</a>
+    <p class="kicker">Construction Finance / Lesson Four</p>
+    <h1>Cost Control<br>Techniques</h1>
+    <p>Every project drifts. Cost control is how you spot the drift early, put a number on it, and act before it becomes a loss.</p>
+    <div class="goals">
+      <div><b>Explore</b><span>Variance analysis in construction projects</span></div>
+      <div><b>Understand</b><span>Earned value management</span></div>
+      <div><b>Examine</b><span>Cost-reduction strategies</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="rail" aria-label="Lesson sections">
+  <div class="wrap">
+    <ul>
+      <li><a href="#room" class="on">Control room</a></li>
+      <li><a href="#variance">1. Variance analysis</a></li>
+      <li><a href="#evm">2. Earned value</a></li>
+      <li><a href="#cut">3. Cutting cost</a></li>
+      <li><a href="#check">Check yourself</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============ CONTROL ROOM ============ -->
+<section id="room">
+  <div class="wrap">
+    <h2>The project control room</h2>
+    <p class="lede">Drag the month slider. Watch the three lines separate and the numbers move. This is the whole lesson in one picture.</p>
+
+    <div class="room">
+      <div class="room-head">
+        <h3>Cumulative cost against plan</h3>
+        <div class="scen" role="group" aria-label="Choose a project">
+          <button id="sA" aria-pressed="true">Residential build</button>
+          <button id="sB" aria-pressed="false">Road resurfacing</button>
+        </div>
+      </div>
+
+      <div class="chartbox"><svg class="chart" id="chart" viewBox="0 0 760 340" role="img" aria-labelledby="chartTitle"><title id="chartTitle">Planned value, earned value and actual cost over 12 months</title></svg></div>
+
+      <div class="sliderbox">
+        <label for="month">Reporting month: <span id="mLab">6</span> of 12</label>
+        <input type="range" id="month" min="1" max="12" value="6" step="1" aria-describedby="mLab">
+      </div>
+
+      <div class="tiles">
+        <div class="tile"><div class="lab">Cost variance</div><div class="val" id="tCV">-</div><div class="say" id="sCV">-</div></div>
+        <div class="tile"><div class="lab">Schedule variance</div><div class="val" id="tSV">-</div><div class="say" id="sSV">-</div></div>
+        <div class="tile"><div class="lab">CPI</div><div class="val" id="tCPI">-</div><div class="say" id="sCPI">-</div></div>
+        <div class="tile"><div class="lab">SPI</div><div class="val" id="tSPI">-</div><div class="say" id="sSPI">-</div></div>
+      </div>
+
+      <div class="forecast">
+        <div><b id="fEV">-</b>Work done so far, valued at budget rates (EV)</div>
+        <div><b id="fAC">-</b>Cash actually spent (AC)</div>
+        <div><b id="fEAC">-</b>Forecast final cost at this efficiency (EAC = $1M / CPI)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VARIANCE ============ -->
+<section id="variance">
+  <div class="wrap">
+    <h2><span class="no">1.</span>Variance analysis</h2>
+    <p class="lede">Variance analysis compares what you planned with what actually happened. Plan minus reality, expressed as a number you can act on.</p>
+
+    <div class="grid2">
+      <div>
+        <h3>Five steps, in order</h3>
+        <ol class="steps">
+          <li><div><b>Set the baseline</b><span>Lock a detailed budget and schedule during planning. Everything is measured against this.</span></div></li>
+          <li><div><b>Measure what happened</b><span>Collect actual costs and actual progress on a fixed cycle. Monthly is common.</span></div></li>
+          <li><div><b>Calculate the variances</b><span>Turn the gap into numbers: CV, SV, CPI, SPI.</span></div></li>
+          <li><div><b>Find the cause</b><span>Bad estimate? Weather delay? Steel price jump? Idle crew? The number tells you where to look, not why.</span></div></li>
+          <li><div><b>Correct it</b><span>Move resources, revise the schedule, renegotiate, or change the method.</span></div></li>
+        </ol>
+      </div>
+
+      <div>
+        <h3>Why it earns its keep</h3>
+        <ul class="tight">
+          <li><b>Early warning.</b> Small gaps show up before they become overruns.</li>
+          <li><b>Better decisions.</b> You argue from data, not opinion.</li>
+          <li><b>Predictability.</b> Today's trend forecasts the final cost.</li>
+          <li><b>Control.</b> Money and time stay inside the agreed envelope.</li>
+        </ul>
+
+        <h3 style="margin-top:22px">The four numbers</h3>
+        <p style="margin:0 0 4px;font-size:15.5px;color:var(--muted)">Two are dollar gaps. Two are efficiency ratios.</p>
+        <div class="fmla">CV = EV &minus; AC</div><br>
+        <div class="fmla">SV = EV &minus; PV</div><br>
+        <div class="fmla">CPI = EV &divide; AC</div><br>
+        <div class="fmla">SPI = EV &divide; PV</div>
+        <ul class="tight" style="margin-top:10px;font-size:15.5px">
+          <li>Positive variance is good. Negative is a problem.</li>
+          <li>Index above 1.0 is good. Below 1.0 is a problem.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel calc" style="margin-top:26px">
+      <h3>Try your own numbers</h3>
+      <p style="margin:0 0 16px;color:var(--muted);font-size:15.5px">Enter any three values in dollars. The reading updates as you type.</p>
+      <div class="grid3">
+        <div class="row"><label for="iPV">Planned value (PV)</label><input type="number" id="iPV" value="500000" step="1000" min="1"></div>
+        <div class="row"><label for="iEV">Earned value (EV)</label><input type="number" id="iEV" value="450000" step="1000" min="0"></div>
+        <div class="row"><label for="iAC">Actual cost (AC)</label><input type="number" id="iAC" value="475000" step="1000" min="1"></div>
+      </div>
+      <div class="readout">
+        <div><div class="lab">Cost variance</div><div class="val" id="oCV">-</div></div>
+        <div><div class="lab">Schedule variance</div><div class="val" id="oSV">-</div></div>
+        <div><div class="lab">CPI</div><div class="val" id="oCPI">-</div></div>
+        <div><div class="lab">SPI</div><div class="val" id="oSPI">-</div></div>
+      </div>
+      <div class="verdict" id="oVerdict">-</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EVM ============ -->
+<section id="evm">
+  <div class="wrap">
+    <h2><span class="no">2.</span>Earned value management</h2>
+    <p class="lede">Earned value management pulls scope, schedule and cost into one measure. It answers a question a budget report cannot: what is the work you have done actually worth?</p>
+
+    <div class="grid3">
+      <div class="panel">
+        <h3 style="color:var(--steel)">Planned value (PV)</h3>
+        <p style="font-size:15.5px;margin:0">The budget for the work that <b>should</b> be finished by today.</p>
+        <p style="font-size:14px;color:var(--muted);margin:8px 0 0">Also called BCWS. It is the baseline.</p>
+      </div>
+      <div class="panel">
+        <h3 style="color:#B08800">Earned value (EV)</h3>
+        <p style="font-size:15.5px;margin:0">The budget value of the work that <b>is</b> finished today.</p>
+        <p style="font-size:14px;color:var(--muted);margin:8px 0 0">Also called BCWP. Progress, priced at plan rates.</p>
+      </div>
+      <div class="panel">
+        <h3 style="color:var(--signal)">Actual cost (AC)</h3>
+        <p style="font-size:15.5px;margin:0">The money you <b>really</b> spent to get there.</p>
+        <p style="font-size:14px;color:var(--muted);margin:8px 0 0">Also called ACWP. Invoices, payroll, plant hire.</p>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:20px">
+      <h3>Worked example: road project, month 6 of 12</h3>
+      <p style="font-size:15.5px;color:var(--muted);margin:0 0 12px">Total budget $1,000,000.</p>
+      <div class="bar"><div class="top"><span>PV $500,000</span><span>50% of budget planned</span></div>
+        <div class="track"><div class="fill" style="width:50%;background:var(--steel)"></div></div></div>
+      <div class="bar"><div class="top"><span>EV $450,000</span><span>45% of work done</span></div>
+        <div class="track"><div class="fill" style="width:45%;background:var(--hivis)"></div></div></div>
+      <div class="bar"><div class="top"><span>AC $480,000</span><span>48% of budget spent</span></div>
+        <div class="track"><div class="fill" style="width:48%;background:var(--signal)"></div></div></div>
+      <ul class="tight" style="margin-top:14px">
+        <li>CPI = 450,000 / 480,000 = <b>0.94</b>. You get 94 cents of work per dollar spent.</li>
+        <li>SPI = 450,000 / 500,000 = <b>0.90</b>. You are running at 90% of planned pace.</li>
+        <li>Left alone, the final cost lands near $1,000,000 / 0.94 = <b>$1,067,000</b>.</li>
+      </ul>
+    </div>
+
+    <div class="grid2" style="margin-top:20px">
+      <div>
+        <h3>What it gives you</h3>
+        <ul class="tight">
+          <li>Objective data instead of a foreman's gut feel.</li>
+          <li>Trends you can extend into a forecast.</li>
+          <li>Early signals, so you act while it is still cheap.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Where it gets used on site</h3>
+        <ul class="tight">
+          <li>Tracking milestones against contract obligations.</li>
+          <li>Catching delays and overruns in real time.</li>
+          <li>Deciding where to move crews, plant and money.</li>
+          <li>Reporting progress to clients in one clear page.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COST REDUCTION ============ -->
+<section id="cut">
+  <div class="wrap">
+    <h2><span class="no">3.</span>Cost-reduction strategies</h2>
+    <p class="lede">Cutting cost is not cutting quality. It means getting the same scope, quality and schedule for less money. Open each technique to see how.</p>
+
+    <div id="techs"></div>
+
+    <div class="panel" style="margin-top:26px">
+      <h3>Pick the right technique</h3>
+      <p style="font-size:15.5px;color:var(--muted);margin:0 0 14px">Read the site problem. Choose the technique that fits best.</p>
+      <p id="mScenario" style="font-family:var(--cond);font-size:22px;margin:0 0 12px"></p>
+      <div id="mChoices"></div>
+      <div class="fb" id="mFb"></div>
+      <button class="choice" id="mNext" style="max-width:200px;text-align:center;margin-top:10px;font-family:var(--cond);font-size:19px">Next problem</button>
+    </div>
+
+    <div class="panel" style="margin-top:20px">
+      <h3>Case study: Port Mann Bridge Replacement, British Columbia</h3>
+      <ul class="tight">
+        <li>Heavy use of BIM to coordinate design with construction, which cut rework.</li>
+        <li>Materials sourced locally, reducing haulage and lead times.</li>
+        <li>Construction schedule optimised around the sequence of works.</li>
+      </ul>
+      <p style="font-size:15.5px;margin:12px 0 0">The savings came from planning decisions made early, not from cheaper materials late.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section id="check">
+  <div class="wrap">
+    <h2>Check yourself</h2>
+    <p class="lede">Five questions. Pick an answer to see why it is right or wrong.</p>
+    <div class="panel"><div id="quiz"></div><div class="score" id="score"></div></div>
+  </div>
+</section>
+
+<div class="wrap bottom-nav"><a class="home-link on-paper" href="index.html">&larr; Back to course hub</a></div>
+
+<footer><div class="wrap">Lesson 4 of Construction Finance. Figures are teaching examples, rounded for clarity.</div></footer>
+
+<script>
+/* ---------------- data (thousands of dollars, cumulative) ---------------- */
+const BAC = 1000; // $1,000k
+const SCEN = {
+  A: { name:"Residential build",
+       PV:[40,100,180,280,390,500,610,720,820,900,960,1000],
+       EV:[38,90,160,250,350,450,545,640,735,820,895,960],
+       AC:[42,100,175,265,370,475,575,675,780,875,960,1035] },
+  B: { name:"Road resurfacing",
+       PV:[45,110,190,290,395,500,610,715,815,900,960,1000],
+       EV:[38,92,160,250,350,450,570,690,800,890,955,1000],
+       AC:[45,110,190,300,400,480,595,700,800,880,940,1000] }
+};
+let cur = "A";
+
+const money = n => (n<0?"-$":"$") + Math.abs(Math.round(n)).toLocaleString() + "k";
+const dollars = n => (n<0?"-$":"$") + Math.abs(Math.round(n)).toLocaleString();
+
+/* ---------------- chart ---------------- */
+const W=760,H=340,L=62,R=18,T=18,B=42;
+const x = i => L + (i)*(W-L-R)/11;
+const y = v => T + (1 - v/1100)*(H-T-B);
+
+function line(pts,color,dash){
+  return '<polyline fill="none" stroke="'+color+'" stroke-width="2.5" stroke-linejoin="round" '+
+         (dash?'stroke-dasharray="6 5" ':'')+'points="'+pts.join(" ")+'"/>';
+}
+
+function drawChart(m){
+  const d = SCEN[cur], idx = m-1;
+  let s = "";
+  // grid + y labels
+  for(let v=0; v<=1000; v+=250){
+    s += '<line x1="'+L+'" y1="'+y(v)+'" x2="'+(W-R)+'" y2="'+y(v)+'" stroke="#2A3C55" stroke-width="1"/>';
+    s += '<text x="'+(L-10)+'" y="'+(y(v)+5)+'" text-anchor="end" fill="#8FA3BA" font-size="13" font-family="Barlow,sans-serif">$'+(v/1000).toFixed(2).replace(".00","")+'M</text>';
+  }
+  // x labels
+  for(let i=0;i<12;i++){
+    s += '<text x="'+x(i)+'" y="'+(H-16)+'" text-anchor="middle" fill="#8FA3BA" font-size="13" font-family="Barlow,sans-serif">'+(i+1)+'</text>';
+  }
+  s += '<text x="'+((L+W-R)/2)+'" y="'+(H-1)+'" text-anchor="middle" fill="#8FA3BA" font-size="12" font-family="Barlow,sans-serif">Month</text>';
+
+  // PV full 12 months
+  s += line(d.PV.map((v,i)=>x(i)+","+y(v)), "#5B7C99", false);
+  // EV / AC solid up to data date, dashed after
+  const evSolid = d.EV.slice(0,m).map((v,i)=>x(i)+","+y(v));
+  const acSolid = d.AC.slice(0,m).map((v,i)=>x(i)+","+y(v));
+  const evDash  = d.EV.slice(idx).map((v,i)=>x(i+idx)+","+y(v));
+  const acDash  = d.AC.slice(idx).map((v,i)=>x(i+idx)+","+y(v));
+  if(evDash.length>1) s += line(evDash,"#F2B70566",true);
+  if(acDash.length>1) s += line(acDash,"#E8503A66",true);
+  s += line(evSolid,"#F2B705",false);
+  s += line(acSolid,"#E8503A",false);
+
+  // data date marker
+  s += '<line x1="'+x(idx)+'" y1="'+T+'" x2="'+x(idx)+'" y2="'+(H-B)+'" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="3 4" opacity=".55"/>';
+  [["PV","#5B7C99"],["EV","#F2B705"],["AC","#E8503A"]].forEach(([k,c])=>{
+    s += '<circle cx="'+x(idx)+'" cy="'+y(d[k][idx])+'" r="5.5" fill="'+c+'" stroke="#0E1B2C" stroke-width="2"/>';
+  });
+
+  // legend
+  const leg=[["Planned value","#5B7C99"],["Earned value","#F2B705"],["Actual cost","#E8503A"]];
+  leg.forEach(([t,c],i)=>{
+    const lx = L + 6 + i*150;
+    s += '<line x1="'+lx+'" y1="'+(T+8)+'" x2="'+(lx+20)+'" y2="'+(T+8)+'" stroke="'+c+'" stroke-width="3"/>';
+    s += '<text x="'+(lx+26)+'" y="'+(T+13)+'" fill="#C6D0DE" font-size="13.5" font-family="Barlow,sans-serif">'+t+'</text>';
+  });
+
+  document.getElementById("chart").innerHTML =
+    '<title id="chartTitle">Planned value, earned value and actual cost over 12 months</title>' + s;
+}
+
+function updateRoom(){
+  const m = +document.getElementById("month").value, i = m-1, d = SCEN[cur];
+  const pv=d.PV[i], ev=d.EV[i], ac=d.AC[i];
+  const cv=ev-ac, sv=ev-pv, cpi=ev/ac, spi=ev/pv;
+  document.getElementById("mLab").textContent = m;
+  drawChart(m);
+
+  const set=(id,txt,cls)=>{const e=document.getElementById(id);e.textContent=txt;e.className="val "+(cls||"");};
+  set("tCV", money(cv), cv<0?"neg":"pos");
+  set("tSV", money(sv), sv<0?"neg":"pos");
+  set("tCPI", cpi.toFixed(2), cpi<1?"neg":"pos");
+  set("tSPI", spi.toFixed(2), spi<1?"neg":"pos");
+
+  document.getElementById("sCV").textContent = cv<0 ? "Over budget for the work done." : "Under budget for the work done.";
+  document.getElementById("sSV").textContent = sv<0 ? "Behind schedule." : "Ahead of or on schedule.";
+  document.getElementById("sCPI").textContent = cpi<1
+    ? "Each dollar buys " + Math.round(cpi*100) + " cents of work." : "Each dollar buys " + Math.round(cpi*100) + " cents of work.";
+  document.getElementById("sSPI").textContent = "Running at " + Math.round(spi*100) + "% of planned pace.";
+
+  document.getElementById("fEV").textContent = money(ev);
+  document.getElementById("fAC").textContent = money(ac);
+  document.getElementById("fEAC").textContent = money(BAC/cpi);
+}
+
+document.getElementById("month").addEventListener("input", updateRoom);
+document.getElementById("sA").addEventListener("click", ()=>swap("A"));
+document.getElementById("sB").addEventListener("click", ()=>swap("B"));
+function swap(k){
+  cur=k;
+  document.getElementById("sA").setAttribute("aria-pressed", k==="A");
+  document.getElementById("sB").setAttribute("aria-pressed", k==="B");
+  updateRoom();
+}
+updateRoom();
+
+/* ---------------- calculator ---------------- */
+const ids=["iPV","iEV","iAC"];
+function calc(){
+  const pv=+document.getElementById("iPV").value||0;
+  const ev=+document.getElementById("iEV").value||0;
+  const ac=+document.getElementById("iAC").value||0;
+  const cv=ev-ac, sv=ev-pv;
+  const cpi = ac>0 ? ev/ac : 0, spi = pv>0 ? ev/pv : 0;
+  const put=(id,t,good)=>{const e=document.getElementById(id);e.textContent=t;
+    e.style.color = good===null ? "" : (good ? "var(--good)" : "var(--signal)");};
+  put("oCV", dollars(cv), cv>=0);
+  put("oSV", dollars(sv), sv>=0);
+  put("oCPI", ac>0?cpi.toFixed(2):"-", ac>0?cpi>=1:null);
+  put("oSPI", pv>0?spi.toFixed(2):"-", pv>0?spi>=1:null);
+
+  let v=[];
+  v.push(cv<0 ? "Cost: you spent " + dollars(Math.abs(cv)) + " more than the work is worth."
+              : cv>0 ? "Cost: the work done is worth " + dollars(cv) + " more than you spent." : "Cost: exactly on budget.");
+  v.push(sv<0 ? "Schedule: you are " + dollars(Math.abs(sv)) + " of work short of plan."
+              : sv>0 ? "Schedule: you are " + dollars(sv) + " of work ahead of plan." : "Schedule: exactly on plan.");
+  if(ac>0 && cpi>0) v.push("At this efficiency, a $1M budget would finish near " + dollars(1000000/cpi) + ".");
+  document.getElementById("oVerdict").innerHTML = v.join("<br>");
+}
+ids.forEach(id=>document.getElementById(id).addEventListener("input", calc));
+calc();
+
+/* ---------------- techniques ---------------- */
+const TECH=[
+ {t:"Value engineering",
+  d:"Study what each part of the design has to <i>do</i>, then find the cheapest way to do it well. Function first, then cost.",
+  e:"Swap a specified material for a cheaper, equally durable one, or redesign a beam layout so it uses less steel."},
+ {t:"Resource optimisation",
+  d:"Match labour, plant and materials to the schedule so nothing sits idle and nothing is wasted. Just-in-time delivery and tight scheduling do most of the work here.",
+  e:"Book the excavator for the exact days it is needed instead of a full month of rental."},
+ {t:"Technology integration",
+  d:"Use BIM, drones and automation to catch problems on screen rather than on site. Clashes found in the model cost a fraction of clashes found in concrete.",
+  e:"Run a BIM clash check before ordering, so material quantities are right the first time."},
+ {t:"Subcontractor management",
+  d:"Work with reliable subs, negotiate clear terms, and set expectations in writing. Cheap subs who redo work are expensive subs.",
+  e:"Offer a bonus for finishing ahead of schedule, with a quality sign-off attached."},
+ {t:"Waste reduction",
+  d:"Cut what you throw away. Recycle on site, use prefabricated components, and repurpose demolition material. Lower disposal fees, lower purchase costs.",
+  e:"Crush old concrete on site and reuse it as aggregate in new foundations."}
+];
+document.getElementById("techs").innerHTML = TECH.map((o,i)=>
+ '<div class="tech" id="t'+i+'"><button type="button" aria-expanded="false" data-i="'+i+'">'+
+ '<span>'+o.t+'</span><span class="sign">+</span></button>'+
+ '<div class="body"><p style="margin:0">'+o.d+'</p><div class="eg"><b>On site:</b> '+o.e+'</div></div></div>').join("");
+document.querySelectorAll(".tech button").forEach(b=>{
+  b.addEventListener("click",()=>{
+    const box=b.parentElement, open=box.classList.toggle("open");
+    b.setAttribute("aria-expanded", open);
+    b.querySelector(".sign").textContent = open ? "\u2212" : "+";
+  });
+});
+
+/* ---------------- matching exercise ---------------- */
+const MATCH=[
+ {s:"Three crews are standing around waiting for a concrete truck that arrives four hours late, most days.", a:1,
+  w:"That is idle time caused by poor sequencing, so the fix is scheduling and delivery timing."},
+ {s:"The specified cladding costs 30% more than an alternative that meets the same fire and durability rating.", a:0,
+  w:"You are questioning what the component must achieve, then meeting it for less. That is value engineering."},
+ {s:"Duct runs clash with structural beams, and the fix is being made on site with a grinder.", a:2,
+  w:"A model-based clash check would have caught this before anything was fabricated."},
+ {s:"Skip fees are climbing and half the bin is offcuts of the same board.", a:4,
+  w:"Cut the waste at source with prefabrication and on-site recycling."},
+ {s:"The framing sub keeps missing hand-over dates, and there is nothing in the agreement about it.", a:3,
+  w:"This is a subcontractor management problem: clear terms, expectations and incentives."}
+];
+let mi=0, mDone=false;
+function renderMatch(){
+  mDone=false;
+  document.getElementById("mScenario").textContent = MATCH[mi].s;
+  document.getElementById("mFb").textContent="";
+  document.getElementById("mFb").className="fb";
+  document.getElementById("mChoices").innerHTML = TECH.map((o,i)=>
+    '<button class="choice" data-i="'+i+'">'+o.t+'</button>').join("");
+  document.querySelectorAll("#mChoices .choice").forEach(b=>{
+    b.addEventListener("click",()=>{
+      if(mDone) return;
+      mDone=true;
+      const pick=+b.dataset.i, ans=MATCH[mi].a;
+      b.classList.add(pick===ans?"right":"wrong");
+      if(pick!==ans) document.querySelector('#mChoices .choice[data-i="'+ans+'"]').classList.add("right");
+      const f=document.getElementById("mFb");
+      f.className="fb "+(pick===ans?"ok":"no");
+      f.textContent=(pick===ans?"Correct. ":"Not quite. ")+MATCH[mi].w;
+    });
+  });
+}
+document.getElementById("mNext").addEventListener("click",()=>{mi=(mi+1)%MATCH.length;renderMatch();});
+renderMatch();
+
+/* ---------------- quiz ---------------- */
+const QUIZ=[
+ {q:"EV is $420,000 and AC is $460,000. What is the cost variance, and what does it mean?",
+  o:["-$40,000, the project is over budget","+$40,000, the project is under budget","-$40,000, the project is behind schedule","$880,000, the total spend to date"],
+  a:0, e:"CV = EV - AC = 420,000 - 460,000 = -$40,000. Negative means you spent more than the completed work is worth."},
+ {q:"A project has SPI = 1.08 and CPI = 0.92. What is happening?",
+  o:["Ahead of schedule and under budget","Behind schedule and over budget","Ahead of schedule but over budget","Behind schedule but under budget"],
+  a:2, e:"SPI above 1 means work is ahead of plan. CPI below 1 means each dollar is buying less work than budgeted, so cost is running over."},
+ {q:"Which value tells you the budget worth of work actually completed?",
+  o:["Planned value (PV)","Earned value (EV)","Actual cost (AC)","Budget at completion (BAC)"],
+  a:1, e:"EV prices completed work at baseline rates. PV is what should have been done, AC is what was spent."},
+ {q:"Your CPI has sat at 0.80 for three reporting periods on a $2,000,000 project. What final cost should you expect?",
+  o:["About $1,600,000","About $2,000,000","About $2,500,000","It cannot be estimated"],
+  a:2, e:"EAC = BAC / CPI = 2,000,000 / 0.80 = $2,500,000. A steady CPI is the most reliable forecasting signal you have."},
+ {q:"Redesigning a slab so it uses less concrete while meeting the same load requirement is an example of:",
+  o:["Waste reduction","Resource optimisation","Value engineering","Subcontractor management"],
+  a:2, e:"Value engineering keeps the required function and finds a cheaper way to deliver it."}
+];
+let answered=0, correct=0;
+document.getElementById("quiz").innerHTML = QUIZ.map((q,i)=>
+ '<div class="q"><p class="qt">'+(i+1)+'. '+q.q+'</p><div id="q'+i+'">'+
+ q.o.map((o,j)=>'<button class="choice" data-q="'+i+'" data-o="'+j+'">'+o+'</button>').join("")+
+ '</div><div class="fb" id="f'+i+'"></div></div>').join("");
+document.querySelectorAll("#quiz .choice").forEach(b=>{
+  b.addEventListener("click",()=>{
+    const qi=+b.dataset.q, oi=+b.dataset.o, q=QUIZ[qi];
+    const box=document.getElementById("q"+qi);
+    if(box.dataset.done) return;
+    box.dataset.done="1";
+    b.classList.add(oi===q.a?"right":"wrong");
+    if(oi!==q.a) box.querySelector('.choice[data-o="'+q.a+'"]').classList.add("right");
+    const f=document.getElementById("f"+qi);
+    f.className="fb "+(oi===q.a?"ok":"no");
+    f.textContent=(oi===q.a?"Correct. ":"Not quite. ")+q.e;
+    answered++; if(oi===q.a) correct++;
+    document.getElementById("score").textContent = "Score: "+correct+" of "+answered+" answered"+(answered===QUIZ.length?" (all five done)":"");
+  });
+});
+
+/* ---------------- nav highlight ---------------- */
+const links=[...document.querySelectorAll("nav.rail a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href")));
+addEventListener("scroll",()=>{
+  const p=scrollY+140; let k=0;
+  secs.forEach((s,i)=>{ if(s && s.offsetTop<=p) k=i; });
+  links.forEach((a,i)=>a.classList.toggle("on", i===k));
+},{passive:true});
+</script>
+</body>
+</html>

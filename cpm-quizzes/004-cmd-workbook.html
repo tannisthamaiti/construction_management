@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IHRM Class Workbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F6FA; --surface:#FFFFFF; --ink:#0A1F3D; --muted:#4A5B75; --line:#C9D6E6;
+  --navy:#001030; --sky:#A9D3F2; --chip:#E9DF3C; --chip-ink:#1F1C00;
+  --ok:#2E7D4F; --warn:#9A6412; --bad:#B3402E; --focus:#1E6FD9; --hint:#EAF4FC;
+  --display:"Big Shoulders Display","Arial Narrow","Roboto Condensed",Impact,sans-serif;
+  --body:"Public Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#001030; --surface:#0B2147; --ink:#EAF2FB; --muted:#A8BBD6; --line:#23406E;
+    --ok:#6FCF97; --warn:#F2C14E; --bad:#FF8A73; --focus:#A9D3F2; --hint:#11305E;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#001030; --surface:#0B2147; --ink:#EAF2FB; --muted:#A8BBD6; --line:#23406E;
+  --ok:#6FCF97; --warn:#F2C14E; --bad:#FF8A73; --focus:#A9D3F2; --hint:#11305E;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10}
+.bar{max-width:1200px;margin:0 auto;padding:14px 16px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:800;font-size:1.6rem;line-height:1;margin-right:auto}
+.brand small{display:block;font-family:var(--body);font-weight:400;font-size:.8rem;color:var(--sky);margin-top:4px}
+.timer{display:flex;align-items:center;gap:8px;background:#0B2147;border:1px solid #23406E;border-radius:10px;padding:6px 8px 6px 14px}
+.timer output{font-family:var(--display);font-weight:800;font-size:2rem;min-width:4.2ch;text-align:right;font-variant-numeric:tabular-nums}
+.timer output.low{color:var(--chip)}
+.timer output.over{color:#FF8A73}
+.tbtn{background:transparent;border:1px solid #3A5A8C;color:#fff;border-radius:8px;padding:6px 10px;font-size:.85rem}
+.tbtn:hover{background:#16305c}
+.tbtn.hub{text-decoration:none;color:var(--sky);white-space:nowrap}
+nav{max-width:1200px;margin:0 auto;padding:10px 8px 0;display:flex;gap:2px;overflow-x:auto}
+nav button{background:transparent;border:0;color:#C7D8EE;padding:10px 11px 12px;border-bottom:3px solid transparent;white-space:nowrap;font-size:.9rem}
+nav button[aria-selected="true"]{color:#fff;border-bottom-color:var(--chip);font-weight:700}
+nav button .n{font-family:var(--display);font-weight:800;margin-right:6px;color:var(--sky)}
+
+main{max-width:1200px;margin:0 auto;padding:26px 16px 60px}
+section[hidden]{display:none}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.3rem,6vw,3.8rem);line-height:.95;margin:0 0 10px}
+h2{font-family:var(--display);font-weight:800;font-size:1.65rem;line-height:1.05;margin:34px 0 8px}
+h3{font-size:1.02rem;margin:0 0 6px}
+p{margin:0 0 12px;max-width:74ch}
+.lede{color:var(--muted);font-size:1.06rem;max-width:72ch}
+.meta{color:var(--muted);font-size:.9rem}
+.kick{font-family:var(--display);font-weight:800;font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.btn{background:var(--navy);color:#fff;border:1px solid var(--navy);border-radius:8px;padding:8px 15px;font-weight:600}
+:root[data-theme="dark"] .btn{background:var(--sky);color:var(--navy);border-color:var(--sky)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{background:var(--sky);color:var(--navy);border-color:var(--sky)}}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.hintbtn{background:transparent;color:var(--ink);border-color:var(--focus)}
+
+/* plan table */
+.plan{width:100%;border-collapse:collapse;font-size:.95rem}
+.plan th,.plan td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.plan th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.plan td:first-child{font-family:var(--display);font-weight:800;font-size:1.1rem;white-space:nowrap}
+.scroll{overflow-x:auto}
+
+/* hint + reference */
+.hint{margin-top:10px;padding:10px 12px;border-left:4px solid var(--focus);background:var(--hint);border-radius:0 8px 8px 0;font-size:.95rem}
+.hint[hidden]{display:none}
+.ref{display:inline-block;font-size:.8rem;font-weight:700;background:var(--navy);color:#fff;padding:2px 9px;border-radius:999px;margin:0 6px 4px 0;white-space:nowrap}
+:root[data-theme="dark"] .ref{background:var(--sky);color:var(--navy)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ref{background:var(--sky);color:var(--navy)}}
+.model{margin-top:10px;padding:10px 12px;border-left:4px solid var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent);border-radius:0 8px 8px 0;font-size:.95rem}
+.model[hidden]{display:none}
+
+/* chips and sorter */
+.chip{position:relative;display:inline-flex;align-items:center;background:var(--chip);color:var(--chip-ink);border:0;border-radius:6px;padding:9px 22px 9px 12px;margin:0 14px 10px 0;font-weight:700;font-size:.93rem;text-align:left;line-height:1.25;touch-action:manipulation}
+.chip::after{content:"";position:absolute;right:-8px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--chip)}
+.chip[aria-pressed="true"]{outline:3px solid var(--focus);outline-offset:3px;transform:rotate(-1.5deg)}
+.chip.ok{box-shadow:inset 0 -5px 0 var(--ok)}
+.chip.bad{box-shadow:inset 0 -5px 0 var(--bad)}
+.chip.dragging{opacity:.5}
+.pool{min-height:64px;padding:14px 12px 4px;border:2px dashed var(--line);border-radius:12px;margin-bottom:14px}
+.pool.empty::before{content:"All pieces placed. Press Check answers.";color:var(--muted);font-size:.9rem}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.bucket{background:var(--surface);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column}
+.bucket .hd{padding:11px 13px;border-bottom:1px solid var(--line)}
+.bucket .hd b{font-family:var(--display);font-weight:800;font-size:1.25rem;display:block;line-height:1.05}
+.bucket .hd span{font-size:.84rem;color:var(--muted)}
+.bucket .zone{padding:12px 12px 2px;min-height:64px;flex:1}
+.bucket.target{border-color:var(--focus);box-shadow:0 0 0 2px var(--focus)}
+.feedback li{margin-bottom:8px;max-width:84ch}
+.tag{font-size:.78rem;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid currentColor;margin-right:6px}
+.tag.ok{color:var(--ok)} .tag.bad{color:var(--bad)}
+
+/* case cards */
+.cases{display:grid;gap:14px}
+.case .qn{font-family:var(--display);font-weight:800;font-size:1.05rem;color:var(--muted)}
+.case .q{font-weight:600;margin:2px 0 6px}
+textarea{width:100%;min-height:80px;margin-top:8px;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:.95rem;resize:vertical}
+.story{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--chip);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+
+/* self-check */
+.conf{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.conf .panel{padding:12px 14px}
+.conf b{font-family:var(--display);font-weight:800;font-size:1.15rem;display:block}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:8px}
+.seg button{background:transparent;border:0;border-right:1px solid var(--line);padding:5px 12px;color:var(--ink);font-size:.88rem}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+:root[data-theme="dark"] .seg button[aria-pressed="true"]{background:var(--sky);color:var(--navy)}
+.big-q{font-family:var(--display);font-weight:800;font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.05;max-width:26ch;margin:8px 0 14px}
+.hubfoot{margin-top:38px;padding-top:22px;border-top:1px solid var(--line)}
+.hubfoot a{text-decoration:none}
+
+@media (max-width:600px){.timer output{font-size:1.6rem}.bar{gap:10px}header{position:static}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.chip[aria-pressed="true"]{transform:none}}
+@media print{
+  header,.row,.hubfoot{display:none}
+  section[hidden]{display:block}
+  section{page-break-before:always}
+  .hint[hidden]{display:block}
+  body{background:#fff;color:#000}
+  .panel,.story{border-color:#999}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand">International HRM<small>004-CMD class workbook &middot; Lessons 1&ndash;10 &middot; 3 hours</small></div>
+    <a class="tbtn hub" href="index.html">&larr; Course hub</a>
+    <div class="timer" aria-label="Block timer">
+      <output id="clock" aria-live="off">10:00</output>
+      <button class="tbtn" id="tStart">Start</button>
+      <button class="tbtn" id="tReset">Reset</button>
+      <button class="tbtn" id="tBreak" title="Load the 10-minute break timer">Break</button>
+    </div>
+  </div>
+  <nav role="tablist" id="tabs"></nav>
+</header>
+
+<main>
+
+<section data-tab="start">
+  <p class="kick">0:00 &middot; 10 minutes</p>
+  <h1>Ten lessons, one afternoon</h1>
+  <p class="lede">This workbook runs the whole 004-CMD course in three hours: six working blocks, a break, and a capstone case
+  that pulls everything together. Every exercise has a <b>Hint</b> button. Each hint names the
+  <span class="ref">Lesson &middot; slide topic &middot; page</span> where the answer is, so you can open the lesson PDF to that
+  slide.</p>
+  <h2>The plan</h2>
+  <div class="panel scroll"><table class="plan" id="planTbl">
+    <thead><tr><th>Time</th><th>Block</th><th>Lessons</th><th>What you do</th></tr></thead><tbody></tbody>
+  </table></div>
+  <h2>Before you start: how sure are you?</h2>
+  <p class="meta">Rate each lesson now. Rate again at the end of the afternoon and compare.</p>
+  <div class="conf" id="conf"></div>
+</section>
+
+<section data-tab="b1" hidden>
+  <p class="kick">0:10 &middot; 30 minutes &middot; Lessons 1, 2, 3</p>
+  <h1>Why IHRM is different</h1>
+  <p class="lede">Tap a piece, then tap the box it belongs in (or drag it). Stuck? Tap the piece, then press <b>Hint</b>.</p>
+  <h2>1.1 Four ways to go abroad</h2>
+  <div id="s-orgs"></div>
+  <h2>1.2 What makes international HRM harder?</h2>
+  <div id="s-diff"></div>
+  <h2>1.3 Apply it</h2>
+  <div class="cases" id="c-b1"></div>
+</section>
+
+<section data-tab="b2" hidden>
+  <p class="kick">0:40 &middot; 30 minutes &middot; Lessons 4, 5</p>
+  <h1>Alliances and staffing</h1>
+  <h2>2.1 HR work in each phase of a cross-border M&amp;A</h2>
+  <div id="s-ma"></div>
+  <h2>2.2 Four approaches to staffing</h2>
+  <div id="s-staff"></div>
+  <h2>2.3 Apply it</h2>
+  <div class="cases" id="c-b2"></div>
+</section>
+
+<section data-tab="b3" hidden>
+  <p class="kick">1:20 &middot; 30 minutes &middot; Lessons 6, 7</p>
+  <h1>Performance and training</h1>
+  <h2>3.1 What is the expatriate there to do?</h2>
+  <div id="s-task"></div>
+  <h2>3.2 Which type of assignment?</h2>
+  <div id="s-atype"></div>
+  <h2>3.3 Apply it</h2>
+  <div class="cases" id="c-b3"></div>
+</section>
+
+<section data-tab="b4" hidden>
+  <p class="kick">1:50 &middot; 25 minutes &middot; Lesson 8</p>
+  <h1>Paying people abroad</h1>
+  <h2>4.1 Build a balance sheet</h2>
+  <p class="meta">An engineer moves from Toronto to Dubai for two years. Sort the costs into the four balance-sheet categories.</p>
+  <div id="s-bs"></div>
+  <h2>4.2 Which allowance pays for it?</h2>
+  <div id="s-allow"></div>
+  <h2>4.3 Going rate or balance sheet?</h2>
+  <p class="meta">(+) marks an advantage and (&minus;) a disadvantage. Which approach does each belong to?</p>
+  <div id="s-appr"></div>
+  <h2>4.4 Apply it</h2>
+  <div class="cases" id="c-b4"></div>
+</section>
+
+<section data-tab="b5" hidden>
+  <p class="kick">2:15 &middot; 25 minutes &middot; Lessons 9, 10</p>
+  <h1>Unions and ethics</h1>
+  <h2>5.1 What worries the union?</h2>
+  <div id="s-union"></div>
+  <h2>5.2 Relativist, absolutist or universalist?</h2>
+  <div id="s-eth"></div>
+  <h2>5.3 Apply it</h2>
+  <div class="cases" id="c-b5"></div>
+</section>
+
+<section data-tab="cap" hidden>
+  <p class="kick">2:40 &middot; 20 minutes &middot; All lessons</p>
+  <h1>Capstone: Northbridge goes to Santiago</h1>
+  <div class="story">
+    <p><b>Northbridge Construction</b>, a Toronto general contractor with 400 staff, has won a three-year contract to build a
+    hospital in Santiago, Chile. Chilean rules on public works push it into a joint venture with Constructora Andes, a local
+    firm. Northbridge plans to send a project director, a scheduler and three site engineers. One engineer is Canadian, one is
+    Indian and based in Toronto, and one is Mexican. The local workforce will be about 600 people, many of them union members.
+    Halfway through bidding, a local agent offers to &ldquo;speed up&rdquo; the building permit for a fee.</p>
+    <p style="margin:0">Work in groups of four. Spend about two minutes on each question and use the hints to find the slide.</p>
+  </div>
+  <div class="cases" id="c-cap"></div>
+  <h2>Exit ticket</h2>
+  <div class="panel">
+    <p class="big-q">Which lesson changed how you would run Northbridge's Santiago project, and why?</p>
+    <p class="meta" style="margin:0">Then go back to the first tab and rate the ten lessons again.</p>
+  </div>
+</section>
+
+<div class="hubfoot"><a class="btn ghost" href="index.html">&larr; Back to course hub</a></div>
+</main>
+
+<script>
+(function(){
+const store = {
+  get(k,d){try{const v=localStorage.getItem('ihrmwb:'+k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('ihrmwb:'+k,JSON.stringify(v))}catch(e){}}
+};
+const $ = (s,r=document)=>r.querySelector(s);
+const el = (t,a={},...kids)=>{const n=document.createElement(t);for(const[k,v]of Object.entries(a)){if(k==='class')n.className=v;else if(k==='text')n.textContent=v;else if(k==='html')n.innerHTML=v;else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else n.setAttribute(k,v)}kids.forEach(c=>c&&n.append(c));return n};
+/* reference badge: [lesson, slide topic, page] */
+const refEl = r => el('span',{class:'ref',text:'Lesson '+r[0]+' · '+r[1]+' · p. '+r[2]});
+
+/* ---------- Blocks, tabs, timer ---------- */
+const blocks = [
+  {id:'start', n:0, label:'Start', min:10, time:'0:00', les:'All', act:'Plan and confidence check'},
+  {id:'b1', n:1, label:'L1–3 Why IHRM differs', min:30, time:'0:10', les:'1, 2, 3', act:'Sort organization types and IHRM differences; four short cases'},
+  {id:'b2', n:2, label:'L4–5 Alliances & staffing', min:30, time:'0:40', les:'4, 5', act:'Sort M&A phase activities and staffing approaches; five cases'},
+  {id:'break', n:null, label:'Break', min:10, time:'1:10', les:'', act:'Break', noPanel:true},
+  {id:'b3', n:3, label:'L6–7 Performance & training', min:30, time:'1:20', les:'6, 7', act:'Sort expatriate tasks and assignment types; five cases'},
+  {id:'b4', n:4, label:'L8 Compensation', min:25, time:'1:50', les:'8', act:'Build a balance sheet, match allowances, compare the two pay approaches'},
+  {id:'b5', n:5, label:'L9–10 Unions & ethics', min:25, time:'2:15', les:'9, 10', act:'Sort union concerns and ethical positions; four cases'},
+  {id:'cap', n:6, label:'Capstone', min:20, time:'2:40', les:'All', act:'Northbridge in Santiago case, exit ticket'}
+];
+const tb = $('#planTbl tbody');
+blocks.forEach(b=>tb.append(el('tr',{},el('td',{text:b.time}),el('td',{text:b.label+' ('+b.min+' min)'}),el('td',{text:b.les}),el('td',{text:b.act}))));
+tb.append(el('tr',{},el('td',{text:'3:00'}),el('td',{text:'End'}),el('td',{text:''}),el('td',{text:''})));
+
+const tabs = $('#tabs'), remaining = {};
+blocks.forEach(b=>remaining[b.id]=b.min*60);
+let timerFor='start', running=false, tick=null;
+blocks.filter(b=>!b.noPanel).forEach(b=>{
+  const btn = el('button',{role:'tab','aria-selected':b.id==='start'?'true':'false','data-id':b.id,onclick:()=>show(b.id)});
+  if(b.n!==null) btn.append(el('span',{class:'n',text:b.n}));
+  btn.append(b.label); tabs.append(btn);
+});
+function show(id){
+  document.querySelectorAll('main section').forEach(s=>s.hidden=s.dataset.tab!==id);
+  tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===id?'true':'false'));
+  if(!running) setTimer(id);
+  window.scrollTo({top:0});
+}
+function fmt(s){const neg=s<0;s=Math.abs(s);return (neg?'+':'')+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function paint(){
+  const s=remaining[timerFor], o=$('#clock');
+  o.textContent=fmt(s); o.classList.toggle('low',s<=120&&s>=0); o.classList.toggle('over',s<0);
+  o.title='Timer for: '+blocks.find(b=>b.id===timerFor).label;
+}
+function setTimer(id){timerFor=id;paint()}
+$('#tBreak').onclick=()=>setTimer('break');
+$('#tStart').onclick=()=>{running=!running;$('#tStart').textContent=running?'Pause':'Start';clearInterval(tick);if(running)tick=setInterval(()=>{remaining[timerFor]--;paint()},1000)};
+$('#tReset').onclick=()=>{remaining[timerFor]=blocks.find(x=>x.id===timerFor).min*60;paint()};
+paint();
+
+/* ---------- Confidence check ---------- */
+const lessons = [
+  'International HRM','Cultural context of IHRM','Organizational context','IHRM in cross-border alliances','Sourcing human resources',
+  'International performance management','International training & development','International compensation',
+  'International industrial relations','IHRM trends & future challenges'];
+let conf = store.get('conf',{});
+lessons.forEach((t,i)=>{
+  const seg = el('div',{class:'seg',role:'group','aria-label':'Confidence for lesson '+(i+1)});
+  ['Shaky','OK','Solid'].forEach(v=>{
+    const b = el('button',{'aria-pressed':conf[i]===v?'true':'false',text:v,onclick:()=>{conf[i]=v;store.set('conf',conf);seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'))}});
+    seg.append(b);
+  });
+  $('#conf').append(el('div',{class:'panel'},el('b',{text:'Lesson '+(i+1)}),el('span',{class:'meta',text:t}),el('div',{},seg)));
+});
+
+/* ---------- Sorter with hints ---------- */
+function makeSorter(root, cfg){
+  const place={}; let selected=null; const chips={};
+  cfg.items.forEach(i=>place[i.id]=null);
+  const pool=el('div',{class:'pool','aria-label':'Unplaced pieces'}), bucketsEl=el('div',{class:'buckets'}), zones={};
+  const hint=el('div',{class:'hint',hidden:''}), fb=el('div',{class:'feedback'});
+  cfg.items.forEach(i=>{
+    const c=el('button',{class:'chip','aria-pressed':'false',draggable:'true',text:i.label});
+    c.addEventListener('click',e=>{e.stopPropagation();selected=selected===i.id?null:i.id;
+      Object.entries(chips).forEach(([k,ch])=>ch.setAttribute('aria-pressed',k===selected?'true':'false'));
+      if(!hint.hidden) showHint();});
+    c.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',i.id);c.classList.add('dragging')});
+    c.addEventListener('dragend',()=>c.classList.remove('dragging'));
+    chips[i.id]=c;
+  });
+  function wire(t,bid){
+    t.addEventListener('dragover',e=>{e.preventDefault();t.classList.add('target')});
+    t.addEventListener('dragleave',()=>t.classList.remove('target'));
+    t.addEventListener('drop',e=>{e.preventDefault();t.classList.remove('target');move(e.dataTransfer.getData('text/plain'),bid)});
+    t.addEventListener('click',()=>{if(selected)move(selected,bid)});
+  }
+  cfg.buckets.forEach(b=>{
+    const zone=el('div',{class:'zone'});
+    const card=el('div',{class:'bucket'},el('div',{class:'hd'},el('b',{text:b.name}),el('span',{text:b.desc||''})),zone);
+    wire(card,b.id); zones[b.id]=zone; bucketsEl.append(card);
+  });
+  wire(pool,null);
+  function move(id,b){if(!(id in place))return;place[id]=b;selected=null;clear();draw()}
+  function clear(){Object.values(chips).forEach(c=>{c.classList.remove('ok','bad');c.setAttribute('aria-pressed','false')});fb.innerHTML='';hint.hidden=true}
+  function draw(){pool.innerHTML='';Object.values(zones).forEach(z=>z.innerHTML='');cfg.items.forEach(i=>(place[i.id]?zones[place[i.id]]:pool).append(chips[i.id]));pool.classList.toggle('empty',!pool.children.length)}
+  function showHint(){
+    hint.innerHTML=''; hint.hidden=false;
+    const i=cfg.items.find(x=>x.id===selected);
+    if(!i){hint.append(el('b',{text:'Hint: '}),document.createTextNode('tap a piece first, then press Hint. For this whole exercise, look at:'),el('br'));
+      [...new Set(cfg.items.map(x=>JSON.stringify(x.ref)))].forEach(r=>hint.append(refEl(JSON.parse(r))));return}
+    hint.append(refEl(i.ref),el('br'),el('b',{text:'Hint: '}),document.createTextNode(i.hint));
+  }
+  const check=el('button',{class:'btn',text:'Check answers',onclick:()=>{
+    fb.innerHTML=''; const ul=el('ul'); let placed=0, right=0;
+    cfg.items.forEach(i=>{const p=place[i.id];if(!p)return;placed++;const ok=p===i.ans;if(ok)right++;
+      chips[i.id].classList.add(ok?'ok':'bad');
+      const bn=cfg.buckets.find(b=>b.id===i.ans).name;
+      ul.append(el('li',{},el('span',{class:'tag '+(ok?'ok':'bad'),text:ok?'Correct':'Rethink'}),el('b',{text:i.label+' → '+bn+'. '}),document.createTextNode(i.why+' '),refEl(i.ref)));
+    });
+    if(!placed){fb.append(el('p',{class:'meta',text:'Place at least one piece first.'}));return}
+    fb.append(el('p',{class:'meta',text:right+' of '+placed+' placed pieces are right.'}),ul);
+  }});
+  const hb=el('button',{class:'btn hintbtn',text:'Hint',onclick:showHint});
+  const reset=el('button',{class:'btn ghost',text:'Reset',onclick:()=>{cfg.items.forEach(i=>place[i.id]=null);clear();draw()}});
+  root.append(pool,bucketsEl,el('div',{class:'row'},check,hb,reset),hint,fb);
+  draw();
+}
+
+/* ---------- Case cards with hints and model answers ---------- */
+let notes = store.get('notes',{});
+function makeCases(root, key, items){
+  items.forEach((c,n)=>{
+    const id=key+n;
+    const ta=el('textarea',{'aria-label':'Your answer','placeholder':'Your answer'}); ta.value=notes[id]||'';
+    ta.addEventListener('input',()=>{notes[id]=ta.value;store.set('notes',notes)});
+    const hint=el('div',{class:'hint',hidden:''});
+    c.refs.forEach(r=>hint.append(refEl(r)));
+    hint.append(el('br'),el('b',{text:'Hint: '}),document.createTextNode(c.hint));
+    const model=el('div',{class:'model',hidden:'',html:'<b>Model answer:</b> '+c.ans});
+    const hb=el('button',{class:'btn hintbtn',text:'Hint',onclick:()=>{hint.hidden=!hint.hidden;hb.textContent=hint.hidden?'Hint':'Hide hint'}});
+    const mb=el('button',{class:'btn ghost',text:'Model answer',onclick:()=>{model.hidden=!model.hidden;mb.textContent=model.hidden?'Model answer':'Hide model answer'}});
+    root.append(el('div',{class:'panel case'},el('div',{class:'qn',text:(c.label||'Question '+(n+1))}),el('p',{class:'q',html:c.q}),ta,el('div',{class:'row',style:'margin-bottom:0'},hb,mb),hint,model));
+  });
+}
+
+/* ================= BLOCK 1: Lessons 1-3 ================= */
+const R_ORG=[1,'International, Multinational, Global & Transnational Organizations',4];
+makeSorter($('#s-orgs'),{
+  buckets:[{id:'intl',name:'International'},{id:'multi',name:'Multinational'},{id:'global',name:'Global'},{id:'trans',name:'Transnational'}],
+  items:[
+    {id:'a',label:'Every foreign operation is a copy of how we work at home',ans:'intl',ref:R_ORG,hint:'Which type "replicates the company’s domestic experience"?',why:'Each of its operations is a replication of the company’s domestic experience.'},
+    {id:'b',label:'Structured by geography, with subsidiary general managers',ans:'intl',ref:R_ORG,hint:'Look for "structured geographically".',why:'The international company is structured geographically and involves subsidiary general managers.'},
+    {id:'c',label:'Business defined worldwide, but resources allocated country by country to maximize the total',ans:'multi',ref:R_ORG,hint:'Worldwide view, but resources still split by national or regional area.',why:'The multinational grows worldwide but allocates resources among national or regional areas to maximize the total.'},
+    {id:'d',label:'Treats the whole world as one large country',ans:'global',ref:R_ORG,hint:'The definition uses almost these exact words.',why:'Global organizations treat the entire world as though it were one large country.'},
+    {id:'e',label:'Runs two or more structures at once, for the company or one product line',ans:'global',ref:R_ORG,hint:'Which type "may operate with a mixture of two or more organizational structures"?',why:'A global organization may be the entire company or one or more product lines, with a mixture of structures.'},
+    {id:'f',label:'Specialized facilities for local responsiveness, plus complex coordination for global integration',ans:'trans',ref:R_ORG,hint:'It is the only type that does both local and global at once.',why:'The transnational uses specialized facilities for local responsiveness and complex coordination for global integration.'}
+  ]
+});
+const R_DIF=[1,'Differences between Domestic HRM and IHRM',7];
+makeSorter($('#s-diff'),{
+  buckets:[
+    {id:'act',name:'More HR activities',desc:'Taxation, culture orientation, admin services'},
+    {id:'life',name:'Personal lives',desc:'Adjustment, spouses, children'},
+    {id:'risk',name:'Risk exposure',desc:'Expatriate failure, terrorism'},
+    {id:'ext',name:'External influences',desc:'Government regulations, ways of conduct'},
+    {id:'mix',name:'Workforce mix',desc:'Changing emphasis, fairness'}
+  ],
+  items:[
+    {id:'a',label:'HR files tax returns in two countries for an engineer posted to Riyadh',ans:'act',ref:R_DIF,hint:'Taxation is listed as one of the extra activities.',why:'Taxation is one of the "more HR activities".'},
+    {id:'b',label:'HR arranges a cultural briefing before departure',ans:'act',ref:R_DIF,hint:'Culture orientation is on the same list as taxation.',why:'Culture orientation is one of the extra HR activities.'},
+    {id:'c',label:'The project manager’s spouse cannot get a work permit',ans:'life',ref:R_DIF,hint:'Spouses and children are named under one difference.',why:'More involvement in employees’ personal lives: adjustment, spouses, children.'},
+    {id:'d',label:'A site in an unstable region needs an evacuation plan',ans:'risk',ref:R_DIF,hint:'Terrorism is the example.',why:'Risk exposure: expatriate failure, terrorism.'},
+    {id:'e',label:'An engineer quits the posting after five months',ans:'risk',ref:R_DIF,hint:'Expatriate failure is grouped with terrorism.',why:'Expatriate failure is listed under risk exposure.'},
+    {id:'f',label:'The host government changes visa rules for foreign workers',ans:'ext',ref:R_DIF,hint:'Government regulations are the example.',why:'Broader external influences: government regulations, ways of conduct.'},
+    {id:'g',label:'Local hires replace expatriates and pay fairness becomes the issue',ans:'mix',ref:R_DIF,hint:'The keyword on the slide is "fairness".',why:'Changes in emphasis as the workforce mix of expatriates and locals varies: fairness.'}
+  ]
+});
+makeCases($('#c-b1'),'b1',[
+  {q:'Your Ontario firm opens a subsidiary in a country with <b>large power distance</b>. The plan is to introduce self-managed site crews. What do Lessons 2 and 3 warn you about?',
+   refs:[[2,'Hofstede’s Cultural Dimensions Theory',6],[3,'What is the most important influence on international HRM?',20]],
+   hint:'Look at how large power-distance countries are run, and what Lesson 3 says about job design aimed at empowerment.',
+   ans:'Large power-distance countries are <b>centralized and hierarchical, and subordinates have little authority</b> (L2 p. 6). Lesson 3 adds that <b>job design aimed at empowerment is likely to be difficult in cultures with high power distance</b> (p. 20). Self-managed crews need a slower roll-out, with supervisors still visibly in charge.'},
+  {q:'A site engineer reports both to the Toronto design head and to the Dubai country manager. Name <b>two problems</b> the lesson predicts.',
+   refs:[[3,'International Matrix Structure is Difficult',14]],
+   hint:'The slide lists four reasons the matrix is "all but unmanageable".',
+   ans:'Any two of: <b>dual reporting leads to conflict and confusion; more communication channels create informational logjams; overlapping responsibilities produce turf battles and a loss of accountability; distance, language, time and culture make conflicts hard to resolve.</b>'},
+  {q:'In one country people plan, invest for the future, delay gratification, and <b>call before visiting</b> rather than dropping in. Which GLOBE dimension is high there?',
+   refs:[[2,'The Nine Cultural Dimensions Investigated by GLOBE',13]],
+   hint:'The "call before visiting" example is on the first of the three GLOBE slides.',
+   ans:'<b>Future orientation</b>: the degree to which people plan, invest in the future and delay individual or collective gratification. In such countries people do not visit spontaneously but call first.'},
+  {q:'Head office says: &ldquo;Our Canadian HR practices work, so they will work anywhere.&rdquo; Which of <b>Laurent&rsquo;s steps</b> are they missing, and which <b>moderating variable</b> does their attitude reflect?',
+   refs:[[1,'Laurent’s Steps to Truly International HRM',12],[1,'Variables that Moderate Differences Between Domestic and International HRM',8]],
+   hint:'Laurent’s first two steps are about recognizing your own home-culture assumptions. One of the five moderating variables is about the people at the top.',
+   ans:'They miss step 1, <b>recognizing that their own HRM reflects home-culture assumptions and values</b>, and step 2, <b>recognizing that their ways are neither universally better nor worse, just different</b>. The moderating variable is <b>attitudes of senior management</b>. Heavy <b>reliance on the home-country market</b> often sits behind it.'}
+]);
+
+/* ================= BLOCK 2: Lessons 4-5 ================= */
+const R_MA=[4,'HR activities in the phases of a cross-border M&A',7];
+makeSorter($('#s-ma'),{
+  buckets:[{id:'pre',name:'Pre-M&A'},{id:'dd',name:'Due diligence'},{id:'ip',name:'Integration planning'},{id:'imp',name:'Implementation & assessment'}],
+  items:[
+    {id:'a',label:'Forming the M&A steering team',ans:'pre',ref:R_MA,hint:'This happens before any deal work starts.',why:'Pre-M&A also covers identifying people issues, planning due diligence, assessing people, working out cultural fit and educating the team on HR implications.'},
+    {id:'b',label:'Working out the organizational and cultural fit',ans:'pre',ref:R_MA,hint:'It sits in the first column, next to "assessing people".',why:'Working out the organizational/cultural fit is a pre-M&A activity.'},
+    {id:'c',label:'Estimating transactional costs, ongoing costs and savings',ans:'dd',ref:R_MA,hint:'One phase is all about estimating people-related costs.',why:'Due diligence: estimating people-related transactional costs, ongoing costs and savings.'},
+    {id:'d',label:'Identifying and assessing cultural issues',ans:'dd',ref:R_MA,hint:'It is the last bullet in the shortest column.',why:'Due diligence also identifies and assesses cultural issues.'},
+    {id:'e',label:'Designing key talent retention programs',ans:'ip',ref:R_MA,hint:'This is planned before the deal closes, in the third phase.',why:'Integration planning includes talent retention, culture-sensitive communication, a new strategy and the organizational blueprint.'},
+    {id:'f',label:'Defining an organizational blueprint and staffing plan',ans:'ip',ref:R_MA,hint:'It is the last bullet of the third column.',why:'Integration planning: defining an organizational blueprint and staffing plan.'},
+    {id:'g',label:'Aligning HR policies, especially total rewards',ans:'imp',ref:R_MA,hint:'This happens once the companies are actually combined.',why:'Implementation and assessment: aligning HR policies, especially total rewards.'},
+    {id:'h',label:'Initiating learning processes for future M&As',ans:'imp',ref:R_MA,hint:'This looks ahead to the next deal, so it is the final phase.',why:'The implementation and assessment phase ends with learning processes for future M&As.'}
+  ]
+});
+makeSorter($('#s-staff'),{
+  buckets:[{id:'eth',name:'Ethnocentric'},{id:'poly',name:'Polycentric'},{id:'geo',name:'Geocentric'},{id:'reg',name:'Regiocentric'}],
+  items:[
+    {id:'a',label:'Key jobs abroad held by head-office staff; advice flows one way from HQ',ans:'eth',ref:[5,'Ethnocentric Policy',6],hint:'The home country’s culture is imposed on subsidiaries.',why:'Under ethnocentric policy, lines of communication are one-directional and home-country culture dominates.'},
+    {id:'b',label:'Host-country nationals fill the main jobs; PCNs work at headquarters',ans:'poly',ref:[5,'Polycentric Policy',7],hint:'This approach adapts to the local cultural needs of subsidiaries.',why:'Polycentric: primary positions are filled by HCNs and PCNs are employed at headquarters.'},
+    {id:'c',label:'Cheaper, no language barrier, local politics handled easily',ans:'poly',ref:[5,'Polycentric Policy',7],hint:'These are the listed advantages of using local managers.',why:'The polycentric advantages: less expensive, local dynamics handled, no language barrier, no expatriate management, local politics managed easily.'},
+    {id:'d',label:'Best person for the job; the colour of the passport does not matter',ans:'geo',ref:[5,'Geocentric Policy',8],hint:'Nationality is ignored in favour of ability.',why:'Geocentric: a global approach that uses the best managers regardless of country of origin.'},
+    {id:'e',label:'A UK parent uses natives of many countries at HQ and at its US subsidiary',ans:'geo',ref:[5,'Geocentric Policy',8],hint:'This is the example quoted on the slide.',why:'This is the slide’s own geocentric example.'},
+    {id:'f',label:'Managers move between countries in Latin America but rarely go to head office',ans:'reg',ref:[5,'Regiocentric Policy',9],hint:'Managers come from countries within one geographic region.',why:'Regiocentric managers operate fairly independently in the region but are not normally moved to headquarters.'}
+  ]
+});
+makeCases($('#c-b2'),'b2',[
+  {q:'You need one person to <b>transfer a new tunnelling method</b> to the Lima site and another to <b>launch a new facilities-management service</b> there. Who do you send, and what besides technical skill should you assess?',
+   refs:[[5,'International Assignments',11],[5,'Selection Process',12]],
+   hint:'The selection slide matches the type of person to the purpose of the assignment and names one quality that is "equally, if not more, important".',
+   ans:'Send a <b>technical person to transfer technology</b> and a <b>sales executive to launch the new service</b>. Beyond technical skill, assess <b>global mindset</b>, which the lesson says is <b>equally, if not more, important</b> for successful assignments.'},
+  {q:'Six months into a posting, your best engineer asks to come home because her husband is unhappy and isolated. According to the lesson, how common is this?',
+   refs:[[5,'Reasons for Expatriate Failure',17]],
+   hint:'Look at which reason is listed first.',
+   ans:'It is the <b>first reason on the list: inability of the manager’s spouse to adjust to a different physical or cultural environment</b>. Next come the manager’s own inability to adapt and other family-related problems.'},
+  {q:'Write <b>two interview questions</b> you would ask a career expatriate before offering them the Santiago posting.',
+   refs:[[5,'Targeted Interview Questions with Career Expatriates',18],[5,'Targeted Interview Questions with Career Expatriates',19]],
+   hint:'Two slides list sample questions about past assignments, adjustment and what success means.',
+   ans:'For example: <b>What difficulties did you experience adjusting to previous international assignments, and how did you overcome them?</b> <b>What does success or failure mean to you in an expatriate assignment?</b> Others on the slides: how many assignments, why they accepted them, what made adjustment easier, and why they want an international position.'},
+  {q:'Chile’s rules push Northbridge into a joint venture with a local firm. Which <b>reason for an IJV</b> is this? Name one other reason that also fits.',
+   refs:[[4,'The main reasons for engaging in an IJV',10]],
+   hint:'One reason on the list is about what the host government wants.',
+   ans:'<b>Host government insistence.</b> Other reasons that fit: <b>to gain local knowledge, to spread the risks (share financial risks), to gain and transfer knowledge.</b>'},
+  {q:'A 30-person Hamilton contractor wants to bid on work in the US but cannot fund the bonds and upfront costs. Which <b>SME barrier</b> is this, and where does it rank?',
+   refs:[[4,'Top 10 Barriers to International Markets by SMEs',13]],
+   hint:'It is the first item on the list.',
+   ans:'<b>Shortage of working capital to finance exports</b>, the first of the top 10 barriers. A small firm might also hit <b>lack of managerial time</b> and <b>inadequate or untrained personnel for internationalization</b>.'}
+]);
+
+/* ================= BLOCK 3: Lessons 6-7 ================= */
+const R_TASK=[6,'Expatriate tasks',14];
+makeSorter($('#s-task'),{
+  buckets:[{id:'ceo',name:'CEO / subsidiary manager'},{id:'sr',name:'Structure reproducer'},{id:'ts',name:'Troubleshooter'},{id:'op',name:'Operative'}],
+  items:[
+    {id:'a',label:'Sent to run the whole Chilean subsidiary',ans:'ceo',ref:R_TASK,hint:'Who oversees and directs the entire foreign operation?',why:'The CEO or subsidiary manager oversees and directs the entire foreign operation.'},
+    {id:'b',label:'Sent to set up a Toronto-style estimating department in the new Lima office',ans:'sr',ref:R_TASK,hint:'They rebuild something they already know from another part of the company.',why:'A structure reproducer reproduces a structure similar to what they know elsewhere in the company.'},
+    {id:'c',label:'Flown in for six weeks to fix recurring concrete cracking',ans:'ts',ref:R_TASK,hint:'One task is to analyze and solve a particular operational problem.',why:'A troubleshooter analyzes and solves a particular operational problem.'},
+    {id:'d',label:'Works as a site supervisor inside the existing structure',ans:'op',ref:R_TASK,hint:'This is the lower-level supervisory role.',why:'An operative performs functional tasks in an existing structure, generally in lower-level supervisory positions.'}
+  ]
+});
+const R_AT=[6,'Types of Expatriate Assignments',15];
+makeSorter($('#s-atype'),{
+  buckets:[{id:'tech',name:'Technical',desc:'5–10%'},{id:'dev',name:'Developmental',desc:'5–10%'},{id:'str',name:'Strategic',desc:'10–15%'},{id:'fun',name:'Functional',desc:'55–80%'}],
+  items:[
+    {id:'a',label:'A two-week trip to teach the site team a new BIM workflow',ans:'tech',ref:R_AT,hint:'It is short-term knowledge transfer.',why:'Technical assignments are short-term knowledge transfer.'},
+    {id:'b',label:'A junior engineer placed abroad to learn the local market',ans:'dev',ref:R_AT,hint:'The point is what the assignee learns locally.',why:'Developmental assignments involve in-country performance and acquisition of local understanding by the assignee.'},
+    {id:'c',label:'A senior leader fronts a high-profile market entry to build a global perspective',ans:'str',ref:R_AT,hint:'Look for "high-profile activities".',why:'Strategic assignments are high-profile activities for developing a global perspective.'},
+    {id:'d',label:'A two-year posting that moves existing processes both ways',ans:'fun',ref:R_AT,hint:'It is the largest group and lasts longer.',why:'Functional assignments are a more enduring two-way transfer of existing processes and practices.'}
+  ]
+});
+makeCases($('#c-b3'),'b3',[
+  {q:'Your expatriate site manager in Dubai is under-performing. Before blaming them, list <b>three variables</b> from the lesson that could be causing it.',
+   refs:[[6,'Variables Affecting Expatriate Performance',13]],
+   hint:'The diagram shows five nested variables, from the job itself out to the family.',
+   ans:'The five variables are <b>compensation package, task, headquarters’ support, host environment, and cultural adjustment of self and family</b>. Any three count.'},
+  {q:'The Chile subsidiary’s first-year profit cannot be fairly compared with a mature Canadian region. Which <b>MNE performance management constraints</b> apply?',
+   refs:[[6,'MNE Performance Mgmt. Constraints',10]],
+   hint:'Two of the five constraints are about data and about markets at different stages.',
+   ans:'<b>Non-comparable data</b> and <b>variable levels of maturity across markets</b>, which create the need for relevant comparative data. <b>Volatility in the global business environment</b> and <b>separation by time and distance</b> may also apply.'},
+  {q:'Plan the appraisal of a Mexican engineer working in Chile. <b>Who</b> appraises them, on <b>what kinds of criteria</b>, and why does the medium of feedback matter?',
+   refs:[[6,'Performance Appraisal Aspects of International Employees',18],[6,'Performance Appraisal',5]],
+   hint:'One slide lists three kinds of goals and who typically conducts the appraisal.',
+   ans:'The appraisal is <b>typically done by the subsidiary manager, but could be a team of evaluators</b>. Use <b>hard, soft and contextual goals</b>. Decide on standardized or customized forms and on frequency. For feedback, <b>the communication medium matters</b> across cultures and distance.'},
+  {q:'A director says: &ldquo;Skip pre-departure training. The posting is temporary and they leave in two weeks anyway.&rdquo; Which <b>two neglect reasons</b> is she using, and what would you say back?',
+   refs:[[7,'Training & Development',12],[2,'Cross-Cultural Training',8]],
+   hint:'Lesson 7 lists five reasons companies neglect expatriate training. Lesson 2 lists what cross-cultural training achieves.',
+   ans:'She is using <b>the temporary nature of assignments does not warrant the budget</b> and <b>the time between selection and departure is short</b>. The reply: cross-cultural training <b>reduces stress, eases settling in and reduces the chances of relocation failure</b> (L2 p. 8). A failed posting costs far more than the training.'},
+  {q:'In the cultural awareness training model, what three stages does training pass through before <b>skill development</b>, and what acts on all three?',
+   refs:[[7,'Cultural Awareness Training and Assignment Performance',8]],
+   hint:'The three stages come from learning theory: noticing, remembering, doing.',
+   ans:'<b>Attention, then retention, then reproduction</b>, leading to skill development and then adjustment and performance. <b>Motivation and incentives</b> act on all three stages.'}
+]);
+
+/* ================= BLOCK 4: Lesson 8 ================= */
+const R_BS=[8,'Balance-Sheet Approach',14];
+makeSorter($('#s-bs'),{
+  buckets:[{id:'gs',name:'Goods and services'},{id:'hs',name:'Housing'},{id:'tx',name:'Income taxes'},{id:'rs',name:'Reserve'}],
+  items:[
+    {id:'a',label:'Groceries, clothing and personal care',ans:'gs',ref:R_BS,hint:'These are everyday home-country outlays.',why:'Goods and services: food, personal care, clothing, furnishings, recreation, transportation and medical care.'},
+    {id:'b',label:'Medical care',ans:'gs',ref:R_BS,hint:'It is on the same list as food and transportation.',why:'Medical care is listed under goods and services.'},
+    {id:'c',label:'Rent for an apartment in Dubai',ans:'hs',ref:R_BS,hint:'This is the major cost of living in the host country.',why:'Housing covers the major costs associated with housing in the host country.'},
+    {id:'d',label:'Canadian and UAE income tax',ans:'tx',ref:R_BS,hint:'Parent-country and host-country taxes go together.',why:'Income taxes are parent-country and host-country income taxes.'},
+    {id:'e',label:'Pension and savings contributions',ans:'rs',ref:R_BS,hint:'Money set aside for the future.',why:'Reserve: savings, benefit payments, pension contributions, investments, education expenses, social security taxes.'},
+    {id:'f',label:'Children’s education expenses',ans:'rs',ref:R_BS,hint:'This one is tricky. Check which category the slide lists education expenses under.',why:'The slide lists education expenses under reserve, not goods and services.'},
+    {id:'g',label:'Social security taxes',ans:'rs',ref:R_BS,hint:'This is also tricky: it is a tax, but not income tax.',why:'Social security taxes are listed under reserve.'}
+  ]
+});
+const R_AL=[8,'Allowances',9];
+makeSorter($('#s-allow'),{
+  buckets:[{id:'fsp',name:'Foreign service premium'},{id:'hd',name:'Hardship'},{id:'rel',name:'Relocation'},{id:'ed',name:'Education'},{id:'hl',name:'Home leave'}],
+  items:[
+    {id:'a',label:'Extra pay for a three-year posting, given to a Canadian PCN',ans:'fsp',ref:R_AL,hint:'This is most common on assignments over one year, and more often paid to PCNs than TCNs.',why:'Foreign service premiums are most common on long-term assignments and more often paid to PCNs.'},
+    {id:'b',label:'Extra pay for a remote site with high crime and natural hazards',ans:'hd',ref:R_AL,hint:'Isolation, crime, natural hazards and political violence.',why:'Hardship allowances are based on government data, with rates from firms such as International SOS.'},
+    {id:'c',label:'Shipping furniture and a month in a hotel on arrival',ans:'rel',ref:R_AL,hint:'Transport, storage and temporary accommodation.',why:'Relocation covers transport, storage, temporary accommodation, appliances and vehicles.'},
+    {id:'d',label:'Language classes and school fees for the children',ans:'ed',ref:R_AL,hint:'It covers assignees’ children, and can include home-country boarding schools.',why:'Education covers language classes, books and school fees, and sometimes home-country boarding school.'},
+    {id:'e',label:'Flights for the whole family to visit Canada each year',ans:'hl',ref:R_AL,hint:'The family returns home periodically.',why:'Home leave lets the assignee and family return home periodically during the assignment.'}
+  ]
+});
+makeSorter($('#s-appr'),{
+  buckets:[{id:'gr',name:'Going rate',desc:'Pay based on local market rates and surveys'},{id:'bs',name:'Balance sheet',desc:'Keeps the home-country standard of living'}],
+  items:[
+    {id:'a',label:'(+) Equity with local nationals',ans:'gr',ref:[8,'Advantages and Disadvantages of Going Rate Approach',13],hint:'Which approach pays what locals earn?',why:'Going rate advantage.'},
+    {id:'b',label:'(+) Simplicity and identification with the host country',ans:'gr',ref:[8,'Advantages and Disadvantages of Going Rate Approach',13],hint:'The approach tied to the local market is simpler.',why:'Going rate advantages.'},
+    {id:'c',label:'(−) Pay varies between assignments for the same employee',ans:'gr',ref:[8,'Advantages and Disadvantages of Going Rate Approach',13],hint:'If pay follows each local market, it changes with every move.',why:'Going rate disadvantage.'},
+    {id:'d',label:'(−) Potential re-entry problems',ans:'gr',ref:[8,'Advantages and Disadvantages of Going Rate Approach',13],hint:'Coming home from a high-pay market is hard.',why:'Going rate disadvantage. The balance sheet facilitates re-entry.'},
+    {id:'e',label:'(+) Facilitates re-entry',ans:'bs',ref:[8,'Advantages and Disadvantages of Balance-Sheet Approach',15],hint:'Which approach keeps people anchored to home pay?',why:'Balance-sheet advantage.'},
+    {id:'f',label:'(+) Easy to communicate to employees',ans:'bs',ref:[8,'Advantages and Disadvantages of Balance-Sheet Approach',15],hint:'Listed with equity between assignments.',why:'Balance-sheet advantage.'},
+    {id:'g',label:'(−) Big gaps between expatriates of different nationalities',ans:'bs',ref:[8,'Advantages and Disadvantages of Balance-Sheet Approach',15],hint:'If each person keeps their own home standard, a Canadian and an Indian doing the same job earn different amounts.',why:'Balance-sheet disadvantage. It also creates gaps between expatriates and local nationals.'},
+    {id:'h',label:'(−) Can be complex to administer',ans:'bs',ref:[8,'Advantages and Disadvantages of Balance-Sheet Approach',15],hint:'Four categories, two tax systems.',why:'Balance-sheet disadvantage.'}
+  ]
+});
+makeCases($('#c-b4'),'b4',[
+  {q:'Northbridge sends a Canadian, an Indian and a Mexican engineer to the same Santiago site for three years. Which pay approach would you use, and what problem must you manage?',
+   refs:[[8,'Going Rate Approach',12],[8,'Advantages and Disadvantages of Balance-Sheet Approach',15],[8,'Advantages and Disadvantages of Going Rate Approach',13]],
+   hint:'Compare "equity amongst different nationalities" with "great disparities between expatriates of different nationalities".',
+   ans:'The <b>going rate</b> gives <b>equity among different nationalities and with local nationals</b>, because all three are paid against the Santiago market, but it risks <b>re-entry problems</b>. The <b>balance sheet</b> protects each person’s home standard and <b>facilitates re-entry</b>, but creates <b>great disparities between expatriates of different nationalities</b>. Either is defensible if you say which problem you will manage.'},
+  {q:'Which <b>objectives of international compensation</b> does your choice support, and which does it put at risk?',
+   refs:[[8,'Objectives of International Compensation',7]],
+   hint:'There are five objectives: attract, facilitate movement, consistent relationship, cost effective, easy to understand.',
+   ans:'The five objectives: <b>attract qualified and interested employees; facilitate movement between subsidiaries and home; keep a consistent and reasonable relationship between pay at HQ, domestic affiliates and foreign subsidiaries; be cost effective; be easy to understand and administer.</b> The balance sheet supports movement and re-entry but is harder to administer. The going rate is simpler but can make moves between countries harder.'},
+  {q:'Explain the difference between an <b>ESOP</b>, an <b>RSU</b> and an <b>ESPP</b> in one line each.',
+   refs:[[8,'Long-term Benefits',10]],
+   hint:'One reserves shares, one restricts when they can be exercised, and one sells them at a discount through payroll.',
+   ans:'<b>ESOP</b>: a number of shares reserved for purchase and issuance to key employees. <b>RSU</b>: units of stock with restrictions on when they can be exercised, usually partial compensation. <b>ESPP</b>: the company sells shares to employees at a discount and deducts the price monthly from salary.'}
+]);
+
+/* ================= BLOCK 5: Lessons 9-10 ================= */
+makeSorter($('#s-union'),{
+  buckets:[{id:'fin',name:'Financial resources'},{id:'alt',name:'Alternative sources of supply'},{id:'mob',name:'Mobility of production'},{id:'info',name:'Lack of information'},{id:'know',name:'Superior knowledge'},{id:'inv',name:'Investment option'}],
+  items:[
+    {id:'a',label:'The MNC can sit out a long strike because it is profitable elsewhere',ans:'fin',ref:[9,'Labor Union Concerns About International Organizations',12],hint:'The MNC can confront unions in several countries and still be profitable overall.',why:'Financial resources: MNCs have more money than unions.'},
+    {id:'b',label:'Precast production moves to the firm’s plant in another country',ans:'alt',ref:[9,'Labor Union Concerns About International Organizations',12],hint:'Dual sourcing or switching production.',why:'Alternative sources of supply limit vulnerability to industrial action.'},
+    {id:'c',label:'Management hints the plant could relocate to a lower-cost country',ans:'mob',ref:[9,'Labor Union Concerns About International Organizations',13],hint:'This is a threat to job security from relocating facilities.',why:'Mobility of production facilities.'},
+    {id:'d',label:'The union cannot get hold of the company’s global strategy',ans:'info',ref:[9,'Labor Union Concerns About International Organizations',13],hint:'This is about awareness of, and access to, information.',why:'Lack of information.'},
+    {id:'e',label:'The firm’s labour team has bargained in 30 countries',ans:'know',ref:[9,'Labor Union Concerns About International Organizations',14],hint:'A repository of experience in dealing with unions.',why:'Superior knowledge and expertise in labour relations.'},
+    {id:'f',label:'A planned plant expansion is frozen until the dispute ends',ans:'inv',ref:[9,'Labor Union Concerns About International Organizations',14],hint:'Refusing to invest more capital during disputes.',why:'The investment option.'}
+  ]
+});
+const R_ETH=[10,'Ethical Relativism or Global Values?',8], R_ETH2=[10,'Ethical Relativism or Global Values?',9];
+makeSorter($('#s-eth'),{
+  buckets:[{id:'rel',name:'Ethical relativist'},{id:'abs',name:'Ethical absolutist'},{id:'uni',name:'Ethical universalist'}],
+  items:[
+    {id:'a',label:'There are no universal rights and wrongs; follow the local culture',ans:'rel',ref:R_ETH,hint:'It all depends on a particular culture’s values and beliefs.',why:'This is the ethical relativist position.'},
+    {id:'b',label:'Lavish gifts to officials are fine here because they are local custom',ans:'rel',ref:R_ETH,hint:'Who lets local practice decide what is right?',why:'The relativist lets local practice decide. Bribery laws (L10 p. 11) still apply.'},
+    {id:'c',label:'When in Rome, do what you would do at home',ans:'abs',ref:R_ETH,hint:'This view gives primacy to one’s own cultural values.',why:'The ethical absolutist (or imperialist).'},
+    {id:'d',label:'Our Toronto code of conduct applies unchanged in every country',ans:'abs',ref:R_ETH,hint:'One’s own home values are applied everywhere.',why:'This is the absolutist view.'},
+    {id:'e',label:'We follow the UN Declaration of Human Rights and the OECD guidelines everywhere',ans:'uni',ref:R_ETH2,hint:'Universal ethical principles seen in international accords.',why:'The universalist relies on transnational codes such as the UN declaration, the OECD guidelines and the Caux Round Table.'},
+    {id:'f',label:'The Caux Round Table principles guide our staffing and pay worldwide',ans:'uni',ref:R_ETH2,hint:'One of the three named sources of universal principles.',why:'The universalist view, applied to HRM activities such as staffing and compensation.'}
+  ]
+});
+makeCases($('#c-b5'),'b5',[
+  {q:'Why does the lesson say labour relations should be managed <b>decentrally</b>, yet headquarters still wants a say? Give HQ’s two reasons.',
+   refs:[[9,'Labor Relations Strategies',7]],
+   hint:'Context differences explain decentralization. Two words explain HQ’s interest: "spill-over" and "precedents".',
+   ans:'Labour relations systems <b>differ between countries because of context</b>, so they are handled decentrally. HQ still cares because subsidiary agreements <b>may spill over into the organization’s international plans</b> and <b>may create precedents for negotiations in other countries</b>.'},
+  {q:'Northbridge staffs Santiago mostly with Canadians. What does research say about the <b>labour-relations risk</b> of this?',
+   refs:[[9,'Parent Organizations’ Involvement in Labor and Industrial Relations',18]],
+   hint:'Look for the paragraph on the international HRM (staffing) approach.',
+   ans:'Research indicates that <b>an ethnocentric approach is more prone to labour conflicts</b> than other staffing approaches. Using more Chilean managers (polycentric) or the best person regardless of nationality (geocentric) lowers that risk.'},
+  {q:'A local agent offers to &ldquo;speed up&rdquo; the building permit for a fee paid to an official. Which <b>laws and conventions</b> from Lesson 10 apply?',
+   refs:[[10,'Criminalization of Bribery',11]],
+   hint:'One is a US act, and one is an OECD convention on foreign public officials.',
+   ans:'The <b>Foreign Corrupt Practices Act (FCPA)</b> and the <b>OECD Convention on Combating Bribery of Foreign Public Officials in International Business Transactions</b>. Canada has signed the OECD convention and has its own law (the CFPOA), so paying the fee would expose Northbridge and its staff.'},
+  {q:'Name <b>three external security risks</b> HR must plan for at the Santiago site.',
+   refs:[[10,'Future Challenges for IHR',18]],
+   hint:'The external factors list covers emergencies, security, espionage, cyber threats and travel.',
+   ans:'Any three of: <b>in-facility emergency and disaster preparedness; in-facility security; industrial espionage, theft and sabotage; cyber terrorism; out-of-facility fire and travel risks.</b> For an earthquake-prone city, disaster preparedness is the obvious first.'}
+]);
+
+/* ================= CAPSTONE ================= */
+makeCases($('#c-cap'),'cap',[
+  {label:'Step 1 · Structure',q:'Is Northbridge acting as an <b>international, multinational, global or transnational</b> company on this project, and what is the mode of operation?',
+   refs:[[1,'International, Multinational, Global & Transnational Organizations',4],[4,'Equity and Non-equity Modes of Foreign Operation',4],[10,'Mode of operation and IHRM',13]],
+   hint:'A firm copying its Toronto way of working abroad is one type. A joint venture is an equity mode.',
+   ans:'Most likely <b>international</b>: it replicates its domestic experience, is structured geographically and sends a project director as subsidiary manager. The mode is an <b>equity joint venture</b>. Lesson 10 notes the emphasis on IJVs and that <b>international projects often involve host-government agencies and present specific HR challenges</b>.'},
+  {label:'Step 2 · Staffing',q:'Which <b>staffing approach</b> fits the leadership team, and who should fill the site jobs?',
+   refs:[[5,'Approaches to Staffing',5],[5,'Polycentric Policy',7],[5,'Geocentric Policy',8]],
+   hint:'Mixing a Canadian director with HCN site staff, and picking engineers by ability rather than passport, blends two approaches.',
+   ans:'A blend. Choosing the Indian and Mexican engineers on ability is <b>geocentric</b> ("best person for the job"). Most site supervision and labour should be <b>HCNs</b>, as in the <b>polycentric</b> model: <b>less expensive, no language barrier, local politics managed easily</b>. Keep PCNs for control roles such as the project director.'},
+  {label:'Step 3 · Selection and preparation',q:'What would you check before confirming the three engineers, and what training would you give them?',
+   refs:[[5,'Three Major Attributes of Successful Expatriates',14],[5,'Necessary Traits for Expatriates',16],[7,'Orientation',11],[2,'Cross-Cultural Training',8]],
+   hint:'Think intellectual, psychological and social capital, then the orientation slide for longer projects.',
+   ans:'Check <b>intellectual capital</b> (knowledge and skills), <b>psychological capital</b> (acceptance of other cultures, desire to learn) and <b>social capital</b> (building trust with local stakeholders), plus traits such as <b>flexibility and the ability to deal with ambiguity</b> and family readiness. Train with <b>cross-cultural training</b> and Spanish, and for a three-year project add <b>local orientation</b>.'},
+  {label:'Step 4 · Pay',q:'Set out the pay package for the Canadian engineer: approach, and at least <b>three allowances</b>.',
+   refs:[[8,'Elements of International Compensation',8],[8,'Allowances',9],[8,'Balance-Sheet Approach',14]],
+   hint:'A three-year posting usually attracts a premium; the family moves; there are children.',
+   ans:'For example, a <b>balance sheet</b> covering goods and services, housing, income taxes and reserve, plus a <b>foreign service premium</b> (assignment over one year, PCN), <b>relocation</b>, <b>education</b> for the children and <b>home leave</b>. Hardship is unlikely for Santiago. Note the gap this creates with the Indian and Mexican engineers.'},
+  {label:'Step 5 · Performance',q:'How will you judge the project director fairly after year one?',
+   refs:[[6,'Variables Affecting Expatriate Performance',13],[6,'MNE Performance Mgmt. Constraints',10],[6,'Performance Appraisal Aspects of International Employees',18]],
+   hint:'Separate what the director controls from the host environment, and use more than one kind of goal.',
+   ans:'Use <b>hard, soft and contextual goals</b>. Account for the <b>host environment, HQ support, task and family adjustment</b>. Remember <b>non-comparable data</b> and <b>volatility</b> when comparing with Canadian projects, and consider a team of evaluators rather than Toronto alone.'},
+  {label:'Step 6 · Labour relations',q:'The local union is strong. Should Toronto run labour relations, and what would make HQ more involved?',
+   refs:[[9,'Labor Relations Strategies',7],[9,'Parent Organizations’ Involvement in Labor and Industrial Relations',17],[9,'Parent Organizations’ Involvement in Labor and Industrial Relations',19]],
+   hint:'Labour relations are handled decentrally by default. Integration, strategic importance and funding pull HQ in.',
+   ans:'Handle it <b>decentrally</b>, through the JV partner and local managers, with HQ coordination. HQ involvement rises if the project is of <b>high strategic importance</b>, if the <b>parent supplies the funds</b>, if it is <b>under-performing because of labour problems</b>, or with <b>high production integration</b> between units.'},
+  {label:'Step 7 · Ethics',q:'The permit &ldquo;fee&rdquo;: what does Northbridge do, and which ethical position should its policy take?',
+   refs:[[10,'Criminalization of Bribery',11],[10,'Ethical Relativism or Global Values?',8],[10,'Ethical Relativism or Global Values?',9]],
+   hint:'Bribery is criminalized. Then decide between relativist, absolutist and universalist.',
+   ans:'Refuse, and report through the compliance process: the <b>FCPA</b> and the <b>OECD anti-bribery convention</b> criminalize it. A <b>universalist</b> policy, based on the UN declaration, the OECD guidelines and the Caux principles, defends that refusal without imposing every Toronto custom (absolutist) or excusing local practice (relativist). The lesson also says selection, training and appraisal should consider the <b>ethical orientation of the expatriate</b> (p. 18).'}
+]);
+
+})();
+</script>
+</body>
+</html>

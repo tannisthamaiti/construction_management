@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Value Engineering and Quality-Cost Lab, Lesson 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800&family=Public+Sans:ital,wght@0,400;0,500;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#12203C;
+  --ink-soft:#41506E;
+  --paper:#E4E7E3;
+  --card:#FBFBF9;
+  --rule:#C4C9C3;
+  --rule-soft:#DDE1DB;
+  --blue:#1B5E8C;
+  --blue-tint:#DCEAF2;
+  --amber:#C08A0B;
+  --amber-tint:#F7EDD2;
+  --red:#A4332A;
+  --red-tint:#F4E1DE;
+  --green:#2E7355;
+  --green-tint:#DDEBE3;
+  --shadow:0 1px 0 var(--rule), 0 12px 28px -22px rgba(18,32,60,.5);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+}
+body{
+  margin:0;
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(to right, rgba(18,32,60,.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18,32,60,.045) 1px, transparent 1px),
+    linear-gradient(to right, rgba(18,32,60,.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18,32,60,.09) 1px, transparent 1px);
+  background-size:9px 9px, 9px 9px, 54px 54px, 54px 54px;
+  color:var(--ink);
+  font-family:"Public Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.display{
+  font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  font-weight:800;
+  letter-spacing:.005em;
+  line-height:.92;
+  margin:0;
+  text-transform:uppercase;
+}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* Hero */
+.hero{padding:56px 0 26px;border-bottom:2px solid var(--ink)}
+.eyebrow{
+  font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--blue);margin:0 0 18px;
+}
+.hero h1{font-size:clamp(46px,9.2vw,116px)}
+.hero h1 em{font-style:normal;color:var(--blue);display:block}
+.hero-deck{
+  max-width:62ch;margin:22px 0 0;font-size:17.5px;color:var(--ink-soft);
+}
+.hero-deck b{color:var(--ink);font-weight:700}
+.strip{
+  display:flex;flex-wrap:wrap;gap:0;margin-top:30px;
+  border-top:1px solid var(--rule);
+}
+.strip div{
+  flex:1 1 150px;padding:12px 16px 12px 0;border-right:1px solid var(--rule-soft);
+}
+.strip div:last-child{border-right:0}
+.strip span{display:block}
+.strip .k{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+.strip .v{font-family:"Big Shoulders Display",sans-serif;font-weight:700;font-size:26px;line-height:1.1;margin-top:2px}
+
+/* Layout */
+.shell{display:grid;grid-template-columns:214px 1fr;gap:40px;padding:34px 0 90px;align-items:start}
+nav.index{position:sticky;top:18px}
+nav.index p{
+  font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--ink-soft);margin:0 0 10px;
+}
+nav.index a{
+  display:flex;gap:10px;align-items:baseline;padding:9px 10px 9px 8px;
+  text-decoration:none;color:var(--ink);border-left:2px solid var(--rule);
+  font-size:13.5px;line-height:1.3;
+}
+nav.index a:hover{background:var(--card);border-left-color:var(--blue)}
+nav.index a.on{border-left-color:var(--ink);background:var(--card);font-weight:700}
+nav.index a b{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--blue);font-weight:600}
+nav.index a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
+  outline:2px solid var(--blue);outline-offset:2px;
+}
+
+/* Worksheet cards */
+.sheet{
+  background:var(--card);border:1px solid var(--rule);box-shadow:var(--shadow);
+  margin-bottom:34px;scroll-margin-top:16px;
+}
+.sheet > header{
+  display:flex;gap:14px;align-items:flex-start;
+  padding:18px 22px;border-bottom:1px solid var(--rule);
+  background:linear-gradient(var(--card),var(--card)) padding-box;
+}
+.sheet > header .num{
+  font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;color:var(--blue);
+  border:1px solid var(--blue);padding:3px 7px;flex:none;margin-top:3px;
+}
+.sheet > header h2{font-size:clamp(27px,3.4vw,38px)}
+.sheet > header .sub{
+  font-size:14px;color:var(--ink-soft);margin:5px 0 0;max-width:70ch;
+}
+.body{padding:22px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.split-wide{grid-template-columns:1.05fr .95fr}
+label.field{display:block;margin-bottom:16px}
+label.field .lab{
+  font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:6px;
+}
+select, input[type=number]{
+  width:100%;font-family:"Public Sans",sans-serif;font-size:15px;color:var(--ink);
+  padding:9px 10px;border:1px solid var(--rule);background:#fff;border-radius:0;
+}
+input[type=range]{width:100%;accent-color:var(--blue);height:26px}
+.readout{
+  font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;
+  display:flex;justify-content:space-between;color:var(--ink-soft);
+}
+.readout b{color:var(--ink);font-size:15px}
+.note{font-size:13.5px;color:var(--ink-soft);margin:14px 0 0}
+.note b{color:var(--ink)}
+
+/* data table */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--rule-soft)}
+th:first-child,td:first-child{text-align:left}
+thead th{
+  font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-soft);border-bottom:1px solid var(--rule);
+  font-weight:500;vertical-align:bottom;
+}
+tbody tr.best td{background:var(--green-tint)}
+td.n{font-family:"IBM Plex Mono",monospace}
+caption{caption-side:bottom;text-align:left;font-size:12.5px;color:var(--ink-soft);padding-top:9px}
+
+/* verdicts */
+.verdict{
+  border-left:4px solid var(--rule);padding:12px 14px;margin-top:16px;
+  font-size:14.5px;background:#fff;
+}
+.verdict .tag{
+  font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.16em;
+  text-transform:uppercase;display:block;margin-bottom:4px;
+}
+.v-good{border-left-color:var(--green);background:var(--green-tint)}
+.v-good .tag{color:var(--green)}
+.v-warn{border-left-color:var(--amber);background:var(--amber-tint)}
+.v-warn .tag{color:var(--amber)}
+.v-bad{border-left-color:var(--red);background:var(--red-tint)}
+.v-bad .tag{color:var(--red)}
+.v-info{border-left-color:var(--blue);background:var(--blue-tint)}
+.v-info .tag{color:var(--blue)}
+
+/* balance */
+.balance-frame{background:#fff;border:1px solid var(--rule-soft);padding:6px 0 0}
+svg{display:block;max-width:100%;height:auto}
+.big-num{
+  font-family:"Big Shoulders Display",sans-serif;font-weight:800;
+  font-size:64px;line-height:.9;letter-spacing:.01em;
+}
+.big-num small{font-size:15px;font-family:"IBM Plex Mono",monospace;font-weight:500;letter-spacing:.05em;display:block;color:var(--ink-soft);text-transform:uppercase;margin-bottom:4px}
+
+/* buttons + chips */
+button{
+  font-family:"Public Sans",sans-serif;font-size:14px;cursor:pointer;
+  border:1px solid var(--ink);background:#fff;color:var(--ink);padding:8px 14px;border-radius:0;
+}
+button:hover{background:var(--ink);color:#fff}
+button.primary{background:var(--ink);color:#fff}
+button.primary:hover{background:var(--blue);border-color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{
+  font-size:13px;padding:7px 11px;border:1px solid var(--rule);background:#fff;
+  cursor:pointer;line-height:1.2;
+}
+.chip:hover{border-color:var(--blue);color:var(--blue);background:#fff}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* match exercise */
+.match-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.client{border:1px solid var(--rule);background:#fff;padding:14px;min-height:190px}
+.client h4{
+  font-family:"Big Shoulders Display",sans-serif;text-transform:uppercase;
+  font-size:23px;margin:0 0 4px;font-weight:700;
+}
+.client .brief{font-size:13px;color:var(--ink-soft);margin:0 0 10px}
+.slot{
+  border:1px dashed var(--rule);min-height:38px;padding:7px 9px;font-size:13px;
+  margin-bottom:7px;background:var(--paper);
+}
+.slot.filled{border-style:solid;background:#fff;cursor:pointer}
+.slot.right{border-color:var(--green);background:var(--green-tint)}
+.slot.wrong{border-color:var(--red);background:var(--red-tint)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.spec{
+  font-size:13px;padding:8px 11px;border:1px solid var(--ink);background:#fff;cursor:pointer;line-height:1.25;
+}
+.spec:hover{background:var(--ink);color:#fff}
+.spec.used{opacity:.32;pointer-events:none;text-decoration:line-through}
+
+/* quiz */
+.q{border-top:1px solid var(--rule-soft);padding:16px 0}
+.q:first-of-type{border-top:0;padding-top:0}
+.q p.stem{margin:0 0 10px;font-weight:500}
+.q .opt{
+  display:block;width:100%;text-align:left;margin-bottom:6px;border:1px solid var(--rule);
+  padding:9px 12px;background:#fff;font-size:14px;
+}
+.q .opt:hover{background:var(--blue-tint);color:var(--ink);border-color:var(--blue)}
+.q .opt.picked-right{background:var(--green-tint);border-color:var(--green);color:var(--ink)}
+.q .opt.picked-wrong{background:var(--red-tint);border-color:var(--red);color:var(--ink)}
+.q .fb{font-size:13.5px;color:var(--ink-soft);margin:8px 0 0;display:none}
+.q .fb.show{display:block}
+.score{
+  font-family:"IBM Plex Mono",monospace;font-size:13px;border-top:1px solid var(--rule);
+  padding-top:14px;margin-top:6px;
+}
+
+footer.page{border-top:2px solid var(--ink);padding:22px 0 60px;font-size:13px;color:var(--ink-soft)}
+footer.page b{color:var(--ink)}
+
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr;gap:18px;padding-top:18px}
+  nav.index{position:static;border-bottom:1px solid var(--rule);padding-bottom:10px}
+  nav.index .links{display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}
+  nav.index a{border-left:0;border-bottom:2px solid var(--rule);white-space:nowrap;flex:none}
+  nav.index a.on{border-bottom-color:var(--ink)}
+  .split,.split-wide{grid-template-columns:1fr}
+  .match-grid{grid-template-columns:1fr}
+  .hero{padding-top:34px}
+}
+</style>
+</head>
+<body>
+<style>.hub-back{max-width:1100px;margin:0 auto;padding:12px 16px;box-sizing:border-box;width:100%;font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;z-index:5}.hub-back a{color:inherit;opacity:.85;text-decoration:none;border-bottom:1px solid currentColor}.hub-back a:hover,.hub-back a:focus-visible{opacity:1}@media print{.hub-back{display:none}}</style>
+<nav class="hub-back" aria-label="Course hub"><a href="index.html">&larr; Back to course hub</a></nav>
+
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Construction Cost and Cost Control, Lesson 4, Sections 4 and 5</p>
+    <h1>Value<br>Engineering<em>and the price of quality</em></h1>
+    <p class="hero-deck">Every dollar on a construction project buys a <b>function</b>. Value engineering asks a blunt question about each one, <b>is this function worth what we are paying for it?</b> Work through the six worksheets below. Change the numbers, watch the answer move, and notice how often the cheapest option is not the lowest cost.</p>
+    <div class="strip">
+      <div><span class="k">Worksheets</span><span class="v">6 interactive</span></div>
+      <div><span class="k">Core idea</span><span class="v">Value = worth / cost</span></div>
+      <div><span class="k">Second idea</span><span class="v">Price ≠ cost</span></div>
+      <div><span class="k">Examples</span><span class="v">School, warehouse, condo</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap shell">
+  <nav class="index" aria-label="Worksheet index">
+    <p>Worksheets</p>
+    <div class="links">
+      <a href="#w1" class="on"><b>01</b> Function analysis</a>
+      <a href="#w2"><b>02</b> Alternatives lab</a>
+      <a href="#w3"><b>03</b> Total cost of ownership</a>
+      <a href="#w4"><b>04</b> The risk of cheap</a>
+      <a href="#w5"><b>05</b> Match spec to client</a>
+      <a href="#w6"><b>06</b> Check yourself</a>
+    </div>
+  </nav>
+
+  <main>
+
+  <!-- ============ 01 ============ -->
+  <section class="sheet" id="w1">
+    <header>
+      <span class="num">01</span>
+      <div>
+        <h2>Function analysis</h2>
+        <p class="sub">Name the function, price the function, then decide what the function is actually worth to the owner. The ratio between those two numbers is the value index, and it is where every value engineering study begins.</p>
+      </div>
+    </header>
+    <div class="body">
+      <div class="split split-wide">
+        <div>
+          <label class="field">
+            <span class="lab">Building element, single-storey elementary school</span>
+            <select id="feSelect"></select>
+          </label>
+          <div class="verdict v-info" style="margin-top:0">
+            <span class="tag">Function it performs</span>
+            <span id="feFunction"></span>
+          </div>
+          <label class="field" style="margin-top:18px">
+            <span class="lab">What the owner would pay for that function, worth</span>
+            <input type="range" id="feWorth" min="0" max="100" value="50">
+            <span class="readout"><span>Cost as designed <b id="feCost" class="mono"></b></span><span>Worth <b id="feWorthOut" class="mono"></b></span></span>
+          </label>
+          <p class="note">Worth is not a guess about the market. It is the cost of the <b>cheapest way anyone could deliver the same function</b> at the required standard. A stone entrance panel and a painted block wall both enclose the wall, so the block wall sets the worth.</p>
+        </div>
+        <div>
+          <div class="balance-frame">
+            <svg id="balance" viewBox="0 0 520 300" role="img" aria-labelledby="balTitle">
+              <title id="balTitle">Balance beam comparing cost against worth</title>
+            </svg>
+          </div>
+          <div style="display:flex;gap:24px;align-items:flex-end;margin-top:14px">
+            <div class="big-num"><small>Value index</small><span id="feIndex">1.00</span></div>
+            <div style="flex:1"><div id="feVerdict" class="verdict v-good" style="margin-top:0"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 ============ -->
+  <section class="sheet" id="w2">
+    <header>
+      <span class="num">02</span>
+      <div>
+        <h2>Alternatives lab</h2>
+        <p class="sub">Three ways to deliver the same function. Move the study period and watch the ranking change, because a decision that looks obvious over five years often reverses over thirty.</p>
+      </div>
+    </header>
+    <div class="body">
+      <div class="chips" id="altChips" role="group" aria-label="Choose an element"></div>
+      <div class="split split-wide">
+        <div>
+          <label class="field">
+            <span class="lab">Study period, how long the owner keeps the building</span>
+            <input type="range" id="altYears" min="5" max="40" step="1" value="25">
+            <span class="readout"><span>5 years</span><b id="altYearsOut" class="mono">25 years</b><span>40 years</span></span>
+          </label>
+          <table>
+            <caption id="altCaption"></caption>
+            <thead>
+              <tr><th>Alternative</th><th>First cost</th><th>Service life</th><th>Upkeep / yr</th><th>Life cycle cost</th></tr>
+            </thead>
+            <tbody id="altRows"></tbody>
+          </table>
+        </div>
+        <div>
+          <svg id="altChart" viewBox="0 0 480 300" role="img" aria-label="Life cycle cost by alternative"></svg>
+          <div id="altVerdict" class="verdict v-good"></div>
+        </div>
+      </div>
+      <p class="note"><b>How the life cycle cost is built:</b> first cost, plus one replacement each time the service life runs out inside the study period, plus yearly upkeep. Same function, same standard, different route to it. That is the whole of value engineering in one table.</p>
+    </div>
+  </section>
+
+  <!-- ============ 03 ============ -->
+  <section class="sheet" id="w3">
+    <header>
+      <span class="num">03</span>
+      <div>
+        <h2>Total cost of ownership</h2>
+        <p class="sub">The premium option always loses on day one. The question is what year it wins, and whether the owner is still holding the building when that year arrives.</p>
+      </div>
+    </header>
+    <div class="body">
+      <div class="chips" id="tcoChips" role="group" aria-label="Choose a building system"></div>
+      <div class="split split-wide">
+        <div>
+          <svg id="tcoChart" viewBox="0 0 520 320" role="img" aria-label="Cumulative cost of the budget and premium options over time"></svg>
+        </div>
+        <div>
+          <table>
+            <thead><tr><th>Line item</th><th>Budget spec</th><th>Premium spec</th></tr></thead>
+            <tbody id="tcoRows"></tbody>
+          </table>
+          <div id="tcoVerdict" class="verdict v-good"></div>
+          <p class="note">Read the crossover point as a business decision, not a moral one. A developer selling the building in year four is right to take the budget spec. A school board holding it for forty years is not.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 ============ -->
+  <section class="sheet" id="w4">
+    <header>
+      <span class="num">04</span>
+      <div>
+        <h2>The risk of cheap</h2>
+        <p class="sub">Cutting a spec banks a certain saving today and buys an uncertain bill later. Put a number on both, then decide.</p>
+      </div>
+    </header>
+    <div class="body">
+      <div class="chips" id="riskChips" role="group" aria-label="Choose a proposed cut"></div>
+      <div class="split">
+        <div>
+          <div class="verdict v-info" style="margin-top:0">
+            <span class="tag">Proposed cut</span>
+            <span id="riskDesc"></span>
+          </div>
+          <label class="field" style="margin-top:18px">
+            <span class="lab">Chance it fails within the warranty and holding period</span>
+            <input type="range" id="riskP" min="0" max="60" value="15">
+            <span class="readout"><span>Likelihood</span><b id="riskPOut" class="mono">15%</b></span>
+          </label>
+          <label class="field">
+            <span class="lab">Cost to put it right after the building is occupied</span>
+            <input type="range" id="riskC" min="5000" max="300000" step="5000" value="95000">
+            <span class="readout"><span>Repair exposure</span><b id="riskCOut" class="mono"></b></span>
+          </label>
+          <p class="note">Repair after occupancy is rarely the price of the material. It carries demolition, access, temporary works, lost use of the space, and in a school it often carries a summer shutdown.</p>
+        </div>
+        <div>
+          <svg id="riskChart" viewBox="0 0 440 240" role="img" aria-label="Saving today against expected cost of failure"></svg>
+          <div style="display:flex;gap:24px;align-items:flex-end;margin-top:10px">
+            <div class="big-num"><small>Expected net</small><span id="riskNet"></span></div>
+          </div>
+          <div id="riskVerdict" class="verdict v-good"></div>
+        </div>
+      </div>
+      <p class="note"><b>Expected cost of failure = likelihood × repair cost.</b> This is not value engineering, it is cost cutting with a risk check attached. Real value engineering keeps the function intact. If the cut removes performance the owner is paying for, no probability makes it a good trade.</p>
+    </div>
+  </section>
+
+  <!-- ============ 05 ============ -->
+  <section class="sheet" id="w5">
+    <header>
+      <span class="num">05</span>
+      <div>
+        <h2>Match the spec to the client</h2>
+        <p class="sub">Quality is not a single scale from bad to good. It is fitness for the owner's purpose. Assign each specification to the project where it belongs, then check your answers.</p>
+      </div>
+    </header>
+    <div class="body">
+      <div class="match-grid" id="matchGrid"></div>
+      <p class="note" style="margin-bottom:0"><b>Specifications, click one then click a project to place it.</b> Click a placed spec to send it back.</p>
+      <div class="bank" id="matchBank"></div>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <button class="primary" id="matchCheck">Check answers</button>
+        <button id="matchReset">Start over</button>
+      </div>
+      <div id="matchVerdict" class="verdict v-info" style="display:none"></div>
+    </div>
+  </section>
+
+  <!-- ============ 06 ============ -->
+  <section class="sheet" id="w6">
+    <header>
+      <span class="num">06</span>
+      <div>
+        <h2>Check yourself</h2>
+        <p class="sub">Six questions on the two sections. Pick an answer to see why it works or why it does not.</p>
+      </div>
+    </header>
+    <div class="body">
+      <div id="quiz"></div>
+      <p class="score" id="quizScore">Answered 0 of 6.</p>
+    </div>
+  </section>
+
+  </main>
+</div>
+
+<footer class="page">
+  <div class="wrap">
+    <b>Lesson 4, Construction Cost and Cost Control.</b> Worksheets 01 and 02 cover value engineering principles, worksheets 03 to 05 cover quality-cost considerations. All figures are teaching values in Canadian dollars, rounded for classroom use, not quotations.
+  </div>
+</footer>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const money = n => "$" + Math.round(n).toLocaleString("en-CA");
+const moneyK = n => n >= 1000 ? "$" + Math.round(n/1000) + "k" : "$" + Math.round(n);
+
+/* ---------- nav highlight ---------- */
+const navLinks = [...document.querySelectorAll("nav.index a")];
+const obs = new IntersectionObserver(es => {
+  es.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+    }
+  });
+}, {rootMargin:"-15% 0px -70% 0px"});
+document.querySelectorAll("section.sheet").forEach(s => obs.observe(s));
+
+/* ================= 01 FUNCTION ANALYSIS ================= */
+const elements = [
+  {name:"Stone-clad panel at the main entrance", fn:"Enclose the wall and give the entrance a public face. A painted concrete block wall with a canopy does the same job for about $14,000.", cost:52000, worth:15000},
+  {name:"Roof insulation, R-40 over the classroom block", fn:"Resist heat flow. There is no cheaper way to hold the same heating and cooling load, and it pays back in energy every year.", cost:22000, worth:31000},
+  {name:"Corridor lighting, 60 fittings", fn:"Deliver 300 lux to the corridor floor safely. A simpler LED linear fitting reaches the same lux level for about $12,000.", cost:19000, worth:13000},
+  {name:"Structural steel canopy over the bus drop-off", fn:"Keep rain off children waiting for buses. A glulam timber canopy meets the same span and exposure for roughly $27,000.", cost:34000, worth:27000},
+  {name:"Fire-rated door assembly, gym exit", fn:"Hold a two-hour fire separation and let 300 people out. Code sets the standard, so there is no cheaper compliant route.", cost:8600, worth:8300}
+];
+const feSelect = $("feSelect");
+elements.forEach((e,i) => feSelect.add(new Option(e.name, i)));
+$("feWorth").addEventListener("input", drawFE);
+feSelect.addEventListener("change", () => {
+  const e = elements[+feSelect.value];
+  $("feWorth").value = Math.round(e.worth / (e.cost*1.6) * 100);
+  drawFE();
+});
+
+function drawFE(){
+  const e = elements[+feSelect.value];
+  const max = e.cost * 1.6;
+  const worth = max * (+$("feWorth").value / 100);
+  const vi = worth / e.cost;
+  $("feFunction").textContent = e.fn;
+  $("feCost").textContent = money(e.cost);
+  $("feWorthOut").textContent = money(worth);
+  $("feIndex").textContent = vi.toFixed(2);
+
+  const v = $("feVerdict");
+  if (vi < 0.75){
+    v.className = "verdict v-bad";
+    v.innerHTML = '<span class="tag">Strong value engineering candidate</span>The owner is paying '+money(e.cost-worth)+' more than the function is worth. Study alternatives before this goes to tender.';
+  } else if (vi < 0.95){
+    v.className = "verdict v-warn";
+    v.innerHTML = '<span class="tag">Worth a look</span>Mildly over-specified. Check whether the extra '+money(e.cost-worth)+' buys durability or appearance the owner asked for.';
+  } else if (vi <= 1.15){
+    v.className = "verdict v-info";
+    v.innerHTML = '<span class="tag">Balanced</span>Cost and worth are close. Effort here will not repay the study time, look elsewhere on the project.';
+  } else {
+    v.className = "verdict v-good";
+    v.innerHTML = '<span class="tag">Good value, protect it</span>The function returns more than it costs. This is the item a careless cost cut would damage.';
+  }
+  balance(e.cost, worth);
+}
+
+function balance(cost, worth){
+  const cx = 260, cy = 118, L = 158;
+  const ratio = worth / Math.max(cost, 1);
+  const t = Math.tanh(ratio - 1);
+  const deg = 17 * t;
+  const rad = deg * Math.PI / 180;
+  const lx = cx - L*Math.cos(rad), ly = cy - L*Math.sin(rad);
+  const rx = cx + L*Math.cos(rad), ry = cy + L*Math.sin(rad);
+  const pan = (x,y,label,val,color) => `
+    <line x1="${x}" y1="${y}" x2="${x}" y2="${y+38}" stroke="#41506E" stroke-width="1.5"/>
+    <path d="M ${x-52} ${y+38} L ${x+52} ${y+38} L ${x+40} ${y+62} L ${x-40} ${y+62} Z" fill="${color}" stroke="#12203C" stroke-width="1.5"/>
+    <text x="${x}" y="${y+54}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#12203C">${val}</text>
+    <text x="${x}" y="${y+80}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.6" fill="#41506E">${label}</text>`;
+  $("balance").innerHTML = `
+    <title>Balance beam comparing cost against worth</title>
+    <line x1="30" y1="272" x2="490" y2="272" stroke="#C4C9C3" stroke-width="1"/>
+    <path d="M ${cx-34} 272 L ${cx} 150 L ${cx+34} 272 Z" fill="#E4E7E3" stroke="#12203C" stroke-width="1.5"/>
+    <line x1="${lx}" y1="${ly}" x2="${rx}" y2="${ry}" stroke="#12203C" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="${cx}" cy="${cy}" r="7" fill="#12203C"/>
+    ${pan(lx,ly,"COST","-" + moneyK(cost),"#F4E1DE")}
+    ${pan(rx,ry,"WORTH",moneyK(worth),"#DDEBE3")}`;
+}
+$("feWorth").value = Math.round(elements[0].worth / (elements[0].cost*1.6) * 100);
+drawFE();
+
+/* ================= 02 ALTERNATIVES LAB ================= */
+const altSets = [
+  {label:"Corridor flooring", unit:"m²", qty:500, ctx:"500 m² of school corridor, walked on by 400 children a day",
+   opts:[
+     {n:"Vinyl composition tile", first:45, life:10, up:6.0},
+     {n:"Luxury vinyl plank", first:70, life:20, up:3.0},
+     {n:"Polished concrete", first:95, life:40, up:1.5}
+   ]},
+  {label:"Warehouse roof", unit:"m²", qty:800, ctx:"800 m² of flat roof on a distribution warehouse",
+   opts:[
+     {n:"Modified bitumen", first:80, life:15, up:2.0},
+     {n:"TPO single-ply membrane", first:110, life:25, up:1.2},
+     {n:"Standing seam metal", first:180, life:45, up:0.8}
+   ]},
+  {label:"Classroom windows", unit:"unit", qty:60, ctx:"60 window units, heating cost included in upkeep",
+   opts:[
+     {n:"Single glazed aluminium", first:600, life:20, up:95},
+     {n:"Double glazed, thermally broken", first:950, life:30, up:45},
+     {n:"Triple glazed", first:1450, life:35, up:28}
+   ]},
+  {label:"Interior partitions", unit:"m²", qty:300, ctx:"300 m² of partition in a high-traffic public corridor",
+   opts:[
+     {n:"Painted drywall", first:70, life:12, up:4.0},
+     {n:"Impact-resistant drywall", first:95, life:25, up:1.8},
+     {n:"Painted concrete block", first:140, life:50, up:1.2}
+   ]}
+];
+let altI = 0;
+const altChips = $("altChips");
+altSets.forEach((s,i) => {
+  const b = document.createElement("button");
+  b.className = "chip" + (i===0 ? " on" : "");
+  b.textContent = s.label;
+  b.onclick = () => { altI = i; [...altChips.children].forEach((c,j)=>c.classList.toggle("on", j===i)); drawAlt(); };
+  altChips.appendChild(b);
+});
+$("altYears").addEventListener("input", drawAlt);
+
+function lcc(o, yrs, qty){
+  const buys = Math.ceil(yrs / o.life);
+  return {total:(o.first*buys + o.up*yrs) * qty, buys:buys};
+}
+function drawAlt(){
+  const s = altSets[altI], yrs = +$("altYears").value;
+  $("altYearsOut").textContent = yrs + " years";
+  $("altCaption").textContent = s.ctx + ". Rates per " + s.unit + ", totals for the whole quantity.";
+  const res = s.opts.map(o => ({o:o, ...lcc(o, yrs, s.qty)}));
+  const best = res.reduce((a,b) => b.total < a.total ? b : a);
+  const cheapFirst = res.reduce((a,b) => b.o.first < a.o.first ? b : a);
+
+  $("altRows").innerHTML = res.map(r => `
+    <tr class="${r===best?"best":""}">
+      <td>${r.o.n}</td>
+      <td class="n">${money(r.o.first*s.qty)}</td>
+      <td class="n">${r.o.life} yr</td>
+      <td class="n">${money(r.o.up*s.qty)}</td>
+      <td class="n"><b>${money(r.total)}</b></td>
+    </tr>`).join("");
+
+  // bar chart
+  const W=480,H=300,pad=90,top=26,bot=44,maxV=Math.max(...res.map(r=>r.total))*1.08;
+  let bars = "";
+  res.forEach((r,i) => {
+    const bh = 44, gap = 26, y = top + i*(bh+gap);
+    const w = (W-pad-24) * (r.total/maxV);
+    const firstW = (W-pad-24) * ((r.o.first*r.buys*s.qty)/maxV);
+    bars += `
+      <text x="${pad-10}" y="${y+18}" text-anchor="end" font-family="Public Sans,sans-serif" font-size="11.5" fill="#12203C">${r.o.n.split(" ").slice(0,2).join(" ")}</text>
+      <text x="${pad-10}" y="${y+32}" text-anchor="end" font-family="Public Sans,sans-serif" font-size="11.5" fill="#41506E">${r.o.n.split(" ").slice(2).join(" ")}</text>
+      <rect x="${pad}" y="${y}" width="${firstW}" height="${bh}" fill="${r===best?"#2E7355":"#1B5E8C"}"/>
+      <rect x="${pad+firstW}" y="${y}" width="${Math.max(w-firstW,0)}" height="${bh}" fill="${r===best?"#9BC4AE":"#A9C7DA"}"/>
+      <text x="${pad+w+8}" y="${y+28}" font-family="IBM Plex Mono,monospace" font-size="12.5" font-weight="600" fill="#12203C">${moneyK(r.total)}</text>
+      ${r.buys>1?`<text x="${pad+6}" y="${y+29}" font-family="IBM Plex Mono,monospace" font-size="11" fill="#fff">×${r.buys} installs</text>`:""}`;
+  });
+  $("altChart").innerHTML = bars + `
+    <line x1="${pad}" y1="${H-bot+6}" x2="${W-16}" y2="${H-bot+6}" stroke="#C4C9C3"/>
+    <rect x="${pad}" y="${H-bot+22}" width="12" height="12" fill="#1B5E8C"/>
+    <text x="${pad+18}" y="${H-bot+32}" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#41506E">INSTALL AND REPLACE</text>
+    <rect x="${pad+168}" y="${H-bot+22}" width="12" height="12" fill="#A9C7DA"/>
+    <text x="${pad+186}" y="${H-bot+32}" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#41506E">UPKEEP</text>`;
+
+  const v = $("altVerdict");
+  if (best.o.n === cheapFirst.o.n){
+    v.className = "verdict v-good";
+    v.innerHTML = '<span class="tag">Cheapest to buy, cheapest to own</span>Over '+yrs+' years the '+best.o.n.toLowerCase()+' wins on both first cost and life cycle cost. At this study period the easy answer is also the right one.';
+  } else {
+    const gap = res.find(r=>r.o.n===cheapFirst.o.n).total - best.total;
+    v.className = "verdict v-warn";
+    v.innerHTML = '<span class="tag">The ranking has flipped</span>The '+cheapFirst.o.n.toLowerCase()+' is '+money((cheapFirst.o.first-best.o.first)*s.qty)+' cheaper to install, and '+money(gap)+' more expensive to own for '+yrs+' years. Specify the '+best.o.n.toLowerCase()+'.';
+  }
+}
+drawAlt();
+
+/* ================= 03 TOTAL COST OF OWNERSHIP ================= */
+const tcoSets = [
+  {label:"Corridor lighting", yrs:25,
+   budget:{n:"T8 fluorescent", first:34000, energy:11000, maint:2600, life:8},
+   prem:{n:"LED with sensors", first:58000, energy:4200, maint:600, life:20}},
+  {label:"Rooftop HVAC", yrs:25,
+   budget:{n:"Standard efficiency", first:85000, energy:9500, maint:3200, life:12},
+   prem:{n:"High efficiency", first:128000, energy:5400, maint:2100, life:20}},
+  {label:"Washroom fixtures", yrs:25,
+   budget:{n:"Residential grade", first:22000, energy:1800, maint:3400, life:8},
+   prem:{n:"Commercial grade", first:38000, energy:900, maint:900, life:25}},
+  {label:"Exterior wall", yrs:25,
+   budget:{n:"R-14 batt, vinyl siding", first:96000, energy:7400, maint:1900, life:20},
+   prem:{n:"R-28 continuous, fibre cement", first:151000, energy:3300, maint:700, life:50}}
+];
+let tcoI = 0;
+const tcoChips = $("tcoChips");
+tcoSets.forEach((s,i) => {
+  const b = document.createElement("button");
+  b.className = "chip" + (i===0?" on":"");
+  b.textContent = s.label;
+  b.onclick = () => { tcoI=i; [...tcoChips.children].forEach((c,j)=>c.classList.toggle("on",j===i)); drawTCO(); };
+  tcoChips.appendChild(b);
+});
+function cumSeries(o, yrs){
+  const a=[]; let c=o.first;
+  a.push(c);
+  for (let y=1;y<=yrs;y++){
+    c += o.energy + o.maint;
+    if (y % o.life === 0 && y !== yrs) c += o.first;
+    a.push(c);
+  }
+  return a;
+}
+function drawTCO(){
+  const s = tcoSets[tcoI], yrs = s.yrs;
+  const B = cumSeries(s.budget,yrs), P = cumSeries(s.prem,yrs);
+  let cross = -1;
+  for (let y=0;y<=yrs;y++){ if (P[y] <= B[y]) { cross = y; break; } }
+
+  $("tcoRows").innerHTML = `
+    <tr><td>Specification</td><td>${s.budget.n}</td><td>${s.prem.n}</td></tr>
+    <tr><td>Install</td><td class="n">${money(s.budget.first)}</td><td class="n">${money(s.prem.first)}</td></tr>
+    <tr><td>Energy per year</td><td class="n">${money(s.budget.energy)}</td><td class="n">${money(s.prem.energy)}</td></tr>
+    <tr><td>Maintenance per year</td><td class="n">${money(s.budget.maint)}</td><td class="n">${money(s.prem.maint)}</td></tr>
+    <tr><td>Replace every</td><td class="n">${s.budget.life} yr</td><td class="n">${s.prem.life} yr</td></tr>
+    <tr class="${P[yrs]<B[yrs]?"best":""}"><td><b>Cost of ownership, ${yrs} yr</b></td><td class="n"><b>${money(B[yrs])}</b></td><td class="n"><b>${money(P[yrs])}</b></td></tr>`;
+
+  const W=520,H=320,l=64,r=16,t=18,b=44;
+  const maxV = Math.max(B[yrs],P[yrs])*1.05;
+  const X = y => l + (W-l-r) * (y/yrs);
+  const Y = v => H-b - (H-b-t) * (v/maxV);
+  const path = arr => arr.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)).join(" ");
+  let grid = "";
+  for (let g=0; g<=4; g++){
+    const v = maxV*g/4;
+    grid += `<line x1="${l}" y1="${Y(v)}" x2="${W-r}" y2="${Y(v)}" stroke="#DDE1DB"/>
+             <text x="${l-8}" y="${Y(v)+4}" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="10" fill="#41506E">${moneyK(v)}</text>`;
+  }
+  for (let g=0; g<=yrs; g+=5){
+    grid += `<text x="${X(g)}" y="${H-b+18}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#41506E">yr ${g}</text>`;
+  }
+  const crossMark = cross > 0 ? `
+    <line x1="${X(cross)}" y1="${t}" x2="${X(cross)}" y2="${H-b}" stroke="#C08A0B" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <circle cx="${X(cross)}" cy="${Y(P[cross])}" r="5" fill="#C08A0B" stroke="#fff" stroke-width="1.5"/>
+    <text x="${X(cross)+8}" y="${t+14}" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="600" fill="#C08A0B">crossover, year ${cross}</text>` : "";
+  $("tcoChart").innerHTML = grid + `
+    <path d="${path(B)}" fill="none" stroke="#A4332A" stroke-width="2.5"/>
+    <path d="${path(P)}" fill="none" stroke="#1B5E8C" stroke-width="2.5"/>
+    ${crossMark}
+    <rect x="${l}" y="${H-b+26}" width="11" height="11" fill="#A4332A"/>
+    <text x="${l+17}" y="${H-b+35}" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#41506E">BUDGET SPEC</text>
+    <rect x="${l+150}" y="${H-b+26}" width="11" height="11" fill="#1B5E8C"/>
+    <text x="${l+167}" y="${H-b+35}" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#41506E">PREMIUM SPEC</text>`;
+
+  const v = $("tcoVerdict");
+  const save = B[yrs]-P[yrs];
+  if (cross > 0){
+    v.className = "verdict v-good";
+    v.innerHTML = '<span class="tag">Premium spec pays back in year '+cross+'</span>It costs '+money(s.prem.first-s.budget.first)+' more to install and returns '+money(save)+' over '+yrs+' years. Any owner holding the building past year '+cross+' should buy it.';
+  } else {
+    v.className = "verdict v-warn";
+    v.innerHTML = '<span class="tag">No payback inside '+yrs+' years</span>The premium spec never catches up here. Unless the owner values the comfort, appearance, or reliability separately, the budget spec is the honest answer.';
+  }
+}
+drawTCO();
+
+/* ================= 04 RISK OF CHEAP ================= */
+const riskSets = [
+  {label:"Waterproofing", save:12000, p:15, c:95000,
+   d:"Delete the second waterproofing membrane on a below-grade foundation wall and rely on a single coat."},
+  {label:"Roof flashing", save:6500, p:22, c:48000,
+   d:"Substitute a lighter gauge flashing at the roof-to-parapet junction on the warehouse."},
+  {label:"Floor finish", save:18000, p:35, c:44000,
+   d:"Swap impact-resistant corridor flooring for standard sheet vinyl in a busy elementary school."},
+  {label:"Door hardware", save:9000, p:40, c:26000,
+   d:"Use residential-grade closers and hinges on 120 classroom doors instead of commercial grade."},
+  {label:"Site drainage", save:31000, p:12, c:210000,
+   d:"Reduce the storm drainage capacity on a sloped site to the minimum the code will accept."}
+];
+let riskI = 0;
+const riskChips = $("riskChips");
+riskSets.forEach((s,i) => {
+  const b = document.createElement("button");
+  b.className = "chip" + (i===0?" on":"");
+  b.textContent = s.label;
+  b.onclick = () => {
+    riskI=i; [...riskChips.children].forEach((c,j)=>c.classList.toggle("on",j===i));
+    $("riskP").value = s.p; $("riskC").value = s.c; drawRisk();
+  };
+  riskChips.appendChild(b);
+});
+["riskP","riskC"].forEach(id => $(id).addEventListener("input", drawRisk));
+
+function drawRisk(){
+  const s = riskSets[riskI];
+  const p = +$("riskP").value / 100, c = +$("riskC").value;
+  const exp = p*c, net = s.save - exp;
+  $("riskDesc").textContent = s.d;
+  $("riskPOut").textContent = Math.round(p*100) + "%";
+  $("riskCOut").textContent = money(c);
+  $("riskNet").textContent = (net>=0?"+":"−") + money(Math.abs(net));
+  $("riskNet").style.color = net >= 0 ? "#2E7355" : "#A4332A";
+
+  const W=440,H=240,base=180,maxV=Math.max(s.save,exp,1)*1.2;
+  const bar = (x,val,col,lab,sub) => `
+    <rect x="${x}" y="${base - (base-30)*(val/maxV)}" width="118" height="${(base-30)*(val/maxV)}" fill="${col}"/>
+    <text x="${x+59}" y="${base - (base-30)*(val/maxV) - 9}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="13" font-weight="600" fill="#12203C">${moneyK(val)}</text>
+    <text x="${x+59}" y="${base+19}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" letter-spacing="1" fill="#12203C">${lab}</text>
+    <text x="${x+59}" y="${base+34}" text-anchor="middle" font-family="Public Sans,sans-serif" font-size="11" fill="#41506E">${sub}</text>`;
+  $("riskChart").innerHTML = `
+    <line x1="40" y1="${base}" x2="${W-30}" y2="${base}" stroke="#12203C" stroke-width="1.5"/>
+    ${bar(70, s.save, "#2E7355", "SAVING", "certain, today")}
+    ${bar(240, exp, "#A4332A", "EXPOSURE", "expected, later")}`;
+
+  const v = $("riskVerdict");
+  if (net > s.save*0.5){
+    v.className = "verdict v-good";
+    v.innerHTML = '<span class="tag">Defensible cut</span>The saving comfortably covers the expected repair. Record the assumption in the change log so the next person knows the risk was priced, not ignored.';
+  } else if (net > 0){
+    v.className = "verdict v-warn";
+    v.innerHTML = '<span class="tag">Thin margin</span>Only '+money(net)+' of the saving survives the risk. One bad assumption erases it. Ask whether the owner would take this bet with their own money.';
+  } else {
+    v.className = "verdict v-bad";
+    v.innerHTML = '<span class="tag">Bad trade</span>Expected repair exceeds the saving by '+money(-net)+'. This is not value engineering, it is moving cost from the construction budget into the owner\'s operating budget.';
+  }
+}
+$("riskP").value = riskSets[0].p; $("riskC").value = riskSets[0].c;
+drawRisk();
+
+/* ================= 05 MATCH ================= */
+const clients = [
+  {id:"condo", name:"Luxury condo lobby", brief:"Downtown Toronto, buyers pay for how it looks and feels on the first walk-through.", slots:3},
+  {id:"school", name:"Public elementary school", brief:"Board owns it for 50 years, budget is fixed by the province, 400 children per day.", slots:3},
+  {id:"warehouse", name:"Distribution warehouse", brief:"Tenant on a 10-year lease, only wants the goods dry and the forklifts moving.", slots:3}
+];
+const specs = [
+  {t:"Book-matched marble wall panels", a:"condo"},
+  {t:"Custom bronze light fittings", a:"condo"},
+  {t:"Solid core hardwood entry doors", a:"condo"},
+  {t:"Impact-resistant wall board to 1.4 m", a:"school"},
+  {t:"Polished concrete corridor floor", a:"school"},
+  {t:"Commercial-grade door closers", a:"school"},
+  {t:"Sealed concrete slab, no finish", a:"warehouse"},
+  {t:"Pre-engineered steel frame", a:"warehouse"},
+  {t:"High-bay LED on daylight sensors", a:"warehouse"}
+];
+let picked = null;
+const placed = {condo:[], school:[], warehouse:[]};
+
+function renderMatch(){
+  $("matchGrid").innerHTML = clients.map(c => `
+    <div class="client" data-client="${c.id}">
+      <h4>${c.name}</h4>
+      <p class="brief">${c.brief}</p>
+      ${[0,1,2].map(i => {
+        const s = placed[c.id][i];
+        return `<div class="slot ${s?"filled":""}" data-client="${c.id}" data-slot="${i}">${s ? s.t : "empty"}</div>`;
+      }).join("")}
+    </div>`).join("");
+  $("matchBank").innerHTML = specs.map((s,i) => {
+    const used = Object.values(placed).flat().includes(s);
+    return `<button class="spec ${used?"used":""} ${picked===i?"on":""}" data-spec="${i}" style="${picked===i?"background:#12203C;color:#fff":""}">${s.t}</button>`;
+  }).join("");
+
+  $("matchBank").querySelectorAll(".spec").forEach(b => b.onclick = () => {
+    picked = +b.dataset.spec; renderMatch();
+  });
+  $("matchGrid").querySelectorAll(".client").forEach(el => el.onclick = e => {
+    const id = el.dataset.client;
+    const slotEl = e.target.closest(".slot");
+    if (slotEl && slotEl.classList.contains("filled")){
+      const idx = +slotEl.dataset.slot;
+      placed[id].splice(idx,1); renderMatch(); return;
+    }
+    if (picked === null || placed[id].length >= 3) return;
+    placed[id].push(specs[picked]); picked = null; renderMatch();
+  });
+}
+$("matchCheck").onclick = () => {
+  let right = 0, total = 0;
+  document.querySelectorAll(".slot").forEach(el => {
+    const id = el.dataset.client, i = +el.dataset.slot, s = placed[id][i];
+    if (!s) return;
+    total++;
+    const ok = s.a === id;
+    if (ok) right++;
+    el.classList.add(ok ? "right" : "wrong");
+  });
+  const v = $("matchVerdict");
+  v.style.display = "block";
+  if (total === 0){
+    v.className = "verdict v-info";
+    v.innerHTML = '<span class="tag">Nothing placed yet</span>Click a specification, then click the project it belongs to.';
+  } else if (right === 9){
+    v.className = "verdict v-good";
+    v.innerHTML = '<span class="tag">All nine correct</span>Notice that none of these specs is objectively better than another. Marble in a warehouse is waste, and a sealed slab in a luxury lobby is a lost sale. Quality is fitness for the owner\'s purpose.';
+  } else {
+    v.className = "verdict v-warn";
+    v.innerHTML = '<span class="tag">'+right+' of '+total+' placed correctly</span>Ask two questions about each wrong one, how long does this owner hold the building, and does anyone pay extra for how it looks?';
+  }
+};
+$("matchReset").onclick = () => {
+  Object.keys(placed).forEach(k => placed[k] = []);
+  picked = null; $("matchVerdict").style.display = "none"; renderMatch();
+};
+renderMatch();
+
+/* ================= 06 QUIZ ================= */
+const quiz = [
+  {q:"A stone entrance panel costs $52,000. A block wall with a canopy meets the same function for $15,000. What is the value index of the stone panel?",
+   o:["3.47, excellent value","0.29, a strong value engineering candidate","1.00, balanced","It cannot be calculated without the schedule"],
+   a:1, f:"Value index is worth divided by cost, 15,000 / 52,000 = 0.29. The owner is paying $37,000 for appearance. That may still be approved, but it must be a decision, not an accident."},
+  {q:"Value engineering is best described as:",
+   o:["Cutting the specification until the budget is met","Improving the value of a project by studying its functions","Delaying scope to a later phase","Negotiating lower unit rates with subcontractors"],
+   a:1, f:"Value engineering keeps the function and finds a cheaper route to it. Removing the function is cost cutting, and it usually returns as a claim, a repair, or an unhappy owner."},
+  {q:"Which cost does life-cycle costing include that first-cost comparison ignores?",
+   o:["Only the purchase price","Maintenance, energy, replacement, and disposal","The contractor's overhead","The cost of the tender documents"],
+   a:1, f:"Total cost of ownership runs from purchase to disposal. Over a 40-year school, energy and replacement usually dwarf the install cost."},
+  {q:"A premium LED lighting spec crosses over the fluorescent option in year 6. The owner intends to sell the building in year 4. What should the value engineering study recommend?",
+   o:["Premium spec, it is better quality","Budget spec, the payback falls outside this owner's holding period","Neither, defer the decision","Premium spec, because energy is always worth paying for"],
+   a:1, f:"Value is measured against the owner's purpose. A four-year holder never reaches the crossover, so the saving belongs to the next owner, not to the person paying for it."},
+  {q:"Value engineering should ideally happen:",
+   o:["Once, after the tender comes in over budget","Continuously, revisited at different project phases","Only during the defects liability period","Only when the client complains about cost"],
+   a:1, f:"It is an iterative process. The influence over cost is highest early, in design, and drops steeply once construction begins."},
+  {q:"Deleting a $12,000 waterproofing layer creates a 15% chance of a $95,000 repair. What is the expected net position?",
+   o:["A gain of $12,000","A loss of about $2,250","A loss of $95,000","Break even"],
+   a:1, f:"Expected cost of failure is 0.15 × 95,000 = $14,250, which exceeds the $12,000 saving by $2,250. The cut transfers risk from the construction budget to the owner's operating budget."}
+];
+let answered = 0;
+$("quiz").innerHTML = quiz.map((q,i) => `
+  <div class="q">
+    <p class="stem"><span class="mono" style="color:#1B5E8C">Q${i+1}.</span> ${q.q}</p>
+    ${q.o.map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}">${o}</button>`).join("")}
+    <p class="fb" id="fb${i}">${q.f}</p>
+  </div>`).join("");
+$("quiz").querySelectorAll(".opt").forEach(b => b.onclick = () => {
+  const qi = +b.dataset.q, oi = +b.dataset.o, q = quiz[qi];
+  const group = b.parentElement;
+  if (group.dataset.done) return;
+  group.dataset.done = "1";
+  group.querySelectorAll(".opt").forEach(x => x.disabled = true);
+  b.classList.add(oi === q.a ? "picked-right" : "picked-wrong");
+  if (oi !== q.a) group.querySelectorAll(".opt")[q.a].classList.add("picked-right");
+  $("fb"+qi).classList.add("show");
+  answered++;
+  $("quizScore").textContent = "Answered " + answered + " of 6.";
+});
+</script>
+<nav class="hub-back" aria-label="Course hub"><a href="index.html">&larr; Back to course hub</a></nav>
+</body>
+</html>

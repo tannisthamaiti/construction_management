@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Law &amp; Contracts Full-Day Workbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F6FA; --surface:#FFFFFF; --ink:#0A1F3D; --muted:#4A5B75; --line:#C9D6E6;
+  --navy:#001030; --sky:#A9D3F2; --chip:#E9DF3C; --chip-ink:#1F1C00;
+  --ok:#2E7D4F; --warn:#9A6412; --bad:#B3402E; --focus:#1E6FD9; --hint:#EAF4FC;
+  --display:"Big Shoulders Display","Arial Narrow","Roboto Condensed",Impact,sans-serif;
+  --body:"Public Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#001030; --surface:#0B2147; --ink:#EAF2FB; --muted:#A8BBD6; --line:#23406E;
+    --ok:#6FCF97; --warn:#F2C14E; --bad:#FF8A73; --focus:#A9D3F2; --hint:#11305E;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#001030; --surface:#0B2147; --ink:#EAF2FB; --muted:#A8BBD6; --line:#23406E;
+  --ok:#6FCF97; --warn:#F2C14E; --bad:#FF8A73; --focus:#A9D3F2; --hint:#11305E;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10}
+.bar{max-width:1200px;margin:0 auto;padding:14px 16px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:800;font-size:1.6rem;line-height:1;margin-right:auto}
+.brand small{display:block;font-family:var(--body);font-weight:400;font-size:.8rem;color:var(--sky);margin-top:4px}
+.timer{display:flex;align-items:center;gap:8px;background:#0B2147;border:1px solid #23406E;border-radius:10px;padding:6px 8px 6px 14px}
+.timer output{font-family:var(--display);font-weight:800;font-size:2rem;min-width:4.2ch;text-align:right;font-variant-numeric:tabular-nums}
+.timer output.low{color:var(--chip)}
+.timer output.over{color:#FF8A73}
+.tbtn{background:transparent;border:1px solid #3A5A8C;color:#fff;border-radius:8px;padding:6px 10px;font-size:.85rem}
+.tbtn:hover{background:#16305c}
+.tbtn.hub{text-decoration:none;color:var(--sky);white-space:nowrap}
+nav{max-width:1200px;margin:0 auto;padding:10px 8px 0;display:flex;gap:2px;overflow-x:auto}
+nav button{background:transparent;border:0;color:#C7D8EE;padding:10px 11px 12px;border-bottom:3px solid transparent;white-space:nowrap;font-size:.9rem}
+nav button[aria-selected="true"]{color:#fff;border-bottom-color:var(--chip);font-weight:700}
+nav button .n{font-family:var(--display);font-weight:800;margin-right:6px;color:var(--sky)}
+main{max-width:1200px;margin:0 auto;padding:26px 16px 60px}
+section[hidden]{display:none}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.3rem,6vw,3.8rem);line-height:.95;margin:0 0 10px}
+h2{font-family:var(--display);font-weight:800;font-size:1.65rem;line-height:1.05;margin:34px 0 8px}
+h3{font-size:1.02rem;margin:0 0 6px}
+p{margin:0 0 12px;max-width:74ch}
+.lede{color:var(--muted);font-size:1.06rem;max-width:72ch}
+.meta{color:var(--muted);font-size:.9rem}
+.kick{font-family:var(--display);font-weight:800;font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.btn{background:var(--navy);color:#fff;border:1px solid var(--navy);border-radius:8px;padding:8px 15px;font-weight:600}
+:root[data-theme="dark"] .btn{background:var(--sky);color:var(--navy);border-color:var(--sky)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{background:var(--sky);color:var(--navy);border-color:var(--sky)}}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.hintbtn{background:transparent;color:var(--ink);border-color:var(--focus)}
+.btn.key{background:transparent;color:var(--ok);border-color:var(--ok)}
+.keybar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0 0;padding:10px 12px;border:1px dashed var(--line);border-radius:10px}
+.keybar span{font-size:.88rem;color:var(--muted)}
+.plan{width:100%;border-collapse:collapse;font-size:.95rem}
+.plan th,.plan td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.plan th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.plan td:first-child{font-family:var(--display);font-weight:800;font-size:1.1rem;white-space:nowrap}
+.plan tr.brk td{color:var(--muted);font-style:italic}
+.scroll{overflow-x:auto}
+.hint{margin-top:10px;padding:10px 12px;border-left:4px solid var(--focus);background:var(--hint);border-radius:0 8px 8px 0;font-size:.95rem}
+.hint[hidden]{display:none}
+.ref{display:inline-block;font-size:.8rem;font-weight:700;background:var(--navy);color:#fff;padding:2px 9px;border-radius:999px;margin:0 6px 4px 0;white-space:nowrap}
+:root[data-theme="dark"] .ref{background:var(--sky);color:var(--navy)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ref{background:var(--sky);color:var(--navy)}}
+.model{margin-top:10px;padding:10px 12px;border-left:4px solid var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent);border-radius:0 8px 8px 0;font-size:.95rem}
+.model[hidden]{display:none}
+.where{font-size:.88rem;color:var(--muted);margin:0 0 10px}
+.where b{color:var(--ink);margin-right:6px}
+.chip{position:relative;display:inline-flex;align-items:center;background:var(--chip);color:var(--chip-ink);border:0;border-radius:6px;padding:9px 22px 9px 12px;margin:0 14px 10px 0;font-weight:700;font-size:.93rem;text-align:left;line-height:1.25;touch-action:manipulation}
+.chip::after{content:"";position:absolute;right:-8px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--chip)}
+.chip[aria-pressed="true"]{outline:3px solid var(--focus);outline-offset:3px;transform:rotate(-1.5deg)}
+.chip.ok{box-shadow:inset 0 -5px 0 var(--ok)}
+.chip.bad{box-shadow:inset 0 -5px 0 var(--bad)}
+.chip.dragging{opacity:.5}
+.pool{min-height:64px;padding:14px 12px 4px;border:2px dashed var(--line);border-radius:12px;margin-bottom:14px}
+.pool.empty::before{content:"All pieces placed. Press Check answers.";color:var(--muted);font-size:.9rem}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.bucket{background:var(--surface);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column}
+.bucket .hd{padding:11px 13px;border-bottom:1px solid var(--line)}
+.bucket .hd b{font-family:var(--display);font-weight:800;font-size:1.25rem;display:block;line-height:1.05}
+.bucket .hd span{font-size:.84rem;color:var(--muted)}
+.bucket .zone{padding:12px 12px 2px;min-height:64px;flex:1}
+.bucket.target{border-color:var(--focus);box-shadow:0 0 0 2px var(--focus)}
+.feedback li{margin-bottom:8px;max-width:84ch}
+.tag{font-size:.78rem;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid currentColor;margin-right:6px}
+.tag.ok{color:var(--ok)} .tag.bad{color:var(--bad)} .tag.key{color:var(--focus)}
+.seqwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.seqcol{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 13px}
+.seqcol .hd{font-family:var(--display);font-weight:800;font-size:1.25rem;margin-bottom:8px}
+.seqcol .hd span{display:block;font-family:var(--body);font-weight:400;font-size:.84rem;color:var(--muted)}
+.seqcol ol{list-style:none;margin:0;padding:0;min-height:60px}
+.seqcol li{margin:0 0 8px}
+.step{display:flex;gap:10px;align-items:flex-start;width:100%;background:var(--chip);color:var(--chip-ink);border:0;border-radius:6px;padding:9px 12px;font-weight:700;font-size:.93rem;text-align:left;line-height:1.25}
+.step .num{font-family:var(--display);font-weight:800;font-size:1.2rem;min-width:1.4ch;line-height:1}
+.step.ok{box-shadow:inset 0 -5px 0 var(--ok)}
+.step.bad{box-shadow:inset 0 -5px 0 var(--bad)}
+.seqcol.empty ol::before{content:"Tap the steps on the right in the order they happen.";color:var(--muted);font-size:.9rem}
+.qc{display:grid;gap:12px}
+.qc .q{font-weight:600;margin:0 0 8px}
+.qc .qn{font-family:var(--display);font-weight:800;font-size:1.05rem;color:var(--muted)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:.95rem;line-height:1.35}
+.opt .l{font-family:var(--display);font-weight:800;font-size:1.1rem;color:var(--muted);min-width:1.4ch}
+.opt:hover{border-color:var(--focus)}
+.opt[disabled]{cursor:default}
+.opt.correct{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.opt.wrong{border-color:var(--bad);box-shadow:inset 4px 0 0 var(--bad)}
+.opt.picked{font-weight:700}
+.why{margin-top:8px;font-size:.92rem;color:var(--muted)}
+.score{font-family:var(--display);font-weight:800;font-size:1.3rem}
+.cases{display:grid;gap:14px}
+.case .qn{font-family:var(--display);font-weight:800;font-size:1.05rem;color:var(--muted)}
+.case .q{font-weight:600;margin:2px 0 6px}
+textarea{width:100%;min-height:80px;margin-top:8px;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:.95rem;resize:vertical}
+.story{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--chip);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.story ul{margin:0 0 8px;padding-left:20px}
+.story li{margin-bottom:4px}
+.conf{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.conf .panel{padding:12px 14px}
+.conf b{font-family:var(--display);font-weight:800;font-size:1.15rem;display:block}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:8px}
+.seg button{background:transparent;border:0;border-right:1px solid var(--line);padding:5px 12px;color:var(--ink);font-size:.88rem}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+:root[data-theme="dark"] .seg button[aria-pressed="true"]{background:var(--sky);color:var(--navy)}
+.big-q{font-family:var(--display);font-weight:800;font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.05;max-width:26ch;margin:8px 0 14px}
+.hubfoot{margin-top:38px;padding-top:22px;border-top:1px solid var(--line)}
+.hubfoot a{text-decoration:none}
+@media (max-width:600px){.timer output{font-size:1.6rem}.bar{gap:10px}header{position:static}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.chip[aria-pressed="true"]{transform:none}}
+@media print{
+  header,.row,.hubfoot,.keybar{display:none}
+  section[hidden]{display:block}
+  section{page-break-before:always}
+  .hint[hidden]{display:block}
+  body{background:#fff;color:#000}
+  .panel,.story{border-color:#999}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand">Law &amp; Contracts<small>009-CMD full-day workbook &middot; Lessons 1&ndash;7 &middot; 5 hours</small></div>
+    <a class="tbtn hub" href="index.html">&larr; Course hub</a>
+    <div class="timer" aria-label="Block timer">
+      <output id="clock" aria-live="off">10:00</output>
+      <button class="tbtn" id="tStart">Start</button>
+      <button class="tbtn" id="tReset">Reset</button>
+      <button class="tbtn" id="tBreak" title="Load the break timer">Break</button>
+    </div>
+  </div>
+  <nav role="tablist" id="tabs"></nav>
+</header>
+<main>
+
+<section data-tab="start">
+  <p class="kick">0:00 &middot; 10 minutes</p>
+  <h1>Seven lessons, one full day</h1>
+  <p class="lede">This workbook runs all seven lessons of 009-CMD in five hours: seven working blocks, two breaks, and a capstone case that pulls everything together.
+  Every exercise shows a <span class="ref">Lesson &middot; slide topic &middot; page</span> line telling you where in the lesson PDF the answer is. Every piece and question has a <b>Hint</b>,
+  and every block has an <b>Answer key</b> button that fills in the whole worksheet, so you can check yourself or use it to run the class. Your answers save in this browser.</p>
+  <div class="story">
+    <h3>The running case: Credit River Community Centre, Mississauga</h3>
+    <p style="max-width:none">The City of Mississauga is building a 3,200 m&sup2; two-storey community centre with a gym, a library branch and a daycare on a lot beside the Credit River in Port Credit.
+    The architect is <b>Northway Architects</b>; the structural engineer is <b>Trillium Structural</b>. After a public tender, the City awards a <b>CCDC 2 stipulated-price contract</b> to
+    <b>Maple Grove Construction Ltd.</b> of Oakville for <b>$4,620,000</b>, with a 10% holdback on progress payments, liquidated damages of <b>$2,500 per calendar day</b> for late completion,
+    a bid bond at tender and performance and labour-and-material payment bonds at 50% of the price. Completion date: <b>30 June</b>. The subcontractors are
+    <b>Peel Mechanical</b> (HVAC and plumbing), <b>Dufferin Glass</b> (curtain wall) and <b>Brightline Electric</b>; precast panels come from <b>Ontario Precast</b>.</p>
+    <p style="max-width:none;margin:0"><b>The second case: Georgetown, Guyana.</b> Maple Grove&rsquo;s sister company has been invited to build a vocational training centre in Georgetown, Guyana,
+    financed by a development bank. The draft contract is under Guyanese law, payments are split between US dollars and Guyanese dollars, the mechanical equipment ships from Ontario,
+    and a local partner supplies most of the labour. This case runs through Lessons 6 and 7 and the capstone.</p>
+  </div>
+  <h2>The plan</h2>
+  <div class="panel scroll"><table class="plan" id="planTbl">
+    <thead><tr><th>Time</th><th>Block</th><th>Lesson</th><th>What you do</th></tr></thead><tbody></tbody>
+  </table></div>
+  <h2>How the worksheets work</h2>
+  <div class="panel">
+    <ul style="margin:0;padding-left:20px">
+      <li><b>Sort it</b>: tap a piece, then tap the box it belongs in (or drag it). <b>Check answers</b> marks each piece and explains why, with the page to look at.</li>
+      <li><b>Put it in order</b>: tap steps in the order they happen, then <b>Check order</b>.</li>
+      <li><b>Quick check</b>: five multiple-choice questions per lesson. Each answer locks, marks itself and explains why.</li>
+      <li><b>Apply it</b>: short written answers with a <b>Hint</b> and a <b>Model answer</b>.</li>
+      <li><b>Answer key</b>: the button at the top of each block fills every worksheet in the block with the correct answers and opens every model answer. Printing the page (Ctrl+P) gives a clean worksheet, with answers if the key is open.</li>
+    </ul>
+  </div>
+  <h2>Before you start: how sure are you?</h2>
+  <p class="meta">Rate each lesson now. Rate again at the end of the day and compare.</p>
+  <div class="conf" id="conf"></div>
+</section>
+
+<section data-tab="b1" hidden>
+  <p class="kick">0:10 &middot; 30 minutes &middot; Lesson 1</p>
+  <h1>Where construction law comes from</h1>
+  <p class="lede">Introduction to Construction Law: the principles, the four sources, the regulatory framework and the history.</p>
+  <div class="keybar" data-key="b1"></div>
+  <h2>1.1 Which principle area is this?</h2>
+  <p class="meta">Lesson 1 opens with seven areas of construction law. Each piece below is something that happened on the Credit River job. Which area does it belong to?</p>
+  <div id="s-prin"></div>
+  <h2>1.2 Four sources of construction law</h2>
+  <p class="meta">Each rule below applies to the Credit River job. Which source of law does it come from?</p>
+  <div id="s-src"></div>
+  <h2>1.3 Which part of the regulatory framework?</h2>
+  <div id="s-reg"></div>
+  <h2>1.4 How construction law grew up</h2>
+  <p class="meta">Put the four periods in the order they happened.</p>
+  <div id="q-hist"></div>
+  <h2>1.5 Quick check</h2>
+  <div class="qc" id="m-b1"></div>
+  <h2>1.6 Apply it</h2>
+  <div class="cases" id="c-b1"></div>
+</section>
+
+<section data-tab="b2" hidden>
+  <p class="kick">0:40 &middot; 35 minutes &middot; Lesson 2</p>
+  <h1>Forming the contract</h1>
+  <p class="lede">Formation of Construction Contracts: the six essentials, offer and acceptance, contract types, and letters of intent.</p>
+  <div class="keybar" data-key="b2"></div>
+  <h2>2.1 Which essential element is missing?</h2>
+  <p class="meta">Eight things that happened, or nearly happened, around the Credit River tender. For each one, name the essential element that is missing, or say that nothing is.</p>
+  <div id="s-ess"></div>
+  <h2>2.2 Which type of contract?</h2>
+  <p class="meta">Some pieces describe a project. Others describe an advantage or a disadvantage. Both go to the contract type they fit.</p>
+  <div id="s-type"></div>
+  <h2>2.3 Reading a letter of intent</h2>
+  <p class="meta">Before the CCDC 2 was signed, the City and Maple Grove exchanged a letter of intent so precast panels could be ordered early. Which element of an LOI is each clause?</p>
+  <div id="s-loi"></div>
+  <h2>2.4 Quick check</h2>
+  <div class="qc" id="m-b2"></div>
+  <h2>2.5 Apply it</h2>
+  <div class="cases" id="c-b2"></div>
+</section>
+
+<section data-tab="b3" hidden>
+  <p class="kick">1:15 &middot; 30 minutes &middot; Lesson 3</p>
+  <h1>Who owes what to whom</h1>
+  <p class="lede">Contractual Relationships: the parties, their rights and obligations, performance standards, warranties and implied terms.</p>
+  <div class="keybar" data-key="b3"></div>
+  <h2>3.1 Who does this on the Credit River job?</h2>
+  <div id="s-party"></div>
+  <h2>3.2 Right or obligation, and whose?</h2>
+  <div id="s-ro"></div>
+  <h2>3.3 Which performance standard, or is it a warranty matter?</h2>
+  <div id="s-perf"></div>
+  <h2>3.4 Which implied term is at work?</h2>
+  <p class="meta">None of these is written in the Credit River contract. The law reads them in anyway.</p>
+  <div id="s-imp"></div>
+  <h2>3.5 Quick check</h2>
+  <div class="qc" id="m-b3"></div>
+  <h2>3.6 Apply it</h2>
+  <div class="cases" id="c-b3"></div>
+</section>
+
+<section data-tab="b4" hidden>
+  <p class="kick">2:00 &middot; 35 minutes &middot; Lesson 4</p>
+  <h1>Running the contract</h1>
+  <p class="lede">Contract Administration: interpretation, change orders and variations, payment mechanisms, delays and time extensions.</p>
+  <div class="keybar" data-key="b4"></div>
+  <h2>4.1 Change order, or which kind of variation?</h2>
+  <p class="meta">A change order is requested by a party. A variation arises from something unforeseen, and the lesson lists four causes. Sort each Credit River event.</p>
+  <div id="s-chg"></div>
+  <h2>4.2 Which payment mechanism?</h2>
+  <div id="s-pay"></div>
+  <h2>4.3 Excusable or not?</h2>
+  <p class="meta">Maple Grove logs eight delays over the summer. Which ones can it ask an extension for?</p>
+  <div id="s-delay"></div>
+  <h2>4.4 Getting a time extension</h2>
+  <p class="meta">Put the steps in order, from the delay happening to the job finishing on the new date.</p>
+  <div id="q-ext"></div>
+  <h2>4.5 Quick check</h2>
+  <div class="qc" id="m-b4"></div>
+  <h2>4.6 Apply it</h2>
+  <div class="cases" id="c-b4"></div>
+</section>
+
+<section data-tab="b5" hidden>
+  <p class="kick">2:35 &middot; 35 minutes &middot; Lesson 5</p>
+  <h1>When it goes wrong</h1>
+  <p class="lede">Breach of Contract: anticipatory breach, material breach and remedies, termination, and damages.</p>
+  <div class="keybar" data-key="b5"></div>
+  <h2>5.1 Anticipatory breach, or not?</h2>
+  <p class="meta">Some pieces are statements made before performance is due. Others describe what the other side may do about it.</p>
+  <div id="s-ant"></div>
+  <h2>5.2 Which remedy?</h2>
+  <div id="s-rem"></div>
+  <h2>5.3 Which ground for termination?</h2>
+  <div id="s-term"></div>
+  <h2>5.4 Which kind of damages?</h2>
+  <div id="s-dmg"></div>
+  <h2>5.5 Quick check</h2>
+  <div class="qc" id="m-b5"></div>
+  <h2>5.6 Apply it</h2>
+  <div class="cases" id="c-b5"></div>
+</section>
+
+<section data-tab="b6" hidden>
+  <p class="kick">3:20 &middot; 35 minutes &middot; Lesson 6</p>
+  <h1>Settling the dispute</h1>
+  <p class="lede">Dispute Resolution Mechanisms: negotiation and mediation, arbitration, litigation, expert determination and dispute review boards.</p>
+  <div class="keybar" data-key="b6"></div>
+  <h2>6.1 Negotiation, mediation, or both?</h2>
+  <div id="s-nm"></div>
+  <h2>6.2 The mediation process</h2>
+  <div id="q-med"></div>
+  <h2>6.3 Advantage of arbitration, disadvantage, or a feature of litigation?</h2>
+  <div id="s-arb"></div>
+  <h2>6.4 The stages of a lawsuit</h2>
+  <div id="q-lit"></div>
+  <h2>6.5 Which mechanism fits?</h2>
+  <p class="meta">Six mechanisms, eight situations from Credit River and Georgetown.</p>
+  <div id="s-mech"></div>
+  <h2>6.6 Quick check</h2>
+  <div class="qc" id="m-b6"></div>
+  <h2>6.7 Apply it</h2>
+  <div class="cases" id="c-b6"></div>
+</section>
+
+<section data-tab="b7" hidden>
+  <p class="kick">3:55 &middot; 35 minutes &middot; Lesson 7</p>
+  <h1>Risk, the site and the wider world</h1>
+  <p class="lede">Special Topics: insurance and bonding, environmental regulation and permits, occupational health and safety, and international contracts.</p>
+  <div class="keybar" data-key="b7"></div>
+  <h2>7.1 Which policy or bond responds?</h2>
+  <div id="s-ins"></div>
+  <h2>7.2 Which environmental rule or permit?</h2>
+  <div id="s-env"></div>
+  <h2>7.3 Which part of health and safety law?</h2>
+  <div id="s-ohs"></div>
+  <h2>7.4 Which international concern does this clause deal with?</h2>
+  <p class="meta">Eight clauses from the Georgetown draft contract.</p>
+  <div id="s-intl"></div>
+  <h2>7.5 Quick check</h2>
+  <div class="qc" id="m-b7"></div>
+  <h2>7.6 Apply it</h2>
+  <div class="cases" id="c-b7"></div>
+</section>
+
+<section data-tab="cap" hidden>
+  <p class="kick">4:30 &middot; 30 minutes &middot; Lessons 1&ndash;7</p>
+  <h1>Capstone: Credit River, start to finish</h1>
+  <div class="keybar" data-key="cap"></div>
+  <div class="story">
+    <h3>What happened</h3>
+    <ul>
+      <li><b>March.</b> The City posts the tender. Maple Grove bids $4,620,000 with a 10% bid bond. The City asks: &ldquo;Will you hold that price if we start three weeks later?&rdquo; Maple Grove confirms in writing. The City issues a letter of award on 28 March and CCDC 2 is signed 4 April.</li>
+      <li><b>May.</b> Excavation hits contaminated fill not shown in the geotechnical report: removal costs $186,000 and stops work 14 days. Separately, the City asks for a rooftop solar array ($240,000, 10 days).</li>
+      <li><b>June.</b> A labourer falls from an unguarded scaffold and breaks a wrist. A silt fence fails in a storm and sediment reaches the river; the Ministry issues an order and the City receives a noise complaint about pours after 7 pm.</li>
+      <li><b>August.</b> Peel Mechanical becomes insolvent and walks off, costing 18 days before a replacement starts. The City takes four weeks to approve the curtain-wall shop drawings, which the contract says it will do &ldquo;promptly&rdquo;; 12 of those days are on the critical path.</li>
+      <li><b>September.</b> Substantial performance is certified on <b>23 August</b>, 54 days late. The City deducts liquidated damages for all 54 days ($135,000) and withholds the final payment over scratches in the gym floor finish. Maple Grove claims $62,000 in extended overheads and says the City owes an extension for every day.</li>
+      <li><b>Georgetown.</b> The development bank wants the Guyana contract signed within 60 days. The draft is silent on dispute resolution and the governing standards, prices the whole job in Guyanese dollars, and makes Maple Grove responsible for customs clearance of the Ontario equipment.</li>
+    </ul>
+  </div>
+  <div class="cases" id="c-cap"></div>
+  <h2>Exit ticket</h2>
+  <p class="big-q">Which one idea from today would have saved the City or Maple Grove the most money?</p>
+  <div class="cases" id="c-exit"></div>
+  <h2>After: how sure are you now?</h2>
+  <div class="conf" id="conf2"></div>
+  <div class="hubfoot"><a href="index.html">&larr; Back to the course hub</a> &nbsp;&middot;&nbsp; <a href="009-cmd-lessons-6-7-workbook.html">Lessons 6&ndash;7 workbook</a> &nbsp;&middot;&nbsp; <a href="009-cmd-lessons-1-3-quiz.html">Lessons 1&ndash;3 quiz</a></div>
+</section>
+
+</main>
+<script>
+(function(){
+const store = {
+  get(k,d){try{const v=localStorage.getItem('lcwb5:'+k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('lcwb5:'+k,JSON.stringify(v))}catch(e){}}
+};
+const $ = (s,r=document)=>r.querySelector(s);
+const el = (t,a={},...kids)=>{const n=document.createElement(t);for(const[k,v]of Object.entries(a)){if(k==='class')n.className=v;else if(k==='text')n.textContent=v;else if(k==='html')n.innerHTML=v;else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else n.setAttribute(k,v)}kids.forEach(c=>c&&n.append(c));return n};
+/* reference badge: [lesson, slide topic, page] */
+const refEl = r => el('span',{class:'ref',text:'Lesson '+r[0]+' · '+r[1]+' · p. '+r[2]});
+const whereEl = refs => {const w=el('div',{class:'where'},el('b',{text:'Where to look:'}));[...new Set(refs.map(r=>JSON.stringify(r)))].forEach(r=>w.append(refEl(JSON.parse(r))));return w};
+
+/* ---------- Answer-key registry: every widget registers a reveal() and a reset() under its block ---------- */
+const keyReg = {};
+function register(root, reveal, reset){
+  const sec = root.closest('section'); if(!sec) return;
+  const id = sec.dataset.tab; (keyReg[id]=keyReg[id]||[]).push({reveal,reset});
+}
+document.querySelectorAll('.keybar').forEach(bar=>{
+  const id = bar.dataset.key;
+  bar.append(
+    el('button',{class:'btn key',text:'Answer key: fill in this block',onclick:()=>(keyReg[id]||[]).forEach(w=>w.reveal())}),
+    el('button',{class:'btn ghost',text:'Clear this block',onclick:()=>(keyReg[id]||[]).forEach(w=>w.reset())}),
+    el('span',{text:'The key places every piece, orders every sequence, marks every quick-check answer and opens every model answer.'})
+  );
+});
+
+/* ---------- Blocks, tabs, timer ---------- */
+const blocks = [
+  {id:'start', n:0, label:'Start', min:10, time:'0:00', les:'All', act:'The Credit River and Georgetown cases, the plan, confidence check'},
+  {id:'b1', n:1, label:'L1 Sources of law', min:30, time:'0:10', les:'1', act:'Principle areas; four sources; regulatory framework; history in order; quick check; three cases'},
+  {id:'b2', n:2, label:'L2 Forming the contract', min:35, time:'0:40', les:'2', act:'Missing essentials; contract types; a letter of intent clause by clause; quick check; three cases'},
+  {id:'b3', n:3, label:'L3 Parties & obligations', min:30, time:'1:15', les:'3', act:'Who does what; rights and obligations; performance standards and warranties; implied terms; quick check; three cases'},
+  {id:'break1', n:null, label:'Break', min:15, time:'1:45', les:'', act:'Break', noPanel:true},
+  {id:'b4', n:4, label:'L4 Administration', min:35, time:'2:00', les:'4', act:'Change orders and variations; payment mechanisms; delays; time-extension steps; quick check; three cases'},
+  {id:'b5', n:5, label:'L5 Breach', min:35, time:'2:35', les:'5', act:'Anticipatory breach; remedies; grounds for termination; kinds of damages; quick check; three cases'},
+  {id:'break2', n:null, label:'Break', min:10, time:'3:10', les:'', act:'Break', noPanel:true},
+  {id:'b6', n:6, label:'L6 Disputes', min:35, time:'3:20', les:'6', act:'Negotiation and mediation; arbitration against litigation; stages of a lawsuit; picking a mechanism; quick check; three cases'},
+  {id:'b7', n:7, label:'L7 Special topics', min:35, time:'3:55', les:'7', act:'Insurance and bonds; environmental permits; health and safety; international clauses; quick check; three cases'},
+  {id:'cap', n:8, label:'Capstone', min:30, time:'4:30', les:'All', act:'Credit River from tender to settlement, Georgetown signed, exit ticket, confidence check'}
+];
+const tb = $('#planTbl tbody');
+blocks.forEach(b=>tb.append(el('tr',{class:b.noPanel?'brk':''},el('td',{text:b.time}),el('td',{text:b.label+' ('+b.min+' min)'}),el('td',{text:b.les}),el('td',{text:b.act}))));
+tb.append(el('tr',{},el('td',{text:'5:00'}),el('td',{text:'End'}),el('td',{text:''}),el('td',{text:''})));
+
+const tabs = $('#tabs'), remaining = {};
+blocks.forEach(b=>remaining[b.id]=b.min*60);
+let timerFor='start', running=false, tick=null;
+blocks.filter(b=>!b.noPanel).forEach(b=>{
+  const btn = el('button',{role:'tab','aria-selected':b.id==='start'?'true':'false','data-id':b.id,onclick:()=>show(b.id)});
+  if(b.n!==null) btn.append(el('span',{class:'n',text:b.n}));
+  btn.append(b.label); tabs.append(btn);
+});
+function show(id){
+  document.querySelectorAll('main section').forEach(s=>s.hidden=s.dataset.tab!==id);
+  tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===id?'true':'false'));
+  if(!running) setTimer(id);
+  window.scrollTo({top:0});
+}
+function fmt(s){const neg=s<0;s=Math.abs(s);return (neg?'+':'')+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function paint(){
+  const s=remaining[timerFor], o=$('#clock');
+  o.textContent=fmt(s); o.classList.toggle('low',s<=120&&s>=0); o.classList.toggle('over',s<0);
+  o.title='Timer for: '+blocks.find(b=>b.id===timerFor).label;
+}
+function setTimer(id){timerFor=id;paint()}
+$('#tBreak').onclick=()=>setTimer(timerFor==='break1'?'break2':'break1');
+$('#tStart').onclick=()=>{running=!running;$('#tStart').textContent=running?'Pause':'Start';clearInterval(tick);if(running)tick=setInterval(()=>{remaining[timerFor]--;paint()},1000)};
+$('#tReset').onclick=()=>{remaining[timerFor]=blocks.find(x=>x.id===timerFor).min*60;paint()};
+paint();
+
+/* ---------- Confidence check ---------- */
+const lessons = ['Introduction to Construction Law','Formation of Construction Contracts','Contractual Relationships','Contract Administration','Breach of Contract','Dispute Resolution Mechanisms','Special Topics in Construction Law'];
+function makeConf(root,key){
+  let conf = store.get(key,{});
+  lessons.forEach((t,i)=>{
+    const seg = el('div',{class:'seg',role:'group','aria-label':'Confidence for lesson '+(i+1)});
+    ['Shaky','OK','Solid'].forEach(v=>{
+      const b = el('button',{'aria-pressed':conf[i]===v?'true':'false',text:v,onclick:()=>{conf[i]=v;store.set(key,conf);seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'))}});
+      seg.append(b);
+    });
+    root.append(el('div',{class:'panel'},el('b',{text:'Lesson '+(i+1)}),el('span',{class:'meta',text:t}),el('div',{},seg)));
+  });
+}
+makeConf($('#conf'),'conf'); makeConf($('#conf2'),'conf2');
+
+/* ---------- Sorter with hints and answer key ---------- */
+function makeSorter(root, cfg){
+  const place={}; let selected=null; const chips={};
+  cfg.items.forEach(i=>place[i.id]=null);
+  const pool=el('div',{class:'pool','aria-label':'Unplaced pieces'}), bucketsEl=el('div',{class:'buckets'}), zones={};
+  const hint=el('div',{class:'hint',hidden:''}), fb=el('div',{class:'feedback'});
+  cfg.items.forEach(i=>{
+    const c=el('button',{class:'chip','aria-pressed':'false',draggable:'true',text:i.label});
+    c.addEventListener('click',e=>{e.stopPropagation();selected=selected===i.id?null:i.id;
+      Object.entries(chips).forEach(([k,ch])=>ch.setAttribute('aria-pressed',k===selected?'true':'false'));
+      if(!hint.hidden) showHint();});
+    c.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',i.id);c.classList.add('dragging')});
+    c.addEventListener('dragend',()=>c.classList.remove('dragging'));
+    chips[i.id]=c;
+  });
+  function wire(t,bid){
+    t.addEventListener('dragover',e=>{e.preventDefault();t.classList.add('target')});
+    t.addEventListener('dragleave',()=>t.classList.remove('target'));
+    t.addEventListener('drop',e=>{e.preventDefault();t.classList.remove('target');move(e.dataTransfer.getData('text/plain'),bid)});
+    t.addEventListener('click',()=>{if(selected)move(selected,bid)});
+  }
+  cfg.buckets.forEach(b=>{
+    const zone=el('div',{class:'zone'});
+    const card=el('div',{class:'bucket'},el('div',{class:'hd'},el('b',{text:b.name}),el('span',{text:b.desc||''})),zone);
+    wire(card,b.id); zones[b.id]=zone; bucketsEl.append(card);
+  });
+  wire(pool,null);
+  function move(id,b){if(!(id in place))return;place[id]=b;selected=null;clear();draw()}
+  function clear(){Object.values(chips).forEach(c=>{c.classList.remove('ok','bad');c.setAttribute('aria-pressed','false')});fb.innerHTML='';hint.hidden=true}
+  function draw(){pool.innerHTML='';Object.values(zones).forEach(z=>z.innerHTML='');cfg.items.forEach(i=>(place[i.id]?zones[place[i.id]]:pool).append(chips[i.id]));pool.classList.toggle('empty',!pool.children.length)}
+  function showHint(){
+    hint.innerHTML=''; hint.hidden=false;
+    const i=cfg.items.find(x=>x.id===selected);
+    if(!i){hint.append(el('b',{text:'Hint: '}),document.createTextNode('tap a piece first, then press Hint. For this whole exercise, look at:'),el('br'));
+      [...new Set(cfg.items.map(x=>JSON.stringify(x.ref)))].forEach(r=>hint.append(refEl(JSON.parse(r))));return}
+    hint.append(refEl(i.ref),el('br'),el('b',{text:'Hint: '}),document.createTextNode(i.hint));
+  }
+  function check(keyMode){
+    fb.innerHTML=''; const ul=el('ul'); let placed=0, right=0;
+    cfg.items.forEach(i=>{const p=place[i.id];if(!p)return;placed++;const ok=p===i.ans;if(ok)right++;
+      chips[i.id].classList.add(ok?'ok':'bad');
+      const bn=cfg.buckets.find(b=>b.id===i.ans).name;
+      ul.append(el('li',{},el('span',{class:'tag '+(keyMode?'key':(ok?'ok':'bad')),text:keyMode?'Answer':(ok?'Correct':'Rethink')}),el('b',{text:i.label+' → '+bn+'. '}),document.createTextNode(i.why+' '),refEl(i.ref)));
+    });
+    if(!placed){fb.append(el('p',{class:'meta',text:'Place at least one piece first.'}));return}
+    fb.append(el('p',{class:'meta',text:keyMode?'Answer key: every piece is in its correct box.':right+' of '+placed+' placed pieces are right.'}),ul);
+  }
+  const checkBtn=el('button',{class:'btn',text:'Check answers',onclick:()=>check(false)});
+  const hb=el('button',{class:'btn hintbtn',text:'Hint',onclick:showHint});
+  const resetAll=()=>{cfg.items.forEach(i=>place[i.id]=null);clear();draw()};
+  const reveal=()=>{cfg.items.forEach(i=>place[i.id]=i.ans);selected=null;clear();draw();check(true)};
+  const reset=el('button',{class:'btn ghost',text:'Reset',onclick:resetAll});
+  const keyBtn=el('button',{class:'btn key',text:'Show answers',onclick:reveal});
+  root.append(whereEl(cfg.items.map(i=>i.ref)),pool,bucketsEl,el('div',{class:'row'},checkBtn,hb,keyBtn,reset),hint,fb);
+  draw(); register(root,reveal,resetAll);
+}
+
+/* ---------- Sequence: put steps in order ---------- */
+function makeSequence(root, cfg){
+  let order=[]; const seed=cfg.items.map((_,i)=>i);
+  for(let i=seed.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[seed[i],seed[j]]=[seed[j],seed[i]]}
+  const yours=el('ol'), poolOl=el('ol');
+  const left=el('div',{class:'seqcol'},el('div',{class:'hd',text:'Your order',},el('span',{text:'Tap a step here to send it back'})),yours);
+  const right=el('div',{class:'seqcol'},el('div',{class:'hd',text:'Steps'},el('span',{text:'Tap a step to add it next'})),poolOl);
+  const hint=el('div',{class:'hint',hidden:''}), fb=el('div',{class:'feedback'});
+  function draw(){
+    yours.innerHTML='';poolOl.innerHTML='';
+    order.forEach((idx,n)=>yours.append(el('li',{},el('button',{class:'step',onclick:()=>{order.splice(n,1);clearMarks();draw()}},el('span',{class:'num',text:n+1}),el('span',{text:cfg.items[idx].label})))));
+    seed.filter(i=>!order.includes(i)).forEach(idx=>poolOl.append(el('li',{},el('button',{class:'step',onclick:()=>{order.push(idx);clearMarks();draw()}},el('span',{class:'num',text:'+'}),el('span',{text:cfg.items[idx].label})))));
+    left.classList.toggle('empty',!order.length);
+  }
+  function clearMarks(){fb.innerHTML='';hint.hidden=true}
+  function check(keyMode){
+    fb.innerHTML='';
+    if(order.length<cfg.items.length){fb.append(el('p',{class:'meta',text:'Place all '+cfg.items.length+' steps first.'}));return}
+    let right=0; const ul=el('ul');
+    yours.querySelectorAll('.step').forEach((b,n)=>{const ok=order[n]===n;if(ok)right++;b.classList.add(ok?'ok':'bad')});
+    cfg.items.forEach((it,n)=>ul.append(el('li',{},el('b',{text:(n+1)+'. '+it.label+'. '}),document.createTextNode(it.why+' '),refEl(it.ref))));
+    fb.append(el('p',{class:'meta',text:keyMode?'Answer key: the correct order.':right+' of '+cfg.items.length+' in the right position.'}),ul);
+  }
+  const checkBtn=el('button',{class:'btn',text:'Check order',onclick:()=>check(false)});
+  const hb=el('button',{class:'btn hintbtn',text:'Hint',onclick:()=>{hint.innerHTML='';hint.hidden=false;hint.append(el('b',{text:'Hint: '}),document.createTextNode(cfg.hint+' Look at: '),el('br'));[...new Set(cfg.items.map(x=>JSON.stringify(x.ref)))].forEach(r=>hint.append(refEl(JSON.parse(r))))}});
+  const resetAll=()=>{order=[];clearMarks();draw()};
+  const reveal=()=>{order=cfg.items.map((_,i)=>i);clearMarks();draw();check(true)};
+  const reset=el('button',{class:'btn ghost',text:'Reset',onclick:resetAll});
+  const keyBtn=el('button',{class:'btn key',text:'Show answers',onclick:reveal});
+  root.append(whereEl(cfg.items.map(i=>i.ref)),el('div',{class:'seqwrap'},left,right),el('div',{class:'row'},checkBtn,hb,keyBtn,reset),hint,fb);
+  draw(); register(root,reveal,resetAll);
+}
+
+/* ---------- Quick check: multiple choice, locks on answer ---------- */
+let qcState = store.get('qc',{});
+function makeQuiz(root, key, items){
+  const cards=[]; const scoreP=el('p',{class:'score'});
+  function paintCard(c,i,n){
+    const pick=qcState[key+n];
+    c.btns.forEach((b,j)=>{b.classList.remove('correct','wrong','picked');b.disabled=pick!==undefined;
+      if(pick!==undefined){if(j===i.a)b.classList.add('correct');if(j===pick){b.classList.add('picked');if(j!==i.a)b.classList.add('wrong')}}});
+    c.why.hidden=pick===undefined; if(pick!==undefined){c.why.innerHTML='';c.why.append(el('span',{class:'tag '+(pick===i.a?'ok':'bad'),text:pick===i.a?'Correct':'Not quite'}),el('span',{html:i.why+' '}),refEl(i.ref))}
+    const done=items.filter((_,k)=>qcState[key+k]!==undefined).length, right=items.filter((it,k)=>qcState[key+k]===it.a).length;
+    scoreP.textContent=done?right+' of '+done+' answered correctly'+(done<items.length?' ('+(items.length-done)+' to go)':''):'';
+  }
+  items.forEach((i,n)=>{
+    const btns=i.opts.map((o,j)=>el('button',{class:'opt',onclick:()=>{if(qcState[key+n]!==undefined)return;qcState[key+n]=j;store.set('qc',qcState);paintCard(c,i,n)}},el('span',{class:'l',text:'ABCD'[j]}),el('span',{html:o})));
+    const why=el('div',{class:'why',hidden:''});
+    const c={btns,why};
+    cards.push(c);
+    root.append(el('div',{class:'panel'},el('div',{class:'qn',text:'Question '+(n+1)}),el('p',{class:'q',html:i.q}),el('div',{class:'opts'},...btns),why));
+    paintCard(c,i,n);
+  });
+  const resetAll=()=>{items.forEach((_,n)=>delete qcState[key+n]);store.set('qc',qcState);items.forEach((i,n)=>paintCard(cards[n],i,n))};
+  const reveal=()=>{items.forEach((i,n)=>{qcState[key+n]=i.a});store.set('qc',qcState);items.forEach((i,n)=>paintCard(cards[n],i,n))};
+  root.append(el('div',{class:'row'},scoreP,el('button',{class:'btn key',text:'Show answers',onclick:reveal}),el('button',{class:'btn ghost',text:'Reset',onclick:resetAll})));
+  register(root,reveal,resetAll);
+}
+
+/* ---------- Case cards with hints and model answers ---------- */
+let notes = store.get('notes',{});
+function makeCases(root, key, items){
+  const models=[];
+  items.forEach((c,n)=>{
+    const id=key+n;
+    const ta=el('textarea',{'aria-label':'Your answer','placeholder':'Your answer'}); ta.value=notes[id]||'';
+    ta.addEventListener('input',()=>{notes[id]=ta.value;store.set('notes',notes)});
+    const hint=el('div',{class:'hint',hidden:''});
+    (c.refs||[]).forEach(r=>hint.append(refEl(r)));
+    if(c.hint) hint.append(el('br'),el('b',{text:'Hint: '}),document.createTextNode(c.hint));
+    const model=el('div',{class:'model',hidden:'',html:'<b>Model answer:</b> '+c.ans});
+    const bits=[];
+    if(c.hint){const hb=el('button',{class:'btn hintbtn',text:'Hint',onclick:()=>{hint.hidden=!hint.hidden;hb.textContent=hint.hidden?'Hint':'Hide hint'}});bits.push(hb)}
+    if(c.ans){const mb=el('button',{class:'btn ghost',text:'Model answer',onclick:()=>{model.hidden=!model.hidden;mb.textContent=model.hidden?'Model answer':'Hide model answer'}});bits.push(mb);models.push({model,mb})}
+    root.append(el('div',{class:'panel case'},el('div',{class:'qn',text:(c.label||'Question '+(n+1))}),el('p',{class:'q',html:c.q}),(c.refs&&c.refs.length)?whereEl(c.refs):null,ta,bits.length?el('div',{class:'row',style:'margin-bottom:0'},...bits):null,c.hint?hint:null,c.ans?model:null));
+  });
+  register(root,()=>models.forEach(m=>{m.model.hidden=false;m.mb.textContent='Hide model answer'}),()=>models.forEach(m=>{m.model.hidden=true;m.mb.textContent='Model answer'}));
+}
+
+/* ================= BLOCK 1: Lesson 1 ================= */
+makeSorter($('#s-prin'),{
+  buckets:[{id:'form',name:'Contract formation & interpretation',desc:'Types, key clauses, standard forms'},{id:'disp',name:'Dispute resolution',desc:'ADR first, litigation last'},{id:'liab',name:'Liability for defects or delays',desc:'Defective work, delay claims, standard of care'},{id:'reg',name:'Regulatory compliance',desc:'Codes, permits, environmental law'},{id:'risk',name:'Risk management',desc:'Insurance, bonds, guarantees'},{id:'ohs',name:'Occupational health & safety',desc:'Worksite safety, oversight'},{id:'green',name:'Sustainability',desc:'LEED, energy, impact'}],
+  items:[
+    {id:'a',label:'The City insists the job be written on the CCDC 2 standard form to reduce ambiguity',ans:'form',ref:[1,'Contract Formation and Interpretation',4],hint:'Standard forms such as AIA, FIDIC and NEC are listed under one principle.',why:'Standard form contracts streamline processes and reduce ambiguity; they sit under contract formation and interpretation.'},
+    {id:'b',label:'Maple Grove and the City agree to mediate before anyone goes to court',ans:'disp',ref:[1,'Dispute Resolution',5],hint:'Construction law emphasises ADR methods.',why:'Construction law emphasises mediation, arbitration and adjudication to resolve disputes without lengthy litigation.'},
+    {id:'c',label:'Trillium Structural is held to a professional standard of care for the roof design',ans:'liab',ref:[1,'Liability for Defects or Delays',6],hint:'Design professionals are held to a particular standard.',why:'Design professionals are held to a professional standard of care; contractors must meet contract terms and industry standards.'},
+    {id:'d',label:'Work cannot start until the building permit and zoning approval are in hand',ans:'reg',ref:[1,'Regulatory Compliance',7],hint:'Permitting and licensing.',why:'Regulatory compliance covers building codes, permitting, zoning and environmental laws.'},
+    {id:'e',label:'The City requires a performance bond and a payment bond before signing',ans:'risk',ref:[1,'Risk Management',8],hint:'Bonds and guarantees protect against financial loss.',why:'Risk management: insurance, performance bonds, payment bonds and warranties protect against financial loss.'},
+    {id:'f',label:'A provincial inspector visits the site to check fall protection on the scaffolds',ans:'ohs',ref:[1,'Occupational Health and Safety',9],hint:'Regulatory oversight by provincial bodies in Canada.',why:'Occupational health and safety: contractors must comply with workplace safety laws and provincial bodies monitor compliance.'},
+    {id:'g',label:'The City wants the centre certified LEED Gold with a strict energy target',ans:'green',ref:[1,'Sustainability and Green Building',10],hint:'Green building certifications.',why:'Construction law increasingly addresses sustainability goals such as LEED certification and energy-efficiency mandates.'},
+    {id:'h',label:'Maple Grove defends a delay claim by proving the delay was caused by a scope change',ans:'liab',ref:[1,'Liability for Defects or Delays',6],hint:'Contractors defend delay claims by proving excusable delays.',why:'Delay claims can lead to liquidated damages; contractors defend by proving excusable delays such as force majeure or scope changes.'}
+  ]
+});
+const R_LEG=[1,'Legislation',12], R_CASE=[1,'Case Law',13], R_CON=[1,'Contracts',14], R_CUS=[1,'Customs and Practices',15];
+makeSorter($('#s-src'),{
+  buckets:[{id:'leg',name:'Legislation',desc:'Statutes, codes, regulations'},{id:'case',name:'Case law',desc:'Court decisions, precedent'},{id:'con',name:'Contracts',desc:'What the parties signed'},{id:'cus',name:'Customs & practices',desc:'SOPs, codes of conduct, trade practice'}],
+  items:[
+    {id:'a',label:'The Ontario Building Code fixes the fire separation between the daycare and the gym',ans:'leg',ref:R_LEG,hint:'Building codes are the first example under one source.',why:'Building codes are legislation: they prescribe minimum standards for design, construction and materials.'},
+    {id:'b',label:'A court ruling on what “substantial performance” means guides how Northway certifies the job',ans:'case',ref:R_CASE,hint:'Judicial decisions set precedents and interpret ambiguous terms.',why:'Case law clarifies construction law by setting precedents that guide how similar disputes are resolved.'},
+    {id:'c',label:'CCDC 2 says progress payments are due a set number of days after certification',ans:'con',ref:R_CON,hint:'Payment terms are a listed key element of this source.',why:'Contracts are a binding source of law for the project; payment terms are one of their key elements.'},
+    {id:'d',label:'Brightline Electric expects to be paid net 30, though its subcontract never says so',ans:'cus',ref:R_CUS,hint:'Timelines for payment are the example of a trade practice.',why:'Customs and practices: informal but customary behaviours such as timelines for payment, which courts may consider when terms are ambiguous.'},
+    {id:'e',label:'A municipal zoning by-law limits the building height on the riverside lot',ans:'leg',ref:R_LEG,hint:'Zoning and land use laws are an example under this source.',why:'Zoning and land-use laws governing where and how construction can occur are legislation.'},
+    {id:'f',label:'CCDC 2 sets the procedure Maple Grove must follow to get a change order',ans:'con',ref:R_CON,hint:'Change orders are a key element of this source.',why:'Contracts define change order procedures; standard forms such as AIA, FIDIC and CCDC streamline the agreement.'},
+    {id:'g',label:'The engineers’ association code of ethics tells Trillium what it may sign and seal',ans:'cus',ref:R_CUS,hint:'Professional codes of conduct.',why:'Professional codes of conduct set by architects’ or engineers’ associations are customs and practices.'},
+    {id:'h',label:'A judge decides who is liable for a cracked slab, and later cases follow the ruling',ans:'case',ref:R_CASE,hint:'Liability issues are one of the three areas where case law matters.',why:'Case law is significant in contract disputes, liability issues and the interpretation of legislation.'}
+  ]
+});
+makeSorter($('#s-reg'),{
+  buckets:[{id:'code',name:'Building codes & standards',desc:'Minimum requirements, inspections'},{id:'lic',name:'Licensing & certification',desc:'Who may do the work'},{id:'env',name:'Environmental regulations',desc:'Erosion, waste, emissions, noise'},{id:'hs',name:'Health & safety laws',desc:'PPE, training, site safety plans'},{id:'zone',name:'Zoning & land use',desc:'Uses, height, setbacks'},{id:'lab',name:'Worker rights & labour',desc:'Wages, unions, anti-discrimination'}],
+  items:[
+    {id:'a',label:'The City’s building inspector must sign off the framing before drywall goes up',ans:'code',ref:[1,'Building Codes and Standards',17],hint:'Inspections and compliance are a key element.',why:'Building codes require regular inspections to verify adherence; local amendments may add requirements.'},
+    {id:'b',label:'Brightline’s electricians must hold provincial trade licences',ans:'lic',ref:[1,'Licensing and Certification Requirements',18],hint:'Specialised trades must meet provincial licensing requirements.',why:'Licensing governs who is qualified: engineers and architects need professional licences; trades such as electricians need provincial licences.'},
+    {id:'c',label:'A silt fence must be installed along the riverbank before excavation starts',ans:'env',ref:[1,'Environmental Regulations',19],hint:'Erosion and sedimentation control.',why:'Environmental regulations require erosion and sedimentation control to protect waterways from construction runoff.'},
+    {id:'d',label:'Every worker must complete fall-protection training before going on the roof',ans:'hs',ref:[1,'Health and Safety Laws',20],hint:'Training and reporting.',why:'Health and safety laws require mandatory training on hazard identification and emergency response, plus PPE and site safety plans.'},
+    {id:'e',label:'The centre must sit at least 30 m back from the top of the river bank',ans:'zone',ref:[1,'Zoning and Land-Use Regulations',21],hint:'Setbacks and easements.',why:'Zoning dictates permitted uses, height and density limits, and setbacks from property lines or rights-of-way.'},
+    {id:'f',label:'Maple Grove must pay overtime after 44 hours in a week',ans:'lab',ref:[1,'Worker Rights and Labor Laws',23],hint:'Fair labour standards regulate hours and overtime.',why:'Worker rights and labour laws regulate working hours, overtime, minimum wages, unions and anti-discrimination.'},
+    {id:'g',label:'Trillium’s engineer must complete continuing education to renew her licence',ans:'lic',ref:[1,'Licensing and Certification Requirements',18],hint:'Renewals and continuing education.',why:'Licences often require periodic renewal and proof of continuing education.'},
+    {id:'h',label:'Concrete pours after 7 pm breach the local limit on construction noise',ans:'env',ref:[1,'Environmental Regulations',19],hint:'Emissions and noise control.',why:'Environmental regulations include standards for reducing air and noise pollution during construction.'}
+  ]
+});
+makeSequence($('#q-hist'),{
+  hint:'Babylon first, then medieval guilds, then factories and railways, then globalisation.',
+  items:[
+    {label:'Code of Hammurabi makes the builder liable if the house collapses (c. 1750 BCE)',ref:[1,'Ancient Times',25],why:'One of the earliest known examples: the builder could be held liable if a house collapsed and harmed its owner, laying the foundation for liability and quality control.'},
+    {label:'Guilds set standards for masonry and carpentry; monarchs and the church impose building codes in cities',ref:[1,'Middle Ages',26],why:'Guilds developed rules on material quality, fair pricing and workers’ rights, while local authorities imposed codes for public order and safety.'},
+    {label:'Factories and railways drive the first laws on building materials, working conditions and wages',ref:[1,'Industrial Revolution',27],why:'Rapid urbanisation brought formalised building regulations and the first labour laws protecting workers in industrial-era construction.'},
+    {label:'Globalisation brings specialised frameworks, detailed contracts and formal arbitration and mediation',ref:[1,'Modern Era',28],why:'The 20th century developed specialised legal frameworks and formalised arbitration and mediation to resolve conflicts without lengthy litigation.'}
+  ]
+});
+makeQuiz($('#m-b1'),'m1',[
+  {q:'Which of these is <b>not</b> one of the four sources of construction law named in Lesson 1?',opts:['Legislation','Case law','Insurance policies','Customs and practices'],a:2,ref:[1,'Sources of Construction Law',11],why:'The four sources are legislation, case law, contracts, and customs and practices. Insurance is a risk-management tool, not a source of law.'},
+  {q:'Which dispute-resolution route does construction law treat as the <b>last</b> resort?',opts:['Mediation','Adjudication','Arbitration','Litigation'],a:3,ref:[1,'Dispute Resolution',5],why:'ADR methods (mediation, arbitration, adjudication) are emphasised; litigation is used when ADR fails.'},
+  {q:'Which body monitors construction safety compliance in Canada, according to the lesson?',opts:['OSHA','Provincial bodies and the CCOHS','The International Building Code council','The AIA'],a:1,ref:[1,'Health and Safety Laws',20],why:'OSHA is the US agency; in Canada, provincial bodies and the Canadian Centre for Occupational Health and Safety enforce safety standards.'},
+  {q:'A court interprets an ambiguous clause in the provincial lien statute. Which source of law is being created?',opts:['Legislation','Case law','Contract','Custom'],a:1,ref:[1,'Case Law',13],why:'Courts interpreting ambiguous statutes create case law, one of the three areas where judicial decisions are significant.'},
+  {q:'What was the key construction-law idea introduced by the Code of Hammurabi?',opts:['Standard form contracts','Builder liability for structural failure','Zoning of residential land','Mandatory arbitration'],a:1,ref:[1,'Ancient Times',25],why:'The Code held builders responsible for structural failures, the foundation of modern liability and quality control.'}
+]);
+makeCases($('#c-b1'),'b1',[
+  {q:'The City’s solicitor says the Credit River contract should use a <b>standard form</b> rather than a bespoke document. Give two reasons from Lesson 1, and name three standard forms the lesson mentions.',
+   refs:[[1,'Contract Formation and Interpretation',4],[1,'Contracts',14]],
+   hint:'Think about what standard forms do to process and to ambiguity.',
+   ans:'Standard form contracts <b>streamline processes</b> and <b>reduce ambiguity</b>, which lowers the risk of disputes over interpretation. The lesson names the <b>AIA</b> (American Institute of Architects), <b>FIDIC</b> (International Federation of Consulting Engineers) and <b>NEC</b> forms; in Canada the CCDC family plays the same role.'},
+  {q:'The gym floor fails inspection because the subfloor was poured out of level. The City wants to know whom it can hold liable and on what basis. Using Lesson 1, set out the <b>three legal bases</b> for defective-work liability and the <b>standard</b> each party is held to.',
+   refs:[[1,'Liability for Defects or Delays',6]],
+   hint:'Breach of contract, negligence, breach of statutory duty. Then the standard of care for designers versus contractors.',
+   ans:'Liability for defective workmanship or materials may rest on <b>breach of contract</b>, <b>negligence</b>, or <b>breach of statutory duty</b>. Maple Grove, as contractor, is expected to adhere to the <b>specified contract terms and industry standards</b>; Trillium and Northway, as design professionals, are held to a <b>professional standard of care</b>. If the subfloor was built against the specification, that is Maple Grove’s breach; if it was designed wrongly, the designers are measured against the professional standard.'},
+  {q:'A councillor asks why a community centre needs to worry about <b>environmental</b> and <b>sustainability</b> law at all. Answer in three or four sentences using the regulatory framework in Lesson 1.',
+   refs:[[1,'Environmental Regulations',19],[1,'Sustainability and Green Building',10],[1,'Regulatory Compliance',7]],
+   hint:'The site is beside a river, the project generates waste and noise, and the City wants LEED.',
+   ans:'Environmental regulations apply to every site: <b>erosion and sedimentation control</b> protects the Credit River from runoff, <b>waste management</b> rules govern disposal of construction debris, and <b>emissions and noise control</b> standards limit dust and after-hours noise. The City’s LEED target engages the <b>green building standards</b> that are voluntary certifications encouraging eco-friendly practice. Non-compliance brings penalties and can stop the job, so compliance is part of project integrity, not an optional extra.'}
+]);
+
+/* ================= BLOCK 2: Lesson 2 ================= */
+makeSorter($('#s-ess'),{
+  buckets:[{id:'off',name:'Offer',desc:'Clear, definite, communicated'},{id:'acc',name:'Acceptance',desc:'Mirrors the offer exactly'},{id:'con',name:'Consideration',desc:'Something of value both ways'},{id:'int',name:'Intention',desc:'To create legal relations'},{id:'cap',name:'Capacity',desc:'Age, competence, authority, licence'},{id:'leg',name:'Legality',desc:'Lawful purpose'},{id:'none',name:'Nothing missing',desc:'A valid contract'}],
+  items:[
+    {id:'a',label:'The City’s tender notice in the newspaper inviting bids on the community centre',ans:'off',ref:[2,'Offer',4],hint:'An invitation to treat is not an offer.',why:'A tender advertisement is an invitation to treat, an indication of willingness to negotiate, not an offer. The bid is the offer.'},
+    {id:'b',label:'The City replies to Maple Grove’s bid: “Accepted, provided you drop the price by $120,000”',ans:'acc',ref:[2,'Acceptance',5],hint:'Changes to the terms make it something else.',why:'Acceptance must agree to the terms exactly as presented; any alteration is a counteroffer, not acceptance.'},
+    {id:'c',label:'Ontario Precast promises to hold panel prices for 90 days and asks for nothing in return',ans:'con',ref:[2,'Consideration',6],hint:'What does Ontario Precast get back?',why:'Consideration is the exchange of something of value; a promise with nothing given in return is typically unenforceable.'},
+    {id:'d',label:'Over coffee a councillor jokes: “Build it for free and I’ll name the gym after you”',ans:'int',ref:[2,'Intention to Create Legal Relations',7],hint:'Was anyone meant to be legally bound?',why:'Without an intention to be legally bound, an agreement is a non-binding or casual arrangement, however detailed.'},
+    {id:'e',label:'A 17-year-old apprentice signs the glazing subcontract on behalf of Dufferin Glass',ans:'cap',ref:[2,'Capacity to Contract',8],hint:'Legal age, and authority to bind the company.',why:'Parties must be of legal age and mentally competent, and a corporation’s signatory must be authorised to bind it.'},
+    {id:'f',label:'A side agreement to “look after” the building inspector with $5,000 so inspections pass',ans:'leg',ref:[2,'Legality of Purpose',9],hint:'Bribing officials is the slide’s own example.',why:'A contract involving illegal activity or against public policy, such as bribing government officials, is not enforceable.'},
+    {id:'g',label:'Maple Grove bids $4,620,000; the City issues a letter of award accepting the bid as submitted',ans:'none',ref:[2,'Acceptance',12],hint:'Does the acceptance mirror the offer?',why:'Offer, unconditional acceptance that mirrors it, consideration both ways, commercial intention, capacity and a legal purpose: nothing is missing.'},
+    {id:'h',label:'Peel Mechanical drafts a quote for the HVAC but never sends it to Maple Grove',ans:'off',ref:[2,'Offer',4],hint:'An offer must reach the other party.',why:'An offer must be clear, definite and communicated to the other party; an uncommunicated proposal is not an offer.'}
+  ]
+});
+makeSorter($('#s-type'),{
+  buckets:[{id:'ls',name:'Lump sum',desc:'Fixed price, well-defined scope'},{id:'up',name:'Unit price',desc:'Fixed price per unit of work'},{id:'cp',name:'Cost-plus',desc:'Actual cost plus a fee'},{id:'tm',name:'Time & materials',desc:'Hourly rate plus materials'},{id:'db',name:'Design-build',desc:'One entity designs and builds'}],
+  items:[
+    {id:'a',label:'The community centre itself: complete drawings, a fixed scope, and the City wants a predictable budget',ans:'ls',ref:[2,'Lump Sum Contract',15],hint:'Well-defined projects where the scope is clear and unlikely to change.',why:'A lump sum (fixed-price) contract suits well-defined projects; the owner gets a predictable cost and the contractor carries the overrun risk.'},
+    {id:'b',label:'Removing contaminated fill where nobody knows how many tonnes there are, priced per tonne hauled',ans:'up',ref:[2,'Unit Price Contract',16],hint:'Quantities that vary or are hard to estimate.',why:'Unit price contracts pay a fixed price per unit of work where quantities are hard to estimate, such as excavation.'},
+    {id:'c',label:'Restoring the heritage boathouse on the site, where the scope cannot be defined until the walls are opened',ans:'cp',ref:[2,'Cost-Plus Contract',17],hint:'Scope not fully defined at the start; highly specialised work.',why:'Cost-plus reimburses actual costs plus a fee and suits projects whose scope cannot be determined upfront.'},
+    {id:'d',label:'An emergency repair to the daycare roof after the storm, billed at $95 an hour plus materials',ans:'tm',ref:[2,'Time and Materials Contract',18],hint:'Maintenance, repair and small jobs with uncertain scope.',why:'Time and materials contracts pay for actual time at an hourly or daily rate plus materials, common in repair and maintenance.'},
+    {id:'e',label:'A fast-track splash pad the City wants open by summer, with one firm responsible for design and construction',ans:'db',ref:[2,'Design-Build Contract',19],hint:'Tight deadlines and a single point of responsibility.',why:'Design-build puts design and construction in one contract, suited to fast-track projects and owners who want a single point of responsibility.'},
+    {id:'f',label:'Disadvantage: the contractor has little incentive to keep costs down because the fee is a percentage of cost',ans:'cp',ref:[2,'Cost-Plus Contract',17],hint:'No cap on costs.',why:'Under cost-plus, the project can become more expensive than anticipated and the contractor may have little incentive to reduce costs.'},
+    {id:'g',label:'Disadvantage: the owner has less control over the design',ans:'db',ref:[2,'Design-Build Contract',19],hint:'The contractor handles both design and construction.',why:'In design-build the owner may have less control over design because the contractor handles both phases.'},
+    {id:'h',label:'Advantage: the owner only pays for the work actually done',ans:'up',ref:[2,'Unit Price Contract',16],hint:'Reduces the risk of overpaying for unneeded work.',why:'Owners pay only for the actual quantities completed, reducing the risk of overpaying.'},
+    {id:'i',label:'Disadvantage: unforeseen issues or scope changes could lead to disputes',ans:'ls',ref:[2,'Lump Sum Contract',15],hint:'Less flexibility once the price is fixed.',why:'Lump sum contracts give less flexibility and any unforeseen issue or change of scope can lead to disputes.'},
+    {id:'j',label:'Disadvantage: can encourage inefficiency, because pay follows the hours not the output',ans:'tm',ref:[2,'Time and Materials Contract',18],hint:'Paid for time spent rather than work completed.',why:'Time and materials can encourage inefficiency and makes the total cost unpredictable for the owner.'}
+  ]
+});
+makeSorter($('#s-loi'),{
+  buckets:[{id:'intent',name:'Statement of intent',desc:'Intention to negotiate a formal contract'},{id:'terms',name:'Basic terms',desc:'Scope, estimated cost, timelines'},{id:'conf',name:'Confidentiality / exclusivity',desc:'No talking, no shopping around'},{id:'gf',name:'Good-faith negotiation',desc:'Commitment to work toward a deal'},{id:'cond',name:'Condition precedent',desc:'Must happen before the contract'}],
+  items:[
+    {id:'a',label:'Clause 1: “The City intends to enter into a CCDC 2 contract with Maple Grove for the Credit River Community Centre.”',ans:'intent',ref:[2,'Letters of Intent (LOI)',23],hint:'It expresses intent but does not oblige anyone to finalise.',why:'The statement of intent records the parties’ intention to proceed toward a formal contract without binding them to finalise it.'},
+    {id:'b',label:'Clause 2: “Stipulated price approximately $4,620,000; substantial performance targeted for 30 June.”',ans:'terms',ref:[2,'Letters of Intent (LOI)',23],hint:'Preliminary scope, cost and timeline.',why:'Basic terms such as scope, estimated costs and timelines provide the groundwork for the formal contract.'},
+    {id:'c',label:'Clause 3: “Neither party shall disclose the tender pricing, and the City shall not negotiate with other bidders for 45 days.”',ans:'conf',ref:[2,'Letters of Intent (LOI)',23],hint:'Two things in one clause: silence and exclusivity.',why:'Confidentiality and exclusivity clauses protect sensitive information and stop one party negotiating with others for a set period.'},
+    {id:'d',label:'Clause 4: “The parties shall negotiate the final contract honestly and cooperatively.”',ans:'gf',ref:[2,'Letters of Intent (LOI)',23],hint:'A spirit of cooperation and honesty.',why:'A commitment to negotiate in good faith requires the parties to work together toward a final agreement.'},
+    {id:'e',label:'Clause 5: “Execution of the CCDC 2 is subject to issuance of the building permit and Council’s budget approval.”',ans:'cond',ref:[2,'Letters of Intent (LOI)',23],hint:'Permits, financing, regulatory approvals.',why:'Conditions precedent are things that must happen, such as permits, financing or approvals, before the formal contract can be executed.'},
+    {id:'f',label:'Clause 6: “Scope: a 3,200 m² two-storey centre with gym, library branch and daycare, per Northway’s 60% drawings.”',ans:'terms',ref:[2,'Pre-Contractual Agreements',22],hint:'An outline of objectives and tasks.',why:'An outline of the scope of work is a key component of pre-contractual agreements and the basic terms of an LOI.'}
+  ]
+});
+makeQuiz($('#m-b2'),'m2',[
+  {q:'Maple Grove emails a bid for $4,620,000. The City replies, “We accept at $4,500,000.” What has the City done?',opts:['Accepted the offer','Made a counteroffer','Made an invitation to treat','Provided consideration'],a:1,ref:[2,'Acceptance',12],why:'Acceptance must mirror the offer exactly; altered terms create a counteroffer and a new negotiation.'},
+  {q:'What does a <b>hybrid</b> contract look like, according to Lesson 2?',opts:['A design-build with two contractors','A lump sum with a unit-price adjustment, or a cost-plus with a cap','A contract with no consideration','A letter of intent that is binding'],a:1,ref:[2,'Other Variations and Hybrid Contracts',20],why:'Hybrids combine elements, such as lump sum with unit-price adjustment or cost-plus with a cap on total expenses.'},
+  {q:'In a construction contract, consideration from the owner is normally…',opts:['The building permit','The payment of money','The design drawings','The warranty'],a:1,ref:[2,'Consideration',13],why:'The client provides money; the contractor provides work or materials. Both must give something of value.'},
+  {q:'Which contract type gives the owner the <b>most</b> cost transparency but <b>no cap</b> on cost?',opts:['Lump sum','Unit price','Cost-plus','Design-build'],a:2,ref:[2,'Cost-Plus Contract',17],why:'Cost-plus offers transparency of costs but can become more expensive than anticipated because there is no cap.'},
+  {q:'A letter of intent is, by default…',opts:['Binding on both parties','Non-binding, unless both agree to finalise','A completed contract','Only valid in real estate'],a:1,ref:[2,'Letters of Intent (LOI)',23],why:'An LOI is typically non-binding; it does not obligate either party to finalise the deal unless both sides agree.'}
+]);
+makeCases($('#c-b2'),'b2',[
+  {q:'Walk through the Credit River tender in order: the newspaper notice, Maple Grove’s bid, the City’s question about holding the price, Maple Grove’s written confirmation, and the letter of award. Label each step and say <b>when</b> the contract was formed.',
+   refs:[[2,'Offer',4],[2,'Acceptance',5],[2,'Acceptance',12]],
+   hint:'Invitation to treat, offer, request for information, confirmation, acceptance.',
+   ans:'The tender notice is an <b>invitation to treat</b>. The bid is the <b>offer</b>: clear, definite and communicated. The City’s question about holding the price is best read as a <b>request for information</b> rather than a counteroffer, since it does not change the terms; Maple Grove’s written confirmation keeps the offer open on the same terms. The <b>letter of award</b> is the <b>acceptance</b>: it agrees to the bid exactly as presented and is communicated in writing. The contract is formed on 28 March when the award letter is sent; signing CCDC 2 on 4 April records it formally.'},
+  {q:'Maple Grove’s estimator argues the whole job should have been <b>cost-plus</b> because of the riverside ground risk. The City’s procurement lead wants <b>lump sum</b>. Give each side its two best points from the lesson, and propose a hybrid.',
+   refs:[[2,'Lump Sum Contract',15],[2,'Cost-Plus Contract',17],[2,'Other Variations and Hybrid Contracts',20]],
+   hint:'Risk allocation versus predictability; then combine.',
+   ans:'<b>Cost-plus</b>: flexibility where scope cannot be fully determined upfront, and transparency because the owner can track spending. <b>Lump sum</b>: a predictable cost that makes budgeting easier, and the contractor assumes most of the financial risk of overruns. A sensible <b>hybrid</b> is a lump sum for the building with a <b>unit-price adjustment</b> for excavation and contaminated-soil removal, so the uncertain quantity is paid per tonne while everything else stays fixed.'},
+  {q:'Explain to a new project coordinator what each of the six essentials does, in one line each, using Credit River examples.',
+   refs:[[2,'Offer',4],[2,'Acceptance',5],[2,'Consideration',6],[2,'Intention to Create Legal Relations',7],[2,'Capacity to Contract',8],[2,'Legality of Purpose',9]],
+   hint:'Offer, acceptance, consideration, intention, capacity, legality.',
+   ans:'<b>Offer</b>: Maple Grove’s $4,620,000 bid, clear and communicated. <b>Acceptance</b>: the City’s award on those exact terms. <b>Consideration</b>: the City pays money; Maple Grove builds the centre. <b>Intention</b>: a commercial contract, so both expect to be legally bound. <b>Capacity</b>: the signatories are adults authorised by Council and by Maple Grove’s board, and Maple Grove holds the licences to do the work. <b>Legality</b>: the centre complies with zoning and permits and nobody is being bribed.'}
+]);
+
+/* ================= BLOCK 3: Lesson 3 ================= */
+makeSorter($('#s-party'),{
+  buckets:[{id:'con',name:'Contractor',desc:'Maple Grove'},{id:'own',name:'Client / owner',desc:'The City'},{id:'sub',name:'Subcontractor',desc:'Peel, Dufferin, Brightline'},{id:'cons',name:'Consultant / engineer',desc:'Northway, Trillium'},{id:'oth',name:'Other party',desc:'Supplier, PM, bank, authority'}],
+  items:[
+    {id:'a',label:'Hires and supervises the trades and procures the materials and equipment',ans:'con',ref:[3,'Common Parties: Contractor',4],hint:'Day-to-day operations of the site.',why:'The contractor manages day-to-day operations, hires and supervises subcontractors, procures materials and delivers on time and budget.'},
+    {id:'b',label:'Provides the funding and approves designs, budgets and changes during the project',ans:'own',ref:[3,'Common Parties: Client/Owner',5],hint:'The party commissioning the project.',why:'The client/owner defines scope, selects the contractor, funds the project and approves designs, budgets and changes.'},
+    {id:'c',label:'Installs the curtain wall and manages its own crew to meet the project specifications',ans:'sub',ref:[3,'Common Parties: Subcontractors',6],hint:'Specialised trade hired by the main contractor.',why:'Subcontractors execute specific tasks under their subcontract and manage their own teams and resources.'},
+    {id:'d',label:'Conducts inspections to ensure quality and compliance with the building code',ans:'cons',ref:[3,'Common Parties: Consultants/Engineers',7],hint:'Design, technical advice, oversight.',why:'Consultants and engineers provide design, technical advice, inspections for code compliance and progress review.'},
+    {id:'e',label:'Delivers the precast wall panels to the schedule so the contractor can keep working',ans:'oth',ref:[3,'Other Potential Parties',8],hint:'Raw materials, equipment and supplies.',why:'Suppliers provide materials, equipment and supplies essential to keeping the contractor on schedule.'},
+    {id:'f',label:'Issues the building permit and sends an inspector to check the framing',ans:'oth',ref:[3,'Other Potential Parties',9],hint:'Government authorities and regulatory bodies.',why:'Government authorities ensure compliance with zoning, codes and safety law, issue permits and conduct inspections.'},
+    {id:'g',label:'Carries out a feasibility study and risk assessment for the riverside foundations',ans:'cons',ref:[3,'Common Parties: Consultants/Engineers',7],hint:'The last responsibility on the slide.',why:'Consultants and engineers conduct feasibility studies and risk assessments.'},
+    {id:'h',label:'Receives the finished centre and checks it meets the agreed specifications',ans:'own',ref:[3,'Common Parties: Client/Owner',5],hint:'The last responsibility on the owner slide.',why:'The owner receives the completed project and ensures it meets the agreed specifications.'}
+  ]
+});
+makeSorter($('#s-ro'),{
+  buckets:[{id:'cr',name:'Contractor’s right',desc:''},{id:'co',name:'Contractor’s obligation',desc:''},{id:'or',name:'Owner’s right',desc:''},{id:'oo',name:'Owner’s obligation',desc:''}],
+  items:[
+    {id:'a',label:'To be paid for each certified stage of work on the agreed schedule',ans:'cr',ref:[3,'Contractor’s Rights',11],hint:'Payment for work completed.',why:'The contractor has the right to receive payment for work completed according to the agreed schedule.'},
+    {id:'b',label:'To ask for more time when a supplier strike holds up the precast panels',ans:'cr',ref:[3,'Contractor’s Rights',11],hint:'Delays beyond the contractor’s control.',why:'The contractor may request additional time or resources when delays are caused by factors outside its control.'},
+    {id:'c',label:'To follow all applicable safety protocols and regulations on site',ans:'co',ref:[3,'Contractor’s Obligations',12],hint:'Safety and regulatory standards.',why:'The contractor must comply with safety and regulatory standards to protect workers and the public.'},
+    {id:'d',label:'To build the centre to the specifications, quality standards and timelines in the contract',ans:'co',ref:[3,'Contractor’s Obligations',12],hint:'The first obligation on the slide.',why:'The contractor must complete the work according to the agreed terms, specifications and schedule.'},
+    {id:'e',label:'To ask for a bigger daycare room halfway through, with an adjustment to cost',ans:'or',ref:[3,'Client/Owner’s Rights',13],hint:'Monitor progress and request changes.',why:'The owner has the right to monitor progress and request changes or modifications, which may involve cost adjustments.'},
+    {id:'f',label:'To receive a centre that meets the agreed quality, function and aesthetic standards',ans:'or',ref:[3,'Client/Owner’s Rights',13],hint:'The finished work in accordance with the contract.',why:'The owner has the right to receive the finished work according to the contract’s terms and specifications.'},
+    {id:'g',label:'To pay each progress draw on time so Maple Grove can keep its cash flowing',ans:'oo',ref:[3,'Client/Owner’s Obligations',14],hint:'Payment according to the agreed schedule.',why:'The owner must pay the contractor in a timely manner; late payment disrupts cash flow and can delay the project.'},
+    {id:'h',label:'To give clear instructions and hand over the City-supplied gym equipment when agreed',ans:'oo',ref:[3,'Client/Owner’s Obligations',14],hint:'Instructions and necessary resources.',why:'The owner must provide clear instructions and any materials or equipment it is responsible for, when agreed.'}
+  ]
+});
+makeSorter($('#s-perf'),{
+  buckets:[{id:'mat',name:'Quality of materials',desc:'Specified brands and grades'},{id:'code',name:'Building codes',desc:'Structural, fire, accessibility'},{id:'time',name:'Timeline adherence',desc:'Milestones and completion'},{id:'work',name:'Workmanship',desc:'Appearance, function, durability'},{id:'test',name:'Testing & inspections',desc:'Pressure tests, load tests'},{id:'warr',name:'Warranty matter',desc:'Scope, duration, limits, transfer'}],
+  items:[
+    {id:'a',label:'The spec calls for a named brand of sports flooring; Maple Grove installs a cheaper equivalent',ans:'mat',ref:[3,'Performance Standards: Quality of Materials',16],hint:'Certain brand names, grades or materials agreed in the contract.',why:'Contractors must use the specified materials meeting predefined quality levels, including named brands or grades.'},
+    {id:'b',label:'The accessible washroom door is 50 mm narrower than the Ontario Building Code allows',ans:'code',ref:[3,'Performance Standards: Adherence to Building Codes',17],hint:'Accessibility standards are listed.',why:'All work must comply with local, regional and national building codes including accessibility standards.'},
+    {id:'c',label:'The structural steel milestone is missed by three weeks',ans:'time',ref:[3,'Performance Standards: Timeline Adherence',18],hint:'Specific timeframes for milestones.',why:'Performance standards include timeframes for milestones; delays can lead to penalties or damages claims.'},
+    {id:'d',label:'The gym floor is laid with visible lipping between boards',ans:'work',ref:[3,'Performance Standards: Workmanship',19],hint:'Flooring should be seamless, level and free of defects.',why:'Workmanship standards cover appearance, function and durability; flooring should be seamless and level.'},
+    {id:'e',label:'The plumbing must be pressure-tested before the walls are closed',ans:'test',ref:[3,'Performance Standards: Testing and Inspections',20],hint:'Pressure tests for plumbing are the slide’s example.',why:'Contractors may be required to carry out tests and inspections such as pressure tests, load tests and air-quality checks.'},
+    {id:'f',label:'The roof membrane carries a 10-year promise, the rest of the work one year',ans:'warr',ref:[3,'Warranties: Duration',24],hint:'Specific components often carry longer warranties.',why:'Warranties commonly run one to several years; specific components such as roofing may carry 5- to 10-year warranties.'},
+    {id:'g',label:'The City sells the centre to a school board; the new owner inherits the remaining warranty',ans:'warr',ref:[3,'Warranties: Transferability',27],hint:'The last warranty slide.',why:'Warranties may be transferable to a new owner if the property is sold before the warranty expires.'},
+    {id:'h',label:'Faded paint on the south wall after four summers is not covered',ans:'warr',ref:[3,'Warranties: Limitations',25],hint:'Natural wear and tear.',why:'Warranties commonly exclude natural wear and tear, such as fading paint, and damage from the client’s negligence.'}
+  ]
+});
+makeSorter($('#s-imp'),{
+  buckets:[{id:'gf',name:'Duty of good faith',desc:'Act honestly and fairly'},{id:'qw',name:'Right to quality work',desc:'Codes, norms, fit for purpose'},{id:'tl',name:'Timeliness',desc:'Within a reasonable time'}],
+  items:[
+    {id:'a',label:'The City sits on the shop drawings for a month to slow the job and avoid paying the next draw',ans:'gf',ref:[3,'Duty of Good Faith',29],hint:'Deliberately delaying payment or obstructing the other side.',why:'Good faith forbids actions that undermine the contract’s purpose, such as deliberately delaying payments or preventing the other party from performing.'},
+    {id:'b',label:'The contract says nothing about ventilation rates, but the daycare must still meet the code',ans:'qw',ref:[3,'Right to Quality Work',30],hint:'Compliance with health and safety regulations, codes and industry standards is implied.',why:'Even when unspecified, work is implied to comply with applicable regulations, building codes and industry standards, and to be fit for purpose.'},
+    {id:'c',label:'The landscaping subcontract has no completion date, but the sod cannot wait until next year',ans:'tl',ref:[3,'Timeliness',31],hint:'What counts as reasonable depends on the nature of the work.',why:'Where no timeframe is stated, the law implies completion within a reasonable time, judged by the nature of the work and industry practice.'},
+    {id:'d',label:'The gym floor must be usable as a gym floor even though the spec is silent on the finish',ans:'qw',ref:[3,'Right to Quality Work',30],hint:'Suitable for its intended purpose.',why:'The implied right to quality work includes that the work is suitable for its intended purpose.'},
+    {id:'e',label:'Maple Grove hides a known drainage defect from the City’s inspector',ans:'gf',ref:[3,'Duty of Good Faith',29],hint:'Honesty and transparency between the parties.',why:'The duty of good faith requires both parties to act honestly and fairly; concealing a defect breaches it.'},
+    {id:'f',label:'Peel Mechanical takes six weeks to answer a request for information that needs a one-line reply',ans:'tl',ref:[3,'Timeliness',31],hint:'One party should not be left waiting indefinitely.',why:'Timeliness ensures one party is not unfairly delayed; an unreasonable delay can be a breach even without a stated deadline.'}
+  ]
+});
+makeQuiz($('#m-b3'),'m3',[
+  {q:'Who acts as the <b>intermediary</b> between contractor, client and other stakeholders, according to Lesson 3?',opts:['The bank','The project manager','The supplier','The building inspector'],a:1,ref:[3,'Other Potential Parties',8],why:'The project manager oversees the whole project and acts as an intermediary between contractor, client and stakeholders.'},
+  {q:'If Maple Grove consistently fails to meet performance standards, which of these is <b>not</b> a listed consequence?',opts:['Liquidated damages','Contract termination','Repair or replacement at its own cost','A mandatory bonus to the owner'],a:3,ref:[3,'Performance Standards: Penalties',21],why:'The listed penalties are liquidated damages, contract termination, and repair or replacement at the contractor’s cost.'},
+  {q:'Which is a common warranty <b>exclusion</b>?',opts:['Defects in workmanship','Damage from the client’s negligence','Defects in materials','Structural issues in the warranty period'],a:1,ref:[3,'Warranties: Limitations',25],why:'Warranties often exclude damage caused by the client’s negligence or misuse, and natural wear and tear.'},
+  {q:'Which is <b>not</b> one of the three sources of implied terms in Lesson 3?',opts:['Legislation','Custom and practice','The nature of the relationship','The contractor’s insurance policy'],a:3,ref:[3,'Sources of Implied Terms',32],why:'Implied terms come from legislation, custom and practice, and the nature of the relationship.'},
+  {q:'If Maple Grove fails to honour the warranty, what may the City do?',opts:['Nothing; warranties are voluntary','File a claim for breach of contract','Only ask for an apology','Transfer the warranty to the subcontractor'],a:1,ref:[3,'Warranties: Enforcement',26],why:'Failure to honour a warranty gives legal grounds for a breach of contract claim, with remedies such as redoing the work or compensation.'}
+]);
+makeCases($('#c-b3'),'b3',[
+  {q:'Six months after opening, the library roof leaks at a flashing and the City also complains that the exterior paint has faded. Using the warranty slides, say what Maple Grove must do about each, by when, and what happens if it refuses.',
+   refs:[[3,'Warranties: Scope of Warranty',23],[3,'Warranties: Limitations',25],[3,'Warranties: Enforcement',26]],
+   hint:'Scope and corrective action for one; limitations for the other; enforcement if refused.',
+   ans:'The leaking flashing is a <b>defect in workmanship or materials</b> inside the warranty period: Maple Grove must <b>repair or replace at no extra charge</b> and take <b>corrective action within a reasonable time</b>. Faded paint is <b>natural wear and tear</b>, a common exclusion, so it is not a warranty claim. If Maple Grove refuses to fix the flashing, the City has grounds to <b>claim for breach of contract</b>, with remedies of having the work redone at Maple Grove’s expense or financial compensation for damage caused by the leak.'},
+  {q:'Peel Mechanical says it answers only to Maple Grove, not to the City, and will not attend the City’s site meetings. Who is right, and what are Peel’s responsibilities under Lesson 3?',
+   refs:[[3,'Common Parties: Subcontractors',6],[3,'Common Parties: Contractor',4]],
+   hint:'Who hired Peel, and whose job is coordination?',
+   ans:'Peel is largely right about the contractual chain: subcontractors are <b>hired by the main contractor</b> and execute tasks under <b>their subcontract</b>. Peel’s responsibilities are to execute its scope, ensure its work meets the project standards and specifications, <b>coordinate with the contractor</b> so the work is on time, and manage its own crew. Maple Grove, not Peel, is responsible for <b>coordinating with consultants and other parties</b> and for supervising its subcontractors, so Maple Grove should attend and relay what Peel needs.'},
+  {q:'The City pays the May progress draw six weeks late because Council was in recess. Maple Grove had to delay the precast order. What obligation did the City breach, what right does Maple Grove have as a result, and which implied term might also be engaged?',
+   refs:[[3,'Client/Owner’s Obligations',14],[3,'Contractor’s Rights',11],[3,'Duty of Good Faith',29]],
+   hint:'Payment on schedule; extension for delays beyond the contractor’s control; good faith if the delay was avoidable.',
+   ans:'The City breached its <b>obligation to pay according to the agreed schedule</b>; late payment disrupts the contractor’s cash flow and can delay the project. Maple Grove has the <b>right to request additional time</b> because the delayed precast order was caused by a factor outside its control. If the City could have paid and chose not to, the implied <b>duty of good faith</b> is engaged, since deliberately delaying payment undermines the contract’s purpose.'}
+]);
+
+/* ================= BLOCK 4: Lesson 4 ================= */
+makeSorter($('#s-chg'),{
+  buckets:[{id:'co',name:'Change order',desc:'Requested by a party'},{id:'site',name:'Variation: site condition',desc:'Unforeseen on site'},{id:'des',name:'Variation: design change',desc:'Client or architect changes design mid-build'},{id:'err',name:'Variation: error or omission',desc:'Mistake in plans or calculations'},{id:'law',name:'Variation: regulatory change',desc:'New law or rule'}],
+  items:[
+    {id:'a',label:'The City asks for a rooftop solar array that was never in the tender documents',ans:'co',ref:[4,'Change Orders',13],hint:'Scope changes requested by the client.',why:'A change order is a formal written amendment initiated by a party, most commonly for client-requested scope changes.'},
+    {id:'b',label:'Excavation uncovers contaminated fill not shown in the geotechnical report',ans:'site',ref:[4,'Variations',14],hint:'Hidden conditions discovered after work begins.',why:'Variations arise from unforeseen circumstances such as hidden underground conditions discovered during the work.'},
+    {id:'c',label:'Northway redesigns the library entrance after the slab is poured',ans:'des',ref:[4,'Variations',14],hint:'The client or architect modifies the design after construction has started.',why:'Design changes after construction has started are a listed cause of variations.'},
+    {id:'d',label:'The structural drawings show a beam 400 mm short of the column it must bear on',ans:'err',ref:[4,'Variations',14],hint:'Mistakes in the plans must be rectified during execution.',why:'Errors or omissions in the plans or calculations are a listed cause of variations.'},
+    {id:'e',label:'A new provincial energy regulation takes effect mid-build and requires thicker roof insulation',ans:'law',ref:[4,'Variations',14],hint:'New regulations requiring adjustments to design or materials.',why:'Regulatory or legal changes during construction are a listed cause of variations.'},
+    {id:'f',label:'Maple Grove proposes to substitute a locally made curtain-wall system and asks for a formal amendment',ans:'co',ref:[4,'Change Orders',13],hint:'Change orders can be initiated by the contractor too.',why:'Change orders can be initiated by the client, the contractor or the project manager; a proposed substitution is a requested change.'},
+    {id:'g',label:'A buried storm sewer, absent from every survey, runs through the foundation line',ans:'site',ref:[4,'Variations',14],hint:'Hidden underground utilities are the slide’s own example.',why:'Encountering hidden underground utilities is the slide’s example of an unforeseen site condition.'},
+    {id:'h',label:'The mechanical schedule omits the daycare kitchen exhaust fan entirely',ans:'err',ref:[4,'Variations',14],hint:'An omission in the contract documents.',why:'An omission in the initial contract documents must be rectified as a variation.'}
+  ]
+});
+makeSorter($('#s-pay'),{
+  buckets:[{id:'meth',name:'Method of payment',desc:'How money moves'},{id:'sched',name:'Payment schedule',desc:'When it is due'},{id:'cond',name:'Condition for payment',desc:'What must be true first'},{id:'inv',name:'Invoicing',desc:'The formal request'},{id:'ret',name:'Retention',desc:'Held back until completion'},{id:'late',name:'Late-payment penalty',desc:'Fees, interest, suspension'},{id:'adv',name:'Advance or deposit',desc:'Paid before work starts'}],
+  items:[
+    {id:'a',label:'The City pays each draw by electronic funds transfer to Maple Grove’s account',ans:'meth',ref:[4,'Methods of Payment',18],hint:'Bank transfers, cheques, cards, digital platforms.',why:'The method of payment covers bank transfers, cheques, cards and digital platforms.'},
+    {id:'b',label:'Payments fall due after the foundation, after framing, and after the roof is closed in',ans:'sched',ref:[4,'Payment Schedules',19],hint:'Project milestones.',why:'Payment schedules can be based on fixed intervals, milestones, time or completion; milestone payments are the construction example.'},
+    {id:'c',label:'No payment for the curtain wall until Northway has approved the installed mock-up',ans:'cond',ref:[4,'Conditions for Payment',20],hint:'Approval-based payments.',why:'Conditions for payment include approval-based payments made only after the work has been approved.'},
+    {id:'d',label:'Maple Grove’s monthly request lists the amount, a breakdown of work, the due date and HST',ans:'inv',ref:[4,'Invoicing',21],hint:'Amount, breakdown, due date, method, tax.',why:'An invoice formally requests payment and includes the amount, breakdown, due date, payment details and tax.'},
+    {id:'e',label:'The City keeps 10% of every draw until the final inspection is passed',ans:'ret',ref:[4,'Retentions',22],hint:'Commonly 5 to 10%.',why:'A retention (commonly 5–10%) is withheld until completion and inspection to incentivise finishing to standard.'},
+    {id:'f',label:'Overdue draws carry interest at 1.5% per month',ans:'late',ref:[4,'Penalties for Late Payments',23],hint:'Interest on overdue payments.',why:'Late-payment provisions include late fees, interest, service suspension and legal action.'},
+    {id:'g',label:'Ontario Precast requires 30% up front to cover the moulds before casting',ans:'adv',ref:[4,'Advance Payments or Deposits',25],hint:'Upfront payment to cover initial costs.',why:'Advance payments or deposits cover initial costs such as procurement of materials and are deducted from future invoices.'},
+    {id:'h',label:'If a draw is 60 days overdue Maple Grove may suspend work until paid',ans:'late',ref:[4,'Penalties for Late Payments',23],hint:'Service suspension.',why:'Service suspension for long-overdue payment is a listed late-payment penalty.'}
+  ]
+});
+makeSorter($('#s-delay'),{
+  buckets:[{id:'ex',name:'Excusable',desc:'Beyond the contractor’s control'},{id:'nx',name:'Non-excusable',desc:'Within the contractor’s control'}],
+  items:[
+    {id:'a',label:'Three weeks of record rainfall flood the excavation',ans:'ex',ref:[4,'Types of Delays: Excusable',27],hint:'Adverse weather conditions.',why:'Severe weather is a listed excusable delay.'},
+    {id:'b',label:'Contaminated fill, not in the geotechnical report, must be removed',ans:'ex',ref:[4,'Types of Delays: Excusable',27],hint:'Unforeseen site conditions, hazardous materials.',why:'Unforeseen site conditions such as hazardous materials are excusable.'},
+    {id:'c',label:'Peel Mechanical walks off the job after becoming insolvent',ans:'nx',ref:[4,'Types of Delays: Non-Excusable',28],hint:'Subcontractor failures.',why:'Subcontractor failures are within the contractor’s control and non-excusable.'},
+    {id:'d',label:'A province-wide crane operators’ strike stops the steel erection',ans:'ex',ref:[4,'Types of Delays: Excusable',27],hint:'Labour strikes or shortages.',why:'Labour strikes and shortages are listed excusable delays.'},
+    {id:'e',label:'Maple Grove’s superintendent forgot to order the precast panels until six weeks late',ans:'nx',ref:[4,'Types of Delays: Non-Excusable',28],hint:'Poor project management.',why:'Inadequate scheduling and poor project management are non-excusable.'},
+    {id:'f',label:'A new energy regulation forces a redesign of the roof insulation',ans:'ex',ref:[4,'Types of Delays: Excusable',27],hint:'Changes in law or regulations.',why:'Changes in law or regulations are listed excusable delays.'},
+    {id:'g',label:'The gym floor has to be re-laid because the first installation was done badly',ans:'nx',ref:[4,'Types of Delays: Non-Excusable',28],hint:'Negligence or carelessness.',why:'Poor workmanship and failure to follow procedures are non-excusable.'},
+    {id:'h',label:'The specified curtain-wall extrusions are stuck at a port in a global supply chain disruption',ans:'ex',ref:[4,'Types of Delays: Excusable',27],hint:'Unavailability of materials or equipment.',why:'Unavailability of materials due to supply chain disruptions is excusable.'}
+  ]
+});
+makeSequence($('#q-ext'),{
+  hint:'Document, explain, propose; the administrator reviews; new deadline; adjust the date; keep monitoring.',
+  items:[
+    {label:'Maple Grove documents the delay with weather reports, photos and supplier notices',ref:[4,'Requesting Time Extensions',29],why:'A request begins with documentation proving the delay was beyond the contractor’s control.'},
+    {label:'Maple Grove explains the impact on milestones and proposes a new completion date',ref:[4,'Requesting Time Extensions',29],why:'The request must explain which tasks were affected and propose a revised completion date.'},
+    {label:'The contract administrator reviews the documentation against the contract’s excusable-delay terms',ref:[4,'Evaluation and Approval of Time Extensions',30],why:'The contract administrator evaluates validity, consults the contract terms and assesses the length and impact.'},
+    {label:'A new deadline is negotiated and the extension approved',ref:[4,'Evaluation and Approval of Time Extensions',30],why:'If approved, a new project timeline is established and extra time granted.'},
+    {label:'The completion date is adjusted; no penalty if the delay was excusable',ref:[4,'Adjustments to Completion Dates',33],why:'Once approved, the completion date is adjusted and the contractor is not penalised for excusable delay.'},
+    {label:'Maple Grove monitors the revised schedule and reallocates labour and equipment to meet it',ref:[4,'Adjustments to Completion Dates',33],why:'After the extension, the contractor must follow the revised timeline and adjust resources.'}
+  ]
+});
+makeQuiz($('#m-b4'),'m4',[
+  {q:'A change order should include all of these <b>except</b>…',opts:['A clear description of the change','A revised cost estimate','A timeline for the revised completion','The contractor’s insurance certificate'],a:3,ref:[4,'Change Orders',13],why:'A change order includes a description, a revised cost, a revised timeline and documentation of why the change is necessary.'},
+  {q:'What is the typical retention percentage named in Lesson 4?',opts:['1–2%','5–10%','20–25%','50%'],a:1,ref:[4,'Retentions',22],why:'A percentage of each payment, commonly 5–10%, is withheld until the project is completed and inspected.'},
+  {q:'When a contract is ambiguous, courts or arbitrators may consider…',opts:['Only the literal words','The context, prior communications, industry standards and precedent','The cheapest interpretation','Whatever the contractor prefers'],a:1,ref:[4,'Resolving Ambiguities',7],why:'Resolving ambiguities draws on context, previous communications, industry standards and legal precedents, with the parties’ intent in mind.'},
+  {q:'Which of these is a <b>non-excusable</b> delay?',opts:['Discovery of hazardous materials','A labour strike','Subcontractor failure','A change in regulations'],a:2,ref:[4,'Types of Delays: Non-Excusable',28],why:'Subcontractor failures, poor project management and negligence are within the contractor’s control.'},
+  {q:'What is the key habit that prevents disputes over changes, according to Lesson 4?',opts:['Verbal agreements on site','Written agreement by both parties with full documentation','Letting the architect decide alone','Waiting until the end of the job to settle up'],a:1,ref:[4,'Avoiding Disputes',16],why:'Clear terms, prompt notification, written mutual agreement, transparency and record keeping avoid disputes.'}
+]);
+makeCases($('#c-b4'),'b4',[
+  {q:'The contaminated fill costs $186,000 and 14 days. The City’s project manager says, “Fixed price means fixed price; you should have known.” Classify the event, explain how Maple Grove should document it, and say what it does to the price and the completion date.',
+   refs:[[4,'Variations',14],[4,'Proper Documentation and Agreement',15],[4,'Types of Delays: Excusable',27]],
+   hint:'Unforeseen site condition; documentation; excusable delay.',
+   ans:'This is a <b>variation</b> caused by an <b>unforeseen site condition</b>, not something a lump-sum price allocates to the contractor when the geotechnical report did not show it. Maple Grove should record a description of the change, its impact on cost and timeline, and adjustments to milestones, with photos, test results and the haulage invoices, and obtain the City’s <b>written agreement</b>. The delay is <b>excusable</b> (hazardous materials), so the completion date moves 14 days and the price rises by $186,000.'},
+  {q:'Draft, in point form, the <b>payment mechanism</b> clause for the Credit River contract: method, schedule, conditions, invoicing, retention, late payment and any advance.',
+   refs:[[4,'Methods of Payment',18],[4,'Payment Schedules',19],[4,'Conditions for Payment',20],[4,'Invoicing',21],[4,'Retentions',22],[4,'Penalties for Late Payments',23],[4,'Advance Payments or Deposits',25]],
+   hint:'One line per slide topic.',
+   ans:'<b>Method</b>: electronic bank transfer. <b>Schedule</b>: monthly progress draws tied to milestones (foundation, framing, closed-in, substantial performance). <b>Conditions</b>: payment only on Northway’s certificate approving the work claimed. <b>Invoicing</b>: a monthly invoice stating the amount, breakdown by division, due date, banking details and HST. <b>Retention</b>: 10% held from every draw and released after final inspection. <b>Late payment</b>: interest at a stated monthly rate after the due date, suspension after 60 days, then legal action. <b>Advance</b>: a 30% deposit to Ontario Precast for moulds, deducted from later invoices.'},
+  {q:'Maple Grove files one extension request covering both the contaminated fill (14 days) and Peel’s walk-off (18 days). You are the contract administrator. Write your decision and give the reasons, step by step.',
+   refs:[[4,'Evaluation and Approval of Time Extensions',30],[4,'Types of Delays: Non-Excusable',28],[4,'Impact on Project Timelines',31]],
+   hint:'Review the documentation, check each delay against the contract, assess length and impact, then grant only what qualifies.',
+   ans:'Review the documentation and the contract’s excusable-delay terms for each delay separately. The <b>contaminated fill</b> is an unforeseen site condition: excusable, so grant <b>14 days</b> and adjust the completion date. <b>Peel’s walk-off</b> is a <b>subcontractor failure</b>, within Maple Grove’s control, so it is non-excusable: refuse those 18 days. Record that the 18 days of non-excusable delay expose Maple Grove to <b>liquidated damages</b> if the job finishes late, and that Maple Grove must adjust resources to meet the revised date. If Maple Grove disagrees, the matter goes to negotiation, mediation or arbitration as the contract specifies.'}
+]);
+
+/* ================= BLOCK 5: Lesson 5 ================= */
+makeSorter($('#s-ant'),{
+  buckets:[{id:'yes',name:'Anticipatory breach',desc:'Clear, unequivocal, before performance is due'},{id:'no',name:'Not an anticipatory breach',desc:'Doubt or hesitation only'},{id:'opt',name:'Non-breaching party’s option',desc:'What the other side may do'}],
+  items:[
+    {id:'a',label:'Before mobilising, Maple Grove writes: “We have taken a larger job and will not be building your centre.”',ans:'yes',ref:[5,'Early Notification',4],hint:'Written communication that performance will not happen.',why:'An anticipatory breach occurs when a party makes it known ahead of time, by statement or conduct, that it will not perform.'},
+    {id:'b',label:'Peel’s owner says: “We are short of crews and might struggle to start on time.”',ans:'no',ref:[5,'Conditions for an Anticipatory Breach',7],hint:'Doubts without explicit repudiation.',why:'Expressing doubt about ability or willingness, without a clear repudiation, is not an anticipatory breach.'},
+    {id:'c',label:'Dufferin Glass sells its only curtain-wall rig and lays off its installers a month before its start date',ans:'yes',ref:[5,'Early Notification',4],hint:'Conduct that makes performance impossible or unlikely.',why:'Conduct that makes performance impossible or unlikely counts as early notification of breach.'},
+    {id:'d',label:'The City treats the contract as ended immediately and hires another contractor',ans:'opt',ref:[5,'Impact on the Non-Breaching Party',5],hint:'The first of two options.',why:'The non-breaching party may treat the contract as terminated and seek damages without waiting for the actual breach.'},
+    {id:'e',label:'The City waits for the start date to see whether Maple Grove changes its mind',ans:'opt',ref:[5,'Impact on the Non-Breaching Party',5],hint:'The second option.',why:'The non-breaching party may instead wait for performance; if the other side later performs, the contract may still be enforceable.'},
+    {id:'f',label:'Brightline asks whether the City would mind a two-week later start, but confirms it will perform either way',ans:'no',ref:[5,'Conditions for an Anticipatory Breach',7],hint:'The statement must indicate performance will not be forthcoming.',why:'A request with a confirmation of performance is not a clear, unequivocal indication that performance will not happen.'}
+  ]
+});
+makeSorter($('#s-rem'),{
+  buckets:[{id:'comp',name:'Compensatory damages',desc:'Actual loss, put in the promised position'},{id:'cons',name:'Consequential damages',desc:'Foreseeable indirect loss'},{id:'sp',name:'Specific performance',desc:'Court orders performance'},{id:'resc',name:'Rescission',desc:'Cancel and restore'},{id:'ref',name:'Reformation',desc:'Rewrite to true intent'}],
+  items:[
+    {id:'a',label:'The extra cost of hiring a replacement mechanical contractor after Peel walks off',ans:'comp',ref:[5,'Compensatory Damages',9],hint:'The cost of purchasing from another supplier.',why:'Compensatory damages cover actual losses such as the cost of obtaining the goods or services elsewhere.'},
+    {id:'b',label:'Daycare fees the City loses because the opening slips past September enrolment',ans:'cons',ref:[5,'Consequential Damages',10],hint:'Lost revenue that flows from the breach, if foreseeable.',why:'Consequential (special) damages compensate for losses such as lost revenue that result from the breach and were foreseeable.'},
+    {id:'c',label:'A court orders the heritage mason to complete the one-of-a-kind boathouse restoration',ans:'sp',ref:[5,'Specific Performance',11],hint:'Unique or irreplaceable subject matter.',why:'Specific performance is ordered where money is inadequate because the subject matter is unique.'},
+    {id:'d',label:'The contract is cancelled and both sides return what they exchanged after Maple Grove refuses to perform at all',ans:'resc',ref:[5,'Rescission',12],hint:'Restoring both parties to their original positions.',why:'Rescission cancels the contract and restores both parties to their pre-contract positions when the breach negates the contract’s purpose.'},
+    {id:'e',label:'Both parties meant $4,620,000 but the signed copy says $4,260,000; the court corrects it',ans:'ref',ref:[5,'Reformation',13],hint:'Mutual mistake in the written term.',why:'Reformation rewrites the contract to reflect the parties’ true intention where there was fraud, mutual mistake or misrepresentation.'},
+    {id:'f',label:'The price difference between Peel’s quote and the replacement’s higher quote',ans:'comp',ref:[5,'Compensatory Damages',25],hint:'Direct financial loss from the breach.',why:'Direct damages are the immediate financial losses from the breach, such as the higher replacement price.'},
+    {id:'g',label:'Only available if the City shows that damages would not be an adequate remedy',ans:'sp',ref:[5,'Specific Performance',11],hint:'The last sentence of the slide.',why:'Specific performance is not always available; the party must show no other adequate remedy exists.'},
+    {id:'h',label:'Recoverable only if the loss was foreseeable when the contract was made',ans:'cons',ref:[5,'Consequential Damages',10],hint:'The foreseeability test.',why:'Consequential damages are typically recoverable only if foreseeable at the time of contracting.'}
+  ]
+});
+makeSorter($('#s-term'),{
+  buckets:[{id:'br',name:'Breach',desc:'Failure to pay, finish, or perform'},{id:'inab',name:'Inability to fulfil',desc:'Force majeure, law, destruction'},{id:'mut',name:'Mutual agreement',desc:'Both decide to stop'},{id:'conv',name:'Convenience',desc:'Owner ends without cause'},{id:'del',name:'Delays',desc:'Missed deadlines without excuse'},{id:'def',name:'Contractor’s default',desc:'Insolvency, fraud, unsafe work'},{id:'np',name:'Owner non-payment',desc:'Contractor terminates'},{id:'reg',name:'Legal or regulatory',desc:'An authority stops the work'}],
+  items:[
+    {id:'a',label:'A tornado destroys the half-built centre and the precast stockpile',ans:'inab',ref:[5,'Inability to Fulfill the Contract',17],hint:'Destruction of the project site or materials.',why:'Destruction of the site or materials, force majeure and changes in law make performance impossible; termination is usually by mutual agreement with no one at fault.'},
+    {id:'b',label:'Council cuts the budget and both sides agree to stop after the foundations, with a negotiated settlement',ans:'mut',ref:[5,'Mutual Agreement',18],hint:'Budget issues; both parties negotiate the terms of ending.',why:'Mutual termination for delays, budget or scope changes avoids disputes; the parties negotiate settlements and payment for work done.'},
+    {id:'c',label:'The City invokes its clause to end the contract on 30 days’ notice, without giving a reason, and pays for work done',ans:'conv',ref:[5,'Termination for Convenience',19],hint:'Without cause, with notice, with compensation for work completed.',why:'A termination-for-convenience clause lets the owner end the contract without cause on notice; the contractor is paid for work completed and termination costs.'},
+    {id:'d',label:'Maple Grove is found to have been bankrupt since July and is hiding it',ans:'def',ref:[5,'Contractor’s Default',21],hint:'Insolvency is the first listed case.',why:'Contractor default covers insolvency, illegal activity and substandard materials or labour that compromise safety.'},
+    {id:'e',label:'The City misses three draws in a row; Maple Grove gives notice and then terminates',ans:'np',ref:[5,'Termination for Non-payment or Breach by the Owner',22],hint:'Notice first, then termination.',why:'The contractor may terminate for delayed or insufficient payment after issuing a notice offering a chance to remedy.'},
+    {id:'f',label:'The Ministry orders work stopped because sediment is running into the river',ans:'reg',ref:[5,'Legal or Regulatory Termination',23],hint:'Non-compliance with environmental regulations.',why:'External authorities may demand cessation of work for zoning, safety or environmental violations.'},
+    {id:'g',label:'Maple Grove misses every milestone with no acceptable excuse or mitigation plan',ans:'del',ref:[5,'Termination Due to Delays',20],hint:'Failure to meet deadlines without excuse.',why:'Failure to meet key deadlines without an acceptable excuse or mitigation plan is a ground for termination.'},
+    {id:'h',label:'Maple Grove delivers a gym whose floor fails every code requirement and refuses to fix it',ans:'br',ref:[5,'Breach of Contract',16],hint:'Substandard work is a listed form of breach.',why:'Breach includes failure to pay, failure to complete on time, substandard work and non-performance.'}
+  ]
+});
+makeSorter($('#s-dmg'),{
+  buckets:[{id:'comp',name:'Compensatory (direct)',desc:'Actual direct loss'},{id:'cons',name:'Consequential',desc:'Indirect, such as lost profit'},{id:'pun',name:'Punitive',desc:'To punish'},{id:'ld',name:'Liquidated',desc:'Pre-agreed sum'}],
+  items:[
+    {id:'a',label:'$2,500 per calendar day for late completion, written into the contract',ans:'ld',ref:[5,'Liquidated Damages',27],hint:'Fixed when the contract was formed.',why:'Liquidated damages are a predetermined sum agreed at formation as the best estimate of harm from breach.'},
+    {id:'b',label:'The cost of hiring another contractor to finish the centre',ans:'comp',ref:[5,'Compensatory Damages',25],hint:'The service-contract example.',why:'Compensatory damages include the cost of hiring a new provider to complete the work.'},
+    {id:'c',label:'Awarded because Maple Grove forged its bonding letter to win the tender',ans:'pun',ref:[5,'Punitive Damages',26],hint:'Fraudulent misrepresentation during formation.',why:'Punitive damages may be awarded for fraud, malice or wilful misconduct such as fraudulent misrepresentation.'},
+    {id:'d',label:'Lost rental income from the gym bookings cancelled by the late opening',ans:'cons',ref:[5,'Compensatory Damages',25],hint:'Lost profits caused by the breach but not tied directly to the contract.',why:'Consequential damages are additional losses such as lost profits or losses from delay.'},
+    {id:'e',label:'Must be a reasonable estimate of anticipated loss, not a penalty, or it will not be enforced',ans:'ld',ref:[5,'Key Differences',28],hint:'The enforceability paragraph.',why:'Liquidated damages clauses must reflect a reasonable estimate of loss and cannot be punitive.'},
+    {id:'f',label:'Rarely awarded in contract; more common in tort claims such as personal injury',ans:'pun',ref:[5,'Punitive Damages',26],hint:'Contract law aims to compensate, not punish.',why:'Punitive damages are rare in contract cases and more common in tort.'},
+    {id:'g',label:'Saves both parties from proving the exact loss in court',ans:'ld',ref:[5,'Liquidated Damages',27],hint:'One of three listed purposes.',why:'Liquidated damages prevent lengthy litigation, provide certainty and encourage compliance.'},
+    {id:'h',label:'Aims to make the injured party “whole” again',ans:'comp',ref:[5,'Compensatory Damages',25],hint:'The goal sentence.',why:'Compensatory damages are the most common type and aim to make the injured party whole.'}
+  ]
+});
+makeQuiz($('#m-b5'),'m5',[
+  {q:'For an anticipatory breach to be valid, the statement or conduct must be…',opts:['Made in writing only','Clear, unequivocal and indicate performance will not happen','Made at least 30 days before','Approved by a court'],a:1,ref:[5,'Conditions for an Anticipatory Breach',7],why:'The repudiation must be clear and unequivocal; doubts without an explicit repudiation do not qualify.'},
+  {q:'Which factor is <b>not</b> one of the four considerations for a material breach?',opts:['Severity of the breach','Benefit expected','Ability to cure','The size of the contractor’s bond'],a:3,ref:[5,'Key Considerations for Determining Material Breach',14],why:'The four factors are severity, benefit expected, timing, and ability to cure.'},
+  {q:'Under a termination-for-convenience clause, the contractor is usually entitled to…',opts:['Nothing','Payment for work done plus termination costs','The full contract price','Punitive damages'],a:1,ref:[5,'Termination for Convenience',19],why:'The contractor cannot prevent the termination but is compensated for work completed and costs incurred.'},
+  {q:'Which remedy modifies the written terms to match what both parties actually intended?',opts:['Rescission','Specific performance','Reformation','Liquidated damages'],a:2,ref:[5,'Reformation',13],why:'Reformation corrects errors caused by fraud, mutual mistake or misrepresentation.'},
+  {q:'A liquidated damages clause will be struck down if it…',opts:['Is too low','Is punitive rather than a reasonable pre-estimate','Is in a standard form','Applies per calendar day'],a:1,ref:[5,'Key Differences',28],why:'Liquidated damages must reflect a reasonable estimate of anticipated loss and cannot be punitive.'}
+]);
+makeCases($('#c-b5'),'b5',[
+  {q:'Two defects at completion: scratches in the gym floor finish, and a daycare HVAC system that was never commissioned so the rooms cannot be occupied. Using the four factors, which is a material breach, and what should the City do about each?',
+   refs:[[5,'Key Considerations for Determining Material Breach',14],[3,'Warranties: Scope of Warranty',23]],
+   hint:'Severity, benefit expected, timing, ability to cure.',
+   ans:'<b>Severity</b>: scratches are a minor deviation; an uncommissioned HVAC undermines the primary purpose. <b>Benefit expected</b>: a daycare that cannot be occupied deprives the City of its main benefit. <b>Timing</b>: both at the end, but the HVAC leaves the space unusable. <b>Ability to cure</b>: scratches are a quick warranty repair, so non-material; the HVAC can be cured, but the City may have to allow time for the cure before terminating. The HVAC is the <b>material breach</b>. The City should demand the cure in writing for the HVAC and treat the scratches as a warranty item, not a reason to withhold the whole final payment.'},
+  {q:'Maple Grove emails in February, before mobilising, that it “will not be building the centre”. The City re-tenders and the next bid is $310,000 higher, and the opening slips a year, costing $90,000 in lost daycare and gym revenue. Name the breach, the City’s two options, and the damages it can claim.',
+   refs:[[5,'Early Notification',4],[5,'Impact on the Non-Breaching Party',5],[5,'Compensatory Damages',25],[5,'Consequential Damages',10]],
+   hint:'Anticipatory breach; terminate now or wait; direct plus foreseeable indirect loss.',
+   ans:'An <b>anticipatory breach</b>: Maple Grove gave clear written notice before performance was due. The City could <b>treat the contract as terminated</b> and sue at once, or <b>wait for performance</b>; re-tendering is the first option. Damages: the $310,000 price difference is <b>compensatory (direct)</b> loss; the $90,000 lost revenue is <b>consequential</b> and recoverable if it was foreseeable when the contract was made, which an owner’s lost facility revenue from late opening normally is. Punitive damages are not available absent fraud or malice.'},
+  {q:'The City’s solicitor wants the next contract to carry liquidated damages of $25,000 a day, when the expected loss from a late opening is about $2,500 a day. Advise her: what is the problem, and what are the three purposes a properly drafted clause serves?',
+   refs:[[5,'Key Differences',28],[5,'Liquidated Damages',27]],
+   hint:'Enforceability depends on reasonableness; the benefits are three bullets.',
+   ans:'A liquidated damages clause must be a <b>reasonable estimate of anticipated loss</b> and <b>cannot be punitive</b>; $25,000 a day against a $2,500 expected loss is a penalty and risks being unenforceable, leaving the City to prove actual loss. A properly drafted clause at about $2,500 a day <b>prevents lengthy litigation</b> (no need to prove the exact loss), <b>provides certainty</b> for both sides’ financial planning, and <b>encourages compliance</b> because the contractor knows the cost of being late.'}
+]);
+
+/* ================= BLOCK 6: Lesson 6 ================= */
+makeSorter($('#s-nm'),{
+  buckets:[{id:'neg',name:'Negotiation',desc:'Parties talk directly'},{id:'med',name:'Mediation',desc:'Neutral third party facilitates'},{id:'both',name:'Both',desc:'True of each'}],
+  items:[
+    {id:'a',label:'Maple Grove’s president and the City’s director meet alone to settle the $62,000 overhead claim',ans:'neg',ref:[6,'Negotiation',4],hint:'Direct communication without an intermediary.',why:'Negotiation is direct communication between the parties without an intermediary.'},
+    {id:'b',label:'A trained neutral guides the discussion but cannot impose a result',ans:'med',ref:[6,'Mediation',6],hint:'The mediator helps but does not decide.',why:'A neutral mediator facilitates communication but does not make decisions for the parties.'},
+    {id:'c',label:'Either side may walk away if no agreement is reached',ans:'both',ref:[6,'Comparison of Negotiation and Mediation',8],hint:'Voluntary in both.',why:'Negotiation is voluntary; mediation is also voluntary and non-binding unless both agree to terms.'},
+    {id:'d',label:'Discussions are confidential by agreement, which encourages honesty',ans:'med',ref:[6,'Mediation',6],hint:'Voluntary and confidential are listed together.',why:'Mediation is voluntary and confidential, promoting open and honest communication.'},
+    {id:'e',label:'Informal, with the outcome customised to the parties’ needs',ans:'neg',ref:[6,'Negotiation',4],hint:'Flexibility and informality.',why:'Negotiation is often informal and the outcome can be customised rather than following rigid terms.'},
+    {id:'f',label:'The result binds only if both parties agree to the terms',ans:'both',ref:[6,'Comparison of Negotiation and Mediation',8],hint:'Neither process imposes a decision.',why:'Both processes end in agreement only if the parties consent; neither imposes an outcome.'},
+    {id:'g',label:'Ground rules and an agreed timeline structure the process',ans:'med',ref:[6,'Comparison of Negotiation and Mediation',8],hint:'Formality is the last comparison point.',why:'Mediation can involve a more structured process with ground rules and an agreed timeline; negotiation is more informal.'},
+    {id:'h',label:'The aim is a win-win solution rather than one side gaining at the other’s expense',ans:'both',ref:[6,'Negotiation',4],hint:'Collaborative approach and collaborative problem-solving.',why:'Negotiation seeks a win-win solution and mediation fosters collaborative problem-solving.'}
+  ]
+});
+makeSequence($('#q-med'),{
+  hint:'Introduce, identify, explore, negotiate, close.',
+  items:[
+    {label:'Introduction: the mediator explains the process, sets ground rules and stresses confidentiality',ref:[6,'Mediation Process',7],why:'The process opens with the mediator’s explanation of rules and confidentiality.'},
+    {label:'Issue identification: each side states its concerns so the other understands its position',ref:[6,'Mediation Process',7],why:'Each party expresses its concerns so both understand the other’s position.'},
+    {label:'Exploration of options: the mediator helps the parties brainstorm solutions and compromises',ref:[6,'Mediation Process',7],why:'The mediator helps brainstorm solutions and explore potential compromises.'},
+    {label:'Negotiation of agreement: the terms are negotiated and, if reached, documented in writing',ref:[6,'Mediation Process',7],why:'If agreement is possible the mediator helps negotiate terms, documented in writing.'},
+    {label:'Closure: resolution is reached, or the parties decide mediation is no longer productive',ref:[6,'Mediation Process',7],why:'The process concludes with a resolution or a decision to stop.'}
+  ]
+});
+makeSorter($('#s-arb'),{
+  buckets:[{id:'adv',name:'Advantage of arbitration',desc:''},{id:'dis',name:'Disadvantage of arbitration',desc:''},{id:'lit',name:'Feature of litigation',desc:''}],
+  items:[
+    {id:'a',label:'The parties pick an arbitrator who has spent 20 years in construction',ans:'adv',ref:[6,'Advantages of Arbitration',17],hint:'Expertise.',why:'Parties can choose arbitrators with specific construction expertise, leading to better-informed decisions.'},
+    {id:'b',label:'The hearing and the award stay private',ans:'adv',ref:[6,'Advantages of Arbitration',17],hint:'Confidentiality.',why:'Arbitration proceedings are private, protecting sensitive business information.'},
+    {id:'c',label:'The losing side has very few grounds to appeal',ans:'dis',ref:[6,'Disadvantages of Arbitration',18],hint:'Limited appeal rights.',why:'The finality of an award means fewer options to challenge an unfavourable decision.'},
+    {id:'d',label:'Three arbitrators and complex expert evidence make the process costly',ans:'dis',ref:[6,'Disadvantages of Arbitration',18],hint:'Costs of arbitration can still be significant.',why:'Arbitration can still involve significant costs, especially with multiple arbitrators or complex issues.'},
+    {id:'e',label:'The hearing is open to the public and the judgment is published',ans:'lit',ref:[6,'Public Process',26],hint:'Court proceedings are generally open.',why:'Litigation is public; sensitive matters may be exposed and reputations damaged.'},
+    {id:'f',label:'Months of document review during discovery drive up legal fees',ans:'lit',ref:[6,'Cost and Time Considerations',25],hint:'The discovery process alone can be very expensive.',why:'Litigation is lengthy and expensive; discovery alone requires extensive, costly document review.'},
+    {id:'g',label:'Concern that the party-chosen arbitrator may lean one way',ans:'dis',ref:[6,'Disadvantages of Arbitration',18],hint:'Potential for bias.',why:'Because parties select the arbitrator, there can be concerns about bias, mitigated by ensuring impartiality.'},
+    {id:'h',label:'The award can be enforced abroad under the New York Convention',ans:'adv',ref:[6,'Key Features: Enforceability',15],hint:'International treaties make awards enforceable across borders.',why:'Arbitration awards are enforceable in many countries under the New York Convention, valuable for international disputes.'},
+    {id:'i',label:'A decision is reached in a fraction of the time a courtroom would take',ans:'adv',ref:[6,'Advantages of Arbitration',17],hint:'Speed and efficiency.',why:'Arbitration bypasses court formalities and resolves disputes faster.'}
+  ]
+});
+makeSequence($('#q-lit'),{
+  hint:'File, discover, pretrial motions, trial, judgment and appeal.',
+  items:[
+    {label:'Filing claims: the plaintiff files a formal complaint setting out the legal basis and damages sought',ref:[6,'Filing Claims',20],why:'Litigation begins when one party files a complaint against another.'},
+    {label:'Discovery: interrogatories, depositions, document requests and expert witnesses',ref:[6,'Discovery',21],why:'Both parties exchange relevant information and evidence.'},
+    {label:'Pretrial motions: requests to dismiss or to exclude evidence',ref:[6,'Pretrial Motions',22],why:'Either party may file motions that streamline the case or lead to settlement before trial.'},
+    {label:'Trial: evidence and arguments presented to a judge or jury',ref:[6,'Trial',23],why:'If no settlement, the case goes to trial, often with technical evidence and expert testimony.'},
+    {label:'Judgment and appeals: the verdict is issued and the losing party may appeal',ref:[6,'Judgment and Appeals',24],why:'After the verdict, the losing party may appeal to a higher court, prolonging the process.'}
+  ]
+});
+makeSorter($('#s-mech'),{
+  buckets:[{id:'neg',name:'Negotiation',desc:''},{id:'med',name:'Mediation',desc:''},{id:'arb',name:'Arbitration',desc:''},{id:'lit',name:'Litigation',desc:''},{id:'ed',name:'Expert determination',desc:''},{id:'drb',name:'Dispute review board',desc:''}],
+  items:[
+    {id:'a',label:'Whether the gym-floor scratches are a defect is a purely technical question; the parties want a quick answer from an independent flooring specialist',ans:'ed',ref:[6,'Expert Determination',31],hint:'Technical issues, single expert, fast.',why:'Expert determination resolves technical issues through an independent expert, faster and cheaper than court.'},
+    {id:'b',label:'The Georgetown developer wants a standing three-person panel appointed before work starts to head off disputes',ans:'drb',ref:[6,'Dispute Review Boards (DRBs)',33],hint:'Pre-project formation and a proactive role.',why:'A DRB is formed at project start, typically with three members, and plays a proactive role throughout the project.'},
+    {id:'c',label:'The parties are $62,000 apart and still on speaking terms; nobody has lawyered up',ans:'neg',ref:[6,'Negotiation',4],hint:'Direct, voluntary, informal.',why:'Negotiation is the first, direct and informal step while the relationship is intact.'},
+    {id:'d',label:'Talks have stalled; both sides want a confidential process with a neutral who cannot impose a result',ans:'med',ref:[6,'Mediation',6],hint:'Neutral third party, voluntary, non-binding.',why:'Mediation adds a neutral facilitator while leaving the decision with the parties.'},
+    {id:'e',label:'A binding, private decision from a construction-expert decision-maker, enforceable in Guyana and Canada',ans:'arb',ref:[6,'Key Features: Enforceability',15],hint:'Binding, confidential, cross-border enforcement.',why:'Arbitration gives a binding award enforceable across borders under the New York Convention.'},
+    {id:'f',label:'The City wants a public ruling that sets a precedent on riverside sediment liability',ans:'lit',ref:[6,'Public Process',26],hint:'Public proceedings and published judgments.',why:'Litigation is public and produces a published judgment, unlike confidential ADR.'},
+    {id:'g',label:'The contract says the panel’s recommendations are non-binding advice on issues as they arise during the work',ans:'drb',ref:[6,'Dispute Review Boards (DRBs)',33],hint:'Advice, recommendations or binding decisions depending on the contract.',why:'DRBs can give advice, formal non-binding recommendations, or binding decisions if the contract so specifies.'},
+    {id:'h',label:'The parties need the appeal rights and full discovery that only a court can provide',ans:'lit',ref:[6,'Judgment and Appeals',24],hint:'Appeals and discovery are litigation features.',why:'Litigation offers full discovery and appeal rights, at the price of time, cost and publicity.'}
+  ]
+});
+makeQuiz($('#m-b6'),'m6',[
+  {q:'Which discovery tool is a <b>written</b> set of questions answered under oath?',opts:['Deposition','Interrogatories','Document request','Expert witness'],a:1,ref:[6,'Discovery',21],why:'Interrogatories are written questions answered under oath; depositions are oral testimony.'},
+  {q:'On what grounds can an arbitration award usually be appealed?',opts:['Any error of law','Only very limited grounds such as procedural unfairness or arbitrator bias','Whenever the loser asks','Never, under any circumstances'],a:1,ref:[6,'Key Features: Binding Decision',11],why:'Awards are binding and final; appeals are limited to grounds such as procedural fairness or bias.'},
+  {q:'Which is <b>not</b> listed among the common issues in construction litigation?',opts:['Construction defects','Payment disputes','Workplace safety','Trademark infringement'],a:3,ref:[6,'Common Issues in Construction Litigation',28],why:'The listed issues are breach of contract, defects, delays, payment disputes and workplace safety.'},
+  {q:'How does a dispute review board differ from expert determination in <b>timing</b>?',opts:['DRBs are set up at project start; expert determination is engaged when a dispute arises','They are identical','Expert determination happens first on every project','DRBs are only used after litigation'],a:0,ref:[6,'Comparison Between Expert Determination and DRBs',35],why:'DRBs are formed at the beginning and provide ongoing support; expert determination is case-by-case when a dispute arises.'},
+  {q:'In mediation, who decides the outcome?',opts:['The mediator','The parties','A judge','The arbitrator'],a:1,ref:[6,'Mediation',6],why:'Mediation is non-binding: the mediator cannot impose a solution; the decision rests with the parties.'}
+]);
+makeCases($('#c-b6'),'b6',[
+  {q:'Design the dispute path for the Credit River contract: name four steps in order, and say for each who decides and whether the result binds.',
+   refs:[[6,'Negotiation',4],[6,'Mediation',6],[6,'Key Features: Binding Decision',11],[6,'Alternative Dispute Resolution (ADR)',27]],
+   hint:'Escalate from the cheapest and least formal to the most formal.',
+   ans:'<b>1. Negotiation</b>: the parties decide directly; binds only if they agree. <b>2. Mediation</b>: a neutral mediator facilitates; the parties decide; non-binding unless both accept terms. <b>3. Arbitration</b>: an arbitrator or panel with construction expertise decides; the award is binding with limited appeal. <b>4. Litigation</b>: a judge decides in public; binding, with appeal rights. ADR is used first because it is less formal, more private and quicker than litigation.'},
+  {q:'Maple Grove wants the overhead claim arbitrated; the City wants to litigate. Give the City two honest disadvantages of arbitration, and give Maple Grove two features of litigation that should make the City pause.',
+   refs:[[6,'Disadvantages of Arbitration',18],[6,'Cost and Time Considerations',25],[6,'Public Process',26]],
+   hint:'Appeal rights and bias on one side; cost, time and publicity on the other.',
+   ans:'For the City: arbitration has <b>limited appeal rights</b>, so an unfavourable award is hard to challenge, and because the parties pick the arbitrator there is a <b>potential for bias</b>; it can also still be <b>costly</b> with a three-person panel. For Maple Grove: litigation is <b>lengthy and expensive</b>, with discovery alone demanding extensive document review, and it is a <b>public process</b>, so the City’s internal emails and the dispute itself become public record.'},
+  {q:'The Georgetown developer proposes that technical disputes go to an <b>expert determination</b> and that everything else goes to a <b>DRB</b>. Explain what each will and will not do, and whether the expert’s decision binds.',
+   refs:[[6,'Expert Determination',31],[6,'Dispute Review Boards (DRBs)',33],[6,'Comparison Between Expert Determination and DRBs',36]],
+   hint:'Scope, timing, decision-making power, preventative role.',
+   ans:'<b>Expert determination</b> appoints an independent expert to decide a technical question (quality of work, delay assessment, compliance); it is fast and cheap but is <b>not</b> meant to resolve legal or procedural disputes. The decision is <b>binding or non-binding depending on the agreement</b>; if binding it can be enforced like a contract. The <b>DRB</b> is a standing panel formed before work starts that addresses both technical and procedural issues as they arise, with a <b>preventative role</b>; it can give advice, recommendations, or binding decisions if the contract says so. Together they cover technical and relationship disputes, with arbitration as the backstop.'}
+]);
+
+/* ================= BLOCK 7: Lesson 7 ================= */
+makeSorter($('#s-ins'),{
+  buckets:[{id:'gl',name:'General liability',desc:'Third-party injury or damage'},{id:'wc',name:'Workers’ compensation',desc:'Injured workers'},{id:'br',name:'Builder’s risk',desc:'Damage to the project itself'},{id:'pb',name:'Performance bond',desc:'Contractor finishes or owner is paid'},{id:'payb',name:'Payment bond',desc:'Subs and suppliers get paid'},{id:'bb',name:'Bid bond',desc:'Bidder honours the bid'}],
+  items:[
+    {id:'a',label:'A crane load swings into the neighbouring condominium’s balcony',ans:'gl',ref:[7,'Types of Construction Insurance: General Liability',4],hint:'Damage to a neighbouring building.',why:'General liability covers property damage or bodily injury to third parties caused by construction activities.'},
+    {id:'b',label:'A labourer breaks a wrist falling from a scaffold and is off work for eight weeks',ans:'wc',ref:[7,'Types of Construction Insurance: Workers’ Compensation',5],hint:'Medical bills and lost wages for an injured worker.',why:'Workers’ compensation provides medical and wage replacement benefits for workers injured on the job.'},
+    {id:'c',label:'A fire in the partly built library destroys the roof trusses and stored materials',ans:'br',ref:[7,'Types of Construction Insurance: Builder’s Risk',6],hint:'Damage to the project while under construction.',why:'Builder’s risk covers damage to the construction project itself from fire, vandalism or natural disasters.'},
+    {id:'d',label:'Maple Grove abandons the job and the surety pays to have another contractor finish it',ans:'pb',ref:[7,'Types of Bonds: Performance Bond',7],hint:'Guarantees completion according to the contract.',why:'A performance bond guarantees completion; if the contractor defaults, the owner can finish or be compensated.'},
+    {id:'e',label:'Brightline is never paid by Maple Grove and claims against the surety',ans:'payb',ref:[7,'Types of Bonds: Payment Bond',8],hint:'Subcontractors, suppliers and labourers get paid.',why:'A payment bond ensures subcontractors and suppliers are paid, protecting the owner from their claims.'},
+    {id:'f',label:'The winning bidder refuses to sign; the City recovers the gap to the next-lowest bid',ans:'bb',ref:[7,'Types of Bonds: Bid Bond',9],hint:'The difference between the bid and the next lowest.',why:'A bid bond compensates the owner for the difference between the defaulting bid and the next lowest bid.'},
+    {id:'g',label:'A passer-by trips on hoarding left across the sidewalk and sues',ans:'gl',ref:[7,'Types of Construction Insurance: General Liability',4],hint:'A passer-by injured on the job site.',why:'Injury to a passer-by on or near the site is a general liability claim.'},
+    {id:'h',label:'A storm floods the half-built basement and ruins the installed mechanical units',ans:'br',ref:[7,'Types of Construction Insurance: Builder’s Risk',6],hint:'Storm damage to the work in progress.',why:'Builder’s risk helps cover repair or replacement after storm damage to the project.'}
+  ]
+});
+makeSorter($('#s-env'),{
+  buckets:[{id:'waste',name:'Waste management',desc:'Sorting, recycling, hazardous disposal'},{id:'poll',name:'Pollution control',desc:'Dust, exhaust, VOCs'},{id:'noise',name:'Noise regulations',desc:'Hours and barriers'},{id:'water',name:'Water discharge',desc:'Runoff, silt fences, SWPPP'},{id:'zone',name:'Zoning permit',desc:'Land use'},{id:'bld',name:'Building permit',desc:'Code compliance'},{id:'eia',name:'Environmental impact assessment',desc:'Large projects'},{id:'spec',name:'Other specialised permit',desc:'Wetlands, habitats, water bodies'}],
+  items:[
+    {id:'a',label:'Asbestos tiles found in the old boathouse must go to a licensed disposal site',ans:'waste',ref:[7,'Waste Management',13],hint:'Hazardous waste through licensed sites.',why:'Laws require hazardous waste such as asbestos to be disposed of through licensed sites.'},
+    {id:'b',label:'Water trucks must damp down the haul road to control dust',ans:'poll',ref:[7,'Pollution Control',14],hint:'Controlling dust emissions.',why:'Pollution control addresses dust, vehicle exhaust and other air contaminants.'},
+    {id:'c',label:'No concrete pours after 7 pm within 100 m of homes',ans:'noise',ref:[7,'Noise Regulations',15],hint:'Local ordinances limit hours.',why:'Noise regulations set acceptable levels and may limit the hours of construction noise.'},
+    {id:'d',label:'A silt fence and sediment pond must stop runoff reaching the Credit River',ans:'water',ref:[7,'Water Discharge Regulations',16],hint:'Best management practices such as silt fences.',why:'Water discharge regulations require BMPs such as silt fences and sedimentation ponds.'},
+    {id:'e',label:'Confirming a community centre is a permitted use on the riverside lot',ans:'zone',ref:[7,'Zoning Permits',17],hint:'Construction must match the intended land use.',why:'Zoning permits ensure construction occurs in areas designated for that purpose.'},
+    {id:'f',label:'Northway submits the full drawings, including energy and water-conservation provisions, for approval',ans:'bld',ref:[7,'Building Permits',18],hint:'Detailed plans submitted for code compliance.',why:'A building permit requires detailed plans showing compliance with building codes, which often include environmental standards.'},
+    {id:'g',label:'A comprehensive study of the Georgetown project’s effect on air, water, noise and wildlife before it starts',ans:'eia',ref:[7,'Environmental Impact Assessments (EIA)',19],hint:'Required for certain types of project.',why:'An EIA evaluates air, water, noise, wildlife and vegetation impacts and identifies mitigation before construction.'},
+    {id:'h',label:'Working in the river’s edge wetland needs its own approval',ans:'spec',ref:[7,'Other Specialized Permits',20],hint:'Wetlands and protected habitats.',why:'Additional permits may be needed for wetlands, protected habitats or work near water bodies.'}
+  ]
+});
+makeSorter($('#s-ohs'),{
+  buckets:[{id:'reg',name:'Regulators',desc:'OSHA, CCOHS, HSE, Safe Work Australia'},{id:'swp',name:'Safe work practices',desc:'Hazard ID, procedures, inspections'},{id:'eq',name:'Equipment safety',desc:'Maintenance, training, checks'},{id:'ppe',name:'Protective gear',desc:'Head, fall, eye, hand, hearing'},{id:'acc',name:'Accident reporting',desc:'Reports, compensation, records'}],
+  items:[
+    {id:'a',label:'A risk assessment for falls, electrical hazards and machinery before the job starts',ans:'swp',ref:[7,'Safe Work Practices',24],hint:'Hazard identification and risk assessment.',why:'Safe work practices begin with hazard identification and risk assessment before a project starts.'},
+    {id:'b',label:'The crane operator must hold a specific certification',ans:'eq',ref:[7,'Equipment Safety',25],hint:'Operators of cranes, bulldozers or excavators need certification.',why:'Equipment safety requires safe-operation training and certification for heavy machinery operators.'},
+    {id:'c',label:'Harnesses, lanyards and anchors for everyone on the roof',ans:'ppe',ref:[7,'Protective Gear Requirements',26],hint:'Fall protection.',why:'Fall arrest systems are required PPE when working at heights.'},
+    {id:'d',label:'The broken-wrist fall must be documented and its root cause investigated',ans:'acc',ref:[7,'Accident Reporting',27],hint:'Incident reporting systems.',why:'All accidents must be reported, documented and investigated to identify root causes.'},
+    {id:'e',label:'In Canada, the CCOHS with each province adding its own rules, such as WorkSafeBC',ans:'reg',ref:[7,'Similar Entities in Other Countries',23],hint:'Canada is the first example.',why:'The CCOHS oversees OHS standards in Canada, with provincial regulators adding their own.'},
+    {id:'f',label:'Daily checks of electrical cords and hydraulic hoses before using the tools',ans:'eq',ref:[7,'Equipment Safety',25],hint:'Inspection requirements before use.',why:'Workers should conduct safety checks for defects before using equipment.'},
+    {id:'g',label:'Earplugs during the jackhammering of the old slab',ans:'ppe',ref:[7,'Protective Gear Requirements',26],hint:'Hearing protection.',why:'Hearing protection is required against prolonged high noise exposure.'},
+    {id:'h',label:'Injury and illness records that the Ministry can inspect',ans:'acc',ref:[7,'Accident Reporting',27],hint:'Safety recordkeeping.',why:'Employers must keep detailed injury and illness records available to regulators.'}
+  ]
+});
+makeSorter($('#s-intl'),{
+  buckets:[{id:'jur',name:'Jurisdiction',desc:'Whose courts, whose law'},{id:'dr',name:'Dispute resolution',desc:'Method, seat, rules'},{id:'lang',name:'Language',desc:'Official translations'},{id:'legal',name:'Differing legal systems',desc:'Civil versus common law'},{id:'cur',name:'Currency',desc:'Exchange-rate risk'},{id:'cust',name:'Customs',desc:'Tariffs, import rules'},{id:'std',name:'International standards',desc:'ISO, FIDIC norms'},{id:'log',name:'Logistics',desc:'Transport, transit damage, force majeure'}],
+  items:[
+    {id:'a',label:'“This contract is governed by the laws of Ontario and the courts of Ontario have authority over disputes.”',ans:'jur',ref:[7,'Key Concerns: Jurisdiction',30],hint:'Which legal system applies.',why:'Jurisdiction clauses decide which country’s legal system applies and which courts have authority.'},
+    {id:'b',label:'“Disputes shall be settled by ICC arbitration seated in Toronto under the ICC Rules.”',ans:'dr',ref:[7,'Key Concerns: Dispute Resolution',31],hint:'Method, location and rules.',why:'International contracts should specify the dispute resolution method, the location and the rules.'},
+    {id:'c',label:'“The English text prevails; a certified translation shall be provided for site staff.”',ans:'lang',ref:[7,'Key Concerns: Language Barriers',32],hint:'Official translations.',why:'Provisions for official translations avoid misunderstandings and errors of interpretation.'},
+    {id:'d',label:'“Where Guyanese and Canadian construction law differ, FIDIC definitions shall be applied.”',ans:'legal',ref:[7,'Key Concerns: Differing Legal Systems',33],hint:'Clauses that harmonise legal interpretation.',why:'Clauses that harmonise interpretations or refer to international norms mitigate differing legal systems.'},
+    {id:'e',label:'“The Guyanese-dollar portion shall be converted at the Bank of Guyana rate fixed on the signing date.”',ans:'cur',ref:[7,'Common Issues: Currency Fluctuations',34],hint:'Fixing the exchange rate.',why:'Contracts fix the exchange rate or account for fluctuations to reduce financial risk.'},
+    {id:'f',label:'“The Employer is responsible for import clearance and all duties on the mechanical equipment.”',ans:'cust',ref:[7,'Common Issues: Customs Laws',35],hint:'Who navigates customs and bears the cost.',why:'A well-drafted contract states who handles customs procedures and who bears import duties.'},
+    {id:'g',label:'“All structural steel shall conform to ISO standards referenced in Schedule C.”',ans:'std',ref:[7,'Common Issues: International Standards',36],hint:'ISO or FIDIC norms as a universal benchmark.',why:'Referring to ISO or FIDIC norms ensures a universally accepted benchmark for quality and safety.'},
+    {id:'h',label:'“Risk in shipped goods passes on delivery to site; delay from port congestion is a force majeure event.”',ans:'log',ref:[7,'Common Issues: Logistics',37],hint:'Shipping terms and transit risk.',why:'Logistics clauses define delivery schedules, shipping terms and force majeure for transport disruptions.'}
+  ]
+});
+makeQuiz($('#m-b7'),'m7',[
+  {q:'Which bond protects the <b>owner</b> from claims by unpaid subcontractors and suppliers?',opts:['Bid bond','Performance bond','Payment bond','Builder’s risk'],a:2,ref:[7,'Types of Bonds: Payment Bond',8],why:'A payment bond ensures subs, suppliers and labourers are paid, protecting the owner from their claims.'},
+  {q:'A Stormwater Pollution Prevention Plan is the lesson’s example under which rule?',opts:['Noise regulations','Water discharge regulations','Zoning permits','Waste management'],a:1,ref:[7,'Water Discharge Regulations',16],why:'SWPPPs prevent sediment and pollutants from reaching water bodies.'},
+  {q:'Which body enforces workplace safety law in the United Kingdom, per Lesson 7?',opts:['OSHA','CCOHS','The Health and Safety Executive','Safe Work Australia'],a:2,ref:[7,'Similar Entities in Other Countries',23],why:'The HSE provides guidance and enforcement for worker safety in the UK.'},
+  {q:'Why is arbitration often preferred for international contracts?',opts:['It is free','Neutrality and cross-border enforceability under the New York Convention','It always favours the contractor','It avoids the need for a contract'],a:1,ref:[7,'Key Concerns: Dispute Resolution',31],why:'Arbitration offers neutrality and awards enforceable across borders under treaties like the New York Convention.'},
+  {q:'According to Lesson 7, FIDIC contracts are valued because they…',opts:['Are only used in Europe','Balance the interests of contractors and employers and are globally recognised','Remove the need for dispute resolution','Are written in every language'],a:1,ref:[7,'Frameworks: FIDIC',38],why:'FIDIC forms are known for balance, global recognition, reduced ambiguity and a framework for managing disputes.'}
+]);
+makeCases($('#c-b7'),'b7',[
+  {q:'In one June week: a labourer breaks a wrist on an unguarded scaffold, a crane load damages a neighbour’s balcony, and a storm floods the basement. For each, name the policy that responds and, for the injury, set out what the accident-reporting rules require.',
+   refs:[[7,'Types of Construction Insurance: Workers’ Compensation',5],[7,'Types of Construction Insurance: General Liability',4],[7,'Types of Construction Insurance: Builder’s Risk',6],[7,'Accident Reporting',27]],
+   hint:'Three policies, one for each event; then reporting, compensation, records.',
+   ans:'The injured labourer is a <b>workers’ compensation</b> claim: medical expenses and lost wages. The balcony is <b>general liability</b>: third-party property damage. The flooded basement is <b>builder’s risk</b>: damage to the project itself from a natural event. For the injury, the <b>incident reporting system</b> requires the accident to be reported, documented and investigated for its root cause (here, missing guardrails); the worker may claim <b>workers’ compensation</b>; and the employer must keep <b>safety records</b> available to the regulator.'},
+  {q:'The Credit River site sits beside a river and a wetland, inside a residential neighbourhood. List the environmental permits and controls Maple Grove should expect before and during the work, and name the one most likely to require a formal study.',
+   refs:[[7,'Zoning Permits',17],[7,'Building Permits',18],[7,'Water Discharge Regulations',16],[7,'Noise Regulations',15],[7,'Waste Management',13],[7,'Other Specialized Permits',20],[7,'Environmental Impact Assessments (EIA)',19]],
+   hint:'Permits first, then site controls.',
+   ans:'<b>Before work</b>: a <b>zoning permit</b> confirming the use and any wetland-preservation limits; a <b>building permit</b> with environmental provisions in the plans; a <b>specialised permit</b> for work in the wetland and near the river; and, if the project is large enough, an <b>environmental impact assessment</b> covering air, water, noise and wildlife, which is the item most likely to require a formal study. <b>During work</b>: <b>water discharge</b> controls (silt fences, sediment pond, a stormwater plan), <b>noise</b> limits on hours, <b>pollution control</b> for dust and exhaust, and a <b>waste management</b> plan with licensed disposal of any hazardous material.'},
+  {q:'Advise Maple Grove’s sister company on the Georgetown draft: it is silent on dispute resolution and governing standards, prices everything in Guyanese dollars, and puts customs clearance on the contractor. Name the clause to add for each gap and the framework to ask for, with reasons.',
+   refs:[[7,'Key Concerns: Dispute Resolution',31],[7,'Common Issues: International Standards',36],[7,'Common Issues: Currency Fluctuations',34],[7,'Common Issues: Customs Laws',35],[7,'Frameworks: FIDIC',38],[7,'Frameworks: ICC',39]],
+   hint:'One clause per concern; then FIDIC and the ICC.',
+   ans:'<b>Dispute resolution</b>: add an arbitration clause naming the method, seat and rules, since arbitration is neutral and enforceable across borders. <b>Standards</b>: reference ISO standards and FIDIC norms so quality and safety have a universal benchmark. <b>Currency</b>: split payment so the imported equipment is paid in US dollars, and fix the exchange rate for the local portion. <b>Customs</b>: state who navigates import procedures and who pays duties, with the local partner or employer handling clearance. Ask for a <b>FIDIC form</b> because it is globally recognised, balanced between contractor and employer, and reduces ambiguity, with <b>ICC arbitration</b> as the dispute forum because the ICC’s International Court of Arbitration is one of the most respected bodies.'}
+]);
+
+/* ================= CAPSTONE ================= */
+makeCases($('#c-cap'),'cap',[
+  {label:'Step 1 · Formation (Lessons 1 and 2)',q:'Label each March step legally, say when the contract was formed, name the contract type and the source of law that governs the parties’ day-to-day rights.',
+   refs:[[2,'Offer',4],[2,'Acceptance',12],[2,'Lump Sum Contract',15],[1,'Contracts',14]],
+   hint:'Invitation to treat, offer, request for information, confirmation, acceptance. Then the type and the source.',
+   ans:'The tender notice is an <b>invitation to treat</b>; the $4,620,000 bid is the <b>offer</b>; the City’s question about holding the price is a <b>request for information</b>, and Maple Grove’s written confirmation keeps the offer alive on the same terms; the letter of award on 28 March is the <b>acceptance</b>, so the contract forms then and CCDC 2 on 4 April records it. It is a <b>lump sum (stipulated price)</b> contract, so Maple Grove carries the overrun risk. The <b>contract</b> itself is the binding source of law for scope, payment, change orders and dispute resolution, within the frame set by legislation and case law.'},
+  {label:'Step 2 · The fill and the solar array (Lesson 4)',q:'Classify the two May events, say how each is documented, and what each does to the price and the completion date.',
+   refs:[[4,'Change Orders',13],[4,'Variations',14],[4,'Types of Delays: Excusable',27]],
+   hint:'One is unforeseen, one is requested. Both need writing.',
+   ans:'The contaminated fill is a <b>variation</b> from an <b>unforeseen site condition</b>: documented with test results, photos and haulage invoices; it adds $186,000 and 14 excusable days. The solar array is a client-requested <b>scope change</b> handled by a <b>change order</b> with a description, revised cost ($240,000), revised timeline (10 days) and the reason. Both must be <b>agreed in writing</b>. New price: $5,046,000. Completion moves 24 days, from 30 June to 24 July.'},
+  {label:'Step 3 · The June week (Lessons 1 and 7)',q:'The fall, the sediment release and the noise complaint. For each, name the insurance that responds or the regulation engaged, and the part of the regulatory framework it belongs to.',
+   refs:[[7,'Types of Construction Insurance: Workers’ Compensation',5],[7,'Accident Reporting',27],[7,'Water Discharge Regulations',16],[7,'Noise Regulations',15],[1,'Health and Safety Laws',20],[1,'Environmental Regulations',19]],
+   hint:'Health and safety for the fall; environmental for the river and the noise.',
+   ans:'The fall: <b>workers’ compensation</b> pays medical costs and lost wages; the <b>accident reporting</b> rules require documentation, a root-cause investigation (the unguarded scaffold) and records; this sits in the <b>health and safety laws</b> part of the framework, enforced provincially. The sediment release breaches <b>water discharge regulations</b> (a failed silt fence, a missing sediment pond) and can lead to a stop-work order; the noise complaint engages local <b>noise regulations</b> limiting hours. Both belong to the <b>environmental regulations</b> part of the framework.'},
+  {label:'Step 4 · August (Lessons 3, 4 and 7)',q:'Peel’s walk-off costs 18 days; the City’s slow shop-drawing approval costs 12 critical days. Who bears each delay, which implied term and which obligation are in play, and which bond responds to Peel’s insolvency?',
+   refs:[[4,'Types of Delays: Non-Excusable',28],[3,'Client/Owner’s Obligations',14],[3,'Duty of Good Faith',29],[7,'Types of Bonds: Payment Bond',8],[7,'Types of Bonds: Performance Bond',7]],
+   hint:'Subcontractor failure is one category. The owner has an obligation about instructions and a duty about how it behaves. Then think about who is protected by which bond.',
+   ans:'Peel’s walk-off is a <b>subcontractor failure</b>, so <b>non-excusable</b>: Maple Grove bears those 18 days. The slow approval breaches the City’s obligation to <b>provide clear instructions and resources</b> and, if avoidable, the implied <b>duty of good faith</b>; an owner-caused delay is beyond the contractor’s control, so Maple Grove is entitled to an extension for the 12 critical days. If Peel left its own subs and suppliers unpaid, Maple Grove’s <b>payment bond</b> protects the City from their claims; if Peel was itself bonded, its <b>performance bond</b> funds completion of the mechanical work for Maple Grove.'},
+  {label:'Step 5 · Liquidated damages (Lessons 4 and 5)',q:'Completion is 23 August, 54 days after 30 June. Work out the excusable days, the non-excusable days and the liquidated damages the City may deduct. Is either side right that “all” or “none” of the days count?',
+   refs:[[4,'Impact on Project Timelines',31],[4,'Adjustments to Completion Dates',33],[5,'Liquidated Damages',27],[5,'Key Differences',28]],
+   hint:'Fill 14 + solar 10 + owner approval 12 are excusable. Peel 18 is not. Compare to 54.',
+   ans:'Neither is right. <b>Excusable</b>: fill 14 + solar array 10 + owner approval 12 = <b>36 days</b>, so the completion date adjusts to 5 August. <b>Non-excusable</b>: Peel’s <b>18 days</b>. The City may deduct liquidated damages only for the non-excusable overrun: 18 × $2,500 = <b>$45,000</b>, not $135,000. The clause is enforceable because $2,500 a day is a <b>reasonable pre-estimate</b> of the City’s loss, not a penalty, and it spares both sides proving the actual loss.'},
+  {label:'Step 6 · The final payment and the floor (Lessons 3 and 5)',q:'The City withholds the final payment over scratches in the gym floor and Maple Grove claims $62,000 in extended overheads. What should each side do, in what order, and what remedies does each have?',
+   refs:[[3,'Warranties: Scope of Warranty',23],[5,'Key Considerations for Determining Material Breach',14],[5,'Termination for Non-payment or Breach by the Owner',22],[4,'Penalties for Late Payments',23],[5,'Compensatory Damages',25]],
+   hint:'Scratches are a warranty item, not a material breach. Notice before termination. Overheads for owner-caused delay are compensatory.',
+   ans:'The scratches are a <b>warranty defect</b>: Maple Grove must repair at no charge within a reasonable time, and that is the City’s remedy. They are not a <b>material breach</b> (minor, curable, main benefit delivered), so they do not justify withholding the final payment beyond the cost of the repair. Maple Grove should <b>issue written notice</b> offering the City a chance to remedy, claim <b>interest</b> under the late-payment clause, and only then suspend or terminate for owner breach. Its <b>$62,000</b> is a <b>compensatory</b> claim for the 12 days of owner-caused delay (extended overheads for that period), set off against the $45,000 of liquidated damages the City is entitled to.'},
+  {label:'Step 7 · Resolving Credit River (Lesson 6)',q:'The parties are about $150,000 apart. Lay out the dispute path, say who decides at each step and whether it binds, and name the one question that could go to an expert determination.',
+   refs:[[6,'Negotiation',4],[6,'Mediation',6],[6,'Key Features: Binding Decision',11],[6,'Expert Determination',31],[6,'Alternative Dispute Resolution (ADR)',27]],
+   hint:'Cheapest first. The technical question is about the floor.',
+   ans:'<b>Negotiation</b> between the principals first: the parties decide, binding only on agreement. Then <b>mediation</b> with a neutral facilitator: still the parties’ decision, confidential and non-binding. Then <b>arbitration</b> under the CCDC 2 clause: a construction-expert arbitrator decides, the award binds with limited appeal. <b>Litigation</b> only if the arbitration clause fails, in public with appeal rights. Whether the gym-floor scratches are a defect at all is a purely technical question suited to an <b>expert determination</b> by a flooring specialist, binding if the parties agree.'},
+  {label:'Step 8 · Signing Georgetown (Lessons 2, 6 and 7)',q:'The bank wants a signature in 60 days. List the clauses the Guyana contract must contain before Maple Grove’s sister company signs, one per international concern, the framework it should ask for, and the pre-contractual document that could protect it while the details are negotiated.',
+   refs:[[7,'Key Concerns: Jurisdiction',30],[7,'Key Concerns: Dispute Resolution',31],[7,'Key Concerns: Language Barriers',32],[7,'Common Issues: Currency Fluctuations',34],[7,'Common Issues: Customs Laws',35],[7,'Common Issues: International Standards',36],[7,'Common Issues: Logistics',37],[7,'Frameworks: FIDIC',38],[2,'Letters of Intent (LOI)',23]],
+   hint:'Jurisdiction, disputes, language, legal systems, currency, customs, standards, logistics. Then FIDIC. Then an LOI with conditions precedent.',
+   ans:'<b>Jurisdiction</b>: governing law stated. <b>Dispute resolution</b>: arbitration with method, seat and rules. <b>Language</b>: the prevailing text and certified translations. <b>Legal systems</b>: harmonising clause referring to FIDIC definitions. <b>Currency</b>: a US-dollar portion for imported equipment and a fixed exchange rate for the rest. <b>Customs</b>: who clears imports and pays duties. <b>Standards</b>: ISO and FIDIC norms as the benchmark. <b>Logistics</b>: shipping terms, delivery dates and force majeure for transport. Ask for a <b>FIDIC form</b> for balance and global recognition. Meanwhile a <b>letter of intent</b> with a statement of intent, basic terms, confidentiality and exclusivity, a good-faith clause and <b>conditions precedent</b> (bank approval, permits, an agreed dispute clause) lets early work proceed without binding the company to the full deal.'}
+]);
+makeCases($('#c-exit'),'exit',[{q:'Write two or three sentences. Name the lesson and the slide you would send to each party.',label:'Your exit ticket'}]);
+
+})();
+</script>
+</body>
+</html>

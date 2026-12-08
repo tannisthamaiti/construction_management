@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assignment · Section 3 — Case Study Examples &amp; Research Hints</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0d1b3e; --navy-mid: #152347; --navy-light: #1e3060;
+    --accent: #5b9cf6; --accent-glow: rgba(91,156,246,0.18);
+    --gold: #f0c040; --green: #3ecf8e; --red: #f06565;
+    --white: #ffffff; --off-white: #e8eef8; --muted: #8fa3c8;
+    --card-bg: rgba(255,255,255,0.04); --border: rgba(91,156,246,0.2);
+  }
+  body { font-family: 'Inter', sans-serif; background: var(--navy); color: var(--off-white); min-height: 100vh; }
+  .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #1a2f6e 100%); padding: 56px 24px 40px; text-align: center; position: relative; overflow: hidden; border-bottom: 1px solid var(--border); }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(91,156,246,0.12) 0%, transparent 70%); pointer-events: none; }
+  .hero-eyebrow { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(28px, 5vw, 46px); font-weight: 800; line-height: 1.06; color: var(--white); margin-bottom: 14px; }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub { font-size: 15px; color: var(--muted); max-width: 640px; margin: 0 auto 24px; line-height: 1.6; }
+  .pill-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 22px; }
+  .pill { font-size: 12px; font-weight: 600; color: var(--off-white); border: 1px solid var(--border); border-radius: 20px; padding: 6px 14px; background: rgba(255,255,255,0.03); }
+  .pill b { color: var(--gold); }
+  .home-link { display: inline-block; font-size: 13px; color: var(--muted); text-decoration: none; border: 1px solid var(--border); padding: 6px 16px; border-radius: 20px; transition: color .2s, border-color .2s; }
+  .home-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  .stepper { position: sticky; top: 0; z-index: 50; background: rgba(13,27,62,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 14px 24px; }
+  .stepper-inner { max-width: 960px; margin: 0 auto; display: flex; gap: 9px; justify-content: center; flex-wrap: wrap; }
+  .step-chip { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--muted); border: 1px solid var(--border); border-radius: 20px; padding: 6px 13px; background: rgba(255,255,255,0.03); cursor: pointer; transition: color .2s, border-color .2s, background .2s; text-decoration: none; }
+  .step-chip:hover { color: var(--accent); border-color: var(--accent); }
+  .step-chip .n { font-family: 'Syne', sans-serif; font-weight: 800; width: 20px; height: 20px; border-radius: 50%; background: var(--accent-glow); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 11px; }
+
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  .section { padding: 44px 0 8px; }
+  .sec-head { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+  .sec-badge { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 14px; width: 34px; height: 34px; border-radius: 10px; background: var(--accent-glow); border: 1px solid var(--border); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .sec-head h2 { font-family: 'Syne', sans-serif; font-size: clamp(21px, 3.4vw, 29px); font-weight: 800; color: var(--white); line-height: 1.1; }
+  .sec-intro { font-size: 14px; color: var(--muted); line-height: 1.65; margin: 6px 0 22px; }
+  .sec-intro strong { color: var(--off-white); }
+
+  .panel { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 24px 26px; margin-bottom: 18px; }
+  .panel h3 { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; color: var(--white); margin-bottom: 12px; display: flex; align-items: center; gap: 9px; }
+  .panel p { font-size: 14px; color: var(--off-white); line-height: 1.65; margin-bottom: 10px; }
+  .panel p:last-child { margin-bottom: 0; }
+  .panel p.muted { color: var(--muted); }
+  ul.lst { list-style: none; display: flex; flex-direction: column; gap: 9px; margin: 6px 0 4px; }
+  ul.lst li { font-size: 14px; line-height: 1.55; color: var(--off-white); padding-left: 26px; position: relative; }
+  ul.lst li::before { content: '▸'; position: absolute; left: 6px; color: var(--accent); }
+  ul.lst li b { color: var(--accent); }
+
+  /* component-3 triad */
+  .triad { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 6px; }
+  @media (max-width: 720px) { .triad { grid-template-columns: 1fr; } }
+  .tri { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; border-top: 3px solid var(--gold); }
+  .tri h4 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 800; color: var(--white); margin-bottom: 6px; }
+  .tri small { font-size: 12.5px; color: var(--muted); line-height: 1.5; display: block; }
+
+  /* case cards */
+  .case { background: var(--card-bg); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 16px; padding: 24px 26px; margin-bottom: 18px; scroll-margin-top: 70px; }
+  .case.anchor { border-left-color: var(--gold); }
+  .case-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .case-head h3 { font-family: 'Syne', sans-serif; font-size: 19px; font-weight: 700; color: var(--white); line-height: 1.15; }
+  .case-head h3 .cnum { color: var(--accent); margin-right: 6px; }
+  .case-type { font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--accent); background: var(--accent-glow); border: 1px solid var(--border); border-radius: 20px; padding: 4px 12px; white-space: nowrap; }
+  .case-type.gold { color: var(--gold); background: rgba(240,192,64,0.12); border-color: rgba(240,192,64,0.35); }
+  .case-type.rose { color: var(--red); background: rgba(240,101,101,0.12); border-color: rgba(240,101,101,0.35); }
+  .bestfit { font-size: 12.5px; color: var(--muted); margin: 10px 0 14px; line-height: 1.5; }
+  .bestfit b { color: var(--green); }
+  .clabel { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin: 14px 0 7px; }
+  .case p.body { font-size: 13.5px; color: var(--off-white); line-height: 1.62; margin-bottom: 4px; }
+  .case p.body b { color: var(--accent); }
+  ul.hints { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+  ul.hints li { font-size: 13.5px; line-height: 1.55; color: var(--off-white); padding-left: 24px; position: relative; }
+  ul.hints li::before { content: '💡'; position: absolute; left: 0; font-size: 12px; }
+  ul.hints li b { color: var(--accent); }
+  .rubric-angle { background: rgba(240,192,64,0.07); border: 1px solid rgba(240,192,64,0.22); border-radius: 8px; padding: 11px 14px; font-size: 13px; line-height: 1.55; margin-top: 12px; color: var(--off-white); }
+  .rubric-angle b { color: var(--gold); }
+  .src-links { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+  .src-links a { font-size: 12.5px; color: var(--accent); text-decoration: none; line-height: 1.45; }
+  .src-links a:hover { text-decoration: underline; }
+  .src-note { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-top: 6px; font-style: italic; }
+  .search-chip { display: inline-block; font-family: 'Inter', sans-serif; font-size: 12px; color: var(--off-white); background: rgba(91,156,246,0.1); border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px; margin: 2px 4px 2px 0; }
+
+  /* planner */
+  .chooser { display: flex; flex-wrap: wrap; gap: 9px; margin: 10px 0 6px; }
+  .anchor-btn { font-size: 13px; font-weight: 600; padding: 9px 15px; border-radius: 10px; border: 1px solid var(--border); color: var(--off-white); background: rgba(255,255,255,0.03); cursor: pointer; transition: all .18s; }
+  .anchor-btn:hover { border-color: var(--gold); transform: translateY(-1px); }
+  .anchor-btn.active { background: rgba(240,192,64,0.14); border-color: var(--gold); color: var(--gold); }
+  .field-label { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; margin: 14px 0 6px; display: block; }
+  .field { width: 100%; background: rgba(255,255,255,0.03); border: 1px solid rgba(91,156,246,0.15); border-radius: 10px; padding: 12px 14px; color: var(--off-white); font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.5; transition: border-color .18s; }
+  .field:focus { outline: none; border-color: var(--accent); }
+  textarea.field { min-height: 84px; resize: vertical; }
+  .btn { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; border: none; border-radius: 11px; padding: 14px 30px; cursor: pointer; transition: opacity .2s, transform .15s; }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), #3b7de8); color: var(--white); }
+  .btn-primary:hover { opacity: .92; transform: translateY(-2px); }
+  .btn-ghost { background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--off-white); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
+  .save-note { font-size: 12px; color: var(--green); margin-left: 4px; opacity: 0; transition: opacity .3s; }
+  .save-note.show { opacity: 1; }
+
+  .wrapup { background: linear-gradient(135deg, var(--navy-mid), var(--navy-light)); border: 1px solid var(--accent); border-radius: 18px; padding: 32px 30px; margin: 24px 0 64px; }
+  .wrapup h2 { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 800; color: var(--white); margin-bottom: 14px; }
+  footer { padding: 24px; text-align: center; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">Major Assignment · Component 3 · Research Guide</div>
+  <h1>Case Study Examples &amp;<br><span>Research Hints</span></h1>
+  <p class="hero-sub">Five real, citable Ontario project types where building-code compliance became a documented issue. For each: what went wrong, where to find primary sources, and how to angle the analysis to hit the rubric — implications for timeline, cost &amp; quality, plus mitigation strategies.</p>
+  <div class="pill-row">
+    <span class="pill">Component 3: <b>15 marks</b></span>
+    <span class="pill"><b>5</b> case types</span>
+    <span class="pill">Primary-source focused</span>
+  </div>
+  <a class="home-link" href="index.html">← Back to course hub</a>
+</div>
+
+<div class="stepper">
+  <div class="stepper-inner">
+    <a class="step-chip" href="#how"><span class="n">?</span> How to use</a>
+    <a class="step-chip" href="#case1"><span class="n">1</span> Elliot Lake</a>
+    <a class="step-chip" href="#case2"><span class="n">2</span> Infill Permit</a>
+    <a class="step-chip" href="#case3"><span class="n">3</span> High-Rise Fire</a>
+    <a class="step-chip" href="#case4"><span class="n">4</span> Change of Use</a>
+    <a class="step-chip" href="#case5"><span class="n">5</span> Mid-Rise Wood</a>
+    <a class="step-chip" href="#tips"><span class="n">★</span> Research Tips</a>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- HOW TO USE -->
+  <div class="section" id="how">
+    <div class="sec-head"><div class="sec-badge">?</div><h2>How to use this guide</h2></div>
+    <p class="sec-intro">Component 3 asks you to explore a <strong>real Ontario construction project</strong> that faced building-code compliance challenges, then do three things with it. Pick <strong>one anchor case, done deeply</strong> — that beats three cases done shallowly.</p>
+
+    <div class="panel">
+      <h3>🎯 What Component 3 must do (15 marks)</h3>
+      <div class="triad">
+        <div class="tri"><h4>Explore</h4><small>Present a real-world Ontario case that faced building-code compliance challenges.</small></div>
+        <div class="tri"><h4>Evaluate</h4><small>Assess the implications of non-compliance on <b>timelines, costs, and overall quality</b>.</small></div>
+        <div class="tri"><h4>Recommend</h4><small>Propose strategies that could have avoided or mitigated the non-compliance.</small></div>
+      </div>
+      <p class="muted" style="margin-top:14px;font-size:12.5px;">Each case below is tagged with which of these it supports best — and several also feed <b style="color:var(--off-white)">Component 1</b> (code structure) or <b style="color:var(--off-white)">Component 4</b> (emerging trends).</p>
+    </div>
+
+    <div class="panel">
+      <h3>🧭 Quick strategy</h3>
+      <ul class="lst">
+        <li><b>Anchor on Case 1 or Case 2</b> — they are the most defensible and the best documented.</li>
+        <li>Add a <b>second case only</b> if it lets you also address Component 4 — Case 5 is built for that.</li>
+        <li><b>Match the case to the rubric, not the drama</b> — a well-sourced Stop Work Order beats a dramatic but thinly sourced story.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ══════════ CASE 1 ══════════ -->
+  <div class="section" id="case1">
+    <div class="sec-head"><div class="sec-badge">1</div><h2>Algo Centre Mall Collapse — Elliot Lake (2012)</h2></div>
+    <div class="case anchor">
+      <div class="case-head"><h3><span class="cnum">Case 1</span>The most documented building failure in Ontario</h3><span class="case-type gold">Strong anchor case</span></div>
+      <p class="bestfit"><b>Best fit for:</b> structural adequacy, maintenance obligations, and professional accountability under <b>Part 4 (Structural Design)</b> and the Building Code Act's inspection/enforcement provisions.</p>
+
+      <div class="clabel">What happened</div>
+      <p class="body">A section of the mall's rooftop parking deck collapsed on <b>June 23, 2012, killing two people</b>. The public Commission of Inquiry (Commissioner Paul Bélanger) found the collapse was caused by <b>decades of water infiltration</b> through a poorly waterproofed rooftop parking deck, which corroded a steel beam-to-column connection until it failed. The inquiry framed it as a failure of <b>human negligence, not a single design flaw</b> — spread across original designers, multiple owners over 33 years, engineers who inspected but did not force repairs, and municipal officials who did not enforce their own property-standards bylaws despite complaints and visible leaks from the mall's first year.</p>
+
+      <div class="clabel">Why it's strong for this assignment</div>
+      <p class="body">Ontario's most thoroughly documented building-failure case: a formal public process, a <b>two-volume report with 71 recommendations</b>, and Professional Engineers Ontario (PEO) as a formal participant. There is no shortage of citable primary material.</p>
+
+      <div class="clabel">Research hints</div>
+      <ul class="hints">
+        <li>Frame it as a <b>maintenance / inspection compliance failure</b>, not a design failure at time of construction — this lets you discuss the <b>ongoing</b> duty to comply with the Building Code Act, a more sophisticated angle than most students take.</li>
+        <li>Pull <b>specific numbered recommendations</b> from the inquiry report and map them to specific OBC sections — this connects a real event back to code structure (Component 1) as well as case analysis (Component 3).</li>
+        <li>Cite the <b>inquiry report itself</b>, not just news articles. Use news only to supplement.</li>
+      </ul>
+
+      <div class="rubric-angle"><b>Timeline / cost / quality angle:</b> the mall was demolished, 250+ jobs were lost, and the community lost roughly 10% of its retail space — useful for discussing consequences well beyond the immediate construction project.</div>
+
+      <div class="src-links">
+        <span class="clabel" style="margin-top:2px;">Primary &amp; supporting sources</span>
+        <a href="https://archive.org/details/31761116533092" target="_blank" rel="noopener">Report of the Elliot Lake Commission of Inquiry (2014) — full report via Internet Archive →</a>
+        <a href="https://www.canadianconsultingengineer.com/features/the-elliot-lake-report/" target="_blank" rel="noopener">Canadian Consulting Engineer — The Elliot Lake Report (executive summary) →</a>
+        <a href="https://www.cbc.ca/news/canada/sudbury/elliot-lake-fatal-mall-collapse-comes-down-to-human-failure-report-says-1.2799021" target="_blank" rel="noopener">CBC News — collapse comes down to 'human failure' (supporting) →</a>
+      </div>
+      <p class="src-note">Prefer the inquiry report and executive summary as your main citations; treat the news coverage as secondary.</p>
+    </div>
+  </div>
+
+  <!-- ══════════ CASE 2 ══════════ -->
+  <div class="section" id="case2">
+    <div class="sec-head"><div class="sec-badge">2</div><h2>Infill / Low-Rise Residential Deviating from Approved Permit Drawings</h2></div>
+    <div class="case anchor">
+      <div class="case-head"><h3><span class="cnum">Case 2</span>Non-conformance with approved plans</h3><span class="case-type gold">Recommended anchor</span></div>
+      <p class="bestfit"><b>Best fit for:</b> non-conformance with approved plans, unauthorized material changes, and <b>Section 8(12)–(13) of the Building Code Act</b>.</p>
+
+      <div class="clabel">What happens (a pattern, not a single event)</div>
+      <p class="body">Ontario municipalities (Markham is a well-documented example) regularly issue <b>Orders to Comply</b> and <b>Stop Work Orders</b> on infill housing projects where on-site construction diverges from the drawings the permit was issued for — most often cladding materials, window/door openings, or unauthorized structural changes discovered mid-build. Under the Building Code Act, any such deviation is legally treated as <b>"building without a permit"</b> until a revision is formally authorized by the Chief Building Official.</p>
+
+      <div class="clabel">Why it's strong for this assignment</div>
+      <p class="body">Common, procedurally clean, and well documented in municipal builder-tip bulletins and enforcement manuals — so you can cite actual <b>municipal process documents</b> rather than relying on secondary journalism.</p>
+
+      <div class="clabel">Research hints</div>
+      <ul class="hints">
+        <li>Walk through the <b>enforcement escalation path</b>: Order to Comply → Stop Work Order (with administrative fee) → potential charges for repeat offenders. This maps directly onto Component 2's "propose corrective actions."</li>
+        <li>Use municipal <b>Building Services enforcement manuals</b> as primary sources — they give exact fee amounts, timelines, and legal citations.</li>
+        <li><b>Cost / timeline angle:</b> each Stop Work Order carries a flat administrative fee (e.g. ~$1,000 in Markham) plus the cost of engineer/architect reports required every two weeks until compliance is restored — concrete, citable numbers for your cost analysis.</li>
+      </ul>
+
+      <div class="rubric-angle"><b>Corrective-action bonus:</b> because the whole enforcement process is documented, this is also the easiest case to satisfy all three Component 3 sub-requirements — implications, evaluation, and recommendations — with specifics.</div>
+
+      <div class="src-links">
+        <span class="clabel" style="margin-top:2px;">Primary sources (public municipal PDFs)</span>
+        <a href="https://www.markham.ca/sites/default/files/2024-12/Builder%20Tip%20No.%20104%20-%20Infill%20Housing%20Strategy%20-%20Non-Conformance%20With%20The%20Building%20Permit%20Documents.pdf" target="_blank" rel="noopener">City of Markham — Builder Tip #104: Non-Conformance with the Building Permit Documents →</a>
+        <a href="https://www.dufferincounty.ca/wp-content/uploads/2024/03/Legal-Procedure-Manual-For-Public-Use.pdf" target="_blank" rel="noopener">Dufferin County — Building Services Enforcement &amp; Compliance Procedures →</a>
+        <a href="https://www.ontario.ca/laws/statute/92b23" target="_blank" rel="noopener">Building Code Act, 1992 — S.O. 1992, c. 23 (see s. 8 &amp; s. 14) →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ CASE 3 ══════════ -->
+  <div class="section" id="case3">
+    <div class="sec-head"><div class="sec-badge">3</div><h2>High-Rise Residential Condominium — Fire Separation or Egress Discrepancy</h2></div>
+    <div class="case">
+      <div class="case-head"><h3><span class="cnum">Case 3</span>Part 3 fire-protection &amp; egress deficiency</h3><span class="case-type rose">Supporting case · needs sourcing</span></div>
+      <p class="bestfit"><b>Best fit for:</b> <b>Part 3 (Fire Protection, Occupant Safety &amp; Accessibility)</b> — means of egress and fire-rated assembly requirements.</p>
+
+      <div class="clabel">What to look for</div>
+      <p class="body">Search Ontario municipal building-department news releases or Toronto Star / Globe and Mail archives for terms like <span class="search-chip">condo stop work order fire separation</span> <span class="search-chip">occupancy permit delayed fire code</span>. These cases are less centrally documented than Elliot Lake, so you'll need to find a specific named project through local news or a municipal enforcement bulletin, then supplement with the relevant <b>OBC Part 3</b> sections to explain why the deficiency mattered.</p>
+
+      <div class="clabel">Research hints</div>
+      <ul class="hints">
+        <li>Because good primary sources are harder to find, treat this as your <b>second or third example</b>, not your anchor — pair it with Case 1 or Case 2.</li>
+        <li>If you can't find a fully documented named project, use the category <b>analytically</b>: describe the type of fire-separation / egress deficiency that commonly delays high-rise occupancy permits (using OBC Part 3 as your baseline).</li>
+        <li>Discuss the general cost of a <b>delayed occupancy permit</b> — carrying costs, unit-closing delays, and potential buyer-compensation claims.</li>
+      </ul>
+
+      <div class="rubric-angle"><b>Quality angle:</b> a missing or under-rated fire separation is a direct life-safety defect — tie the "quality" implication to occupant safety, not just schedule.</div>
+
+      <div class="src-links">
+        <span class="clabel" style="margin-top:2px;">Where to source</span>
+        <a href="https://www.ontario.ca/laws/regulation/120332" target="_blank" rel="noopener">Ontario Building Code — Part 3 (fire protection, egress, fire separations) →</a>
+        <a href="https://www.oboa.on.ca/ontariobuildingcode" target="_blank" rel="noopener">Ontario Building Officials Association — Building Code resources →</a>
+      </div>
+      <p class="src-note">Named project: find via local news coverage or a municipal enforcement bulletin, then anchor the "why it mattered" in OBC Part 3.</p>
+    </div>
+  </div>
+
+  <!-- ══════════ CASE 4 ══════════ -->
+  <div class="section" id="case4">
+    <div class="sec-head"><div class="sec-badge">4</div><h2>Adaptive Reuse / Change of Occupancy (e.g., Industrial-to-Residential Loft)</h2></div>
+    <div class="case">
+      <div class="case-head"><h3><span class="cnum">Case 4</span>Reclassifying a building's major occupancy</h3><span class="case-type">Analytical case</span></div>
+      <p class="bestfit"><b>Best fit for:</b> occupancy classification (<b>Part 3, Table 3.1.2.1</b>) and the cascading effect of reclassifying a building from one Group to another. Also engages <b>Part 10 (Change of Use)</b>.</p>
+
+      <div class="clabel">What to look for</div>
+      <p class="body">Search <span class="search-chip">Ontario building conversion occupancy classification change</span> or review Committee of Adjustment / municipal planning-board decisions for older industrial buildings being converted to residential lofts. These conversions frequently trigger disputes because a <b>change in occupancy classification requires the whole building to be brought up to the code requirements for the new use</b> — not just the areas being physically renovated.</p>
+
+      <div class="clabel">Research hints</div>
+      <ul class="hints">
+        <li>Great for showing you understand how the OBC's <b>classification system</b> (Component 1's "regulatory requirements for different categories of buildings") drives real compliance obligations — not just an abstract topic.</li>
+        <li>Angle the <b>"quality" implication</b> around the fact that occupants of a converted building may face fire-safety or structural risks that were adequate for the original industrial use but not for residential occupancy — a strong life-safety, not just cost/schedule, discussion.</li>
+      </ul>
+
+      <div class="rubric-angle"><b>Timeline / cost angle:</b> being forced to upgrade the entire building (sprinklers, fire separations, egress, structural review) mid-project is a classic source of budget blow-outs and stalled schedules.</div>
+
+      <div class="src-links">
+        <span class="clabel" style="margin-top:2px;">Where to source</span>
+        <a href="https://www.ontario.ca/laws/regulation/120332" target="_blank" rel="noopener">OBC — Table 3.1.2.1 (major occupancy classification) &amp; Part 10 (Change of Use) →</a>
+      </div>
+      <p class="src-note">Named example: look through municipal Committee of Adjustment / planning decisions for loft conversions, then explain the classification cascade using the OBC.</p>
+    </div>
+  </div>
+
+  <!-- ══════════ CASE 5 ══════════ -->
+  <div class="section" id="case5">
+    <div class="sec-head"><div class="sec-badge">5</div><h2>Mid-Rise Wood-Frame Residential (5–6 Storeys)</h2></div>
+    <div class="case">
+      <div class="case-head"><h3><span class="cnum">Case 5</span>Expanded combustible-construction rules</h3><span class="case-type">Dual-purpose · Components 3 &amp; 4</span></div>
+      <p class="bestfit"><b>Best fit for:</b> recent OBC amendments, encapsulated mass-timber / wood-frame height increases, and how code updates interact with fire-protection engineering — this doubles as material for <b>Component 4 (Emerging Trends)</b>.</p>
+
+      <div class="clabel">What to look for</div>
+      <p class="body">Search <span class="search-chip">Ontario mid-rise wood frame construction fire code</span> or check Ontario Association of Architects / Canadian Wood Council publications on how municipalities implemented the OBC's expansion of permitted wood-frame building heights. Look specifically for documented compliance issues around <b>firestopping, encapsulation of mass timber, or sprinkler requirements during construction</b> of an actual mid-rise project.</p>
+
+      <div class="clabel">Research hints</div>
+      <ul class="hints">
+        <li>The best case if you want <b>one example to serve double duty</b> across Components 3 and 4 — a compliance challenge <em>and</em> a genuinely recent code change in the same case.</li>
+        <li>Because this area is newer and less litigated, primary sources lean toward <b>trade publications</b> (Canadian Wood Council, Construction Canada, OBOA bulletins) rather than court or inquiry records. Cite accordingly — and be explicit that you're describing an <b>industry-documented compliance challenge</b>, not a formal legal proceeding.</li>
+      </ul>
+
+      <div class="rubric-angle"><b>Emerging-trends bridge:</b> use this case to argue how a recent amendment improved (or complicated) compliance — a ready-made link into Component 4.</div>
+
+      <div class="src-links">
+        <span class="clabel" style="margin-top:2px;">Where to source</span>
+        <a href="https://cwc.ca/" target="_blank" rel="noopener">Canadian Wood Council — mid-rise &amp; mass-timber resources →</a>
+        <a href="https://oaa.on.ca/" target="_blank" rel="noopener">Ontario Association of Architects — publications →</a>
+        <a href="https://www.ontario.ca/page/building-code-updates" target="_blank" rel="noopener">Ontario — Building Code updates &amp; changes →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESEARCH TIPS -->
+  <div class="section" id="tips">
+    <div class="sec-head"><div class="sec-badge">★</div><h2>General research tips</h2></div>
+    <div class="panel">
+      <ul class="lst">
+        <li><b>Prioritize primary sources over news summaries</b> where they exist — inquiry reports, municipal enforcement manuals, and court/tribunal decisions carry more weight and are easier to cite precisely.</li>
+        <li><b>Match the case to the rubric, not the drama.</b> A well-documented Stop Work Order (Case 2) often scores better than a dramatic but thinly sourced example, because it lets you demonstrate all three Component 3 sub-requirements with specifics.</li>
+        <li><b>One case, done deeply, beats three done shallowly.</b> Pick one anchor (Case 1 or 2 are most defensible); add a second only if it also addresses Component 4 (Case 5).</li>
+        <li><b>Always cite in a recognized style</b> (APA is standard for Ontario construction/engineering coursework unless told otherwise), and keep a running reference list as you research rather than rebuilding it at the end.</li>
+      </ul>
+      <p class="muted" style="margin-top:12px;">Need the mechanics of APA? See the <a href="apa-citation.html" style="color:var(--accent);">APA Citation tutorial</a>. Writing Component 1? See the <a href="assignment-section1-obc.html" style="color:var(--accent);">Section 1 writing workshop</a>.</p>
+    </div>
+  </div>
+
+  <!-- PLANNER -->
+  <div class="section" id="planner">
+    <div class="sec-head"><div class="sec-badge">✎</div><h2>Plan your case study</h2></div>
+    <p class="sec-intro">Lock in an anchor case and sketch your angle. Everything saves in this browser — export it to start your Component 3 draft.</p>
+    <div class="panel">
+      <h3>📌 Choose your anchor case</h3>
+      <div class="chooser" id="anchor-chooser">
+        <button class="anchor-btn" data-case="Case 1 — Elliot Lake mall collapse">1 · Elliot Lake</button>
+        <button class="anchor-btn" data-case="Case 2 — Infill permit non-conformance">2 · Infill Permit</button>
+        <button class="anchor-btn" data-case="Case 3 — High-rise fire separation">3 · High-Rise Fire</button>
+        <button class="anchor-btn" data-case="Case 4 — Change of occupancy">4 · Change of Use</button>
+        <button class="anchor-btn" data-case="Case 5 — Mid-rise wood-frame">5 · Mid-Rise Wood</button>
+      </div>
+      <label class="field-label" for="p-impl">Implications — timeline, cost &amp; quality</label>
+      <textarea class="field pnote" id="p-impl" placeholder="How did (or would) the non-compliance hit the schedule, budget and quality/safety?"></textarea>
+      <label class="field-label" for="p-mit">Mitigation — what could have prevented it</label>
+      <textarea class="field pnote" id="p-mit" placeholder="Which compliance strategies (permits, inspections, licensing, maintenance) would have avoided the issue?"></textarea>
+      <label class="field-label" for="p-src">Primary sources I will cite</label>
+      <textarea class="field pnote" id="p-src" placeholder="List the inquiry report / enforcement manual / OBC sections you'll reference (APA)."></textarea>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="exportPlan()">⬇ Export my case-study plan</button>
+        <button class="btn btn-ghost" onclick="clearPlan()">Reset</button>
+        <span class="save-note" id="save-note">Saved ✓</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrapup">
+    <h2>🎒 For your submission</h2>
+    <ul class="lst">
+      <li>One <b>anchor case</b> (Case 1 or 2) explored with real, cited primary sources.</li>
+      <li>A clear evaluation of <b>timeline, cost and quality</b> implications.</li>
+      <li><b>Recommended strategies</b> that could have avoided or mitigated the non-compliance.</li>
+      <li>Optional: a <b>second case</b> (Case 5) to bridge into Component 4's emerging-trends discussion.</li>
+    </ul>
+    <p style="margin-top:14px;color:var(--muted);font-size:13.5px;line-height:1.6;">Use <b style="color:var(--off-white)">Export my case-study plan</b> to download your notes and start writing.</p>
+  </div>
+</div>
+
+<footer>Construction Project Management · Major Assignment · Component 3 — Case Study Analysis</footer>
+
+<script>
+const KEY = 'obc-assignment-s3-v1';
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { store = {}; }
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e) {}
+  const n = document.getElementById('save-note');
+  if (n) { n.classList.add('show'); clearTimeout(window._st); window._st = setTimeout(() => n.classList.remove('show'), 1200); }
+}
+/* anchor chooser */
+function setAnchor(val) {
+  store.anchor = val;
+  document.querySelectorAll('.anchor-btn').forEach(b => b.classList.toggle('active', b.dataset.case === val));
+  save();
+}
+document.querySelectorAll('.anchor-btn').forEach(btn => {
+  btn.addEventListener('click', () => setAnchor(btn.dataset.case));
+});
+if (store.anchor) setAnchor(store.anchor);
+/* planner notes */
+store.plan = store.plan || {};
+document.querySelectorAll('.pnote').forEach(el => {
+  el.value = store.plan[el.id] || '';
+  el.addEventListener('input', () => { store.plan[el.id] = el.value; save(); });
+});
+/* export */
+function exportPlan() {
+  const p = store.plan || {};
+  const L = [];
+  L.push('MAJOR ASSIGNMENT — COMPONENT 3: CASE STUDY ANALYSIS (PLAN)');
+  L.push('==========================================================');
+  L.push('');
+  L.push('ANCHOR CASE: ' + (store.anchor || '(not chosen yet)'));
+  L.push('');
+  L.push('IMPLICATIONS (timeline / cost / quality):');
+  L.push(p['p-impl'] || '(not written yet)');
+  L.push('');
+  L.push('MITIGATION (what could have prevented it):');
+  L.push(p['p-mit'] || '(not written yet)');
+  L.push('');
+  L.push('PRIMARY SOURCES TO CITE (APA):');
+  L.push(p['p-src'] || '(not written yet)');
+  L.push('');
+  L.push('Remember: explore -> evaluate implications -> recommend strategies. Cite primary sources.');
+  const blob = new Blob([L.join('\n')], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Component3-CaseStudy-plan.txt';
+  a.click();
+}
+function clearPlan() {
+  if (!confirm('Clear your anchor case and planner notes?')) return;
+  store = {}; try { localStorage.removeItem(KEY); } catch(e) {}
+  location.reload();
+}
+</script>
+</body>
+</html>

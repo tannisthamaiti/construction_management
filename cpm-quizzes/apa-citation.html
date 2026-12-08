@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APA Citation Tutorial — CPM Course</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0d1b3e; --navy-light: #1e3060;
+    --accent: #5b9cf6; --accent-glow: rgba(91,156,246,0.18);
+    --gold: #f0c040; --green: #3ecf8e;
+    --white: #ffffff; --off-white: #e8eef8; --muted: #8fa3c8;
+    --card-bg: rgba(255,255,255,0.04); --border: rgba(91,156,246,0.2);
+  }
+  body { font-family: 'Inter', sans-serif; background: var(--navy); color: var(--off-white); min-height: 100vh; display: flex; flex-direction: column; }
+  .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #1a2f6e 100%); padding: 48px 24px 44px; text-align: center; position: relative; overflow: hidden; border-bottom: 1px solid var(--border); }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(91,156,246,0.14) 0%, transparent 70%); pointer-events: none; }
+  .home-link { display: inline-block; margin-bottom: 26px; font-size: 13px; color: var(--muted); text-decoration: none; border: 1px solid var(--border); padding: 6px 16px; border-radius: 20px; transition: color .2s, border-color .2s; position: relative; z-index: 2; }
+  .home-link:hover { color: var(--accent); border-color: var(--accent); }
+  .hero-eyebrow { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(28px, 5vw, 44px); font-weight: 800; line-height: 1.08; color: var(--white); margin-bottom: 12px; }
+  .hero h1 span { color: var(--accent); }
+  .hero p { font-size: 15px; color: var(--muted); max-width: 560px; margin: 0 auto; line-height: 1.6; }
+  .apa { max-width: 920px; margin: 0 auto; padding: 40px 24px 56px; }
+  .apa-panel { background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px; padding: 26px 28px; margin-bottom: 22px; }
+  .apa-panel h3 { font-family: 'Syne', sans-serif; font-size: 19px; font-weight: 700; color: var(--white); margin-bottom: 14px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .apa-tag { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); background: var(--accent-glow); border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; }
+  .apa-panel p { font-size: 14px; color: var(--off-white); line-height: 1.7; margin-bottom: 12px; }
+  .apa-panel p:last-child { margin-bottom: 0; }
+  .apa-panel b { color: var(--white); font-weight: 600; }
+  .ref { display: block; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.7; color: var(--off-white); background: rgba(13,27,62,0.6); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 12px 15px; margin: 10px 0; }
+  .ref .hl { color: var(--gold); }
+  .apa-list { list-style: none; margin: 6px 0 0; }
+  .apa-list li { font-size: 13.5px; color: var(--muted); line-height: 1.65; padding: 5px 0 5px 22px; position: relative; }
+  .apa-list li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); }
+  .apa-list li b { color: var(--off-white); }
+  .ex-source { font-size: 14px; color: var(--off-white); line-height: 1.7; background: rgba(91,156,246,0.06); border: 1px dashed var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 18px; }
+  .ex-source b { color: var(--white); }
+  .ex-q { font-size: 14.5px; color: var(--white); font-weight: 600; margin-bottom: 14px; }
+  .opt { display: block; width: 100%; text-align: left; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.8px; line-height: 1.6; color: var(--off-white); background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px 13px 44px; margin-bottom: 11px; cursor: pointer; position: relative; transition: border-color .15s, background .15s; }
+  .opt:hover { border-color: var(--accent); }
+  .opt .ltr { position: absolute; left: 14px; top: 13px; font-family: 'Syne', sans-serif; font-weight: 700; color: var(--accent); }
+  .opt.selected { border-color: var(--accent); background: var(--accent-glow); }
+  .opt.correct { border-color: var(--green); background: rgba(62,207,142,0.12); }
+  .opt.wrong { border-color: #ff6b6b; background: rgba(255,107,107,0.1); }
+  .opt:disabled { cursor: default; }
+  .ex-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+  .ex-btn { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; border-radius: 10px; padding: 12px 26px; cursor: pointer; transition: opacity .2s, transform .15s; border: 1px solid var(--border); }
+  .ex-btn.primary { background: linear-gradient(135deg, var(--accent), #3b7de8); color: var(--white); border: none; }
+  .ex-btn.ghost { background: transparent; color: var(--off-white); }
+  .ex-btn:hover { transform: translateY(-2px); opacity: 0.92; }
+  .ex-feedback { display: none; margin-top: 16px; font-size: 13.5px; line-height: 1.7; color: var(--off-white); border-radius: 10px; padding: 14px 16px; }
+  .ex-feedback.show { display: block; }
+  .ex-feedback.right { background: rgba(62,207,142,0.1); border: 1px solid rgba(62,207,142,0.4); }
+  .ex-feedback.miss { background: rgba(255,107,107,0.08); border: 1px solid rgba(255,107,107,0.35); }
+  .ex-feedback b { color: var(--white); }
+  .ex-feedback .model { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.8px; color: var(--gold); display: block; margin-top: 8px; }
+  .bottom-nav { text-align: center; padding: 8px 24px 64px; }
+  .bottom-nav a { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--off-white); text-decoration: none; border: 1px solid var(--border); border-radius: 12px; padding: 13px 30px; transition: color .2s, border-color .2s, transform .15s; display: inline-block; }
+  .bottom-nav a:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+  footer { margin-top: auto; padding: 24px; text-align: center; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <a class="home-link" href="index.html">← Back to home</a>
+  <div class="hero-eyebrow">Academic Skills</div>
+  <h1>APA <span>Citation</span> — Tutorial</h1>
+  <p>Cite your sources the APA way (7th edition). Learn the format, study a worked example, then try two exercises and check your answers.</p>
+</div>
+
+<div class="apa">
+
+  <!-- TUTORIAL -->
+  <div class="apa-panel">
+    <h3><span class="apa-tag">Tutorial</span> The basics of APA 7th</h3>
+    <p>APA citations come in two linked parts: a short <b>in-text citation</b> inside your writing, and a full <b>reference list entry</b> at the end of your document.</p>
+    <p><b>In-text citation</b> — author surname and year:</p>
+    <span class="ref">Parenthetical: (Nicholas &amp; Steyn, 2017)<br>Narrative: Nicholas and Steyn (2017) argue that…</span>
+    <p><b>Reference list entry</b> — the general pattern is:</p>
+    <span class="ref"><span class="hl">Author, A. A.</span> (<span class="hl">Year</span>). <span class="hl">Title of the work</span>. <span class="hl">Source</span>.</span>
+    <p>The exact <b>Source</b> part depends on the type:</p>
+    <ul class="apa-list">
+      <li><b>Book:</b> Author, A. A. (Year). <i>Title of book</i> (edition). Publisher.</li>
+      <li><b>Journal article:</b> Author, A. A. (Year). Title of article. <i>Journal Name, Volume</i>(Issue), pages. https://doi.org/xxxx</li>
+      <li><b>Website:</b> Author, A. A. (Year, Month Day). <i>Title of page</i>. Site Name. URL</li>
+    </ul>
+    <p>Key rules: use <b>initials</b> for first/middle names, put the <b>year in parentheses</b>, give article and web-page titles in <b>sentence case</b> (only the first word and proper nouns capitalised), <i>italicise</i> book and journal titles, and end every element with a period (but never put a period after a URL).</p>
+  </div>
+
+  <!-- EXAMPLE -->
+  <div class="apa-panel">
+    <h3><span class="apa-tag">Example</span> A worked citation</h3>
+    <p>Suppose you used this <b>book</b>:</p>
+    <div class="ex-source">Authors: <b>John M. Nicholas</b> and <b>Herman Steyn</b> · Year: <b>2017</b> · Title: <b>Project Management for Engineering, Business and Technology</b> · Edition: <b>5th</b> · Publisher: <b>Routledge</b>.</div>
+    <p>The correctly formatted <b>reference list entry</b> is:</p>
+    <span class="ref">Nicholas, J. M., &amp; Steyn, H. (2017). <i>Project management for engineering, business and technology</i> (5th ed.). Routledge.</span>
+    <p>And the matching <b>in-text citation</b> is <b>(Nicholas &amp; Steyn, 2017)</b>. Notice the initials, the sentence-case title in italics, the edition in parentheses, and the publisher at the end.</p>
+  </div>
+
+  <!-- EXERCISE 1 — JOURNAL ARTICLE -->
+  <div class="apa-panel" id="ex1">
+    <h3><span class="apa-tag">Exercise 1</span> Journal article — then check</h3>
+    <p>You quoted from a <b>journal article</b> with these details:</p>
+    <div class="ex-source">Author: <b>Sarah Lee</b> · Year: <b>2021</b> · Article title: <b>Lean construction and waste reduction</b> · Journal: <b>Journal of Construction Engineering</b> · Volume: <b>47</b> · Issue: <b>3</b> · Pages: <b>210–225</b>.</div>
+    <p class="ex-q">Which option is the correctly formatted APA 7th reference list entry?</p>
+
+    <button class="opt" data-i="0"><span class="ltr">A</span>Lee, Sarah. (2021). "Lean Construction and Waste Reduction." Journal of Construction Engineering, 47(3), 210-225.</button>
+    <button class="opt" data-i="1"><span class="ltr">B</span>Lee, S. (2021). Lean construction and waste reduction. Journal of Construction Engineering, 47(3), 210–225.</button>
+    <button class="opt" data-i="2"><span class="ltr">C</span>Sarah Lee. (2021). Lean construction and waste reduction. Journal of Construction Engineering, 47, 210–225.</button>
+    <button class="opt" data-i="3"><span class="ltr">D</span>Lee, S. Lean construction and waste reduction (2021). Journal of Construction Engineering 47(3): 210–225.</button>
+
+    <div class="ex-actions">
+      <button class="ex-btn primary" data-action="check">Check answer</button>
+      <button class="ex-btn ghost" data-action="reset">Try again</button>
+    </div>
+    <div class="ex-feedback"></div>
+  </div>
+
+  <!-- EXERCISE 2 — WEBSITE -->
+  <div class="apa-panel" id="ex2">
+    <h3><span class="apa-tag">Exercise 2</span> Website — then check</h3>
+    <p>Now you cited a page on a <b>website</b> with these details:</p>
+    <div class="ex-source">Author: <b>Mark Rivera</b> · Date published: <b>15 March 2022</b> · Page title: <b>Sustainable building practices in Canada</b> · Site name: <b>BuildGreen Canada</b> · URL: <b>https://www.buildgreen.ca/sustainable-practices</b>.</div>
+    <p class="ex-q">Which option is the correctly formatted APA 7th reference list entry for this web page?</p>
+
+    <button class="opt" data-i="0"><span class="ltr">A</span>Rivera, M. (2022, March 15). Sustainable building practices in Canada. BuildGreen Canada. https://www.buildgreen.ca/sustainable-practices</button>
+    <button class="opt" data-i="1"><span class="ltr">B</span>Rivera, M. (2022). Sustainable building practices in Canada. Retrieved from https://www.buildgreen.ca/sustainable-practices</button>
+    <button class="opt" data-i="2"><span class="ltr">C</span>Rivera, Mark. (2022, March 15). Sustainable Building Practices in Canada. BuildGreen Canada. https://www.buildgreen.ca/sustainable-practices</button>
+    <button class="opt" data-i="3"><span class="ltr">D</span>BuildGreen Canada. (2022, March 15). Sustainable building practices in Canada by Mark Rivera. https://www.buildgreen.ca/sustainable-practices</button>
+
+    <div class="ex-actions">
+      <button class="ex-btn primary" data-action="check">Check answer</button>
+      <button class="ex-btn ghost" data-action="reset">Try again</button>
+    </div>
+    <div class="ex-feedback"></div>
+  </div>
+
+</div>
+
+<div class="bottom-nav"><a href="index.html">← Back to home</a></div>
+
+<footer>Construction Project Management · Course Hub · Lessons 1–5</footer>
+
+<script>
+(function () {
+  function setupExercise(rootId, correct, explain, model, successNote) {
+    var root = document.getElementById(rootId);
+    var opts = Array.prototype.slice.call(root.querySelectorAll('.opt'));
+    var fb = root.querySelector('.ex-feedback');
+    var selected = null;
+
+    opts.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (btn.disabled) return;
+        opts.forEach(function (b) { b.classList.remove('selected'); });
+        btn.classList.add('selected');
+        selected = parseInt(btn.getAttribute('data-i'), 10);
+      });
+    });
+
+    root.querySelector('[data-action="check"]').addEventListener('click', function () {
+      if (selected === null) {
+        fb.className = 'ex-feedback miss show';
+        fb.innerHTML = 'Pick an option (A–D) first, then check your answer.';
+        return;
+      }
+      opts.forEach(function (b) {
+        var i = parseInt(b.getAttribute('data-i'), 10);
+        b.disabled = true;
+        b.classList.remove('selected');
+        if (i === correct) b.classList.add('correct');
+        else if (i === selected) b.classList.add('wrong');
+      });
+      var letter = String.fromCharCode(65 + correct);
+      if (selected === correct) {
+        fb.className = 'ex-feedback right show';
+        fb.innerHTML = '<b>Correct — Option ' + letter + '.</b> ' + successNote + '<span class="model">' + model + '</span>';
+      } else {
+        fb.className = 'ex-feedback miss show';
+        fb.innerHTML = '<b>Not quite.</b> ' + (explain[selected] || '') + ' The correct answer is <b>Option ' + letter + '</b>:<span class="model">' + model + '</span>';
+      }
+    });
+
+    root.querySelector('[data-action="reset"]').addEventListener('click', function () {
+      selected = null;
+      fb.className = 'ex-feedback';
+      fb.innerHTML = '';
+      opts.forEach(function (b) {
+        b.disabled = false;
+        b.classList.remove('selected', 'correct', 'wrong');
+      });
+    });
+  }
+
+  // Exercise 1 — journal article (correct = B)
+  setupExercise('ex1', 1, {
+    0: "Option A uses the full first name (“Sarah”), wraps the title in quotation marks, and capitalises it in title case — APA uses initials and sentence case, with no quotation marks.",
+    2: "Option C lists the author as “Sarah Lee” (should be “Lee, S.”) and drops the issue number “(3)”, which is required when the journal has issues.",
+    3: "Option D puts the year after the title and uses a colon and spacing that aren’t APA. The year belongs right after the author, in parentheses."
+  },
+  "Lee, S. (2021). Lean construction and waste reduction. Journal of Construction Engineering, 47(3), 210–225.",
+  "Author by initial, year in parentheses, sentence-case article title, italicised journal name with <b>volume(issue)</b>, an en‑dash in the page range, and periods between elements.");
+
+  // Exercise 2 — website (correct = A)
+  setupExercise('ex2', 0, {
+    1: "Option B drops the full date and the site name, and uses the old APA-6 phrase “Retrieved from.” APA 7 gives the full publication date and the site name, with no “Retrieved from” for a dated page.",
+    2: "Option C uses the full first name (“Mark”) instead of an initial and puts the title in title case — APA needs “Rivera, M.” and a sentence-case title.",
+    3: "Option D wrongly lists the site (“BuildGreen Canada”) as the author and buries the real author in the title. The person, Rivera, M., is the author; the site name goes before the URL."
+  },
+  "Rivera, M. (2022, March 15). Sustainable building practices in Canada. BuildGreen Canada. https://www.buildgreen.ca/sustainable-practices",
+  "Author by initial, the full date (Year, Month Day), a sentence-case page title, the site name, then the URL with no period after it.");
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>010-CMD Test Cheat Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#071633;
+  --field:#0D2350;
+  --sky:#9FCCE8;
+  --sky-deep:#4E8FBF;
+  --sky-soft:#E7F0F8;
+  --paper:#F5F7FA;
+  --card:#FFFFFF;
+  --rule:#D6DEE8;
+  --muted:#5B6B84;
+  --bad:#C2453A;
+  --bad-soft:#FBEDEC;
+  --good:#1F7A5C;
+  --good-soft:#E9F5F0;
+  --shadow:0 1px 2px rgba(7,22,51,.06),0 8px 24px rgba(7,22,51,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:'Oswald',system-ui,sans-serif;font-weight:700;letter-spacing:.01em;margin:0;line-height:1.12}
+.mono{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+a{color:var(--sky-deep)}
+
+.hero{background:var(--ink);color:#fff;padding:40px 0 34px;border-bottom:6px solid var(--sky)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+.home-link{display:inline-block;font-family:'Oswald',system-ui,sans-serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);text-decoration:none;border:1px solid rgba(159,204,232,.45);border-radius:2px;padding:6px 13px;margin-bottom:22px;transition:background .15s,color .15s}
+.home-link:hover{background:var(--sky);color:var(--ink)}
+.home-link.on-paper{color:var(--sky-deep);border-color:var(--rule);margin-bottom:0}
+.home-link.on-paper:hover{background:var(--field);border-color:var(--field);color:#fff}
+.eyebrow{font-family:'Oswald',sans-serif;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--sky);font-weight:600}
+.hero h1{font-size:clamp(28px,4.6vw,46px);text-transform:uppercase;margin:12px 0 0}
+.hero h1 span{display:block;color:var(--sky)}
+.hero .sub{color:#C8D7E6;margin:14px 0 0;font-size:16px;max-width:66ch}
+
+/* ---------- cover block ---------- */
+.shell{max-width:1000px;margin:0 auto;padding:26px 24px 40px}
+.cover{background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:22px 24px;margin-bottom:22px;box-shadow:var(--shadow)}
+.cover h2{font-size:19px;text-transform:uppercase;letter-spacing:.05em}
+.fields{display:flex;gap:26px;flex-wrap:wrap;margin:14px 0 18px}
+.field{font-size:14.5px}
+.field .lab{font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block}
+.field .val{font-weight:600}
+.field .blank{display:inline-block;min-width:170px;border-bottom:1px solid var(--rule);height:1.3em}
+
+table.marks{width:100%;border-collapse:collapse;font-size:14.5px;max-width:620px}
+table.marks th,table.marks td{border:1px solid var(--rule);padding:8px 12px;text-align:left}
+table.marks th{background:var(--field);color:#fff;font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:11.5px}
+table.marks td.num{text-align:right;font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+table.marks td.achieved{font-weight:600;color:var(--sky-deep)}
+table.marks tr.total td{font-weight:700;background:#FAFCFD}
+table.marks tr.pct td{background:#FAFCFD}
+.cover-note{font-size:13.5px;color:var(--muted);margin:14px 0 0;max-width:78ch}
+
+/* ---------- sections ---------- */
+.section{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--sky-deep);border-radius:3px;padding:22px 26px;margin-bottom:22px;box-shadow:var(--shadow);scroll-margin-top:20px}
+.section-head .tag{display:inline-block;font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;background:var(--sky-soft);color:var(--sky-deep);padding:3px 10px;border-radius:2px;margin-bottom:8px}
+.section-head h2{font-size:24px;text-transform:uppercase;letter-spacing:.03em}
+.rubric{font-size:14.5px;color:var(--muted);margin:8px 0 0;max-width:76ch}
+.split{display:block;margin-top:5px;font-size:13.5px;font-weight:400;color:var(--muted)}
+
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0 18px;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+.controls button{
+  font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--rule);background:#fff;color:var(--muted);padding:6px 13px;border-radius:2px;cursor:pointer;
+}
+.controls button:hover{border-color:var(--sky-deep);color:var(--sky-deep);background:var(--sky-soft)}
+
+.q{padding:16px 0;border-bottom:1px solid var(--rule)}
+.q:last-child{border-bottom:none}
+.q-head{display:flex;gap:11px;align-items:baseline}
+.q-num{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--sky-deep);flex-shrink:0}
+.q-text{margin:0;font-size:15.5px;font-weight:600}
+.q-text ol{margin:6px 0 0;padding-left:22px;font-weight:500}
+.q-marks{margin-left:auto;flex-shrink:0;font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--sky-soft);padding:2px 9px;border-radius:2px}
+.q-note{font-size:13.5px;color:var(--muted);font-style:italic;margin:5px 0 0 33px}
+
+.opts{list-style:none;margin:11px 0 0 33px;padding:0;display:grid;gap:6px}
+.opt{
+  width:100%;display:flex;gap:10px;align-items:baseline;text-align:left;
+  border:1px solid var(--rule);background:#fff;border-radius:2px;padding:8px 12px;
+  font-family:inherit;font-size:14.5px;color:inherit;cursor:pointer;transition:border-color .12s,background .12s;
+}
+.opt:hover:not(:disabled){border-color:var(--sky-deep);background:var(--sky-soft)}
+.opt:disabled{cursor:default}
+.opt .letter{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--muted);flex-shrink:0;min-width:2.2em}
+.opt.correct{border-color:var(--good);background:var(--good-soft)}
+.opt.correct .letter{color:var(--good)}
+.opt.incorrect{border-color:var(--bad);background:var(--bad-soft)}
+.opt.incorrect .letter{color:var(--bad)}
+.verdict{margin:10px 0 0 33px;font-size:14px;border-left:3px solid var(--rule);padding-left:11px}
+.verdict.ok{border-left-color:var(--good);color:var(--good)}
+.verdict.no{border-left-color:var(--bad);color:var(--bad)}
+
+.answerbox{
+  width:calc(100% - 33px);margin:11px 0 0 33px;min-height:96px;resize:vertical;
+  font-family:inherit;font-size:14.5px;line-height:1.55;color:inherit;
+  border:1px solid var(--rule);border-radius:2px;padding:10px 12px;background:#FBFCFD;
+}
+.answerbox:focus{outline:2px solid var(--sky-deep);outline-offset:-1px;background:#fff}
+.b-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:11px 0 0 33px}
+.b-actions button{
+  font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--sky-deep);background:#fff;color:var(--sky-deep);padding:6px 13px;border-radius:2px;cursor:pointer;
+}
+.b-actions button:hover{background:var(--sky-soft)}
+.selfmark{margin-left:auto;display:flex;align-items:center;gap:7px;font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.selfmark input{
+  width:66px;font-family:'IBM Plex Mono',monospace;font-size:14px;text-align:right;
+  border:1px solid var(--rule);border-radius:2px;padding:5px 8px;color:inherit;background:#fff;
+}
+.reveal{display:none;margin:13px 0 0 33px;border-left:3px solid var(--sky);background:#FAFCFD;padding:13px 16px;border-radius:0 2px 2px 0}
+.reveal.show{display:block}
+.reveal h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky-deep);margin-bottom:8px}
+.reveal p{font-size:14.5px;margin:0 0 9px}
+.reveal p:last-child{margin-bottom:0}
+.reveal ul{margin:0 0 9px;padding-left:20px;font-size:14.5px}
+.reveal ul ul{margin-top:5px}
+.reveal li{margin-bottom:5px}
+.reveal .lead{font-family:'Oswald',sans-serif;letter-spacing:.06em;text-transform:uppercase;font-size:13px;color:var(--field);margin:12px 0 6px;font-weight:700}
+.reveal .lead:first-child{margin-top:0}
+.reveal p.ex{font-size:13.5px;color:var(--muted);background:var(--sky-soft);padding:7px 11px;border-radius:2px}
+
+/* lesson references under each answer */
+.src{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--rule)}
+.src .src-lab{font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+.src ul.src-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.src li{margin:0;font-size:13px;line-height:1.4;background:#fff;border:1px solid var(--rule);border-left:3px solid var(--sky-deep);border-radius:2px;padding:4px 9px}
+.src li b{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--sky-deep)}
+.src li .pg{font-family:'IBM Plex Mono',monospace;color:var(--field);white-space:nowrap}
+.src.close li{border-left-color:#B9C6D6}
+.src .src-note{font-size:12.5px;color:var(--muted);font-style:italic;margin:6px 0 0}
+
+.endpaper{text-align:center;font-family:'Oswald',sans-serif;letter-spacing:.2em;text-transform:uppercase;font-size:13px;color:var(--muted);padding:8px 0 4px}
+.bottom-nav{max-width:1000px;margin:0 auto;padding:6px 24px 30px}
+footer{background:var(--ink);color:#A9BDD4;padding:30px 0;font-size:13px;border-top:6px solid var(--sky)}
+footer b{color:#fff}
+
+@media print{
+  .controls,.b-actions,.home-link,.hero{display:none}
+  .reveal{display:block}
+  .answerbox{display:none}
+  .section,.cover{page-break-inside:avoid;box-shadow:none;border-left-width:1px}
+  body{background:#fff}
+}
+@media (max-width:640px){
+  .section,.cover{padding:18px 16px}
+  .opts,.verdict,.answerbox,.b-actions,.reveal,.q-note{margin-left:0}
+  .answerbox{width:100%}
+  .selfmark{margin-left:0;width:100%}
+}
+</style>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="home-link" href="index.html">&larr; Back to course hub</a>
+    <div class="eyebrow">Construction Management Diploma &middot; Test Cheat Sheet</div>
+    <h1>Construction Health<span>&amp; Safety</span></h1>
+    <p class="sub">Test cheat sheet (010-CMD). Every question, option, keyed answer and model answer on this page is
+    reproduced as it appears in the Construction Health and Safety test paper. 120 minutes, 80 marks.</p>
+  </div>
+</header>
+
+<div class="shell">
+
+  <section class="cover" id="cover">
+    <h2>010-CMD &middot; Construction Health and Safety &middot; Test Paper</h2>
+    <div class="fields">
+      <div class="field"><span class="lab">Time allowed</span><span class="val">120 minutes</span></div>
+      <div class="field"><span class="lab">Date</span><span class="blank"></span></div>
+      <div class="field"><span class="lab">Student name</span><span class="blank"></span></div>
+      <div class="field"><span class="lab">Student number</span><span class="blank"></span></div>
+    </div>
+    <table class="marks">
+      <thead><tr><th>Question</th><th>Possible mark</th><th>Mark achieved</th></tr></thead>
+      <tbody>
+        <tr><td>Section A &ndash; Multiple choice</td><td class="num">25</td><td class="num achieved" id="m-a">&ndash;</td></tr>
+        <tr><td>Section B &ndash; Short questions</td><td class="num">55</td><td class="num achieved" id="m-b">&ndash;</td></tr>
+        <tr class="total"><td>Total</td><td class="num">80</td><td class="num achieved" id="m-total">&ndash;</td></tr>
+        <tr class="pct"><td>Percentage</td><td class="num">100</td><td class="num achieved" id="m-pct">&ndash;</td></tr>
+      </tbody>
+    </table>
+    <p class="cover-note">The marks here are the paper's own: 25 multiple-choice questions at 1 mark each, and ten
+    short questions whose bracketed marks add up to 55, for 80 in total. Section A totals itself as you click; Section B adds
+    whatever you award yourself against each sample answer.</p>
+  </section>
+
+  <section class="section" id="section-a">
+    <div class="section-head">
+      <span class="tag">Section A</span>
+      <h2>Multiple choice questions</h2>
+      <p class="rubric">Read the following questions carefully and select the best answer. Circle the correct answer.
+      <b>25 questions, 1 mark each.</b> Pick an option and it locks, shows the paper's keyed answer and a short reason.</p>
+    </div>
+    <div class="controls">
+      <button type="button" id="a-showall">Show all answers</button>
+      <button type="button" id="a-reset">Clear section A</button>
+    </div>
+    <div id="a-list"></div>
+  </section>
+
+  <section class="section" id="section-b">
+    <div class="section-head">
+      <span class="tag">Section B</span>
+      <h2>Short questions</h2>
+      <p class="rubric">Answer ALL of the following questions. Write your answer, then reveal the sample answer and award
+      yourself a mark out of the bracketed total. <b>10 questions, 55 marks.</b></p>
+    </div>
+    <div class="controls">
+      <button type="button" id="b-models-on">Show all sample answers</button>
+      <button type="button" id="b-models-off">Hide all sample answers</button>
+      <button type="button" id="b-reset">Clear section B</button>
+    </div>
+    <div id="b-list"></div>
+  </section>
+
+  <p class="endpaper">[End of paper]</p>
+
+</div>
+
+<div class="bottom-nav"><a class="home-link on-paper" href="index.html">&larr; Back to course hub</a></div>
+
+<footer>
+  <div class="wrap">
+    <b>010-CMD Construction Health and Safety &mdash; Test Cheat Sheet.</b>
+    Questions, options, keyed answers and model answers follow the test paper: Section A is 25 multiple choice
+    questions worth 1 mark each, Section B is 10 short questions worth 55 marks, 80 marks in total over 120 minutes.
+    No questions have been substituted. A few things are worth knowing. Question 1 is printed without option letters;
+    the letters a&ndash;d have been added here so the keyed answer &ldquo;b&rdquo; lines up. Question 2 keys
+    &ldquo;noise pollution&rdquo; as the hazard that is <i>not</i> common &mdash; noise is a real site hazard, but it is not one
+    of the three common hazards the lessons and the paper name (falls, electrical hazards, hazardous substances), so it
+    is the answer to circle. Questions 5 and 18 share the same keyed answer, &ldquo;set a positive example and prioritise
+    safety&rdquo;; both are left as printed. Section B question 9 (10 marks) asks you to analyse a case study of your
+    choice, so the paper gives a marking frame rather than a worked answer; that frame is reproduced as printed.
+    The short explanations under Section A are not part of the paper; they are added to say why the keyed answer is
+    the one to circle. The lesson references under each answer (lesson number, slide topic and page in the 010-CMD lesson
+    PDFs) are also added.
+    Press Ctrl+P to print the paper with every model answer shown.
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   Section A — 25 multiple choice questions, 1 mark each.
+   Questions, options and keyed answers as per the test paper.
+   The "exp" line is an added explanation, not part of the paper.
+   ============================================================ */
+const sectionA = [
+ {q:"What is the primary purpose of hazard identification and risk assessment in construction health and safety?",
+  o:["To increase project costs","To identify potential dangers and assess their likelihood and severity","To speed up project completion","To ignore safety regulations"],
+  a:1,
+  ans:"b) To identify potential dangers and assess their likelihood and severity",
+  note:"Printed in the paper without option letters; a&ndash;d added here.",
+  exp:"The two halves of the name are the two halves of the answer: <b>hazard identification</b> finds what could cause harm, and <b>risk assessment</b> rates each hazard by how likely it is and how bad it would be. Those two ratings are what let you prioritise. The other three options are things safety work exists to prevent."},
+
+ {q:"Which of the following is NOT considered a common hazard in construction projects?",
+  o:["Falls","Electrical hazards","Noise pollution","Hazardous substances"],
+  a:2,
+  ans:"c) Noise pollution",
+  exp:"Read the &ldquo;NOT&rdquo;. The lessons name three common hazards in construction: <b>falls, electrical hazards and hazardous substances</b> &mdash; exactly options A, B and D. Noise is the odd one out in this list, so it is the answer to circle, even though hearing protection is still a real site concern."},
+
+ {q:"What is a key element of safety documentation and record-keeping in construction?",
+  o:["Keeping records only for major incidents","Regularly updating safety procedures","Ignoring safety training records","Not documenting near misses"],
+  a:1,
+  ans:"b) Regularly updating safety procedures",
+  exp:"Documentation is a living system: incident reports, inspection logs and audit findings feed back into <b>updated procedures</b>. Every other option shrinks the record &mdash; only major incidents, no training records, no near misses &mdash; and near misses in particular are exactly what good records are supposed to catch."},
+
+ {q:"What does SMS stand for in construction safety management?",
+  o:["Safety Management Standards","Security Management Systems","Safety Monitoring Strategies","Safety Management Systems"],
+  a:3,
+  ans:"d) Safety Management Systems",
+  exp:"<b>SMS = Safety Management System(s)</b>: the organised set of policies, objectives, risk assessment, training, monitoring and auditing that manages safety as a whole. Watch for the near misses in the options &mdash; &ldquo;Standards&rdquo; and &ldquo;Security&rdquo; each change one word."},
+
+ {q:"How can leadership contribute to promoting a culture of safety in construction?",
+  o:["By ignoring safety protocols","By emphasizing production over safety","By setting a positive example and prioritizing safety","By avoiding safety training for workers"],
+  a:2,
+  ans:"c) By setting a positive example and prioritizing safety",
+  exp:"Workers copy what leaders do, not what they say. A manager who wears PPE, attends toolbox talks and stops work over a hazard <b>leads by example</b> and shows that safety outranks production. Option B is the opposite of a safety culture."},
+
+ {q:"What is the purpose of analyzing real-world case studies in construction health and safety?",
+  o:["To ignore industry best practices","To learn from past incidents and improve safety measures","To blame workers for accidents","To avoid legal responsibilities"],
+  a:1,
+  ans:"b) To learn from past incidents and improve safety measures",
+  exp:"A case study takes a real incident &mdash; the lesson uses a scaffolding collapse &mdash; and traces its <b>root causes</b> so the same failure is designed out next time. It is a learning tool, never a blame tool (C)."},
+
+ {q:"What is an essential aspect of legal and regulatory compliance in construction health and safety?",
+  o:["Ignoring safety inspections","Understanding relevant legislation and regulations","Not providing safety training to workers","Avoiding safety equipment"],
+  a:1,
+  ans:"b) Understanding relevant legislation and regulations",
+  exp:"You cannot comply with a law you do not know. Compliance starts with <b>understanding the legislation that applies</b> &mdash; the Occupational Health and Safety Act, the construction regulations, building codes, WHMIS &mdash; and then building site practice around it."},
+
+ {q:"How can health and safety be integrated into project management processes effectively?",
+  o:["By excluding safety professionals from project planning","By prioritizing project deadlines over safety concerns","By collaborating between safety professionals and project managers","By ignoring safety protocols during project execution"],
+  a:2,
+  ans:"c) By collaborating between safety professionals and project managers",
+  exp:"Integration means safety is planned in, not bolted on. That only happens when the <b>safety professional and the project manager work together</b> from planning onwards, so safety measures appear in the schedule, the budget and the resource plan."},
+
+ {q:"What is a crucial aspect of emergency preparedness and response in construction?",
+  o:["Not having emergency response plans","Training workers for emergency situations","Avoiding incident investigation","Ignoring safety drills"],
+  a:1,
+  ans:"b) Training workers for emergency situations",
+  exp:"A plan on paper is useless if nobody knows what to do. <b>Training</b> &mdash; drills, first aid and CPR, fire-extinguisher use, assigned roles like fire warden &mdash; is what turns the emergency response plan into an actual response."},
+
+ {q:"In construction health and safety, what is the purpose of continuous improvement and monitoring of safety performance?",
+  o:["To avoid safety audits","To identify areas for improvement and ensure ongoing safety","To ignore safety regulations","To blame workers for accidents"],
+  a:1,
+  ans:"b) To identify areas for improvement and ensure ongoing safety",
+  exp:"Monitoring (inspections, audits, KPIs, near-miss data) shows where performance is slipping; continuous improvement acts on it. Together they <b>find the gaps and keep the site safe over time</b>. Audits (A) are one of the tools, not something to avoid."},
+
+ {q:"What is the primary goal of developing a safety plan for construction projects?",
+  o:["To minimize safety concerns","To comply with regulatory requirements","To ignore safety procedures","To avoid safety training for workers"],
+  a:1,
+  ans:"b) To comply with regulatory requirements",
+  exp:"Option A is tempting, but &ldquo;minimise safety concerns&rdquo; reads as playing them down. The paper keys <b>B</b>: a site safety plan is the document that shows the project meets the law &mdash; hazards identified, controls in place, emergency procedures written, workers trained. Circle B."},
+
+ {q:"What should be done in the event of an incident on a construction site?",
+  o:["Ignore the incident","Conduct a thorough incident investigation and analysis","Blame the workers","Hide the incident from authorities"],
+  a:1,
+  ans:"b) Conduct a thorough incident investigation and analysis",
+  exp:"After the site is secured and the injured are cared for, the incident is <b>reported, investigated and analysed for root causes</b>, and corrective actions follow. Hiding it (D) is also a legal breach &mdash; serious incidents must be reported to the authorities."},
+
+ {q:"What role does compliance with regulatory requirements play in construction health and safety?",
+  o:["It is unnecessary","It helps ensure a safe work environment","It delays project completion","It increases project costs"],
+  a:1,
+  ans:"b) It helps ensure a safe work environment",
+  exp:"Regulations set the minimum standard for a safe site &mdash; fall protection, scaffolding, electrical work, hazardous materials. <b>Meeting them is what makes the work environment safe</b>, and the lessons list regulatory compliance as the first benefit of a safety management system."},
+
+ {q:"How can effective communication contribute to enhancing safety awareness in construction?",
+  o:["By avoiding safety meetings","By providing clear instructions and information about safety procedures","By ignoring safety concerns","By not involving workers in safety discussions"],
+  a:1,
+  ans:"b) By providing clear instructions and information about safety procedures",
+  exp:"Awareness comes from <b>clear, plain-language information</b>: toolbox talks before each shift, site signage, multilingual materials, and two-way feedback. Every other option cuts the communication off."},
+
+ {q:"What is the purpose of risk management strategies and controls in construction?",
+  o:["To increase project costs","To ignore safety hazards","To identify, assess, and mitigate potential risks","To blame workers for accidents"],
+  a:2,
+  ans:"c) To identify, assess, and mitigate potential risks",
+  exp:"Risk management is a cycle: <b>identify</b> the hazard, <b>assess</b> its likelihood and severity, then <b>mitigate</b> it using the hierarchy of controls &mdash; elimination, substitution, engineering controls, administrative controls, then PPE as the last line of defence."},
+
+ {q:"How can safety documentation and record-keeping benefit construction projects?",
+  o:["By avoiding legal responsibilities","By ignoring safety incidents","By providing a record of safety procedures and incidents","By not updating safety protocols"],
+  a:2,
+  ans:"c) By providing a record of safety procedures and incidents",
+  exp:"Records are <b>evidence</b>: of what procedures were in place, what training was given and what incidents happened. That record protects the company legally, shows due diligence to inspectors and reveals trends. It supports legal responsibilities rather than avoiding them (A)."},
+
+ {q:"What is the historical perspective and evolution of safety management in construction?",
+  o:["Safety has always been a priority in construction","Safety was only recently introduced in construction projects","Safety practices have evolved over time to address industry needs","Safety is not important in construction"],
+  a:2,
+  ans:"c) Safety practices have evolved over time to address industry needs",
+  exp:"The history runs from largely unregulated 19th-century sites, through labour laws and unions, PPE and basic protocols, to formal safety management systems and today's wearables and mental-health focus. That is <b>evolution</b>: safety was not always a priority (A), but it is not new either (B)."},
+
+ {q:"What is the role of safety leadership in promoting a culture of safety?",
+  o:["To ignore safety protocols","To set a positive example and prioritize safety","To avoid safety discussions","To blame workers for accidents"],
+  a:1,
+  ans:"b) To set a positive example and prioritize safety",
+  exp:"Same idea as question 5, in a different letter. Leaders set expectations, <b>lead by example</b>, fund the PPE and training, encourage no-blame reporting and recognise safe behaviour. All of it starts with putting safety first themselves."},
+
+ {q:"What should be the primary focus of safety management systems in construction?",
+  o:["To avoid safety inspections","To blame workers for accidents","To ensure ongoing safety and continuous improvement","To ignore safety regulations"],
+  a:2,
+  ans:"c) To ensure ongoing safety and continuous improvement",
+  exp:"An SMS is not a one-off checklist; the lessons call it <b>dynamic</b> &mdash; it uses audits, incident reviews and worker feedback to refine policies, procedures and training continuously, keeping the site safe as the project changes."},
+
+ {q:"How can project managers balance safety objectives with project deadlines and budgets?",
+  o:["By ignoring safety concerns","By prioritizing safety over project deadlines and budgets","By collaborating with safety professionals and considering safety in project planning","By avoiding safety inspections"],
+  a:2,
+  ans:"c) By collaborating with safety professionals and considering safety in project planning",
+  exp:"The question says <i>balance</i>. Option B sounds safe but it is not balancing, it is choosing. The balance comes from <b>planning safety in early, with the safety professional</b>, so its cost and time are in the programme from day one and nothing has to be retrofitted later."},
+
+ {q:"What is the purpose of incident investigation and analysis in construction health and safety?",
+  o:["To ignore safety incidents","To blame workers for accidents","To identify causes and prevent similar incidents in the future","To avoid safety training for workers"],
+  a:2,
+  ans:"c) To identify causes and prevent similar incidents in the future",
+  exp:"An investigation looks past &ldquo;what happened&rdquo; to <b>root causes</b> &mdash; usually several contributing factors &mdash; and then sets corrective actions so the same incident cannot recur. It is about prevention, not blame."},
+
+ {q:"What role does training play in promoting safety awareness in construction?",
+  o:["Training is unnecessary for safety awareness","Training helps educate workers about safety procedures and best practices","Training delays project completion","Training increases project costs"],
+  a:1,
+  ans:"b) Training helps educate workers about safety procedures and best practices",
+  exp:"Training is how workers learn to <b>recognise hazards, use equipment and PPE correctly and respond to emergencies</b>. It has to be ongoing &mdash; inductions, refresher courses, peer mentoring &mdash; because regulations, equipment and site risks keep changing."},
+
+ {q:"What is the importance of developing emergency response plans for construction sites?",
+  o:["Emergency response plans are unnecessary","To avoid safety drills","To ensure preparedness and quick response in case of emergencies","To ignore safety incidents"],
+  a:2,
+  ans:"c) To ensure preparedness and quick response in case of emergencies",
+  exp:"A site-specific emergency response plan sets out evacuation routes, assembly points, emergency contacts, first-aid arrangements and roles, so that when a fire, collapse or chemical spill happens <b>everyone already knows what to do and acts fast</b>."},
+
+ {q:"How can legal and regulatory compliance benefit construction projects?",
+  o:["Legal and regulatory compliance increases project costs","Legal and regulatory compliance ensures a safe work environment and reduces risks","Legal and regulatory compliance ignores safety hazards","Legal and regulatory compliance avoids safety inspections"],
+  a:1,
+  ans:"b) Legal and regulatory compliance ensures a safe work environment and reduces risks",
+  exp:"Compliance pays twice: the site is <b>safer</b>, and the company <b>avoids the risks of non-compliance</b> &mdash; fines, stop-work orders, prosecution and lost reputation. Any cost of complying (A) is small next to those penalties."},
+
+ {q:"What is the purpose of analyzing best practices in managing specific safety challenges in construction?",
+  o:["To avoid safety protocols","To blame workers for accidents","To learn from successful approaches and improve safety measures","To ignore safety incidents"],
+  a:2,
+  ans:"c) To learn from successful approaches and improve safety measures",
+  exp:"Case studies (question 6) learn from what went wrong; best practices learn from <b>what has worked</b> &mdash; harnesses and guardrails for falls, lockout/tagout for electrical work &mdash; and copy it onto your own site."}
+];
+
+/* ============================================================
+   Section B — 10 short questions, 55 marks.
+   Questions and model answers as per the test paper.
+   ============================================================ */
+const sectionB = [
+ {m:6,
+  q:"Identify three common hazards in construction projects and explain strategies for mitigating each hazard.",
+  note:"2 marks per hazard with its mitigation.",
+  model:`<ul>
+  <li><b>Falls:</b> Implementing fall protection systems such as guardrails, safety nets, and personal fall arrest systems.
+  Conducting regular inspections of elevated work areas.</li>
+  <li><b>Electrical hazards:</b> Ensuring proper grounding and insulation of electrical equipment. Providing training on
+  electrical safety protocols.</li>
+  <li><b>Hazardous substances:</b> Implementing proper handling and storage procedures for hazardous materials. Providing
+  personal protective equipment (PPE) and training on chemical safety.</li>
+</ul>`},
+
+ {m:5,
+  q:"Explain the steps involved in developing a safety plan for a construction project.",
+  note:"1 mark per step.",
+  model:`<ul>
+  <li><b>Identify hazards:</b> Conduct a thorough assessment to identify potential hazards in the construction environment.</li>
+  <li><b>Assess risks:</b> Evaluate the likelihood and severity of identified hazards to prioritize risk management efforts.</li>
+  <li><b>Develop controls:</b> Implement control measures such as engineering controls, administrative controls, and PPE to
+  mitigate risks.</li>
+  <li><b>Create emergency procedures:</b> Develop procedures for responding to emergencies such as accidents, fires, or
+  natural disasters.</li>
+  <li><b>Training and communication:</b> Provide training to workers on safety protocols and ensure clear communication of
+  safety policies and procedures.</li>
+</ul>`},
+
+ {m:4,
+  q:"Describe two key components of a safety management system (SMS) and explain their importance in ensuring construction site safety.",
+  note:"2 marks per component.",
+  model:`<ul>
+  <li><b>Risk assessment:</b> Conducting regular risk assessments helps identify potential hazards and assess their impact,
+  allowing for proactive risk management.</li>
+  <li><b>Incident reporting and investigation:</b> Establishing protocols for reporting and investigating incidents promotes a
+  culture of accountability and enables the identification of root causes to prevent future occurrences.</li>
+</ul>`},
+
+ {m:5,
+  q:"Evaluate the legal and regulatory frameworks governing health and safety in construction.",
+  model:`<ul>
+  <li><b>Understanding legal responsibilities:</b> Contractors and employers must comply with federal, provincial, and
+  municipal regulations related to health and safety in construction.</li>
+  <li><b>Regulatory compliance:</b> Ensuring that construction projects adhere to standards such as the Occupational Health
+  and Safety Act, Construction Regulation, and other relevant legislation.</li>
+  <li><b>Liability management:</b> Implementing measures to manage legal risks and liabilities, including maintaining
+  accurate safety documentation and conducting regular audits.</li>
+</ul>`},
+
+ {m:5,
+  q:"Identify common hazards and risks in construction projects.",
+  model:`<ul>
+  <li><b>Common hazards:</b> Falls from heights, electrical hazards, hazardous materials, heavy machinery accidents, confined
+  spaces, and working at heights without proper fall protection.</li>
+  <li><b>Risks:</b> Injuries, fatalities, property damage, project delays, and legal liabilities associated with safety
+  non-compliance.</li>
+</ul>`},
+
+ {m:5,
+  q:"Develop strategies for integrating health and safety into construction project management processes.",
+  model:`<ul>
+  <li><b>Incorporating safety into planning:</b> Including safety considerations in project timelines, budgets, and resource
+  allocation.</li>
+  <li><b>Collaboration between safety and project teams:</b> Ensuring that safety professionals work closely with project
+  managers to identify and address safety concerns throughout the project lifecycle.</li>
+  <li><b>Training and education:</b> Providing ongoing safety training for project managers and workers, emphasizing the
+  importance of safety in project success.</li>
+</ul>`},
+
+ {m:5,
+  q:"Demonstrate effective communication and leadership skills in promoting a culture of safety.",
+  model:`<ul>
+  <li><b>Communication strategies:</b> Utilizing clear and concise communication channels to relay safety information,
+  conduct safety meetings, and disseminate safety policies and procedures.</li>
+  <li><b>Leadership skills:</b> Leading by example, fostering open communication, actively involving employees in safety
+  initiatives, and providing feedback and recognition for safety efforts.</li>
+  <li><b>Safety culture promotion:</b> Encouraging a proactive approach to safety, empowering employees to identify and
+  address safety concerns, and creating a positive safety culture within the organization.</li>
+</ul>`},
+
+ {m:5,
+  q:"Evaluate the effectiveness of safety management systems and procedures in construction projects.",
+  model:`<ul>
+  <li><b>Measuring performance:</b> Establishing key performance indicators (KPIs) to assess safety performance, such as
+  incident rates, near misses, and compliance with safety protocols.</li>
+  <li><b>Continuous improvement:</b> Conducting regular audits and reviews to identify areas for improvement in safety
+  management systems and procedures.</li>
+  <li><b>Employee feedback:</b> Soliciting feedback from employees regarding the effectiveness of safety measures and
+  procedures, and incorporating their input into improvement initiatives.</li>
+</ul>`},
+
+ {m:10,
+  q:"Analyze a real-world case study involving health and safety challenges in construction, and propose effective strategies for addressing those challenges.",
+  note:"The paper gives a marking frame, not a worked case: the analysis and the strategies are both expected.",
+  model:`<ul>
+  <li><b>Case study analysis:</b> Provide a detailed analysis of the health and safety challenges presented in the case
+  study, including contributing factors and consequences.</li>
+  <li><b>Proposed strategies:</b> Propose specific strategies and measures to address the identified challenges, considering
+  factors such as risk assessment, controls implementation, training, and communication.</li>
+</ul>
+<p class="ex">Lesson 6 uses a scaffolding collapse as its worked case &mdash; a ready-made example to build this answer on.</p>`},
+
+ {m:5,
+  q:"Discuss the importance of emergency preparedness and response in construction projects, and outline key elements of an effective emergency response plan.",
+  model:`<ul>
+  <li><b>Importance of emergency preparedness:</b> Highlighting the significance of being prepared for emergencies such as
+  accidents, fires, natural disasters, and medical emergencies on construction sites.</li>
+  <li><b>Elements of an effective emergency response plan:</b> Outlining components such as emergency contact information,
+  evacuation procedures, medical response protocols, communication strategies, and training requirements.</li>
+</ul>`}
+];
+
+/* ============================================================
+   Lesson references — where to look in the 010-CMD lesson PDFs:
+   [lesson, slide topic, page]. Not part of the paper.
+   close:true means no slide teaches the answer directly, so the
+   nearest slide carrying the same idea is given instead.
+   ============================================================ */
+const LESSONS = {
+  1:"Introduction to Construction H&amp;S Management", 2:"Hazard Identification &amp; Risk Assessment",
+  3:"Safety Planning &amp; Compliance", 4:"Safety Management Systems", 5:"Safety Leadership &amp; Communication",
+  6:"Case Studies &amp; Best Practices", 7:"Legal &amp; Regulatory Compliance", 8:"Project Management Integration",
+  9:"Emergency Preparedness &amp; Response"
+};
+const REF_A = [
+  {r:[[2,"Hazard Identification",4],[2,"Risk Assessment &middot; Evaluation of Risks (probability, severity)",9]]},
+  {r:[[2,"Common Hazards &middot; Falls",12],[2,"Common Hazards &middot; Electrical Hazards",13],[2,"Common Hazards &middot; Hazardous Substances",14]]},
+  {r:[[3,"Safety Documentation and Record-Keeping",19],[3,"Incident Reports (updated safety protocols)",20],[2,"Monitoring and Review &middot; revising policies and procedures",22]]},
+  {r:[[4,"Introduction to Safety Management Systems (SMS)",3],[4,"Key Components of SMS","4–6"],[1,"Modern Developments &middot; Formalized SMS",14]]},
+  {r:[[5,"Leading by Example",5],[5,"Setting Expectations",4],[4,"Leadership Engagement &middot; Visible Commitment",24]]},
+  {r:[[6,"Analysis of Real-World Case Studies",4],[6,"Lessons Learned and Opportunities for Improvement",8]]},
+  {r:[[7,"Understanding Relevant Legislation &middot; OHSA",10],[3,"Understand Local Regulations",13],[1,"National and International Standards",19]]},
+  {r:[[8,"Collaboration Between Safety Professionals and PMs &middot; Key Aspects",11],[8,"Incorporating Safety into Project Planning",13]]},
+  {r:[[9,"Training Workers &middot; Simulation Drills",11],[9,"Specific Training (First Aid, CPR)",12],[9,"Role Assignments",13]]},
+  {r:[[4,"Continuous Improvement and Monitoring &middot; Monitoring",19],[4,"Data Analysis &middot; Safety Metrics",21],[4,"Review and Adjust",22]]},
+  {r:[[3,"Developing a Safety Plan &middot; Identify Hazards",4],[3,"Compliance with Regulatory Requirements",13],[3,"Enforcement",17]]},
+  {r:[[9,"Incident Investigation &middot; Initial Response",17],[9,"Incident Reporting",18],[9,"Root Cause Analysis",19]]},
+  {r:[[3,"Understand Local Regulations",13],[4,"Benefits of an SMS &middot; Regulatory Compliance",7]]},
+  {r:[[5,"Communication Strategies &middot; Regular Safety Meetings",11],[5,"Clear Messaging",12],[5,"Visual Aids",13]]},
+  {r:[[2,"Risk Assessment",8],[2,"Risk Management Strategies &middot; Elimination",17],[2,"Personal Protective Equipment (last line of defence)",21]]},
+  {r:[[3,"Safety Documentation and Record-Keeping",19],[3,"Benefits of Proper Safety Documentation",27],[7,"Managing Legal Risks &middot; Documentation",18]]},
+  {r:[[1,"Historical Perspective &middot; Early Practices",10],[1,"Key Milestones","11–13"],[1,"Modern Developments","14–17"]]},
+  {r:[[5,"Leading by Example",5],[5,"Encouraging Reporting",7],[5,"Recognizing and Rewarding Safety",8]]},
+  {r:[[4,"Implementing SMS &middot; Continuous Improvement",17],[4,"Continuous Improvement and Monitoring of Safety Performance",18]]},
+  {r:[[8,"Balancing Safety &middot; Strategic Planning for Safety Integration",21],[8,"Cost-Effective Safety Solutions",22],[8,"Key Aspects of the Collaboration",11]]},
+  {r:[[9,"Root Cause Analysis",19],[9,"Corrective Actions",20],[9,"Continuous Improvement",22]]},
+  {r:[[5,"Training and Empowering Teams &middot; Comprehensive Training Programs",20],[5,"Ongoing Skill Development",21],[3,"Training and Awareness",9]]},
+  {r:[[9,"Developing Emergency Response Plans",3],[9,"Site-Specific Plans",5],[9,"Evacuation Procedures",6],[3,"Emergency Preparedness &middot; ERP",8]]},
+  {r:[[4,"Benefits of an SMS &middot; Regulatory Compliance",7],[7,"Penalties for Non-Compliance",8]]},
+  {r:[[6,"Best Practices in Managing Specific Safety Challenges",6],[6,"Lessons Learned and Opportunities for Improvement",8]]}
+];
+const REF_B = [
+  {r:[[2,"Common Hazards &middot; Falls, Electrical, Hazardous Substances","12–14"],[2,"Common Hazards &middot; Mitigation Measures",15],[6,"Best Practices &middot; Falls from Heights",6]]},
+  {r:[[3,"Identify Hazards &middot; Site Assessments",4],[3,"Risk Assessment &middot; risk matrix",6],[3,"Control Measures",7],[3,"Emergency Preparedness",8],[3,"Training and Awareness",9]]},
+  {r:[[4,"Key Components of SMS","4–6"],[4,"Implementing SMS &middot; Risk Assessment",12],[4,"Implementing SMS &middot; Documentation (incident reports)",15],[9,"Incident Reporting",18]]},
+  {r:[[7,"Duty of Care; Employer, Worker and Contractor Roles","4–7"],[7,"Occupational Health and Safety Act (OHSA)",10],[7,"Managing Legal Risks &middot; Risk Assessments, Documentation","17–18"],[1,"Regulatory Framework &middot; Legislation","21–22"]]},
+  {r:[[1,"Core Elements &middot; Common Hazards",5],[2,"Common Hazards in Construction","12–14"],[7,"Penalties for Non-Compliance",8]]},
+  {r:[[8,"Planning Phase &middot; Risk Assessment and Safety Protocols",4],[8,"Key Aspects of the Collaboration","11–13"],[8,"Training and Awareness",16]]},
+  {r:[[5,"Effective Communication Strategies","11–14"],[5,"Leading by Example",5],[5,"Encouraging Reporting; Recognizing and Rewarding","7–8"],[5,"Promoting Proactivity &middot; Stop-Work Authority",24]]},
+  {r:[[4,"Monitoring &middot; Inspections, Audits",19],[4,"Feedback Mechanisms",20],[4,"Data Analysis &middot; KPIs",21]]},
+  {r:[[6,"Analysis of Real-World Case Studies (scaffolding collapse)",4],[6,"Best Practices in Managing Specific Safety Challenges",6],[6,"Lessons Learned",8]]},
+  {r:[[9,"Risk Assessment (potential emergencies)",4],[9,"Evacuation Procedures",6],[9,"Communication Protocols",7],[9,"First Aid and Medical Support",8],[1,"Core Elements &middot; Emergency Preparedness",7]]}
+];
+
+function refHTML(ref){
+  if(!ref) return "";
+  const items = ref.r.map(([l, t, p]) => {
+    const pg = /[–-]/.test(String(p)) ? "pp. " + p : "p. " + p;
+    return "<li><b>Lesson " + l + "</b> " + LESSONS[l] + " &middot; " + t + " &middot; <span class=\"pg\">" + pg + "</span></li>";
+  }).join("");
+  return "<div class=\"src" + (ref.close ? " close" : "") + "\"><span class=\"src-lab\">" +
+    (ref.close ? "Closest lesson reference" : "Lesson reference") + "</span><ul class=\"src-list\">" + items + "</ul>" +
+    (ref.close ? "<p class=\"src-note\">No slide covers this answer directly; this is the nearest related slide.</p>" : "") +
+    "</div>";
+}
+
+/* ============================================================
+   Render and behaviour
+   ============================================================ */
+const LETTERS = ["A","B","C","D","E"];
+const answered = new Array(sectionA.length).fill(null);
+const bMarks   = new Array(sectionB.length).fill(null);
+const B_TOTAL  = sectionB.reduce((s, x) => s + x.m, 0);
+
+function el(tag, cls, html){
+  const n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(html !== undefined) n.innerHTML = html;
+  return n;
+}
+
+const aList = document.getElementById("a-list");
+sectionA.forEach((item, i) => {
+  const wrap = el("div","q");
+  const head = el("div","q-head");
+  head.appendChild(el("span","q-num", String(i+1) + "."));
+  head.appendChild(el("p","q-text", item.q));
+  head.appendChild(el("span","q-marks","1 mark"));
+  wrap.appendChild(head);
+
+  if(item.note) wrap.appendChild(el("p","q-note", item.note));
+
+  const ul = el("ul","opts");
+  item.o.forEach((opt, j) => {
+    const li = document.createElement("li");
+    const btn = el("button","opt");
+    btn.type = "button";
+    btn.appendChild(el("span","letter", LETTERS[j] + "."));
+    btn.appendChild(el("span","opt-text", opt));
+    btn.addEventListener("click", () => choose(i, j));
+    li.appendChild(btn);
+    ul.appendChild(li);
+  });
+  wrap.appendChild(ul);
+
+  const v = el("div","verdict");
+  v.style.display = "none";
+  wrap.appendChild(v);
+  if(item.exp) wrap.appendChild(el("div","reveal explain","<h4>Why this is the answer</h4><p>" + item.exp + "</p>" + refHTML(REF_A[i])));
+  aList.appendChild(wrap);
+});
+
+function choose(i, j){
+  if(answered[i] !== null) return;
+  answered[i] = j;
+  paintA(i);
+  updateMarks();
+}
+
+function paintA(i, forceReveal){
+  const item = sectionA[i];
+  const wrap = aList.children[i];
+  const btns = wrap.querySelectorAll(".opt");
+  const picked = answered[i];
+  if(!(forceReveal || picked !== null)) return;
+
+  btns.forEach((b, j) => {
+    b.disabled = true;
+    b.classList.remove("correct","incorrect");
+    if(j === item.a) b.classList.add("correct");
+    if(picked !== null && j === picked && j !== item.a) b.classList.add("incorrect");
+  });
+
+  const v = wrap.querySelector(".verdict");
+  v.style.display = "block";
+  const ok = picked === item.a;
+  v.className = "verdict " + (picked === null ? "" : (ok ? "ok" : "no"));
+  const lead = picked === null ? "" : (ok ? "<b>Correct.</b> " : "<b>Not quite.</b> ");
+  v.innerHTML = lead + "<b>Answer:</b> " + item.ans;
+  const ex = wrap.querySelector(".explain");
+  if(ex) ex.classList.add("show");
+}
+
+document.getElementById("a-showall").addEventListener("click", () => {
+  sectionA.forEach((_, i) => paintA(i, true));
+});
+document.getElementById("a-reset").addEventListener("click", () => {
+  sectionA.forEach((_, i) => {
+    answered[i] = null;
+    const wrap = aList.children[i];
+    wrap.querySelectorAll(".opt").forEach(b => {
+      b.disabled = false;
+      b.classList.remove("correct","incorrect");
+    });
+    const v = wrap.querySelector(".verdict");
+    v.style.display = "none";
+    v.innerHTML = "";
+    const ex = wrap.querySelector(".explain");
+    if(ex) ex.classList.remove("show");
+  });
+  updateMarks();
+});
+
+const bList = document.getElementById("b-list");
+sectionB.forEach((item, i) => {
+  const wrap = el("div","q");
+
+  const head = el("div","q-head");
+  head.appendChild(el("span","q-num", String(i+1) + "."));
+  head.appendChild(el("p","q-text", item.q));
+  head.appendChild(el("span","q-marks","(" + item.m + ")"));
+  wrap.appendChild(head);
+
+  if(item.note) wrap.appendChild(el("p","q-note", item.note));
+
+  const ta = el("textarea","answerbox");
+  ta.placeholder = "Write your answer here before revealing the sample answer.";
+  ta.setAttribute("aria-label","Answer to short question " + (i+1));
+  wrap.appendChild(ta);
+
+  const acts = el("div","b-actions");
+  const mb = el("button",null,"Show sample answer"); mb.type = "button";
+  acts.appendChild(mb);
+
+  const sm = el("label","selfmark");
+  sm.innerHTML = "My mark <input type=\"number\" min=\"0\" max=\"" + item.m + "\" step=\"0.5\" aria-label=\"Self-awarded mark for short question " + (i+1) + "\"> / " + item.m;
+  const inp = sm.querySelector("input");
+  inp.addEventListener("input", () => {
+    let v = parseFloat(inp.value);
+    if(isNaN(v)) { bMarks[i] = null; }
+    else { v = Math.max(0, Math.min(item.m, v)); bMarks[i] = v; }
+    updateMarks();
+  });
+  acts.appendChild(sm);
+  wrap.appendChild(acts);
+
+  const model = el("div","reveal model",
+      "<h4>Sample answer &mdash; " + item.m + " marks</h4>" + item.model + refHTML(REF_B[i]));
+  wrap.appendChild(model);
+
+  mb.addEventListener("click", () => {
+    model.classList.toggle("show");
+    mb.textContent = model.classList.contains("show") ? "Hide sample answer" : "Show sample answer";
+  });
+
+  bList.appendChild(wrap);
+});
+
+function bulkReveal(on){
+  document.querySelectorAll("#b-list .reveal.model").forEach(r => r.classList.toggle("show", on));
+  document.querySelectorAll("#b-list .b-actions > button").forEach(btn => {
+    btn.textContent = on ? "Hide sample answer" : "Show sample answer";
+  });
+}
+document.getElementById("b-models-on").addEventListener("click", () => bulkReveal(true));
+document.getElementById("b-models-off").addEventListener("click",() => bulkReveal(false));
+document.getElementById("b-reset").addEventListener("click", () => {
+  document.querySelectorAll("#b-list .answerbox").forEach(t => t.value = "");
+  document.querySelectorAll("#b-list .selfmark input").forEach(t => t.value = "");
+  bMarks.fill(null);
+  bulkReveal(false);
+  updateMarks();
+});
+
+function updateMarks(){
+  const aDone = answered.filter(x => x !== null).length;
+  const aScore = answered.reduce((s, x, i) => s + (x === sectionA[i].a ? 1 : 0), 0);
+  const bDone = bMarks.filter(x => x !== null).length;
+  const bScore = bMarks.reduce((s, x) => s + (x || 0), 0);
+
+  const mA = document.getElementById("m-a");
+  const mB = document.getElementById("m-b");
+  const mT = document.getElementById("m-total");
+  const mP = document.getElementById("m-pct");
+
+  mA.textContent = aDone ? aScore + (aDone < sectionA.length ? " (" + aDone + "/" + sectionA.length + " done)" : "") : "–";
+  mB.textContent = bDone ? bScore + (bDone < sectionB.length ? " (" + bDone + "/" + sectionB.length + " marked)" : "") : "–";
+  if(aDone || bDone){
+    const total = aScore + bScore;
+    mT.textContent = String(total);
+    mP.textContent = Math.round(total / (sectionA.length + B_TOTAL) * 100) + "%";
+  } else {
+    mT.textContent = "–";
+    mP.textContent = "–";
+  }
+}
+updateMarks();
+</script>
+
+</body>
+</html>

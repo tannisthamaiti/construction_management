@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>009-CMD Lessons 1&ndash;3 Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E1B2C;
+  --paper:#EDEFF3;
+  --card:#FFFFFF;
+  --rule:#C7CEDA;
+  --steel:#5B7C99;
+  --hivis:#F2B705;
+  --signal:#E8503A;
+  --signal-soft:#FBE9E6;
+  --good:#2E7D5B;
+  --good-soft:#E4F1EA;
+  --muted:#5A6676;
+  --sans:"Barlow","Helvetica Neue",Arial,sans-serif;
+  --cond:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:17px;line-height:1.55;font-variant-numeric:tabular-nums}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+a{color:var(--ink)}
+
+/* masthead */
+.mast{background:var(--ink);color:#fff;padding:36px 0 32px}
+.mast .kicker{font-family:var(--cond);font-size:19px;letter-spacing:.04em;color:var(--hivis);margin:0 0 6px}
+.mast h1{font-family:var(--cond);font-weight:700;text-transform:uppercase;
+  font-size:clamp(34px,6.6vw,64px);line-height:.94;margin:0 0 12px}
+.mast p{margin:0;max-width:64ch;color:#C6D0DE}
+.home-link{display:inline-block;font-family:var(--cond);font-size:17px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--hivis);text-decoration:none;border:1px solid #35496380;border-radius:2px;padding:6px 13px;margin-bottom:20px;
+  transition:background .15s,color .15s}
+.home-link:hover{background:var(--hivis);color:var(--ink);border-color:var(--hivis)}
+.home-link.on-paper{color:var(--muted);border-color:var(--rule);margin:0}
+.home-link.on-paper:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.bottom-nav{padding:26px 0 10px}
+
+/* sticky score */
+.scorebar{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff;
+  box-shadow:0 4px 14px rgba(14,27,44,.22)}
+.sb-in{max-width:980px;margin:0 auto;padding:9px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tally{font-family:var(--cond);font-size:19px;color:#B9C6D6;display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.tally span.p{white-space:nowrap}
+.tally b{color:var(--hivis);font-size:22px}
+.tally .tot{color:#fff;border-left:1px solid #354963;padding-left:12px}
+.tally .tot b{color:#fff}
+.sb-in .sp{flex:1;min-width:10px}
+.scorebar button{font-family:var(--cond);font-size:16px;letter-spacing:.04em;text-transform:uppercase;
+  background:transparent;color:var(--hivis);border:1px solid #35496380;padding:6px 13px;border-radius:2px;cursor:pointer}
+.scorebar button:hover{background:var(--hivis);color:var(--ink);border-color:var(--hivis)}
+.prog{height:4px;background:#233149}
+.prog span{display:block;height:100%;width:0;background:var(--hivis);transition:width .3s}
+
+/* intro */
+.intro{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--hivis);
+  border-radius:4px;padding:18px 22px;margin:26px 0 0}
+.intro p{margin:0 0 8px;max-width:none;font-size:16px}
+.intro p:last-child{margin-bottom:0}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.jump a{font-family:var(--cond);font-size:17px;text-decoration:none;border:1px solid var(--rule);
+  color:var(--muted);padding:5px 12px;border-radius:2px}
+.jump a:hover{border-color:var(--ink);color:var(--ink)}
+
+/* part heads */
+.part{margin:38px 0 18px;padding-bottom:10px;border-bottom:3px solid var(--ink);scroll-margin-top:64px}
+.part .kicker{font-family:var(--cond);font-size:17px;letter-spacing:.1em;text-transform:uppercase;color:var(--steel)}
+.part h2{font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:clamp(25px,4vw,38px);
+  line-height:1;margin:3px 0 0}
+.part p{margin:7px 0 0;color:var(--muted);font-size:15.5px}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:16px 20px;margin-bottom:13px}
+.q-head{display:flex;gap:11px;align-items:baseline}
+.q-num{font-family:var(--cond);font-size:21px;color:var(--steel);flex-shrink:0}
+.q-text{margin:0;font-size:16.5px;font-weight:500;max-width:none}
+.q-tag{margin-left:auto;flex-shrink:0;font-family:var(--cond);font-size:15px;color:var(--muted);
+  background:var(--paper);border:1px solid var(--rule);padding:1px 9px;border-radius:2px;white-space:nowrap}
+.opts{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.opt{width:100%;display:flex;gap:10px;align-items:baseline;text-align:left;
+  border:1px solid var(--rule);background:#fff;border-radius:3px;padding:9px 13px;
+  font-family:inherit;font-size:16px;color:inherit;cursor:pointer;transition:border-color .12s,background .12s}
+.opt:hover:not(:disabled){border-color:var(--steel);background:#F4F7FA}
+.opt:disabled{cursor:default}
+.opt .l{font-family:var(--cond);font-size:18px;color:var(--muted);flex-shrink:0;min-width:1.5em}
+.opt.correct{border-color:var(--good);background:var(--good-soft)}
+.opt.correct .l{color:var(--good)}
+.opt.wrong{border-color:var(--signal);background:var(--signal-soft)}
+.opt.wrong .l{color:var(--signal)}
+.why{display:none;margin-top:11px;padding:11px 14px;background:var(--ink);color:#DCE4EE;
+  border-radius:3px;font-size:15.5px}
+.why.show{display:block}
+.why b{color:var(--hivis)}
+
+.done{background:var(--ink);color:#fff;border-radius:4px;padding:20px 24px;margin-top:26px;display:none}
+.done.show{display:block}
+.done h3{font-family:var(--cond);font-size:26px;text-transform:uppercase;margin:0 0 6px;color:var(--hivis)}
+.done p{margin:5px 0;color:#DCE4EE;max-width:none;font-size:16px}
+
+footer{background:var(--ink);color:#8FA3BA;padding:28px 0;font-size:14.5px;margin-top:36px}
+footer b{color:#fff}
+
+@media print{
+  .scorebar,.jump,.home-link{display:none}
+  .why{display:block;background:#fff;color:#000;border:1px solid #999}
+  .why b{color:#000}
+  .q{page-break-inside:avoid}
+  body{background:#fff}
+}
+@media(max-width:620px){
+  .q{padding:14px 15px}
+  .q-tag{margin-left:0;order:3}
+  .tally{font-size:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <a class="home-link" href="index.html">&larr; Back to course hub</a>
+    <p class="kicker">Law &amp; Contracts for Construction / Lessons One to Three</p>
+    <h1>90-Question<br>Lesson Quiz</h1>
+    <p>Thirty auto-graded questions from each of the first three lesson documents &mdash; introduction to construction
+    law, formation of construction contracts, and contractual relationships. Pick an answer and it locks, marks itself,
+    and explains why.</p>
+  </div>
+</header>
+
+<div class="scorebar">
+  <div class="sb-in">
+    <div class="tally">
+      <span class="p">L1 <b id="t-0">0</b>/30</span>
+      <span class="p">L2 <b id="t-1">0</b>/30</span>
+      <span class="p">L3 <b id="t-2">0</b>/30</span>
+      <span class="p tot">Total <b id="t-all">0</b>/90</span>
+    </div>
+    <div class="sp"></div>
+    <button type="button" id="btn-show">Show all answers</button>
+    <button type="button" id="btn-reset">Reset</button>
+  </div>
+  <div class="prog"><span id="bar"></span></div>
+</div>
+
+<div class="wrap">
+  <div class="intro">
+    <p><b>Every question comes from the lesson documents.</b> Thirty questions per lesson, ninety in total. The
+    explanations quote the slides directly wherever the lesson states something in its own words, so a wrong answer
+    tells you exactly which slide to go back to.</p>
+    <p>Correct answers are spread across all four positions in every lesson, so the letter pattern gives nothing away.</p>
+    <div class="jump">
+      <a href="#p0">L1 &middot; Construction law</a>
+      <a href="#p1">L2 &middot; Contract formation</a>
+      <a href="#p2">L3 &middot; Contractual relationships</a>
+      <a href="009-cmd-lesson-2-contract-formation-worksheets.html">Lesson 2 worksheets</a>
+    </div>
+  </div>
+
+  <div id="mount"></div>
+
+  <div class="done" id="done">
+    <h3>All 90 answered</h3>
+    <p id="done-line"></p>
+    <p>Use <b>Show all answers</b> to read every explanation in one pass, or <b>Reset</b> to start again.</p>
+  </div>
+</div>
+
+<div class="wrap bottom-nav"><a class="home-link on-paper" href="index.html">&larr; Back to course hub</a></div>
+
+<footer>
+  <div class="wrap">
+    <b>009-CMD Law &amp; Contracts for Construction &mdash; Lessons 1 to 3.</b>
+    Ninety questions built from the first three lesson documents, thirty per lesson. Where an explanation quotes a
+    definition or list, the wording follows the lesson slides. Press Ctrl+P to print the quiz with every explanation
+    shown.
+  </div>
+</footer>
+
+<script>
+const LESSONS = [
+{
+ id:"p0", n:"Lesson 1", title:"Introduction to Construction Law",
+ blurb:"Construction law principles, the sources of construction law, the regulatory framework of the industry, and how construction law developed.",
+ qs:[
+ {t:"Contract types",
+  q:"Which three contract types does Lesson 1 name as common on construction projects?",
+  o:["Fixed-price, cost-plus, and time-and-materials contracts",
+     "Lease, licence, and easement agreements for the use of land",
+     "Employment, agency, and partnership agreements between firms",
+     "Sale-of-goods, franchise, and royalty contracts"],
+  a:0,
+  why:"<b>Construction projects often involve various types of contracts, such as fixed-price contracts, cost-plus contracts, and time-and-materials contracts.</b> Each type dictates how risks, costs, and responsibilities are allocated among the parties."},
+
+ {t:"Key clauses",
+  q:"Which of these is on the lesson's list of important clauses in a construction contract?",
+  o:["Dividend policy",
+     "Non-solicitation of customers",
+     "Force majeure",
+     "Share transfer restrictions"],
+  a:2,
+  why:"Important clauses include <b>scope of work, payment terms, timelines, warranties, indemnity, force majeure, and termination provisions.</b>"},
+
+ {t:"Standard forms",
+  q:"Which standard-form contract families does the lesson name as examples?",
+  o:["ISO, CSA, ASTM",
+     "AIA, FIDIC, NEC",
+     "IBC, NBC, OBC",
+     "OSHA, CCOHS, WSIB"],
+  a:1,
+  why:"<b>Many construction contracts use standardized forms (e.g., AIA, FIDIC, NEC) to streamline processes and reduce ambiguity.</b> The other groups are standards bodies, building codes, and safety agencies."},
+
+ {t:"Formation",
+  q:"According to the lesson's formation principles, a contract must meet legal requirements for which four things?",
+  o:["Offer, signature, registration with the court, and notarization by a lawyer",
+     "Tender, award, insurance, and bonding",
+     "Scope, price, schedule, and a written warranty from the contractor",
+     "Offer, acceptance, consideration, and intention to create legal relations"],
+  a:3,
+  why:"<b>Formation Principles: Contracts must meet legal requirements for offer, acceptance, consideration, and intention to create legal relations.</b>"},
+
+ {t:"Disputes",
+  q:"Which of these is NOT one of the common construction disputes the lesson lists?",
+  o:["Payment delays on approved progress claims",
+     "Disagreement over the company's share price",
+     "Scope changes ordered during construction",
+     "Failure to meet project milestones"],
+  a:1,
+  why:"<b>Disputes may arise over payment delays, scope changes, defective work, or failure to meet project milestones.</b>"},
+
+ {t:"ADR",
+  q:"Which alternative dispute resolution (ADR) methods does the lesson say construction law emphasizes?",
+  o:["Mediation, arbitration, and adjudication",
+     "Litigation, appeal, and judicial review",
+     "Negotiation, tendering, and auditing",
+     "Mediation, injunction, and garnishment"],
+  a:0,
+  why:"<b>Construction law emphasizes alternative dispute resolution (ADR) methods such as mediation, arbitration, and adjudication to resolve disputes efficiently without resorting to lengthy litigation.</b>"},
+
+ {t:"Litigation",
+  q:"What does the lesson say about litigation in construction disputes?",
+  o:["It must always be tried first, before the parties are allowed to use any form of ADR at all",
+     "It is prohibited by most standard-form contracts such as AIA, FIDIC and NEC",
+     "It is usually quicker and cheaper than mediation, arbitration or adjudication",
+     "When ADR fails, disputes may go to court, where construction-specific expertise is often needed"],
+  a:3,
+  why:"<b>Litigation: When ADR fails, disputes may be escalated to courts, where construction-specific expertise is often required to interpret complex technical details.</b>"},
+
+ {t:"Defects",
+  q:"Liability for defective workmanship or materials may involve which legal grounds?",
+  o:["Trespass to land, private nuisance, or defamation of the owner",
+     "Fraud, theft, or conspiracy under the criminal law",
+     "Breach of contract, negligence, or breach of statutory duty",
+     "Copyright, patent, or trademark infringement"],
+  a:2,
+  why:"<b>Defective Work: Liability for defective workmanship or materials is a key area. This may involve breach of contract, negligence, or breach of statutory duty.</b>"},
+
+ {t:"Delay claims",
+  q:"How can a contractor defend against a delay claim, according to the lesson?",
+  o:["By paying the liquidated damages in advance, before any delay actually occurs",
+     "By showing the owner signed the contract later than the date on the tender",
+     "By proving the delay was excusable, e.g. caused by force majeure or a scope change",
+     "By proving that every subcontractor on the job held a valid licence"],
+  a:2,
+  why:"<b>Delays can lead to liquidated damages or compensation claims. Contractors may defend against delay claims by proving excusable delays, such as those caused by force majeure or changes in project scope.</b>"},
+
+ {t:"Standard of care",
+  q:"How does the lesson contrast the standard expected of design professionals with that expected of contractors?",
+  o:["Designers: a professional standard of care; contractors: the contract terms and industry standards",
+     "Both are held only to the terms written in their contracts, with no wider standard of any kind",
+     "Contractors: a professional standard of care; designers: only what the approved drawings show",
+     "Designers carry no liability at all once their drawings are approved by the owner"],
+  a:0,
+  why:"<b>Design professionals are typically held to a professional standard of care, while contractors are expected to adhere to specified contract terms and industry standards.</b>"},
+
+ {t:"Insurance",
+  q:"Which types of insurance does the lesson say parties in construction projects typically carry?",
+  o:["Life, travel, and critical illness insurance for site staff",
+     "Crop, marine, and aviation insurance for the owner's assets",
+     "Title, mortgage default, and deposit insurance",
+     "General liability, builder's risk, and professional indemnity"],
+  a:3,
+  why:"<b>Parties in construction projects typically carry various types of insurance, such as general liability, builder's risk, and professional indemnity insurance, to mitigate risks.</b>"},
+
+ {t:"Bonds",
+  q:"Under risk management, what do performance bonds, payment bonds, and warranties help do?",
+  o:["Speed up building permit approvals from the municipality",
+     "Ensure project completion and protect against financial losses",
+     "Replace the need for builder's risk and liability insurance",
+     "Fix the contract price so it cannot change"],
+  a:1,
+  why:"<b>Bonds and Guarantees: Performance bonds, payment bonds, and warranties help ensure project completion and protect against financial losses.</b>"},
+
+ {t:"Green building",
+  q:"Which green building certification does the lesson give as an example?",
+  o:["LEED (Leadership in Energy and Environmental Design)",
+     "FIDIC (International Federation of Consulting Engineers)",
+     "IBC (International Building Code)",
+     "NEC (New Engineering Contract)"],
+  a:0,
+  why:"<b>Construction law addresses sustainability goals, requiring adherence to green building certifications (e.g., LEED).</b> The regulatory framework section adds that LEED is a <b>voluntary</b> certification that encourages eco-friendly practices."},
+
+ {t:"Legislation",
+  q:"As a source of construction law, what do building codes do?",
+  o:["They set the maximum profit margin a contractor may charge the owner",
+     "They decide disputes between owners and contractors over defective work",
+     "They fix the hourly wages paid to each trade on site",
+     "They prescribe minimum standards for design, construction, and materials"],
+  a:3,
+  why:"<b>Building Codes: These prescribe minimum standards for design, construction, and materials to ensure safety and functionality.</b>"},
+
+ {t:"Legislation",
+  q:"Which kind of legislation governs where and how construction can occur, based on land classification and intended use?",
+  o:["Employment laws",
+     "Zoning and land use laws",
+     "Health and safety regulations",
+     "Environmental laws"],
+  a:1,
+  why:"<b>Zoning and Land Use Laws: Rules governing where and how construction can occur, based on land classification and intended use.</b> Employment laws cover wages, working hours and labour relations."},
+
+ {t:"Case law",
+  q:"How does case law act as a source of construction law?",
+  o:["Parliament passes it as a new construction statute each year",
+     "Professional associations publish it as codes of conduct for members",
+     "Judicial decisions set precedents that clarify and enforce the law",
+     "Owners and contractors write it into each contract they sign"],
+  a:2,
+  why:"<b>Judicial decisions from courts help clarify and enforce construction law by setting legal precedents.</b> It is particularly significant in contract disputes, liability issues, and interpretation of legislation."},
+
+ {t:"Case law",
+  q:"In which area does the lesson say case law is particularly significant?",
+  o:["Setting municipal property tax rates",
+     "Issuing building permits",
+     "Licensing electricians and plumbers",
+     "Interpretation of ambiguous statutes"],
+  a:3,
+  why:"Case law is particularly significant in <b>contract disputes, liability issues, and interpretation of legislation</b> &mdash; <b>courts interpret ambiguous statutes, shaping how they are applied in practice.</b>"},
+
+ {t:"Contracts as source",
+  q:"Among the key elements of a construction contract, what are change orders?",
+  o:["Procedures for modifying project scope or terms",
+     "Mechanisms like mediation or arbitration",
+     "Schedules for how and when parties are paid",
+     "Lists of responsibilities and deliverables"],
+  a:0,
+  why:"Key elements: <b>Scope of Work &mdash; detailing responsibilities and deliverables; Payment Terms &mdash; how and when parties are compensated; Change Orders &mdash; procedures for modifying project scope or terms; Dispute Resolution &mdash; mechanisms like mediation, arbitration, or litigation.</b>"},
+
+ {t:"Contracts as source",
+  q:"What does FIDIC stand for, as given in the lesson?",
+  o:["Federal Institute of Design and Industrial Construction",
+     "Forum for International Dispute and Insurance Claims",
+     "International Federation of Consulting Engineers",
+     "Foundation for Infrastructure Development in Canada"],
+  a:2,
+  why:"<b>Standard Form Contracts, such as those provided by organizations like the AIA (American Institute of Architects) or FIDIC (International Federation of Consulting Engineers), are commonly used to streamline agreements.</b>"},
+
+ {t:"Customs",
+  q:"Under customs and practices, what are trade practices?",
+  o:["Widely accepted methods for tasks such as concrete pouring or wiring",
+     "Informal but customary behaviours, like timelines for payment",
+     "Guidelines for ethical behaviour set by architects' or engineers' bodies",
+     "Statutes passed by provincial legislatures"],
+  a:1,
+  why:"<b>Trade Practices: Informal but customary behaviors, like timelines for payment or communication.</b> SOPs are widely accepted methods for tasks; professional codes of conduct are ethical guidelines. <b>Courts may consider these customs when interpreting ambiguous contract terms or resolving disputes.</b>"},
+
+ {t:"Building codes",
+  q:"Why may regional authorities add local amendments to building codes?",
+  o:["To lower minimum safety standards for small residential projects",
+     "To reflect climate, seismic activity, or cultural needs",
+     "To set the profit margins contractors may charge in the region",
+     "To replace the national code entirely"],
+  a:1,
+  why:"<b>Local Amendments: Regional authorities may add specific requirements based on climate, seismic activity, or cultural needs.</b> National examples are the IBC and the National Building Code of Canada (NBC)."},
+
+ {t:"Licensing",
+  q:"What does the lesson say licences often require to stay valid?",
+  o:["A new university degree every five years of practice",
+     "Membership in good standing of a trade union",
+     "Annual written approval from each project owner",
+     "Periodic renewal and proof of continuing education"],
+  a:3,
+  why:"<b>Renewals and Continuing Education: Licenses often require periodic renewal and proof of continuing education to keep up with industry advancements.</b>"},
+
+ {t:"Environmental",
+  q:"What is the purpose of erosion and sedimentation control?",
+  o:["Preventing soil erosion and protecting waterways from runoff",
+     "Proper disposal of construction and demolition debris",
+     "Reducing air and noise pollution from site equipment",
+     "Certifying buildings as energy efficient under LEED"],
+  a:0,
+  why:"<b>Erosion and Sedimentation Control: Preventing soil erosion and protecting waterways from construction runoff.</b>"},
+
+ {t:"Health &amp; safety",
+  q:"What does the lesson identify CCOHS as?",
+  o:["The Canadian Code for Occupancy, Housing and Structures, a national building code",
+     "A Canadian standard-form construction contract used for public projects",
+     "The Canadian Centre for Occupational Health and Safety, a safety agency",
+     "A Canadian green building certification similar to LEED"],
+  a:2,
+  why:"<b>Agencies like OSHA (Occupational Safety and Health Administration) or CCOHS (Canadian Centre for Occupational Health and Safety) enforce standards related to fall protection, scaffolding, excavation, and machinery operation.</b>"},
+
+ {t:"Health &amp; safety",
+  q:"What is a site safety plan, as described in the lesson?",
+  o:["A plan identifying the risks and mitigation strategies specific to each project",
+     "A list of the PPE every worker must buy before starting on the site",
+     "A generic template that is reused unchanged on every project the firm runs",
+     "A municipal permit that must be issued before excavation begins"],
+  a:0,
+  why:"<b>Site Safety Plans: Comprehensive plans that identify risks and mitigation strategies specific to each project.</b>"},
+
+ {t:"Zoning",
+  q:"What do setbacks and easements dictate?",
+  o:["The maximum height and density allowed for a project on the lot",
+     "The distance buildings must be from property lines or rights-of-way",
+     "The uses (residential, commercial, industrial) permitted in an area",
+     "How construction and demolition waste must be disposed of"],
+  a:1,
+  why:"<b>Setbacks and Easements: Dictates the distance buildings must be from property lines or rights-of-way.</b> Height and density limits control size and scope; permitted uses define acceptable activities."},
+
+ {t:"Labour",
+  q:"What do fair labour standards regulate?",
+  o:["Collective bargaining and worker representation",
+     "Discrimination based on protected characteristics",
+     "Fall protection and scaffolding",
+     "Working hours, overtime, and minimum wages"],
+  a:3,
+  why:"<b>Fair Labor Standards: Regulates working hours, overtime, and minimum wages.</b> Union regulations cover collective bargaining and representation; anti-discrimination laws cover protected characteristics."},
+
+ {t:"History",
+  q:"What does the lesson say the Code of Hammurabi provided about builders?",
+  o:["Builders had to join a craft guild and pass its examination before being allowed to work",
+     "Builders were paid by the day, with wages fixed by the king's court",
+     "A builder could be liable if a house collapsed and harmed or killed its owner",
+     "Builders could not be held responsible for any structural failures"],
+  a:2,
+  why:"<b>The Code of Hammurabi, dating back to around 1750 BCE in ancient Babylon, included provisions focusing on the responsibility of builders for structural failures. If a house collapsed and caused harm or death to its owner, the builder could be held liable.</b> It laid the foundation for modern liability and quality control."},
+
+ {t:"History",
+  q:"In the Middle Ages, who played a crucial role in setting standards for construction work?",
+  o:["National building code committees",
+     "Insurance companies underwriting city buildings",
+     "Trade unions formed by factory workers",
+     "Guilds &mdash; associations of craftsmen and labourers"],
+  a:3,
+  why:"<b>Guilds, which were associations of craftsmen and laborers, played a crucial role in setting standards for construction work, such as masonry, carpentry, and building design.</b> Local monarchs and the church also imposed building codes."},
+
+ {t:"History",
+  q:"Which period does the lesson identify as the first time laws were enacted specifically regulating building materials, working conditions, and the construction process?",
+  o:["The Industrial Revolution (late 18th to 19th century)",
+     "Ancient Babylon, under the Code of Hammurabi",
+     "The Middle Ages, under the craft guilds",
+     "The Modern Era of the 20th century, with specialized arbitration"],
+  a:0,
+  why:"<b>The Industrial Revolution (late 18th to 19th century)</b> saw rapid urbanization and <b>for the first time, laws began to be enacted that specifically regulated building materials, working conditions, and the construction process.</b> The Modern Era added specialized frameworks and formal arbitration and mediation."}
+ ]
+},
+{
+ id:"p1", n:"Lesson 2", title:"Formation of Construction Contracts",
+ blurb:"The essentials of a valid contract; offer, acceptance and consideration; the types of construction contract; and pre-contractual agreements and letters of intent.",
+ qs:[
+ {t:"Offer",
+  q:"How does Lesson 2 define an offer?",
+  o:["Any advertisement or call for bids that invites contractors to submit their price for the project work",
+     "A clear, definite proposal to do something under specified conditions, communicated to the other party",
+     "A party's private decision to do the work at a price, whether or not it is ever communicated",
+     "A signed agreement between both parties setting out the scope, price and schedule"],
+  a:1,
+  why:"<b>An offer is a proposal made by one party to do something (such as performing work, supplying materials, or providing services) under specified conditions. It must be clear, definite, and communicated to the other party.</b>"},
+
+ {t:"Offer",
+  q:"An owner advertises a project and calls for bids. What is this, in contract terms?",
+  o:["A binding offer to all bidders",
+     "A conditional acceptance",
+     "A letter of intent",
+     "An invitation to treat"],
+  a:3,
+  why:"<b>An offer must be distinguished from an invitation to treat, which is an indication of a willingness to negotiate (such as advertising or bidding).</b>"},
+
+ {t:"Acceptance",
+  q:"The owner replies to a contractor's offer agreeing to everything except the completion date, which they change. What is the reply?",
+  o:["A valid acceptance of the offer",
+     "An invitation to treat",
+     "A counteroffer, not acceptance",
+     "A conditional letter of intent"],
+  a:2,
+  why:"<b>Acceptance occurs when the party receiving the offer agrees to its terms exactly as presented, without alterations. If changes are made, it constitutes a counteroffer, not acceptance.</b>"},
+
+ {t:"Acceptance",
+  q:"How does the lesson say acceptance is typically communicated in a construction contract?",
+  o:["In writing to the offeror, often by signing the contract",
+     "By silence, once a reasonable time has passed after the offer",
+     "By posting a notice of award on the project site",
+     "By paying a deposit to the contractor's bank"],
+  a:0,
+  why:"<b>The acceptance must be communicated to the offeror, typically in writing, to ensure clarity and prevent disputes. This is often done through signing the contract.</b>"},
+
+ {t:"Consideration",
+  q:"What is consideration?",
+  o:["The care and attention a contractor must take when working on site",
+     "The time a party is allowed to think an offer over before they must reply to it",
+     "An exchange of something of value that makes the agreement enforceable",
+     "A written description of the scope of work attached to the contract"],
+  a:2,
+  why:"<b>Consideration refers to the exchange of something of value between the parties involved.</b> In construction it is typically payment for services, but could be goods or services. <b>Consideration ensures that each party receives something in return for their promise or obligation, making the agreement enforceable.</b>"},
+
+ {t:"Legal relations",
+  q:"What does the lesson say about intention to create legal relations in commercial and construction contracts?",
+  o:["It must be proven before a court in every case before the contract is enforced",
+     "It is often assumed, because both parties expect to adhere to the terms",
+     "It only exists where a lawyer drafts the contract",
+     "It is not relevant to construction contracts at all"],
+  a:1,
+  why:"<b>Both parties must intend to be legally bound by the agreement. This is often assumed in commercial and construction contracts.</b> Without this intention, an agreement may be seen as a non-binding arrangement or even a casual agreement."},
+
+ {t:"Capacity",
+  q:"What does capacity to contract generally require of an individual?",
+  o:["Legal age (18 or older in most jurisdictions) and mental competence",
+     "A university degree in engineering or architecture from an accredited program",
+     "Canadian citizenship or permanent residence",
+     "Ownership of property in the province where the work is"],
+  a:0,
+  why:"<b>Both parties must have the legal capacity to enter into a contract. This generally means they must be of legal age (18 or older in most jurisdictions) and mentally competent.</b> In construction, it also ensures the contractor has the appropriate licensing or qualifications."},
+
+ {t:"Capacity",
+  q:"For a corporation, what does capacity to contract require?",
+  o:["At least 18 employees on the payroll at the time of signing",
+     "A minimum level of share capital set by provincial statute for construction firms",
+     "Written approval from the other party's board of directors",
+     "Legal authority to contract, sometimes granted by its governing body"],
+  a:3,
+  why:"<b>In the case of corporations, they must have the legal authority to engage in contracts, and in some cases, they must be authorized to do so by the appropriate governing body or individuals within the organization.</b>"},
+
+ {t:"Legality",
+  q:"A contract to build a structure that violates zoning laws fails which essential?",
+  o:["Consideration",
+     "Capacity to contract",
+     "Acceptance",
+     "Legality of purpose"],
+  a:3,
+  why:"<b>A contract must have a legal purpose. For example, a construction contract to build a structure that violates zoning laws or one that involves bribing government officials would not be enforceable.</b>"},
+
+ {t:"Essentials",
+  q:"Which of these is NOT one of the six essentials of a valid contract in Lesson 2?",
+  o:["Capacity to contract of both parties",
+     "Registration of the contract with a court",
+     "Legality of the contract's purpose",
+     "Intention to create legal relations"],
+  a:1,
+  why:"The six essentials are <b>offer, acceptance, consideration, intention to create legal relations, capacity to contract, and legality of purpose.</b> Registration with a court is not required."},
+
+ {t:"Offer content",
+  q:"In a contractor's offer, warranties, payment schedules, and penalties for delays fall under which heading?",
+  o:["Terms and conditions",
+     "Scope of work",
+     "Price",
+     "Timeline"],
+  a:0,
+  why:"An offer usually includes <b>Scope of work</b> (tasks or services), <b>Price</b> (agreed cost), <b>Timeline</b> (start and completion dates), and <b>Terms and conditions: other stipulations, such as warranties, payment schedules, and penalties for delays.</b>"},
+
+ {t:"Offer content",
+  q:"In what ways can an offer be made, according to the lesson?",
+  o:["Only in writing, signed by both parties",
+     "Only through a formal tender process run by the owner",
+     "Verbally, in writing, or implied through actions",
+     "Only through a lawyer or licensed agent"],
+  a:2,
+  why:"<b>An offer can be made verbally, in writing, or implied through actions.</b>"},
+
+ {t:"Acceptance",
+  q:"Which two essential points of acceptance does the lesson list?",
+  o:["A deposit paid and a witness to the signature",
+     "Clear communication and unconditional agreement",
+     "Silence followed by conduct consistent with the offer",
+     "Negotiation and compromise on the price"],
+  a:1,
+  why:"<b>Clear communication: the recipient must clearly communicate their agreement to the offeror. Unconditional agreement: the client agrees to all the terms without changing or adding any conditions.</b>"},
+
+ {t:"Acceptance",
+  q:"A contractor offers to build a house for $200,000. The client replies asking to bring the price down. What has happened?",
+  o:["Negotiation has reopened; the offer is not accepted",
+     "The offer is accepted at $200,000 and the price request is ignored",
+     "The offer is accepted at whatever lower price is later agreed",
+     "A contract is formed that can be varied later"],
+  a:0,
+  why:"<b>If a contractor offers to build a house for $200,000, and the client agrees to pay that exact amount without asking for modifications, the offer is accepted. Any request for changes (such as negotiating the price or changing the timeline) would lead to a new negotiation rather than acceptance.</b>"},
+
+ {t:"Consideration",
+  q:"In a construction contract, what consideration does each side typically provide?",
+  o:["The client provides the permit; the contractor provides insurance",
+     "Both parties provide money into a joint account",
+     "The client provides money; the contractor provides the work or materials",
+     "The contractor provides a bond; the client provides nothing until completion"],
+  a:2,
+  why:"<b>Money: the client agrees to pay a specific amount for the contractor's services. Services or work: the contractor agrees to perform the work.</b> Both parties must have something of value to exchange for the contract to be valid."},
+
+ {t:"Consideration",
+  q:"What does the lesson say about a promise made without expectation of compensation?",
+  o:["It is enforceable as long as it is made in writing",
+     "It becomes binding as soon as the work starts on site",
+     "It is treated as a lump sum contract with a zero price",
+     "It is typically unenforceable, as there is no consideration"],
+  a:3,
+  why:"<b>A contract without consideration (e.g., a promise made without expectation of compensation) is typically unenforceable.</b>"},
+
+ {t:"Lump sum",
+  q:"What is a lump sum contract also known as?",
+  o:["A fixed-price contract",
+     "A cost-plus contract",
+     "A unit price contract",
+     "A time and materials contract"],
+  a:0,
+  why:"<b>A lump sum contract, also known as a fixed-price contract, is an agreement where the contractor agrees to complete the project for a predetermined, fixed price</b>, agreed before work begins, regardless of the actual cost of materials, labour, and time."},
+
+ {t:"Lump sum",
+  q:"When is a lump sum contract typically used?",
+  o:["Projects whose scope cannot be fully determined at the start of the work",
+     "Well-defined projects whose scope and design are clear and unlikely to change",
+     "Maintenance and repair work where the extent of work is uncertain",
+     "Road and excavation work where quantities are difficult to estimate in advance"],
+  a:1,
+  why:"<b>It's typically used for well-defined projects where the scope, design, and project requirements are clear and unlikely to change.</b>"},
+
+ {t:"Lump sum",
+  q:"Under a lump sum contract, who assumes most of the financial risk of cost overruns?",
+  o:["The owner",
+     "The lender",
+     "The design consultant",
+     "The contractor"],
+  a:3,
+  why:"Advantages: <b>predictable cost for the owner, making budgeting easier; the contractor assumes most of the financial risk related to cost overruns.</b> Disadvantages: unforeseen issues or scope changes could lead to disputes, and there is less flexibility after signing."},
+
+ {t:"Unit price",
+  q:"How is payment made under a unit price contract?",
+  o:["One fixed price for the whole project, agreed before work begins",
+     "The contractor's actual costs of labour and materials, plus a fixed or percentage fee",
+     "A fixed price per unit of work done, e.g. per square metre or per ton",
+     "An hourly or daily rate for time spent, plus the materials used"],
+  a:2,
+  why:"<b>In a unit price contract, payment is made based on the amount of work completed, with a fixed price for each unit of work (e.g., per square meter, per ton, etc.).</b> It suits projects where quantities may vary or are difficult to estimate."},
+
+ {t:"Unit price",
+  q:"Which project is the best fit for a unit price contract, based on the lesson's examples?",
+  o:["A small emergency repair of unknown extent",
+     "A fast-track hospital where the owner wants one point of responsibility",
+     "Road construction with measurable, repetitive quantities",
+     "A fully designed house with a fixed scope"],
+  a:2,
+  why:"<b>It is often used in large projects with repetitive tasks or where the scope can be measured in units (like road construction, excavation, or landscaping).</b> A disadvantage is that the final cost can be difficult to predict at the start."},
+
+ {t:"Cost-plus",
+  q:"Under a cost-plus contract, what does the owner pay?",
+  o:["Actual costs plus a fee, fixed or a percentage of total cost",
+     "A fixed price agreed before the work begins, whatever the actual cost",
+     "A fixed price per unit of work, such as per tonne",
+     "A daily rate for labour, with nothing paid for materials"],
+  a:0,
+  why:"<b>The owner agrees to reimburse the contractor for the actual costs of the project (materials, labor, etc.), plus an additional fee, which can be a fixed fee or a percentage of the total cost.</b>"},
+
+ {t:"Cost-plus",
+  q:"Why may a cost-plus contractor have little incentive to reduce costs?",
+  o:["They carry all of the financial risk of any cost overruns",
+     "Their fee is often a percentage of the overall cost",
+     "The owner cannot see how the money is being spent",
+     "The price is fixed before the work begins"],
+  a:1,
+  why:"Disadvantages: <b>the project can become more expensive than anticipated since there is no cap on costs; the contractor may have little incentive to reduce costs, as their fee is often a percentage of the overall cost.</b> An advantage is transparency of costs."},
+
+ {t:"T&amp;M",
+  q:"Where is a time and materials contract common, according to the lesson?",
+  o:["Large new buildings that are fully designed before tender",
+     "Repetitive road and excavation work measured in units such as tonnes",
+     "Fast-track projects where the owner wants a single point of responsibility",
+     "Maintenance, repair, and renovation work of uncertain extent"],
+  a:3,
+  why:"<b>It's common in maintenance, repair, and renovation projects or situations where the extent of work cannot be determined in advance.</b> Payment is for actual time (hourly or daily rate) plus materials used."},
+
+ {t:"T&amp;M",
+  q:"Which disadvantage does the lesson give for time and materials contracts?",
+  o:["The contractor carries all the financial risk of cost overruns on the project",
+     "It can encourage inefficiency, since time is paid rather than output",
+     "The owner has less control over the design of the project",
+     "It cannot accommodate any change in scope once signed"],
+  a:1,
+  why:"Disadvantages: <b>the total cost can be unpredictable, which makes budgeting challenging for the owner; it can encourage inefficiency since the contractor is paid for the time spent rather than the work completed.</b>"},
+
+ {t:"Design-build",
+  q:"What defines a design-build contract?",
+  o:["The owner holds separate design and construction contracts with two firms",
+     "The contractor is paid per unit of work",
+     "A single entity is responsible for both design and construction",
+     "The owner reimburses costs plus a percentage fee"],
+  a:2,
+  why:"<b>In a design-build contract, a single entity (the contractor or a consortium) is responsible for both the design and the construction of the project</b>, as opposed to traditional contracts where the owner deals with separate design and construction contracts."},
+
+ {t:"Design-build",
+  q:"Which disadvantage of design-build does the lesson identify for the owner?",
+  o:["The owner may have less control over the design",
+     "The owner must coordinate two separate contracts",
+     "Design and construction phases cannot overlap",
+     "Communication between designers and builders is poorer"],
+  a:0,
+  why:"Disadvantages: <b>the owner may have less control over the design since the contractor is handling both design and construction; and potential for higher costs if the contractor has to make changes during design.</b> Advantages include faster completion and better communication."},
+
+ {t:"Hybrid",
+  q:"Which of these does the lesson give as an example of a hybrid contract?",
+  o:["A lump sum contract signed jointly by two general contractors",
+     "A letter of intent followed by a CCDC contract",
+     "A design-build contract with one designer",
+     "A cost-plus contract with a cap on total expenses"],
+  a:3,
+  why:"<b>Hybrid contracts combine elements of several types depending on the specific needs of the project. For example, a lump sum with a unit price adjustment, or a cost-plus with a cap on total expenses.</b>"},
+
+ {t:"Pre-contract",
+  q:"What is the purpose of a pre-contractual agreement?",
+  o:["To set the framework for a future formal contract before full commitment",
+     "To replace the final contract entirely, so no further document is needed",
+     "To release both parties from any duty to keep negotiating in good faith",
+     "To fix the final contract price so it cannot be renegotiated later"],
+  a:0,
+  why:"<b>Pre-contractual agreements are designed to establish the framework for a future, more detailed and formal contract</b>, entered into when both parties intend to negotiate but are not yet ready to commit. Components include scope, preliminary terms, confidentiality, a commitment to negotiate in good faith, and an initial project framework."},
+
+ {t:"LOI",
+  q:"What does the lesson say about the binding effect of a letter of intent, and what might it list as conditions precedent?",
+  o:["Always fully binding; it replaces the formal contract, so conditions precedent are not needed",
+     "Usually non-binding; it may list permits, financing, or approvals as conditions precedent",
+     "Binding on the contractor only; the owner may withdraw at any time without any consequence",
+     "Binding only where it includes an exclusivity clause; conditions precedent are not allowed"],
+  a:1,
+  why:"<b>A letter of intent is typically non-binding, meaning that it doesn't obligate either party to finalize the deal unless both sides agree to do so.</b> <b>Conditions Precedent: conditions that need to be met before the formal contract can be executed, such as obtaining permits, financing, or regulatory approvals.</b>"}
+ ]
+},
+{
+ id:"p2", n:"Lesson 3", title:"Contractual Relationships",
+ blurb:"The parties to a construction contract, their rights and obligations, performance standards and warranties, and implied terms and conditions.",
+ qs:[
+ {t:"Parties",
+  q:"How does Lesson 3 define the contractor?",
+  o:["The party that commissions the project and usually provides its financing",
+     "The party that provides the design, expert advice, and technical oversight",
+     "The party that performs the actual construction work set out in the contract",
+     "The party that lends the capital and manages how project funds are allocated"],
+  a:2,
+  why:"<b>The contractor is the party responsible for performing the actual construction work as specified in the contract</b>, managing labour, materials, and machinery so the project meets its design, quality, and safety standards."},
+
+ {t:"Parties",
+  q:"Which of these is a contractor responsibility listed in the lesson?",
+  o:["Hiring and supervising subcontractors and workers",
+     "Providing the financing for the project and its budget",
+     "Approving designs, budgets, and changes",
+     "Issuing building permits and inspecting work"],
+  a:0,
+  why:"Contractor responsibilities: <b>managing day-to-day site operations; hiring and supervising subcontractors and workers; procuring materials and equipment; ensuring compliance with health, safety, and environmental regulations; coordinating with consultants and engineers; delivering on time and within budget.</b>"},
+
+ {t:"Parties",
+  q:"Who does the lesson describe as the individual or organization commissioning the project and often providing its financing?",
+  o:["The contractor",
+     "The project manager",
+     "The supplier",
+     "The client/owner"],
+  a:3,
+  why:"<b>The client or owner is the individual or organization commissioning the construction project. The client is often responsible for providing the financing for the project and setting the project's objectives, timelines, and budget.</b>"},
+
+ {t:"Parties",
+  q:"Which of these is a client/owner responsibility in the lesson?",
+  o:["Procuring the materials and equipment needed on site",
+     "Approving designs, budgets, and changes during the project",
+     "Hiring and supervising the subcontractors and workers on site each day",
+     "Conducting feasibility studies and risk assessments"],
+  a:1,
+  why:"Client responsibilities: <b>defining the scope; selecting the contractor and negotiating terms; providing funding; approving designs, budgets, and changes during the project; receiving the completed project and ensuring it meets the agreed specifications.</b>"},
+
+ {t:"Parties",
+  q:"Who hires subcontractors, according to the lesson?",
+  o:["The client/owner directly",
+     "The bank or financier",
+     "The government authority",
+     "The main contractor"],
+  a:3,
+  why:"<b>Subcontractors are specialized professionals or companies hired by the main contractor to perform specific tasks or portions of the construction work</b> &mdash; trades such as electrical, plumbing, HVAC, roofing, or flooring."},
+
+ {t:"Parties",
+  q:"Which responsibility belongs to consultants and engineers in the lesson?",
+  o:["Providing the financing and allocating project funds",
+     "Hiring the general contractor's labour force",
+     "Conducting feasibility studies and risk assessments",
+     "Supplying raw materials and equipment to the site"],
+  a:2,
+  why:"Consultant and engineer responsibilities: <b>providing design and engineering plans; technical advice on materials and methods; inspections for quality and code compliance; assisting with selecting contractors or subcontractors; reviewing progress; conducting feasibility studies and risk assessments.</b>"},
+
+ {t:"Parties",
+  q:"How does the lesson describe the project manager's role?",
+  o:["Providing the raw materials, equipment, and supplies the contractor needs",
+     "Overseeing the whole project and acting as intermediary between the parties",
+     "Lending the project's capital and ensuring its funds are allocated properly",
+     "Issuing permits and conducting inspections for code compliance on site"],
+  a:1,
+  why:"<b>Project Manager: the individual or firm responsible for overseeing the entire construction project, ensuring that it is completed on time, within budget, and in compliance with the contract. They act as an intermediary between the contractor, client, and other stakeholders.</b>"},
+
+ {t:"Parties",
+  q:"What role does the lesson give government authorities and regulatory bodies?",
+  o:["Ensuring legal compliance, issuing permits, and conducting inspections",
+     "Financing the project and ensuring funds are allocated properly",
+     "Providing the design and engineering plans that guide the construction process",
+     "Performing specialized trade work such as electrical and plumbing"],
+  a:0,
+  why:"<b>Government authorities may be involved to ensure the construction complies with zoning laws, building codes, health and safety regulations, environmental standards, and other legal requirements. These entities may also issue permits or conduct inspections.</b>"},
+
+ {t:"Contractor rights",
+  q:"On what basis is a contractor's right to payment typically exercised?",
+  o:["An agreed schedule: milestones, completed stages, or project end",
+     "Whenever the contractor chooses to submit an invoice to the owner",
+     "Only after the full warranty period has ended without defects",
+     "Only if the project finishes earlier than the agreed date"],
+  a:0,
+  why:"<b>The contractor has the right to be compensated for the work they have done. This payment is typically based on an agreed schedule, such as upon reaching specific project milestones, after completing work stages, or at the end of the project.</b>"},
+
+ {t:"Contractor rights",
+  q:"Heavy storms halt work for two weeks. Which contractor right applies?",
+  o:["The right to terminate the contract immediately and leave the site",
+     "The right to charge the owner liquidated damages for each day of work lost to weather",
+     "The right to request extra time or resources for delays beyond their control",
+     "The right to change the specifications to make up for the lost time"],
+  a:2,
+  why:"<b>If the contractor faces unexpected challenges or delays caused by factors outside their control &mdash; such as inclement weather, delays in receiving materials, or changes in regulations &mdash; they have the right to request an extension of time or additional resources.</b>"},
+
+ {t:"Contractor obligations",
+  q:"What may happen if the contractor fails to complete work according to the agreed terms, specifications, and schedule?",
+  o:["Nothing, as long as the work is eventually finished at some point",
+     "Legal consequences, such as financial penalties or termination",
+     "An automatic increase in the contract price to cover the delay",
+     "Transfer of the work to the owner's lender"],
+  a:1,
+  why:"<b>Failure to do so may result in legal consequences, including financial penalties or termination of the contract.</b>"},
+
+ {t:"Client rights",
+  q:"If the finished work fails to meet the contract's terms, what does the lesson say the client may do?",
+  o:["Withhold all payment permanently, without giving any notice",
+     "Hire the contractor's subcontractors directly to finish the job",
+     "Nothing at all, once the finished work has been handed over",
+     "Request rectification or seek compensation for non-performance"],
+  a:3,
+  why:"<b>If the work fails to meet these terms, the client has the right to request rectification or even seek compensation for non-performance.</b>"},
+
+ {t:"Client rights",
+  q:"The owner asks for a change in design halfway through the project. What does the lesson say?",
+  o:["The client has no right to any changes once the contract has been signed",
+     "Changes are allowed only if the contractor agrees to absorb their cost",
+     "The client has a right to request it, and the cost may be adjusted",
+     "Every change requires a completely new contract between the parties"],
+  a:2,
+  why:"<b>Right to Monitor Progress and Request Changes or Modifications</b> &mdash; if the client desires changes, <b>they have the right to request modifications. This could include changes in design, scope, or timeline, and may involve adjustments to the cost.</b>"},
+
+ {t:"Client obligations",
+  q:"Why does the lesson stress the client's obligation to pay on schedule?",
+  o:["Late payment automatically voids the contract and all the warranties in it",
+     "The contractor needs the cash flow; late payment can cause delays or disputes",
+     "Payment on schedule is what makes the contractor's warranty transferable to a buyer",
+     "Banks will not lend to a client that pays any contractor late"],
+  a:1,
+  why:"<b>The agreed payment schedule ensures that the contractor has the necessary cash flow to continue the work. Delays in payment can cause operational disruptions for the contractor, which may lead to delays in the project or disputes.</b>"},
+
+ {t:"Client obligations",
+  q:"The owner agreed to supply the windows but they arrive months late. Which client obligation is engaged?",
+  o:["Paying the contractor according to the agreed schedule",
+     "Receiving the finished work and checking it against specifications",
+     "Monitoring the progress of the work and requesting changes or modifications to it",
+     "Providing clear instructions and the necessary resources for the work"],
+  a:3,
+  why:"<b>If the client is responsible for providing materials or equipment, they must ensure these are available as agreed. Failure to do so can hinder the contractor's ability to complete the project on time and to the desired quality.</b>"},
+
+ {t:"Performance",
+  q:"Under the quality of materials standard, what may a contract require?",
+  o:["Specific brand names, grades, or materials agreed in the contract",
+     "Any materials the contractor happens to have in stock at the time",
+     "The cheapest materials available that pass a visual inspection",
+     "Materials chosen by each subcontractor without reference to the owner"],
+  a:0,
+  why:"<b>Contractors must use specified materials that meet predefined quality levels. This could involve using certain brand names, grades, or specific materials that are agreed upon in the contract.</b>"},
+
+ {t:"Performance",
+  q:"Pressure tests for plumbing and air quality checks for ventilation are examples of which performance standard?",
+  o:["Timeline adherence",
+     "Testing and inspections",
+     "Workmanship and craftsmanship",
+     "Quality of materials"],
+  a:1,
+  why:"<b>Testing and Inspections: contractors may be required to carry out certain tests or inspections during and after completion &mdash; pressure tests for plumbing, load-bearing assessments for structures, or air quality checks for ventilation systems.</b>"},
+
+ {t:"Performance",
+  q:"New flooring is installed but is uneven and has cracks. Which performance standard is breached?",
+  o:["Timeline adherence",
+     "Testing and inspections",
+     "Workmanship and craftsmanship",
+     "Adherence to building codes"],
+  a:2,
+  why:"<b>Workmanship and Craftsmanship focus on the overall quality of the workmanship &mdash; appearance, function, and durability. For example, installed flooring should be seamless, level, and free of defects such as warping or cracking.</b>"},
+
+ {t:"Performance",
+  q:"What does the lesson say can follow when a contractor misses deadlines?",
+  o:["Penalties, or claims for damages for business interruption or extra costs",
+     "Nothing; deadlines in the contract are guidelines without consequences",
+     "Penalties for the owner only; the contractor is not bound by the timeline",
+     "Penalties only on government projects, never on private construction work"],
+  a:0,
+  why:"<b>Performance standards typically include specific timeframes for project milestones or final completion. Delays in meeting deadlines can lead to penalties, or in some cases, claims for damages due to business interruptions or additional costs incurred by the client.</b>"},
+
+ {t:"Penalties",
+  q:"What are liquidated damages?",
+  o:["Damages that a court calculates after hearing evidence at a full trial",
+     "A bonus paid to the contractor by the owner for completing the work ahead of schedule",
+     "The cost of materials that were damaged by water or fire on the site",
+     "A predefined sum the contractor pays for missing a deadline or requirement"],
+  a:3,
+  why:"<b>Liquidated Damages: A predefined amount of money the contractor must pay if they fail to meet a specific deadline or performance requirement.</b>"},
+
+ {t:"Penalties",
+  q:"Which three penalties does the lesson list for failing to meet performance standards?",
+  o:["Licence revocation, imprisonment of the directors, and criminal fines",
+     "A price increase, an extension of time, and a completion bonus for the contractor",
+     "Warranty transfer, a builder's risk insurance claim, and arbitration",
+     "Liquidated damages, termination, and repair or replacement at own cost"],
+  a:3,
+  why:"<b>Liquidated Damages; Contract Termination &mdash; if the contractor consistently fails to meet expectations; Repair or Replacement &mdash; substandard work repaired or replaced at their own cost.</b>"},
+
+ {t:"Warranties",
+  q:"How does the lesson define warranties?",
+  o:["Insurance policies the owner buys to cover the building after completion",
+     "Formal promises by the contractor about the quality of their work",
+     "Promises by the owner to pay the contractor on time",
+     "Government certificates confirming compliance with the building code"],
+  a:1,
+  why:"<b>Warranties are formal promises made by the contractor regarding the quality of their work. They typically cover both materials and labor and can apply to individual components or the entire project.</b>"},
+
+ {t:"Warranties",
+  q:"What does the warranty scope usually require if defects in materials or workmanship appear?",
+  o:["The owner pays for the repairs and claims the cost back from the insurer",
+     "The supplier must replace the affected part of the project at its own cost",
+     "The contractor repairs or replaces them at no extra charge",
+     "Defects are fixed only if they appear before the project is handed over"],
+  a:2,
+  why:"<b>If any defects in materials or workmanship appear, the contractor will repair or replace them at no extra charge.</b> <b>Corrective Action: the contractor is required to take corrective actions within a reasonable time frame</b> &mdash; including deficiencies not apparent at completion."},
+
+ {t:"Warranties",
+  q:"What warranty durations does the lesson give as typical?",
+  o:["About one year on work and materials; often 5&ndash;10 years on roofing or electrical",
+     "Six months on all work and materials, with no longer warranties available for any component",
+     "A lifetime warranty on all work, materials, and components of the project",
+     "Ten years on workmanship and materials; one year on roofing and electrical"],
+  a:0,
+  why:"<b>Warranties usually last for a specified period, commonly ranging from one to several years. For example, a one-year warranty on workmanship and materials, while specific components (such as roofing or electrical systems) might come with longer warranties, often 5 to 10 years.</b>"},
+
+ {t:"Warranties",
+  q:"Which is a common warranty exclusion mentioned in the lesson?",
+  o:["Defects in workmanship",
+     "Defects in materials",
+     "Natural wear and tear, such as fading paint",
+     "Structural cracks appearing after completion"],
+  a:2,
+  why:"Common exclusions: <b>Damage from Negligence &mdash; improper maintenance or misuse by the client; Natural Wear and Tear &mdash; gradual degradation such as fading paint or minor cosmetic issues.</b>"},
+
+ {t:"Warranties",
+  q:"If the contractor fails to honour the warranty, what legal ground does the client have?",
+  o:["A criminal charge of fraud",
+     "A complaint under the zoning by-law",
+     "None, since warranties are voluntary",
+     "A claim for breach of contract"],
+  a:3,
+  why:"<b>If the contractor fails to honor the warranty, the client may have legal grounds to file a claim for breach of contract.</b> Remedies include having the work redone at the contractor's expense or financial compensation. Warranties can also be <b>transferred</b> to a new owner if the property is sold before expiry."},
+
+ {t:"Implied terms",
+  q:"What is the duty of good faith?",
+  o:["A clause that must be written into every contract for it to be valid",
+     "An implied duty to act honestly and fairly in performing the contract",
+     "A duty owed only by the contractor to the owner, never the reverse",
+     "A promise to negotiate honestly before the contract is signed, ending at signing"],
+  a:1,
+  why:"<b>The duty of good faith requires that both parties act honestly and fairly toward each other during the performance of the contract. This term is not explicitly written in many contracts but is implied by the courts.</b> For example, one party should not deliberately delay payments."},
+
+ {t:"Implied terms",
+  q:"A contract is silent on quality. What does the implied right to quality work require?",
+  o:["Work meeting codes, safety rules, and industry standards, fit for its intended purpose",
+     "Whatever quality the contractor considers reasonable, given the price it has charged the owner",
+     "Only the quality expressly written in the contract, and nothing beyond it",
+     "The highest quality available on the market, regardless of the cost to the owner"],
+  a:0,
+  why:"<b>Even if the contract does not specify certain quality measures, it is implied that the work will comply with all applicable health and safety regulations, local building codes, and industry standards. Additionally, the work must be suitable for its intended purpose.</b>"},
+
+ {t:"Implied terms",
+  q:"A contract has no completion date. What does the law imply?",
+  o:["The contractor may take as long as it wishes, as no date was agreed",
+     "Completion within a reasonable time, judged by the work and the circumstances",
+     "The contract is void for uncertainty, since a completion date is an essential term",
+     "The work must be finished within one year of signing, by statute"],
+  a:1,
+  why:"<b>Unless the contract specifies an exact completion date, the law implies that the work must be completed within a reasonable time. What is \"reasonable\" depends on the nature of the work, industry practices, and the specific circumstances of the contract.</b>"},
+
+ {t:"Implied terms",
+  q:"Which three sources of implied terms does the lesson list?",
+  o:["Letters of intent, invitations to tender, and the bid submitted by the contractor",
+     "Warranties, performance bonds, and builder's risk insurance",
+     "Legislation, custom and practice, and the nature of the relationship",
+     "Drawings, specifications, and the agreed construction schedule"],
+  a:2,
+  why:"<b>Legislation</b> (e.g., consumer protection laws imply quality terms), <b>Custom and Practice</b> (e.g., subcontractors paid according to agreed terms even if the schedule isn't stated), and <b>Nature of the Relationship</b> (courts may imply terms in ongoing relationships to ensure fairness)."}
+ ]
+}
+];
+
+/* ===================== render and scoring ===================== */
+const LET = ["a","b","c","d"];
+const state = LESSONS.map(L => new Array(L.qs.length).fill(null));
+const TOTAL = LESSONS.reduce((s,L) => s + L.qs.length, 0);
+
+function el(tag, cls, html){
+  const n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(html !== undefined) n.innerHTML = html;
+  return n;
+}
+
+const mount = document.getElementById("mount");
+let running = 0;
+
+LESSONS.forEach((L, li) => {
+  const head = el("div","part");
+  head.id = L.id;
+  head.appendChild(el("div","kicker", L.n + " &middot; " + L.qs.length + " marks"));
+  head.appendChild(el("h2", null, L.title));
+  head.appendChild(el("p", null, L.blurb));
+  mount.appendChild(head);
+
+  const list = el("div","qlist");
+  list.dataset.lesson = li;
+  L.qs.forEach((item, i) => {
+    const num = ++running;
+    const wrap = el("div","q");
+    const qh = el("div","q-head");
+    qh.appendChild(el("span","q-num", num + "."));
+    qh.appendChild(el("p","q-text", item.q));
+    if(item.t) qh.appendChild(el("span","q-tag", item.t));
+    wrap.appendChild(qh);
+
+    const ul = el("ul","opts");
+    item.o.forEach((opt, j) => {
+      const li2 = document.createElement("li");
+      const b = el("button","opt");
+      b.type = "button";
+      b.appendChild(el("span","l", LET[j] + ")"));
+      b.appendChild(el("span",null, opt));
+      b.addEventListener("click", () => {
+        if(state[li][i] !== null) return;
+        state[li][i] = j;
+        paint(li, i);
+        update();
+      });
+      li2.appendChild(b);
+      ul.appendChild(li2);
+    });
+    wrap.appendChild(ul);
+    wrap.appendChild(el("div","why","<b>Why:</b> " + item.why));
+    list.appendChild(wrap);
+  });
+  mount.appendChild(list);
+});
+
+const lists = [...document.querySelectorAll(".qlist")];
+
+function paint(li, i, reveal){
+  const item = LESSONS[li].qs[i];
+  const wrap = lists[li].children[i];
+  const picked = state[li][i];
+  if(!(reveal || picked !== null)) return;
+  wrap.querySelectorAll(".opt").forEach((b, j) => {
+    b.disabled = true;
+    b.classList.remove("correct","wrong");
+    if(j === item.a) b.classList.add("correct");
+    if(picked !== null && j === picked && j !== item.a) b.classList.add("wrong");
+  });
+  wrap.querySelector(".why").classList.add("show");
+}
+
+function scoreOf(li){
+  return state[li].reduce((s, pick, i) => s + (pick === LESSONS[li].qs[i].a ? 1 : 0), 0);
+}
+
+function update(){
+  let total = 0, answered = 0;
+  LESSONS.forEach((L, li) => {
+    const s = scoreOf(li);
+    total += s;
+    answered += state[li].filter(v => v !== null).length;
+    document.getElementById("t-" + li).textContent = s;
+  });
+  document.getElementById("t-all").textContent = total;
+  document.getElementById("bar").style.width = (answered / TOTAL * 100) + "%";
+
+  const done = document.getElementById("done");
+  if(answered === TOTAL){
+    done.classList.add("show");
+    const per = LESSONS.map((L, li) => `${scoreOf(li)}/${L.qs.length} on ${L.n}`).join(", ");
+    document.getElementById("done-line").innerHTML =
+      `You scored <b>${total} out of ${TOTAL}</b> (${Math.round(total/TOTAL*100)}%) — ${per}.`;
+  } else {
+    done.classList.remove("show");
+  }
+}
+
+document.getElementById("btn-show").addEventListener("click", () => {
+  LESSONS.forEach((L, li) => L.qs.forEach((_, i) => paint(li, i, true)));
+});
+
+document.getElementById("btn-reset").addEventListener("click", () => {
+  LESSONS.forEach((L, li) => {
+    state[li].fill(null);
+    [...lists[li].children].forEach(wrap => {
+      wrap.querySelectorAll(".opt").forEach(b => {
+        b.disabled = false;
+        b.classList.remove("correct","wrong");
+      });
+      wrap.querySelector(".why").classList.remove("show");
+    });
+  });
+  update();
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+
+update();
+</script>
+
+</body>
+</html>

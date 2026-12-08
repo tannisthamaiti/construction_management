@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Construction PM Quiz — Set C (Module 5: Programme & Project Management)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0d1b3e; --navy-mid: #152347; --navy-light: #1e3060;
+    --accent: #5b9cf6; --accent-glow: rgba(91,156,246,0.18);
+    --gold: #f0c040; --green: #3ecf8e; --red: #f06565;
+    --white: #ffffff; --off-white: #e8eef8; --muted: #8fa3c8;
+    --card-bg: rgba(255,255,255,0.04); --border: rgba(91,156,246,0.2);
+  }
+  body { font-family: 'Inter', sans-serif; background: var(--navy); color: var(--off-white); min-height: 100vh; }
+  .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #1a2f6e 100%); padding: 60px 24px 48px; text-align: center; position: relative; overflow: hidden; border-bottom: 1px solid var(--border); }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(91,156,246,0.12) 0%, transparent 70%); pointer-events: none; }
+  .hero-eyebrow { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(32px, 5vw, 56px); font-weight: 800; line-height: 1.05; color: var(--white); margin-bottom: 14px; }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub { font-size: 15px; color: var(--muted); max-width: 520px; margin: 0 auto 32px; line-height: 1.6; }
+  .hero-tags { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px; }
+  .tag { font-size: 12px; font-weight: 600; padding: 5px 14px; border-radius: 20px; border: 1px solid var(--border); color: var(--accent); background: var(--accent-glow); }
+  .home-link { display: inline-block; margin-bottom: 28px; font-size: 13px; color: var(--muted); text-decoration: none; border: 1px solid var(--border); padding: 6px 16px; border-radius: 20px; transition: color .2s, border-color .2s; }
+  .home-link:hover { color: var(--accent); border-color: var(--accent); }
+  .scoreboard { display: inline-flex; gap: 32px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 14px; padding: 16px 32px; backdrop-filter: blur(8px); }
+  .score-item { text-align: center; }
+  .score-num { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; color: var(--white); display: block; }
+  .score-num.gold { color: var(--gold); }
+  .score-label { font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+  .progress-wrap { max-width: 820px; margin: 28px auto 0; padding: 0 24px; }
+  .progress-bar-outer { height: 6px; background: rgba(255,255,255,0.08); border-radius: 6px; overflow: hidden; }
+  .progress-bar-inner { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); border-radius: 6px; transition: width 0.5s cubic-bezier(.4,0,.2,1); width: 0%; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .section-header { max-width: 820px; margin: 40px auto 0; padding: 0 24px; display: flex; align-items: center; gap: 12px; }
+  .section-pill { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; background: var(--accent-glow); border: 1px solid var(--border); color: var(--accent); padding: 4px 12px; border-radius: 20px; white-space: nowrap; }
+  .section-line { flex: 1; height: 1px; background: var(--border); }
+  .section-count { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .quiz-area { max-width: 820px; margin: 0 auto; padding: 24px 24px 60px; display: flex; flex-direction: column; gap: 20px; }
+  .q-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: border-color 0.25s, box-shadow 0.25s; }
+  .q-card:hover { border-color: rgba(91,156,246,0.4); }
+  .q-card.answered-correct { border-color: var(--green); box-shadow: 0 0 0 1px rgba(62,207,142,0.2); }
+  .q-card.answered-wrong { border-color: var(--red); box-shadow: 0 0 0 1px rgba(240,101,101,0.2); }
+  .q-header { display: flex; align-items: flex-start; gap: 14px; padding: 22px 24px 18px; border-bottom: 1px solid var(--border); }
+  .q-num { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-glow); border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; white-space: nowrap; flex-shrink: 0; margin-top: 2px; }
+  .q-text { font-size: 15px; font-weight: 500; line-height: 1.55; color: var(--off-white); }
+  .q-options { padding: 16px 24px 20px; display: flex; flex-direction: column; gap: 8px; }
+  .option-btn { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(91,156,246,0.15); border-radius: 10px; padding: 12px 16px; cursor: pointer; text-align: left; transition: background 0.18s, border-color 0.18s, transform 0.12s; width: 100%; color: var(--off-white); font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.45; }
+  .option-btn:hover:not(:disabled) { background: var(--accent-glow); border-color: var(--accent); transform: translateX(3px); }
+  .option-btn:disabled { cursor: default; }
+  .option-btn.correct { background: rgba(62,207,142,0.12); border-color: var(--green); color: var(--green); }
+  .option-btn.wrong { background: rgba(240,101,101,0.1); border-color: var(--red); color: var(--red); }
+  .option-letter { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; width: 26px; height: 26px; border-radius: 6px; background: rgba(91,156,246,0.12); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--accent); transition: background 0.18s, color 0.18s; }
+  .option-btn.correct .option-letter { background: rgba(62,207,142,0.2); color: var(--green); border-color: var(--green); }
+  .option-btn.wrong .option-letter { background: rgba(240,101,101,0.15); color: var(--red); border-color: var(--red); }
+  .feedback { padding: 12px 24px 18px; font-size: 13px; line-height: 1.5; display: none; border-top: 1px solid var(--border); }
+  .feedback.show { display: block; }
+  .feedback.correct-fb { color: var(--green); }
+  .feedback.wrong-fb { color: var(--muted); }
+  .feedback strong { color: var(--off-white); }
+  #results-panel { display: none; max-width: 820px; margin: 0 auto 60px; padding: 0 24px; }
+  #results-panel.show { display: block; }
+  .results-card { background: linear-gradient(135deg, var(--navy-mid), var(--navy-light)); border: 1px solid var(--accent); border-radius: 20px; padding: 48px 40px; text-align: center; box-shadow: 0 0 60px rgba(91,156,246,0.12); }
+  .results-card h2 { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800; color: var(--white); margin-bottom: 8px; }
+  .results-big { font-family: 'Syne', sans-serif; font-size: 72px; font-weight: 800; color: var(--gold); line-height: 1; margin: 20px 0 8px; }
+  .results-pct { font-size: 16px; color: var(--muted); margin-bottom: 28px; }
+  .results-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 28px 0; }
+  .results-stat { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+  .results-stat-num { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; display: block; margin-bottom: 4px; }
+  .results-stat-num.g { color: var(--green); }
+  .results-stat-num.r { color: var(--red); }
+  .results-stat-num.b { color: var(--accent); }
+  .results-stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .restart-btn { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: linear-gradient(135deg, var(--accent), #3b7de8); color: var(--white); border: none; border-radius: 12px; padding: 16px 40px; cursor: pointer; transition: opacity 0.2s, transform 0.15s; margin-top: 8px; }
+  .restart-btn:hover { opacity: 0.9; transform: translateY(-2px); }
+  @media (max-width: 600px) {
+    .scoreboard { gap: 20px; padding: 14px 20px; }
+    .q-header { padding: 16px 16px 14px; }
+    .q-options { padding: 12px 16px 16px; }
+    .results-grid { grid-template-columns: 1fr 1fr; }
+    .results-card { padding: 32px 20px; }
+    .results-big { font-size: 56px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">Construction Project Management</div>
+  <h1>Quiz <span>Set C</span><br>Programme &amp; Project Management</h1>
+  <p class="hero-sub">A 25-question knowledge check on the CIOB Code of Practice — programme stages (Inception, Initiation, Definition), risk &amp; estimating, benefits management, reviews, and contractor selection.</p>
+  <div class="hero-tags">
+    <span class="tag">25 Questions</span>
+    <span class="tag">Module 5</span>
+    <span class="tag">Set C</span>
+  </div>
+  <br>
+  <a class="home-link" href="index.html">← Back to quiz home</a>
+  <div class="scoreboard">
+    <div class="score-item"><span class="score-num gold" id="score-display">0</span><span class="score-label">Score</span></div>
+    <div class="score-item"><span class="score-num" id="answered-display">0</span><span class="score-label">Answered</span></div>
+    <div class="score-item"><span class="score-num" id="remaining-display">25</span><span class="score-label">Remaining</span></div>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar-outer"><div class="progress-bar-inner" id="progress-bar"></div></div>
+  <div class="progress-label"><span id="progress-text">0 of 25 completed</span><span id="progress-pct">0%</span></div>
+</div>
+
+<div id="results-panel">
+  <div class="results-card">
+    <h2>Quiz Complete!</h2>
+    <div class="results-big" id="final-score">0</div>
+    <div class="results-pct" id="final-pct">0% correct</div>
+    <div class="results-grid">
+      <div class="results-stat"><span class="results-stat-num g" id="res-correct">0</span><span class="results-stat-label">Correct</span></div>
+      <div class="results-stat"><span class="results-stat-num r" id="res-wrong">0</span><span class="results-stat-label">Incorrect</span></div>
+      <div class="results-stat"><span class="results-stat-num b">25</span><span class="results-stat-label">Total</span></div>
+    </div>
+    <button class="restart-btn" onclick="restartQuiz()">Retake Quiz</button>
+  </div>
+</div>
+
+<div id="quiz-root"></div>
+
+<script>
+const questions = [
+  // ── PROGRAMME STAGES: INCEPTION → DEFINITION ──
+  { section: "Programme Stages — Inception to Definition", q: "What is the main focus of the programme brief in Stage A: Inception?", options: ["Benefits viability", "Financial viability", "All of the above", "Technical viability"], answer: 2, feedback: "The programme brief in Stage A: Inception establishes overall viability — covering benefits, financial, and technical viability together." },
+  { section: "Programme Stages — Inception to Definition", q: "What is the purpose of the feasibility study report in Stage B: Initiation?", options: ["To consider the programme brief thoroughly", "To analyze risks and issues", "To identify and assign roles", "To prepare a detailed plan and design"], answer: 0, feedback: "The feasibility study report in Stage B: Initiation considers the programme brief thoroughly to confirm the programme is worth pursuing." },
+  { section: "Programme Stages — Inception to Definition", q: "What is the key attribute of the programme objectives in the document?", options: ["Complex and detailed", "Ambiguous and technical", "Focused and simple", "None of the above"], answer: 2, feedback: "Programme objectives should be focused and simple so they are clear, measurable, and easily communicated to stakeholders." },
+  { section: "Programme Stages — Inception to Definition", q: "What is the purpose of the programme mandate in Stage A: Inception?", options: ["To identify and manage risks", "To deliver alternative energy sources", "To implement new licensing requirements", "To generate confidence in the programme"], answer: 3, feedback: "The programme mandate sets out the high-level rationale and authority for the programme, generating confidence that it should proceed." },
+  { section: "Programme Stages — Inception to Definition", q: "What is the main focus of Stage C: Definition in the programme management process?", options: ["Identifying activities, deliverables, and resources", "Planning and financing", "Engineering and procurement", "Construction"], answer: 0, feedback: "Stage C: Definition focuses on identifying the activities, deliverables, and resources needed to deliver the programme." },
+  { section: "Programme Stages — Inception to Definition", q: "What is the purpose of the governance plan in Stage C: Definition?", options: ["To analyze risks and issues", "To prepare a detailed plan and design", "To put in action the activities and costs required to complete the design phase", "To identify and assign roles"], answer: 2, feedback: "The governance plan in Stage C puts into action the activities and costs required to complete the design phase under clear oversight." },
+  { section: "Programme Stages — Inception to Definition", q: "What is the main focus of the benefit delivery in three stages in the document?", options: ["Customer service", "Financial revenue enhancement", "Operational efficiency", "All of the above"], answer: 3, feedback: "Benefit delivery across the three stages spans customer service, financial revenue enhancement, and operational efficiency — all of the above." },
+  { section: "Programme Stages — Inception to Definition", q: "What is the purpose of a post-completion review in project management?", options: ["To evaluate the project's performance and outcomes", "To select contractors for future projects", "To plan the project budget", "To design the project timeline"], answer: 0, feedback: "A post-completion review evaluates the project's performance and outcomes, capturing lessons learned and confirming benefits were realised." },
+
+  // ── RISK, ESTIMATING & CONTINGENCY ──
+  { section: "Risk, Estimating & Contingency", q: "What type of assessment is recommended for key stages of a programme to manage uncertainty?", options: ["Predictive risk assessments", "Experiential risk assessments", "Qualitative risk assessments", "Quantitative risk assessments"], answer: 3, feedback: "Quantitative risk assessments are recommended at key stages to model uncertainty in cost and schedule numerically." },
+  { section: "Risk, Estimating & Contingency", q: "What is used as a tool for estimating cost and schedule value and assessing overall risk?", options: ["Three-point estimating", "Multi-point estimating", "Two-point estimating", "Single-point estimating"], answer: 0, feedback: "Three-point estimating (optimistic, most likely, pessimistic) is used to estimate cost and schedule value and to assess overall risk." },
+  { section: "Risk, Estimating & Contingency", q: "What should be introduced at key stages of the programme life cycle to test the adequacy and effectiveness of quality management procedures?", options: ["Continuous monitoring", "Periodic reviews", "Random audits", "Annual assessments"], answer: 2, feedback: "Random audits should be introduced at key stages to test the adequacy and effectiveness of quality management procedures." },
+  { section: "Risk, Estimating & Contingency", q: "What is used to relate the use of material and labour to one key 'manufacture' or 'procurement' item number at a WBS level?", options: ["Supplier involvement", "Resource management", "Cost management planning", "Value engineering"], answer: 2, feedback: "Cost management planning relates the use of material and labour to a key 'manufacture' or 'procurement' item number at the WBS level." },
+  { section: "Risk, Estimating & Contingency", q: "What is the likelihood of not exceeding the contingency requirement, inclusive of VAT?", options: ["90%", "60%", "70%", "80%"], answer: 3, feedback: "An 80% likelihood (P80) of not exceeding the contingency requirement, inclusive of VAT, is the recommended confidence level." },
+  { section: "Risk, Estimating & Contingency", q: "What type of risk is represented by low-probability high-impact events or unknown unknowns?", options: ["Grey swan events", "Black swan events", "White swan events", "Blue swan events"], answer: 1, feedback: "Black swan events are low-probability, high-impact occurrences — the 'unknown unknowns' that are very hard to predict." },
+
+  // ── BENEFITS MANAGEMENT ──
+  { section: "Benefits Management", q: "What is the purpose of the benefits map and profiles in the document?", options: ["To integrate and operate the business", "To realize business outcomes", "To increase revenue by 20%", "To change the business"], answer: 1, feedback: "The benefits map and profiles link programme outputs to the business outcomes the programme is intended to realize." },
+  { section: "Benefits Management", q: "What is used to consider all the major business changes required to deliver the benefits?", options: ["Quality management", "Risk assessment", "Cost projection", "Benefits map"], answer: 3, feedback: "The benefits map is used to consider all the major business changes required to deliver the programme's benefits." },
+  { section: "Benefits Management", q: "What is the next step after identifying and mapping benefits to programme objectives?", options: ["Describing programme benefits", "Identifying dis-benefits", "Aligning benefits with strategic objectives", "Identifying business changes"], answer: 0, feedback: "After identifying and mapping benefits to objectives, the next step is describing the programme benefits in detailed benefit profiles." },
+  { section: "Benefits Management", q: "Who should individual ownership of programme benefits be assigned to, where appropriate?", options: ["Stakeholders", "Programme managers", "Project managers", "Team leaders"], answer: 0, feedback: "Where appropriate, individual ownership of programme benefits should be assigned to stakeholders accountable for realising them." },
+
+  // ── REVIEWS & CONTRACTOR SELECTION ──
+  { section: "Reviews & Contractor Selection", q: "Which organization published the Code of Practice for Project Management for Construction and Development?", options: ["Project Management Institute (PMI)", "Construction Management Association of America (CMAA)", "Chartered Institute of Building", "American Society of Civil Engineers (ASCE)"], answer: 2, feedback: "The Code of Practice for Project Management for Construction and Development was published by the Chartered Institute of Building (CIOB)." },
+  { section: "Reviews & Contractor Selection", q: "What is the purpose of compiling a provisional contractor list in the project management process?", options: ["To select the project team", "To identify potential contractors for the project", "To finalize project designs", "To estimate project costs"], answer: 1, feedback: "A provisional contractor list is compiled to identify potential contractors who may be invited to bid for the project." },
+  { section: "Reviews & Contractor Selection", q: "What is the significance of the pre-qualification interviews in the contractor selection process?", options: ["To assess the financial stability of contractors", "To negotiate project contracts", "To finalize project schedules", "To approve project designs"], answer: 0, feedback: "Pre-qualification interviews help assess the financial stability (and capability) of contractors before they are shortlisted." },
+  { section: "Reviews & Contractor Selection", q: "What type of information is typically included in a contractor selection questionnaire?", options: ["Financial information", "Project timelines", "Design specifications", "Environmental regulations"], answer: 0, feedback: "A contractor selection questionnaire typically gathers financial information to confirm the contractor's stability and capacity." },
+  { section: "Reviews & Contractor Selection", q: "What is the main purpose of value engineering in a construction programme?", options: ["To increase the project scope", "To deliver the required functions at the lowest cost without sacrificing quality", "To reduce the number of stakeholders", "To extend the project timeline"], answer: 1, feedback: "Value engineering aims to deliver the required functions at the lowest whole-life cost without sacrificing quality or performance." },
+  { section: "Reviews & Contractor Selection", q: "What does WBS stand for in project planning?", options: ["Work Breakdown Structure", "Workforce Balance Sheet", "Weekly Budget Summary", "Worksite Briefing Standard"], answer: 0, feedback: "WBS stands for Work Breakdown Structure — a hierarchical decomposition of the work into manageable packages." },
+  { section: "Reviews & Contractor Selection", q: "What is the primary purpose of a programme governance structure?", options: ["To define decision-making authority and accountability", "To market the project to the public", "To replace the project manager", "To eliminate all risk from the programme"], answer: 0, feedback: "A programme governance structure defines decision-making authority and accountability so the programme is directed and controlled effectively." }
+];
+
+let score = 0, answered = 0;
+const total = questions.length;
+
+// Randomize option order each load/retake so the correct answer isn't always in the same position.
+function shuffleOptions() {
+  questions.forEach(q => {
+    const correctText = q.options[q.answer];
+    for (let i = q.options.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [q.options[i], q.options[j]] = [q.options[j], q.options[i]];
+    }
+    q.answer = q.options.indexOf(correctText);
+  });
+}
+
+function buildQuiz() {
+  const root = document.getElementById('quiz-root');
+  root.innerHTML = '';
+  let currentSection = '';
+  let sectionCount = {};
+  questions.forEach(q => { sectionCount[q.section] = (sectionCount[q.section] || 0) + 1; });
+  questions.forEach((q, i) => {
+    if (q.section !== currentSection) {
+      currentSection = q.section;
+      const startNum = i + 1;
+      const endNum = i + sectionCount[currentSection];
+      const sh = document.createElement('div');
+      sh.className = 'section-header';
+      sh.innerHTML = `<span class="section-pill">${q.section}</span><div class="section-line"></div><span class="section-count">Q${startNum}–Q${endNum}</span>`;
+      root.appendChild(sh);
+      const qa = document.createElement('div');
+      qa.className = 'quiz-area';
+      root.appendChild(qa);
+    }
+    const qa = root.querySelector('.quiz-area:last-child');
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = 'card-' + i;
+    const letters = ['A','B','C','D'];
+    const optHtml = q.options.map((opt, oi) => `<button class="option-btn" onclick="selectAnswer(${i}, ${oi})" id="opt-${i}-${oi}"><span class="option-letter">${letters[oi]}</span><span>${opt}</span></button>`).join('');
+    card.innerHTML = `<div class="q-header"><span class="q-num">Q${i+1}</span><span class="q-text">${q.q}</span></div><div class="q-options">${optHtml}</div><div class="feedback" id="feedback-${i}"></div>`;
+    qa.appendChild(card);
+  });
+}
+
+function selectAnswer(qIndex, optIndex) {
+  const q = questions[qIndex];
+  if (document.getElementById(`opt-${qIndex}-0`).disabled) return;
+  const correct = q.answer === optIndex;
+  if (correct) score++;
+  answered++;
+  for (let i = 0; i < q.options.length; i++) {
+    const btn = document.getElementById(`opt-${qIndex}-${i}`);
+    btn.disabled = true;
+    if (i === q.answer) btn.classList.add('correct');
+    else if (i === optIndex && !correct) btn.classList.add('wrong');
+  }
+  const card = document.getElementById('card-' + qIndex);
+  card.classList.add(correct ? 'answered-correct' : 'answered-wrong');
+  const fb = document.getElementById('feedback-' + qIndex);
+  fb.className = 'feedback show ' + (correct ? 'correct-fb' : 'wrong-fb');
+  fb.innerHTML = correct ? `<strong>Correct!</strong> ${q.feedback}` : `<strong>Incorrect.</strong> ${q.feedback}`;
+  updateScore();
+  if (answered === total) setTimeout(showResults, 600);
+}
+
+function updateScore() {
+  document.getElementById('score-display').textContent = score;
+  document.getElementById('answered-display').textContent = answered;
+  document.getElementById('remaining-display').textContent = total - answered;
+  const pct = Math.round((answered / total) * 100);
+  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = `${answered} of ${total} completed`;
+  document.getElementById('progress-pct').textContent = pct + '%';
+}
+
+function showResults() {
+  const panel = document.getElementById('results-panel');
+  panel.classList.add('show');
+  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const pct = Math.round((score / total) * 100);
+  document.getElementById('final-score').textContent = score + '/' + total;
+  document.getElementById('final-pct').textContent = pct + '% correct';
+  document.getElementById('res-correct').textContent = score;
+  document.getElementById('res-wrong').textContent = total - score;
+}
+
+function restartQuiz() {
+  score = 0; answered = 0;
+  updateScore();
+  document.getElementById('results-panel').classList.remove('show');
+  shuffleOptions();
+  buildQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+shuffleOptions();
+buildQuiz();
+</script>
+</body>
+</html>

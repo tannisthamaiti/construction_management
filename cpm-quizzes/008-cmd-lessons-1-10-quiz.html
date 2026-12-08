@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>008-CMD Lessons 1&ndash;10 Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E1B2C;
+  --paper:#EDEFF3;
+  --card:#FFFFFF;
+  --rule:#C7CEDA;
+  --steel:#5B7C99;
+  --hivis:#F2B705;
+  --signal:#E8503A;
+  --signal-soft:#FBE9E6;
+  --good:#2E7D5B;
+  --good-soft:#E4F1EA;
+  --muted:#5A6676;
+  --sans:"Barlow","Helvetica Neue",Arial,sans-serif;
+  --cond:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:17px;line-height:1.55;font-variant-numeric:tabular-nums}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+a{color:var(--ink)}
+
+/* masthead */
+.mast{background:var(--ink);color:#fff;padding:36px 0 32px}
+.mast .kicker{font-family:var(--cond);font-size:19px;letter-spacing:.04em;color:var(--hivis);margin:0 0 6px}
+.mast h1{font-family:var(--cond);font-weight:700;text-transform:uppercase;
+  font-size:clamp(34px,6.6vw,64px);line-height:.94;margin:0 0 12px}
+.mast p{margin:0;max-width:64ch;color:#C6D0DE}
+.home-link{display:inline-block;font-family:var(--cond);font-size:17px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--hivis);text-decoration:none;border:1px solid #35496380;border-radius:2px;padding:6px 13px;margin-bottom:20px;
+  transition:background .15s,color .15s}
+.home-link:hover{background:var(--hivis);color:var(--ink);border-color:var(--hivis)}
+.home-link.on-paper{color:var(--muted);border-color:var(--rule);margin:0}
+.home-link.on-paper:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.bottom-nav{padding:26px 0 10px}
+
+/* sticky score */
+.scorebar{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff;
+  box-shadow:0 4px 14px rgba(14,27,44,.22)}
+.sb-in{max-width:980px;margin:0 auto;padding:9px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tally{font-family:var(--cond);font-size:19px;color:#B9C6D6;display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.tally span.p{white-space:nowrap}
+.tally b{color:var(--hivis);font-size:22px}
+.tally .tot{color:#fff;border-left:1px solid #354963;padding-left:12px}
+.tally .tot b{color:#fff}
+.sb-in .sp{flex:1;min-width:10px}
+.scorebar button{font-family:var(--cond);font-size:16px;letter-spacing:.04em;text-transform:uppercase;
+  background:transparent;color:var(--hivis);border:1px solid #35496380;padding:6px 13px;border-radius:2px;cursor:pointer}
+.scorebar button:hover{background:var(--hivis);color:var(--ink);border-color:var(--hivis)}
+.prog{height:4px;background:#233149}
+.prog span{display:block;height:100%;width:0;background:var(--hivis);transition:width .3s}
+
+/* intro */
+.intro{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--hivis);
+  border-radius:4px;padding:18px 22px;margin:26px 0 0}
+.intro p{margin:0 0 8px;max-width:none;font-size:16px}
+.intro p:last-child{margin-bottom:0}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.jump a{font-family:var(--cond);font-size:17px;text-decoration:none;border:1px solid var(--rule);
+  color:var(--muted);padding:5px 12px;border-radius:2px}
+.jump a:hover{border-color:var(--ink);color:var(--ink)}
+
+/* part heads */
+.part{margin:38px 0 18px;padding-bottom:10px;border-bottom:3px solid var(--ink);scroll-margin-top:64px}
+.part .kicker{font-family:var(--cond);font-size:17px;letter-spacing:.1em;text-transform:uppercase;color:var(--steel)}
+.part h2{font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:clamp(25px,4vw,38px);
+  line-height:1;margin:3px 0 0}
+.part p{margin:7px 0 0;color:var(--muted);font-size:15.5px}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:16px 20px;margin-bottom:13px}
+.q-head{display:flex;gap:11px;align-items:baseline}
+.q-num{font-family:var(--cond);font-size:21px;color:var(--steel);flex-shrink:0}
+.q-text{margin:0;font-size:16.5px;font-weight:500;max-width:none}
+.q-tag{margin-left:auto;flex-shrink:0;font-family:var(--cond);font-size:15px;color:var(--muted);
+  background:var(--paper);border:1px solid var(--rule);padding:1px 9px;border-radius:2px;white-space:nowrap}
+.opts{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.opt{width:100%;display:flex;gap:10px;align-items:baseline;text-align:left;
+  border:1px solid var(--rule);background:#fff;border-radius:3px;padding:9px 13px;
+  font-family:inherit;font-size:16px;color:inherit;cursor:pointer;transition:border-color .12s,background .12s}
+.opt:hover:not(:disabled){border-color:var(--steel);background:#F4F7FA}
+.opt:disabled{cursor:default}
+.opt .l{font-family:var(--cond);font-size:18px;color:var(--muted);flex-shrink:0;min-width:1.5em}
+.opt.correct{border-color:var(--good);background:var(--good-soft)}
+.opt.correct .l{color:var(--good)}
+.opt.wrong{border-color:var(--signal);background:var(--signal-soft)}
+.opt.wrong .l{color:var(--signal)}
+.why{display:none;margin-top:11px;padding:11px 14px;background:var(--ink);color:#DCE4EE;
+  border-radius:3px;font-size:15.5px}
+.why.show{display:block}
+.why b{color:var(--hivis)}
+
+.done{background:var(--ink);color:#fff;border-radius:4px;padding:20px 24px;margin-top:26px;display:none}
+.done.show{display:block}
+.done h3{font-family:var(--cond);font-size:26px;text-transform:uppercase;margin:0 0 6px;color:var(--hivis)}
+.done p{margin:5px 0;color:#DCE4EE;max-width:none;font-size:16px}
+
+footer{background:var(--ink);color:#8FA3BA;padding:28px 0;font-size:14.5px;margin-top:36px}
+footer b{color:#fff}
+
+@media print{
+  .scorebar,.jump,.home-link{display:none}
+  .why{display:block;background:#fff;color:#000;border:1px solid #999}
+  .why b{color:#000}
+  .q{page-break-inside:avoid}
+  body{background:#fff}
+}
+@media(max-width:620px){
+  .q{padding:14px 15px}
+  .q-tag{margin-left:0;order:3}
+  .tally{font-size:17px}
+}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <a class="home-link" href="index.html">&larr; Back to course hub</a>
+    <p class="kicker">Construction Finance / Lessons One to Ten</p>
+    <h1>150-Question<br>Full Course Quiz</h1>
+    <p>Fifteen auto-graded questions from each of the ten lesson documents &mdash; construction finance, cost concepts,
+    cost accounting systems, cost control, financial statements, budgeting, cash flow, financing, risk management and
+    financial decision making. Pick an answer and it locks, marks itself, and explains why.</p>
+  </div>
+</header>
+
+<div class="scorebar">
+  <div class="sb-in">
+    <div class="tally">
+      <span class="p">L1 <b id="t-0">0</b>/15</span>
+      <span class="p">L2 <b id="t-1">0</b>/15</span>
+      <span class="p">L3 <b id="t-2">0</b>/15</span>
+      <span class="p">L4 <b id="t-3">0</b>/15</span>
+      <span class="p">L5 <b id="t-4">0</b>/15</span>
+      <span class="p">L6 <b id="t-5">0</b>/15</span>
+      <span class="p">L7 <b id="t-6">0</b>/15</span>
+      <span class="p">L8 <b id="t-7">0</b>/15</span>
+      <span class="p">L9 <b id="t-8">0</b>/15</span>
+      <span class="p">L10 <b id="t-9">0</b>/15</span>
+      <span class="p tot">Total <b id="t-all">0</b>/150</span>
+    </div>
+    <div class="sp"></div>
+    <button type="button" id="btn-show">Show all answers</button>
+    <button type="button" id="btn-reset">Reset</button>
+  </div>
+  <div class="prog"><span id="bar"></span></div>
+</div>
+
+<div class="wrap">
+  <div class="intro">
+    <p><b>Every question comes from the lesson documents.</b> Fifteen questions per lesson, one hundred and fifty in
+    total. The explanations quote the slides directly wherever the lesson states something in its own words, so a wrong
+    answer tells you exactly which slide to go back to.</p>
+    <p>Correct answers are spread across all four positions in every lesson, so the letter pattern gives nothing away.</p>
+    <div class="jump">
+      <a href="#p0">L1 &middot; Introduction</a>
+      <a href="#p1">L2 &middot; Cost concepts</a>
+      <a href="#p2">L3 &middot; Cost accounting</a>
+      <a href="#p3">L4 &middot; Cost control</a>
+      <a href="#p4">L5 &middot; Financial statements</a>
+      <a href="#p5">L6 &middot; Budgeting</a>
+      <a href="#p6">L7 &middot; Cash flow</a>
+      <a href="#p7">L8 &middot; Financing</a>
+      <a href="#p8">L9 &middot; Risk management</a>
+      <a href="#p9">L10 &middot; Financial decisions</a>
+    </div>
+  </div>
+
+  <div id="mount"></div>
+
+  <div class="done" id="done">
+    <h3>All 150 answered</h3>
+    <p id="done-line"></p>
+    <p>Use <b>Show all answers</b> to read every explanation in one pass, or <b>Reset</b> to start again.</p>
+  </div>
+</div>
+
+<div class="wrap bottom-nav"><a class="home-link on-paper" href="index.html">&larr; Back to course hub</a></div>
+
+<footer>
+  <div class="wrap">
+    <b>008-CMD Construction Finance &mdash; Lessons 1 to 10.</b>
+    One hundred and fifty questions built from the ten lesson documents, fifteen per lesson. Where an explanation quotes
+    a definition, formula or list, the wording follows the lesson slides. Press Ctrl+P to print the quiz with every
+    explanation shown.
+  </div>
+</footer>
+
+<script>
+const LESSONS = [
+{
+ id:"p0", n:"Lesson 1", title:"Introduction to Construction Finance",
+ blurb:"Overview of construction finance, and the importance of financial management in construction projects.",
+ qs:[
+ {t:"Definition",
+  q:"How does Lesson 1 define construction finance?",
+  o:["The management and allocation of funds for construction projects, including budgeting, planning, and controlling costs",
+     "The process of arranging a mortgage once a building is complete",
+     "The accounting standard that governs contractor tax filings",
+     "The study of interest rate movements in the construction sector"],
+  a:0,
+  why:"<b>The management and allocation of funds for construction projects, including budgeting, planning, and controlling costs.</b>"},
+
+ {t:"Scope",
+  q:"Which three phases does the scope of construction finance cover?",
+  o:["Design, tender and handover",
+     "Pre-construction planning, construction execution, and post-completion activities",
+     "Feasibility, procurement and litigation",
+     "Estimating, scheduling and inspection"],
+  a:1,
+  why:"Scope: <b>covers pre-construction planning, construction execution, and post-completion activities.</b>"},
+
+ {t:"Stakeholders",
+  q:"In Lesson 1's list of key stakeholders, what do financial institutions do?",
+  o:["Execute construction activities","Supply materials, equipment and resources",
+     "Provide loans, bonds, or credit","Fund and oversee projects"],
+  a:2,
+  why:"<b>Financial Institutions: provide loans, bonds, or credit.</b> Owners/developers fund and oversee, contractors/subcontractors execute the work, and suppliers supply materials, equipment and resources."},
+
+ {t:"Stakeholders",
+  q:"Which stakeholder does the lesson describe as regulating and funding public infrastructure?",
+  o:["Government","Financial institutions","Owners and developers","Suppliers"],
+  a:0,
+  why:"<b>Government: regulates and funds public infrastructure.</b>"},
+
+ {t:"Phases",
+  q:"Budgeting, financing approvals and feasibility studies belong to which phase?",
+  o:["Construction phase","Post-construction phase","Pre-construction phase","Closeout phase"],
+  a:2,
+  why:"<b>Pre-Construction Phase: budgeting, financing approvals, feasibility studies.</b> The construction phase covers cash flow management, payments and risk mitigation."},
+
+ {t:"Phases",
+  q:"Final cost settlements, closing accounts and returns on investment belong to which phase?",
+  o:["Pre-construction phase","Post-construction phase","Construction phase","Tender phase"],
+  a:1,
+  why:"<b>Post-Construction Phase: final cost settlements, closing accounts, returns on investment (ROI).</b>"},
+
+ {t:"Financing",
+  q:"Under which financing source does the lesson place public-private partnerships (P3)?",
+  o:["Debt financing","Equity financing","Bonds and surety","Public funding"],
+  a:3,
+  why:"<b>Public Funding: government grants, public-private partnerships (P3).</b> Private funding covers developer equity and private loans; debt financing covers construction loans and mortgages."},
+
+ {t:"Financing",
+  q:"What does Lesson 1 list under bonds and surety?",
+  o:["Performance and payment guarantees","Developer equity and private loans",
+     "Government grants and subsidies","Partnerships or investors"],
+  a:0,
+  why:"<b>Bonds and Surety: performance and payment guarantees.</b>"},
+
+ {t:"Lenders",
+  q:"Which product does Lesson 1 describe as interim financing before permanent funding?",
+  o:["Construction loan","Line of credit","Bridge loan","Mortgage financing"],
+  a:2,
+  why:"<b>Bridge Loans: interim financing before permanent funding.</b> Construction loans are short-term loans for project funding and mortgage financing is long-term post-completion funding."},
+
+ {t:"Lenders",
+  q:"What does the lesson say a line of credit is used for?",
+  o:["Long-term post-completion funding","To manage cash flow during project peaks",
+     "To guarantee payment to subcontractors","To finance land acquisition only"],
+  a:1,
+  why:"<b>Line of Credit: to manage cash flow during project peaks.</b>"},
+
+ {t:"Cash flow",
+  q:"How does Lesson 1 define cash flow?",
+  o:["The profit left after all project costs are settled",
+     "The total value of signed contracts in a given year",
+     "The difference between current assets and current liabilities",
+     "The movement of money in and out of a project"],
+  a:3,
+  why:"<b>Cash flow is the movement of money in and out of a project.</b> Its importance is ensuring timely payments to workers, suppliers and subcontractors; its challenges are delayed payments, cost overruns or economic conditions."},
+
+ {t:"Cost components",
+  q:"Permits, design fees and insurance are classified as what?",
+  o:["Soft costs","Hard costs","Contingencies","Variable costs"],
+  a:0,
+  why:"<b>Soft Costs: permits, design fees, insurance.</b> Hard costs are materials, labor and equipment; contingencies cover unforeseen expenses."},
+
+ {t:"Cost components",
+  q:"Materials, labor and equipment are classified as what?",
+  o:["Soft costs","Hard costs","Contingencies","Overheads"],
+  a:1,
+  why:"<b>Hard Costs: materials, labor, equipment.</b>"},
+
+ {t:"Canada",
+  q:"Which Canadian financing challenge does the lesson link to interest rate hikes?",
+  o:["Labour shortages","Rising material costs","Economic conditions","Regulatory approvals"],
+  a:2,
+  why:"<b>Economic Conditions: interest rate hikes affecting loans.</b> Labour shortages raise wage costs, rising material costs come from inflation and supply chain delays, and regulatory approvals mean slow permitting."},
+
+ {t:"Objectives",
+  q:"Which four key objectives of financial management does Lesson 1 list?",
+  o:["Estimating, scheduling, procurement and closeout",
+     "Cost control, cash flow management, risk management and profitability",
+     "Budgeting, bidding, billing and bonding",
+     "Planning, organizing, staffing and directing"],
+  a:1,
+  why:"<b>Cost Control, Cash Flow Management, Risk Management and Profitability.</b> The goal of financial management is to complete projects within budget, time and quality parameters."}
+ ]
+},
+{
+ id:"p1", n:"Lesson 2", title:"Cost Concepts in Construction",
+ blurb:"Cost classification and terminology, direct and indirect costs, and cost behaviour and estimation techniques.",
+ qs:[
+ {t:"Definition",
+  q:"How does Lesson 2 define cost classification?",
+  o:["Grouping costs based on common characteristics",
+     "Ranking costs from largest to smallest for reporting",
+     "Splitting a contract sum into monthly draw requests",
+     "Converting all project costs into unit rates"],
+  a:0,
+  why:"<b>Cost classification involves grouping costs based on common characteristics.</b> It helps with budgeting, cost control and decision-making in construction projects."},
+
+ {t:"Categories",
+  q:"Which five categories does the lesson list for cost classification?",
+  o:["Hard, soft, direct, indirect and contingency",
+     "Fixed, variable, direct, indirect and sunk",
+     "Labour, material, equipment, overhead and profit",
+     "Capital, operating, financing, administrative and sunk"],
+  a:1,
+  why:"Categories: <b>fixed, variable, direct, indirect, and sunk costs.</b>"},
+
+ {t:"Fixed vs variable",
+  q:"A long-term equipment lease is given as an example of which cost type?",
+  o:["Variable cost","Semi-variable cost","Fixed cost","Sunk cost"],
+  a:2,
+  why:"<b>Fixed Costs: do not change with output (e.g., equipment lease).</b> Variable costs fluctuate with output, such as materials."},
+
+ {t:"Fixed vs variable",
+  q:"Fluctuating material prices for wood and steel are given as an example of what?",
+  o:["Fixed costs","Variable costs","Indirect costs","Opportunity costs"],
+  a:1,
+  why:"<b>Variable Costs: fluctuate with output (e.g., materials)</b> — the lesson's Canadian example is estimating variable costs like fluctuating material prices for wood and steel."},
+
+ {t:"Direct vs indirect",
+  q:"Site security is given as an example of which cost type?",
+  o:["Direct cost","Indirect cost","Sunk cost","Hard cost"],
+  a:1,
+  why:"<b>Indirect Costs: general overheads (e.g., site security).</b> Direct costs are attributable to specific tasks, such as labour and materials."},
+
+ {t:"Sunk cost",
+  q:"How does Lesson 2 define a sunk cost?",
+  o:["A cost that rises faster than inflation",
+     "A cost carried by the subcontractor rather than the contractor",
+     "A cost that only appears after project handover",
+     "A cost already incurred that cannot be recovered"],
+  a:3,
+  why:"<b>Sunk costs are costs already incurred and cannot be recovered.</b> The lesson's implication for decision-making is to identify and avoid sunk costs when assessing project viability."},
+
+ {t:"Opportunity cost",
+  q:"How is opportunity cost defined in the lesson?",
+  o:["The potential benefit lost when one alternative is chosen over another",
+     "The cost of borrowing money for a project",
+     "The extra cost of accelerating a delayed activity",
+     "The difference between estimated and actual cost"],
+  a:0,
+  why:"<b>Opportunity cost is the potential benefit lost when one alternative is chosen over another</b> — for example prioritizing skilled labour for high-impact projects."},
+
+ {t:"By function",
+  q:"Under classification by function, interest on construction loans is what kind of cost?",
+  o:["Administrative cost","Operating cost","Financial cost","Direct cost"],
+  a:2,
+  why:"<b>Financial costs involve interest on construction loans and financing charges.</b> Administrative costs include project management salaries and office administration; operating costs cover on-site expenses like equipment maintenance and fuel."},
+
+ {t:"By function",
+  q:"Equipment maintenance and fuel on site fall under which functional category?",
+  o:["Operating costs","Financial costs","Administrative costs","Sunk costs"],
+  a:0,
+  why:"<b>Operating costs cover on-site expenses like equipment maintenance and fuel.</b>"},
+
+ {t:"Terminology",
+  q:"How does the lesson define escalation?",
+  o:["A reserve held for unexpected changes during the project",
+     "Adjustments for price changes in labour or materials due to inflation or market volatility",
+     "The gradual reduction in value of construction equipment",
+     "General costs not directly tied to specific construction activities"],
+  a:1,
+  why:"<b>Escalation: adjustments for price changes in labour or materials due to inflation or market volatility.</b>"},
+
+ {t:"Terminology",
+  q:"How does the lesson define contingency?",
+  o:["A penalty applied for late completion",
+     "The profit margin added to a competitive bid",
+     "An allocated budget for unexpected costs or changes during the project lifecycle",
+     "The portion of the contract held back until completion"],
+  a:2,
+  why:"<b>Contingency: an allocated budget for unexpected costs or changes during the project lifecycle.</b>"},
+
+ {t:"Terminology",
+  q:"How does the lesson define depreciation?",
+  o:["The fall in a contractor's bonding capacity after a loss",
+     "The reduction in a bid price to win work",
+     "The loss of buying power caused by inflation",
+     "The gradual reduction in value of construction equipment or fixed assets over time due to wear and tear or obsolescence"],
+  a:3,
+  why:"<b>Depreciation: the gradual reduction in value of construction equipment or fixed assets over time due to wear and tear or obsolescence.</b>"},
+
+ {t:"Allocation",
+  q:"How does the lesson say indirect costs should be allocated to projects?",
+  o:["Apportionment based on usage, such as dividing office rent proportionally across projects",
+     "Charged entirely to the largest project in the portfolio",
+     "Recovered from the client as a separate change order",
+     "Written off at the end of the fiscal year"],
+  a:0,
+  why:"<b>Allocation to Projects: apportionment based on usage, such as dividing office rent proportionally across projects.</b> Misclassification &mdash; for example categorizing supervision as a direct cost &mdash; leads to budget inaccuracies."},
+
+ {t:"Cost behaviour",
+  q:"What is a semi-variable cost?",
+  o:["A cost that is fixed for one contractor and variable for another",
+     "A cost that has both fixed and variable components",
+     "A cost that changes only when the contract value changes",
+     "A cost shared equally between owner and contractor"],
+  a:1,
+  why:"<b>Semi-variable Costs: costs that have both fixed and variable components.</b>"},
+
+ {t:"Estimating",
+  q:"Parametric estimating is described as estimating costs using what?",
+  o:["Three estimates &mdash; optimistic, pessimistic and most likely",
+     "Expert judgment applied to the project as a whole",
+     "Mathematical relationships, for example cost per square foot",
+     "A full take-off of every task, summed to a total"],
+  a:2,
+  why:"<b>Parametric Estimating: costs are estimated using mathematical relationships (e.g., cost per square foot),</b> used for projects with repetitive tasks or standardized components. Three-point estimating uses optimistic, pessimistic and most likely values; bottom-up sums each element."}
+ ]
+},
+{
+ id:"p2", n:"Lesson 3", title:"Cost Accounting Systems",
+ blurb:"Overview of cost accounting systems, job order costing, and process costing in construction.",
+ qs:[
+ {t:"Definition",
+  q:"How does Lesson 3 define cost accounting systems?",
+  o:["Frameworks used to track, record, and analyse costs associated with specific construction projects or activities",
+     "The legal rules governing how contractors report income to the CRA",
+     "Software that automates progress billing to clients",
+     "A method of ranking subcontractor bids by unit price"],
+  a:0,
+  why:"<b>Cost accounting systems are frameworks used to track, record, and analyse costs associated with specific construction projects or activities.</b>"},
+
+ {t:"Purpose",
+  q:"Which of these does the lesson give as a purpose of cost accounting systems in construction?",
+  o:["Eliminating the need for a project budget",
+     "Supporting pricing and bidding decisions",
+     "Replacing the role of the project manager",
+     "Guaranteeing a fixed profit margin"],
+  a:1,
+  why:"Purpose in construction: <b>ensures accurate project budgeting, facilitates cost control and financial reporting, and supports pricing and bidding decisions.</b>"},
+
+ {t:"System choice",
+  q:"Which cost accounting system does the lesson match to unique, project-based activities?",
+  o:["Process costing","Activity-based costing","Job order costing","Standard costing"],
+  a:2,
+  why:"<b>Job Order Costing: for unique, project-based activities.</b> Process costing is for repetitive, standardized construction tasks."},
+
+ {t:"System choice",
+  q:"Which system does the lesson match to repetitive, standardized construction tasks?",
+  o:["Job order costing","Process costing","Marginal costing","Life-cycle costing"],
+  a:1,
+  why:"<b>Process Costing: for repetitive, standardized construction tasks.</b>"},
+
+ {t:"Components",
+  q:"Which four key components does the lesson list for a cost accounting system?",
+  o:["Estimating, tendering, invoicing and auditing",
+     "Planning, scheduling, procurement and closeout",
+     "Budgeting, financing, billing and collection",
+     "Cost recording, cost classification, cost analysis and reporting"],
+  a:3,
+  why:"Key components: <b>1. Cost Recording, 2. Cost Classification, 3. Cost Analysis, 4. Reporting.</b>"},
+
+ {t:"Challenges",
+  q:"Which of these does the lesson name as an implementation challenge for cost accounting systems?",
+  o:["High initial setup costs","Loss of the ability to price work",
+     "A legal ban on using software for cost data","Mandatory annual re-certification"],
+  a:0,
+  why:"Common challenges: <b>high initial setup costs, resistance to change within the organization, complexity in integrating with existing systems, and the requirement for skilled personnel.</b>"},
+
+ {t:"Job order",
+  q:"How does the lesson describe job order costing?",
+  o:["Costs are averaged over all units produced",
+     "Costs are tracked for specific, custom projects, with each project treated as a separate “job”",
+     "Costs are assigned only at the end of the fiscal year",
+     "Costs are estimated from industry benchmarks rather than recorded"],
+  a:1,
+  why:"<b>Job order costing tracks costs for specific, custom projects. Each construction project is treated as a separate “job.”</b> It requires detailed tracking of labor, materials and overheads."},
+
+ {t:"Job order steps",
+  q:"What is step 2 in the lesson's five steps of job order costing?",
+  o:["Assign direct materials and labour to the project",
+     "Generate reports for cost analysis and decision-making",
+     "Allocate overhead costs based on pre-determined rates",
+     "Compare actual costs to budgeted costs"],
+  a:2,
+  why:"The five steps are: <b>1. assign direct materials and labour, 2. allocate overhead costs based on pre-determined rates, 3. monitor and adjust costs, 4. generate reports, 5. compare actual costs to budgeted costs.</b>"},
+
+ {t:"Overhead",
+  q:"On what is the predetermined overhead rate usually based?",
+  o:["The client's contract value",
+     "The contractor's profit target",
+     "The number of subcontractors on site",
+     "Direct labor hours, machine hours, or another relevant cost driver"],
+  a:3,
+  why:"<b>Calculate a predetermined overhead rate, often based on direct labor hours, machine hours, or another relevant cost driver,</b> determined at the beginning of the period from historical data and expected costs."},
+
+ {t:"Job order steps",
+  q:"What does the lesson say the final step &mdash; comparing actual to budgeted costs &mdash; involves?",
+  o:["Conducting a variance analysis at the end of the project or at key milestones",
+     "Issuing a final invoice to the client",
+     "Re-tendering the remaining work",
+     "Writing off any unrecovered overhead"],
+  a:0,
+  why:"<b>Conduct a variance analysis at the end of the project or at key milestones,</b> assess the reasons for discrepancies, and apply lessons learned to improve future cost estimation."},
+
+ {t:"Applications",
+  q:"Which of these does the lesson give as a Canadian application of job order costing?",
+  o:["Asphalt production for road paving","Mass production of precast concrete elements",
+     "Residential housing projects","Manufacturing of standardized building materials"],
+  a:2,
+  why:"Examples in Canadian construction: <b>residential housing projects, commercial or industrial builds, and infrastructure developments like bridges or roads.</b> Asphalt production and precast elements are process costing examples."},
+
+ {t:"Job order",
+  q:"Which of these does the lesson list as a challenge of job order costing?",
+  o:["It cannot be used on infrastructure projects",
+     "Time-consuming data collection and complexity in allocating indirect costs",
+     "It averages costs so individual projects cannot be billed",
+     "It is not permitted under Canadian reporting standards"],
+  a:1,
+  why:"Challenges: <b>time-consuming data collection, complexity in allocating indirect costs, the need for robust accounting systems and skilled personnel, and potential for errors in manual tracking.</b>"},
+
+ {t:"Process costing",
+  q:"How are costs handled under process costing?",
+  o:["They are charged in full to the first unit completed",
+     "They are held as work-in-progress until handover",
+     "They are aggregated and divided among identical units",
+     "They are allocated to each client by contract value"],
+  a:2,
+  why:"<b>Costs are averaged over all units produced</b> &mdash; aggregated and divided among identical units, suitable for tasks with uniform outputs."},
+
+ {t:"Process costing",
+  q:"What does the lesson say to use when products are partially completed?",
+  o:["Equivalent units of production (EUP) calculations",
+     "A flat 50% allocation to work-in-process",
+     "Deferral of all costs to the next period",
+     "A separate job cost sheet for each unit"],
+  a:0,
+  why:"<b>Use equivalent units of production (EUP) calculations when products are partially completed,</b> assigning proportional costs to work-in-process inventory. Methods like weighted average or FIFO allocate costs based on production and inventory flows."},
+
+ {t:"Applications",
+  q:"Which of these is given as a Canadian application of process costing?",
+  o:["A custom commercial build in downtown Toronto",
+     "A one-off bridge replacement",
+     "A residential renovation contract",
+     "Prefabrication of modular construction components"],
+  a:3,
+  why:"Examples: <b>prefabrication of modular construction components, asphalt production for road paving, mass production of precast concrete elements, and manufacturing of standardized building materials.</b>"}
+ ]
+},
+{
+ id:"p3", n:"Lesson 4", title:"Cost Control Techniques",
+ blurb:"Variance analysis, earned value management, and cost-reduction strategies.",
+ qs:[
+ {t:"Definition",
+  q:"How does Lesson 4 define variance analysis?",
+  o:["A systematic approach to identifying, analyzing, and addressing the differences between planned and actual project performance",
+     "A review of subcontractor bids against the engineer's estimate",
+     "A method of adjusting contract prices for inflation",
+     "An audit of the contractor's financial statements"],
+  a:0,
+  why:"<b>Variance analysis is a systematic approach to identifying, analyzing, and addressing the differences between planned and actual project performance,</b> particularly in terms of costs and timelines."},
+
+ {t:"Steps",
+  q:"What is the first key step in variance analysis?",
+  o:["Calculate variances","Establish a baseline budget",
+     "Implement corrective measures","Analyze the causes of variances"],
+  a:1,
+  why:"<b>1. Establish a Baseline Budget</b> &mdash; develop a detailed project budget and schedule during planning; this baseline is the reference point for measuring performance."},
+
+ {t:"Formula",
+  q:"What is the formula for Cost Variance (CV)?",
+  o:["CV = PV &ndash; AC","CV = AC &ndash; EV","CV = Earned Value (EV) &ndash; Actual Cost (AC)","CV = EV / AC"],
+  a:2,
+  why:"<b>CV = Earned Value (EV) &ndash; Actual Cost (AC).</b> A positive CV means under budget, a negative CV means over budget."},
+
+ {t:"Formula",
+  q:"What is the formula for Schedule Variance (SV)?",
+  o:["SV = EV &ndash; Planned Value (PV)","SV = PV &ndash; AC","SV = EV / PV","SV = AC &ndash; PV"],
+  a:0,
+  why:"<b>SV = EV &ndash; PV.</b> A positive SV means ahead of schedule, a negative SV means behind schedule."},
+
+ {t:"Interpretation",
+  q:"What does a positive Cost Variance indicate?",
+  o:["Behind schedule","Under budget","Over budget","Ahead of schedule"],
+  a:1,
+  why:"<b>Positive CV: under budget. Negative CV: over budget.</b>"},
+
+ {t:"Formula",
+  q:"What is the formula for the Cost Performance Index (CPI), and what does CPI &lt; 1 mean?",
+  o:["CPI = EV &ndash; AC; below 1 means ahead of schedule",
+     "CPI = AC / EV; below 1 means under budget",
+     "CPI = EV / PV; below 1 means behind schedule",
+     "CPI = EV / AC; below 1 means cost efficiency is unfavourable"],
+  a:3,
+  why:"<b>CPI = EV / AC. CPI &gt; 1: cost efficiency is favourable; CPI &lt; 1: cost efficiency is unfavourable.</b>"},
+
+ {t:"Formula",
+  q:"What does the Schedule Performance Index measure, and how is it calculated?",
+  o:["Schedule efficiency; SPI = EV / PV","Cost efficiency; SPI = EV / AC",
+     "Productivity; SPI = AC / PV","Profitability; SPI = PV / EV"],
+  a:0,
+  why:"<b>SPI measures schedule efficiency. Formula: SPI = EV / PV.</b> SPI &gt; 1 is favourable, SPI &lt; 1 is unfavourable."},
+
+ {t:"Worked example",
+  q:"In the residential example (PV $500,000, EV $450,000, AC $475,000 after six months), what are CV and SV?",
+  o:["CV = +$25,000 and SV = +$50,000","CV = &ndash;$50,000 and SV = &ndash;$25,000",
+     "CV = &ndash;$25,000 and SV = &ndash;$50,000","CV = &ndash;$25,000 and SV = +$50,000"],
+  a:2,
+  why:"<b>CV = EV &ndash; AC = $450,000 &ndash; $475,000 = &ndash;$25,000 (over budget); SV = EV &ndash; PV = $450,000 &ndash; $500,000 = &ndash;$50,000 (behind schedule).</b>"},
+
+ {t:"Benefits",
+  q:"Which benefit of variance analysis does the lesson list first?",
+  o:["Reduced insurance premiums","Early identification of potential issues",
+     "Higher bid success rates","Lower financing costs"],
+  a:1,
+  why:"<b>Early Identification of Potential Issues</b> &mdash; variance analysis highlights deviations from the plan early, allowing proactive intervention before issues escalate."},
+
+ {t:"EVM",
+  q:"Which three dimensions of project performance does EVM integrate?",
+  o:["Quality, safety and cost","Labour, materials and equipment",
+     "Risk, quality and schedule","Scope, schedule and cost"],
+  a:3,
+  why:"<b>EVM integrates three critical dimensions of project performance &mdash; scope, schedule, and cost &mdash; into a unified framework.</b>"},
+
+ {t:"EVM terms",
+  q:"Planned Value (PV) is also referred to as what?",
+  o:["Budgeted Cost of Work Scheduled (BCWS)","Budgeted Cost of Work Performed (BCWP)",
+     "Actual Cost of Work Performed (ACWP)","Estimate at Completion (EAC)"],
+  a:0,
+  why:"<b>Planned Value (PV) is also referred to as the Budgeted Cost of Work Scheduled (BCWS)</b> &mdash; the approved budget for the scheduled work up to a specific point in time."},
+
+ {t:"EVM terms",
+  q:"Which EVM term is also called the Budgeted Cost of Work Performed (BCWP)?",
+  o:["Planned Value","Earned Value","Actual Cost","Cost Variance"],
+  a:1,
+  why:"<b>Earned Value (EV)</b> is the monetary worth of the completed work based on the budget, also known as the <b>Budgeted Cost of Work Performed (BCWP).</b> Actual Cost is the ACWP."},
+
+ {t:"Worked example",
+  q:"In the road project example (PV $500,000, EV $450,000, AC $480,000), what is the CPI and what does it show?",
+  o:["1.0667 &mdash; the project is under budget","0.9 &mdash; the project is behind schedule",
+     "1.0 &mdash; the project is exactly on budget","0.9375 &mdash; it indicates cost inefficiency"],
+  a:3,
+  why:"<b>CPI = EV / AC = 450,000 / 480,000 = 0.9375: indicates cost inefficiency.</b> The SPI of 0.9 is what reveals the project is behind schedule."},
+
+ {t:"Cost reduction",
+  q:"How does the lesson define value engineering?",
+  o:["Cutting the scope of work until the budget is met",
+     "A structured and systematic approach that analyzes the functions of a project to identify opportunities for cost optimization",
+     "Negotiating discounts with suppliers at the end of a project",
+     "Substituting subcontractors with in-house crews"],
+  a:1,
+  why:"<b>Value Engineering: a structured and systematic approach that involves analyzing the functions of a project or system to identify opportunities for cost optimization,</b> achieving essential features and performance at the lowest possible cost without compromising quality."},
+
+ {t:"Cost reduction",
+  q:"Crushing old concrete to use as aggregate for new foundations is the lesson's example of which strategy?",
+  o:["Waste reduction","Resource optimization","Technology integration","Subcontractor management"],
+  a:0,
+  why:"<b>Waste Reduction</b> &mdash; recycling materials onsite, using prefabricated components or repurposing demolition debris. The Port Mann Bridge Replacement Project is the lesson's case study, using BIM, local sourcing and schedule optimization."}
+ ]
+},
+{
+ id:"p4", n:"Lesson 5", title:"Financial Statements in Construction",
+ blurb:"Understanding financial statements, the three core statements, and ratio analysis for construction companies.",
+ qs:[
+ {t:"Definition",
+  q:"How does Lesson 5 define financial statements?",
+  o:["Internal memos summarising project progress",
+     "Formal records of the financial activities and position of a business",
+     "Contract documents listing agreed unit rates",
+     "Forecasts of future project revenue only"],
+  a:1,
+  why:"<b>Financial statements are formal records of the financial activities and position of a business.</b> In construction they assess project profitability, support stakeholder decision-making, and ensure compliance with Canadian regulations and standards."},
+
+ {t:"Key documents",
+  q:"Which three key documents does the lesson name?",
+  o:["Income statement, balance sheet and cash flow statement",
+     "Budget, schedule and risk register",
+     "Invoice, purchase order and progress claim",
+     "Income statement, tax return and audit report"],
+  a:0,
+  why:"Key documents: <b>Income Statement, Balance Sheet, Cash Flow Statement.</b>"},
+
+ {t:"Canada",
+  q:"Which standard does the lesson describe as mandatory for public companies?",
+  o:["ASPE","GAAP for municipalities","IFRS","CRA reporting rules"],
+  a:2,
+  why:"<b>IFRS Standards: International Financial Reporting Standards (mandatory for public companies).</b> ASPE &mdash; Accounting Standards for Private Enterprises &mdash; is used by private construction firms."},
+
+ {t:"Canada",
+  q:"Which framework does the lesson say private construction firms use?",
+  o:["IFRS","ASPE","CRA Compliance","Basel III"],
+  a:1,
+  why:"<b>ASPE: Accounting Standards for Private Enterprises (used by private construction firms).</b> CRA compliance covers revenue reporting requirements for the Canada Revenue Agency."},
+
+ {t:"Users",
+  q:"Which of these does the lesson class as an internal user of financial statements?",
+  o:["Lenders","Investors","Regulatory authorities","Project managers"],
+  a:3,
+  why:"<b>Internal Users: management and project managers.</b> External users are investors, lenders, suppliers and regulatory authorities."},
+
+ {t:"Components",
+  q:"Which two qualitative characteristics of financial statements does the lesson list?",
+  o:["Relevance and faithful representation","Accuracy and timeliness",
+     "Prudence and conservatism","Comparability and materiality"],
+  a:0,
+  why:"Qualitative characteristics: <b>relevance and faithful representation.</b> The quantitative measures are revenue, expenses, assets and liabilities."},
+
+ {t:"Income statement",
+  q:"What does an income statement for construction summarize?",
+  o:["Assets, liabilities and equity at a point in time",
+     "Cash inflows and outflows by activity",
+     "Revenues, costs, and profits over a period",
+     "Committed costs on open purchase orders"],
+  a:2,
+  why:"<b>Income Statement: summarizes revenues, costs, and profits over a period</b> &mdash; revenue from construction contracts, direct costs, overhead costs, and profit or loss."},
+
+ {t:"Balance sheet",
+  q:"How does the lesson define the balance sheet?",
+  o:["A record of all transactions in a fiscal year",
+     "A snapshot of a company's financial position at a given time",
+     "A projection of cash needs for the coming quarter",
+     "A summary of contract change orders"],
+  a:1,
+  why:"<b>Balance Sheet: a snapshot of a company's financial position at a given time</b> &mdash; assets, liabilities and equity."},
+
+ {t:"Construction assets",
+  q:"Which two construction-specific assets does the lesson name on the balance sheet?",
+  o:["Goodwill and patents","Bid bonds and letters of credit",
+     "Deferred revenue and prepaid insurance","Work-in-progress (WIP) and retainage receivables"],
+  a:3,
+  why:"Construction-specific assets: <b>work-in-progress (WIP) and retainage receivables.</b>"},
+
+ {t:"Cash flow statement",
+  q:"Under which section of the cash flow statement does the lesson place equipment purchases?",
+  o:["Investing activities","Operating activities","Financing activities","Non-cash activities"],
+  a:0,
+  why:"Sections: <b>Operating Activities: payments to subcontractors. Investing Activities: equipment purchases. Financing Activities: loan repayments.</b>"},
+
+ {t:"Interconnection",
+  q:"How does the lesson describe the flow between the statements?",
+  o:["Balance sheet equity feeds revenue in the income statement",
+     "Cash flow statement totals set the contract value",
+     "Income statement profit feeds retained earnings in the balance sheet",
+     "The three statements are prepared independently and never reconcile"],
+  a:2,
+  why:"<b>Income statement profit feeds retained earnings in the balance sheet, and the cash flow statement shows cash generated from those profits.</b> Monitoring all three ensures comprehensive financial oversight."},
+
+ {t:"Liquidity ratios",
+  q:"What is the quick ratio?",
+  o:["Current assets / current liabilities",
+     "(Current assets &ndash; inventory) / current liabilities",
+     "Revenue / total assets",
+     "EBIT / interest expense"],
+  a:1,
+  why:"<b>Quick Ratio: (current assets &ndash; inventory) / current liabilities,</b> highlighting the ability to cover immediate liabilities. The current ratio is current assets / current liabilities."},
+
+ {t:"Profitability ratios",
+  q:"How is gross margin calculated?",
+  o:["Net income / revenue","Revenue / total assets",
+     "(Revenue &ndash; direct costs) / revenue","Total liabilities / shareholder's equity"],
+  a:2,
+  why:"<b>Gross Margin: (revenue &ndash; direct costs) / revenue,</b> used to evaluate project profitability. Net profit margin is net income / revenue."},
+
+ {t:"Efficiency ratios",
+  q:"Which ratio indicates how quickly payments are collected?",
+  o:["Receivables turnover","Asset turnover","Current ratio","Interest coverage ratio"],
+  a:0,
+  why:"<b>Receivables Turnover: revenue / average accounts receivable &mdash; indicates how quickly payments are collected.</b> Asset turnover (revenue / total assets) measures asset efficiency in generating revenue."},
+
+ {t:"Leverage ratios",
+  q:"What is the interest coverage ratio, and what does it assess?",
+  o:["Total liabilities / shareholder's equity; it evaluates financial leverage",
+     "Net income / revenue; it measures overall profitability",
+     "Current assets / current liabilities; it shows short-term stability",
+     "EBIT / interest expense; it assesses the ability to service debt"],
+  a:3,
+  why:"<b>Interest Coverage Ratio: EBIT / interest expense &mdash; assesses ability to service debt.</b> Debt-to-equity (total liabilities / shareholder's equity) is what evaluates financial leverage."}
+ ]
+},
+{
+ id:"p5", n:"Lesson 6", title:"Budgeting in Construction Projects",
+ blurb:"Importance of budgeting, types of construction budgets, and preparing and monitoring a budget.",
+ qs:[
+ {t:"Definition",
+  q:"How does Lesson 6 define budgeting in construction projects?",
+  o:["A detailed financial plan that outlines the expected costs and revenues of a project",
+     "A record of costs already incurred on a project",
+     "The contract price agreed with the client",
+     "A schedule of payments to subcontractors"],
+  a:0,
+  why:"<b>A detailed financial plan for a construction project that outlines the expected costs and revenues</b> &mdash; and a tool for allocating resources and controlling project finances."},
+
+ {t:"Importance",
+  q:"Which of these does the lesson list under why budgeting matters in construction?",
+  o:["It removes the need for contingency funds",
+     "It guarantees the lowest tender price",
+     "It ensures financial feasibility of projects",
+     "It transfers financial risk to the client"],
+  a:2,
+  why:"Budgeting <b>ensures financial feasibility, facilitates resource allocation and cost control, mitigates financial risks, enhances stakeholder confidence and transparency, and supports decision-making throughout the project lifecycle.</b>"},
+
+ {t:"Poor budgeting",
+  q:"Which of these does the lesson name as an impact of poor budgeting?",
+  o:["Lower insurance premiums","Increased disputes and claims",
+     "Faster permit approvals","Reduced scope creep"],
+  a:1,
+  why:"Impacts of poor budgeting: <b>project delays due to insufficient funds, increased disputes and claims, compromised project quality, and loss of reputation and future opportunities.</b>"},
+
+ {t:"Communication",
+  q:"How does the lesson describe the budget as a communication tool?",
+  o:["As a confidential document for management only",
+     "As a contract clause enforcing payment terms",
+     "As a monthly report required by the lender",
+     "As a common reference point for all project stakeholders"],
+  a:3,
+  why:"<b>The budget serves as a common reference point for all project stakeholders,</b> clarifying expectations, providing transparency and reducing the risk of misunderstandings or misalignment."},
+
+ {t:"Monitoring",
+  q:"What role does the budget play in project performance monitoring?",
+  o:["It allows continuous monitoring of actual costs versus budgeted costs, giving an early warning system",
+     "It fixes the project scope so no changes are possible",
+     "It replaces the need for a project schedule",
+     "It sets the profit distributed to shareholders"],
+  a:0,
+  why:"<b>Budgeting allows for continuous monitoring of actual costs versus budgeted costs,</b> helping identify discrepancies and take corrective action early &mdash; an early warning system for adjustments in project execution."},
+
+ {t:"Long term",
+  q:"How does accurate budgeting help future work, according to the lesson?",
+  o:["It removes the need for site investigations",
+     "It provides valuable historical data for future bids",
+     "It guarantees repeat contracts with the same client",
+     "It lowers the cost of surety bonds automatically"],
+  a:1,
+  why:"<b>Accurate budgeting practices provide valuable historical data for future bids</b> and help build a reputation for delivering projects on time and within budget, increasing future opportunities."},
+
+ {t:"Budget types",
+  q:"Which four budget types does the lesson's overview list?",
+  o:["Capital, operating, financing and contingency budgets",
+     "Tender, contract, variation and final budgets",
+     "Preliminary budgets, detailed cost estimates, cash flow budgets and contingency budgets",
+     "Labour, material, equipment and overhead budgets"],
+  a:2,
+  why:"Overview of budget types: <b>preliminary budgets, detailed cost estimates, cash flow budgets, contingency budgets.</b>"},
+
+ {t:"Preliminary",
+  q:"What accuracy does the lesson give for a preliminary (rough order of magnitude) budget?",
+  o:["Usually within &plusmn;20% of actual costs","Usually within &plusmn;5% of actual costs",
+     "Usually within &plusmn;1% of actual costs","Accuracy cannot be estimated at all"],
+  a:0,
+  why:"<b>Accuracy can vary, usually within &plusmn;20% of actual costs.</b> It is based on limited data such as historical cost data and area estimates, and is used for feasibility studies."},
+
+ {t:"Preliminary",
+  q:"During which phase is the preliminary budget developed?",
+  o:["The closeout phase","The conceptual phase",
+     "The construction phase","The warranty phase"],
+  a:1,
+  why:"<b>Developed during the conceptual phase,</b> focusing on high-level estimates and providing a framework for initial funding decisions."},
+
+ {t:"Detailed budget",
+  q:"What is a detailed (definitive) budget based on?",
+  o:["Area estimates and historical averages",
+     "The client's stated funding limit",
+     "Detailed designs, drawings, and specifications",
+     "Unit prices published by the province"],
+  a:2,
+  why:"<b>A comprehensive budget that includes all costs based on detailed designs, drawings, and specifications,</b> covering direct and indirect costs and including contingency funds, allowances and escalation provisions."},
+
+ {t:"Contingency",
+  q:"What standard contingency percentage does the lesson give for Canada?",
+  o:["1% to 2%","3% to 4%","5% to 10%","15% to 20%"],
+  a:2,
+  why:"<b>Standard Contingency Percentage (Canada): typically ranges from 5% to 10%, depending on project complexity and risk factors.</b>"},
+
+ {t:"Unit price",
+  q:"When is a unit price budget used?",
+  o:["When the construction contract is based on unit prices and quantities are not fixed or may vary",
+     "When the project is funded entirely by grants",
+     "Only for projects under $1 million",
+     "When the design is fully complete and quantities are fixed"],
+  a:0,
+  why:"<b>Used when the construction contract is based on unit prices for materials or labor</b> &mdash; calculated from predefined unit costs (per square foot, per cubic meter, per labor hour) and suitable where quantities are not fixed or may vary."},
+
+ {t:"Cash flow budget",
+  q:"What does a cash flow budget focus on?",
+  o:["The itemized breakdown of every trade package",
+     "The timing of cash inflows and outflows throughout the project",
+     "The reserve held for unforeseen site conditions",
+     "The long-term maintenance costs after handover"],
+  a:1,
+  why:"<b>Focuses on the timing of cash inflows and outflows throughout the project,</b> ensuring sufficient liquidity to meet financial obligations as work progresses."},
+
+ {t:"Capital vs operational",
+  q:"Which costs does the operational budget cover?",
+  o:["Land acquisition and equipment purchases",
+     "Construction of the physical asset",
+     "Bid preparation and tendering costs",
+     "Ongoing maintenance, repairs, utilities and day-to-day operations after construction"],
+  a:3,
+  why:"<b>Operational Budget: focuses on ongoing costs for maintenance, repairs, utilities, and day-to-day operations after construction is complete.</b> The capital budget covers upfront costs such as land acquisition, construction and equipment purchases."},
+
+ {t:"Monitoring tools",
+  q:"Which tools and techniques does the lesson list for budget monitoring?",
+  o:["Earned value management, trend analysis and cloud-based platforms",
+     "Critical path method, crashing and fast-tracking",
+     "SWOT analysis, PESTLE and benchmarking",
+     "Job order costing, process costing and standard costing"],
+  a:0,
+  why:"Tools and techniques: <b>earned value management (EVM), trend analysis for predictive insights, and cloud-based platforms for real-time monitoring</b> &mdash; alongside software such as Procore and Buildertrend."}
+ ]
+},
+{
+ id:"p6", n:"Lesson 7", title:"Cash Flow Management",
+ blurb:"Cash flow forecasting, cash flow management techniques, and working capital management in construction.",
+ qs:[
+ {t:"Definition",
+  q:"How does Lesson 7 define cash flow forecasting?",
+  o:["The process of predicting the inflow and outflow of cash within a construction project",
+     "The recording of cash already received and paid",
+     "The preparation of the annual financial statements",
+     "The allocation of overheads to individual projects"],
+  a:0,
+  why:"<b>Cash flow forecasting is the process of predicting the inflow and outflow of cash within a construction project,</b> ensuring the project has enough liquidity to cover expenses at each stage."},
+
+ {t:"Cash flow cycle",
+  q:"When does the lesson say cash outflows peak?",
+  o:["During pre-construction, while securing contracts",
+     "During the construction phase, due to material and labor costs",
+     "After handover, during warranty and defect management",
+     "Outflows are level across all three phases"],
+  a:1,
+  why:"<b>Cash outflows are continuous through all phases, with peak outflows during construction due to material and labor costs.</b> Inflows may begin after contracts are signed, with progress payments during construction."},
+
+ {t:"Inflows",
+  q:"How does the lesson describe progress billings?",
+  o:["Amounts held back by clients until project completion",
+     "Project-specific loans, subsidies or grants",
+     "A lump sum paid at contract signing",
+     "Payments based on the percentage of work completed"],
+  a:3,
+  why:"<b>Progress Billings: payments are based on the percentage of work completed.</b> Retentions are amounts held back by clients until project completion."},
+
+ {t:"Inflows",
+  q:"What does the lesson say about the relationship between milestones and cash inflows?",
+  o:["Cash inflows typically correlate with project milestones, so delays in reaching them can cause cash flow disruptions",
+     "Milestones affect the schedule but never the cash position",
+     "Inflows are fixed monthly regardless of progress",
+     "Milestones only matter in the post-construction phase"],
+  a:0,
+  why:"<b>Cash inflows typically correlate with project milestones</b> (completion of structural work, electrical work, and so on), and <b>delays in reaching milestones can cause cash flow disruptions.</b>"},
+
+ {t:"Outflows",
+  q:"Which of these does the lesson list as a source of cash outflows?",
+  o:["Retentions released by the client","Progress billings",
+     "Overheads such as project management costs, site office expenses and utilities",
+     "Grants from the province"],
+  a:2,
+  why:"Sources of cash outflows: <b>material costs, labour costs, subcontractor payments, and overheads (project management costs, site office expenses, utilities).</b>"},
+
+ {t:"Influences",
+  q:"Which factor does the lesson link to construction activity slowing in winter?",
+  o:["Project delays","Seasonal variations","Cost overruns","Changes in labor costs"],
+  a:1,
+  why:"<b>Seasonal Variations: construction activity may slow down in winter or be affected by weather conditions.</b>"},
+
+ {t:"Forecasting",
+  q:"Which three forecasting methods does the lesson name?",
+  o:["Historical data analysis, expert judgment and software tools",
+     "Monte Carlo, PERT and regression",
+     "Top-down, bottom-up and parametric",
+     "Brainstorming, Delphi and SWOT"],
+  a:0,
+  why:"Methods for forecasting: <b>historical data analysis, expert judgment, and software tools,</b> with regular updates to forecasts based on actual project performance."},
+
+ {t:"Template",
+  q:"In the cash flow forecast template, what is net cash flow?",
+  o:["Total inflows for the project duration",
+     "Revenue minus direct costs",
+     "The difference between inflows and outflows, showing the project's cash balance at each stage",
+     "The retainage held by the client"],
+  a:2,
+  why:"<b>Net Cash Flow: the difference between inflows and outflows, showing the project's cash balance at each stage.</b>"},
+
+ {t:"Payments",
+  q:"What does the lesson advise on client payment terms?",
+  o:["Leave terms open so clients can pay when convenient",
+     "Apply the same terms as the subcontract, whatever they are",
+     "Bill only once at project completion to reduce admin",
+     "Set clear payment terms in contracts (e.g., net 30, net 60) and monitor payments actively"],
+  a:3,
+  why:"<b>Set clear payment terms in contracts (e.g., net 30, net 60)</b> and <b>monitor payments actively to follow up on overdue invoices</b>, alongside expediting invoicing and regular communication with clients."},
+
+ {t:"Retainage",
+  q:"How does the lesson define retainage, and what is the usual amount?",
+  o:["The portion of the contract amount held back by the client until the project is completed satisfactorily, usually 5&ndash;10% of the contract value",
+     "A deposit paid by the contractor before starting work, usually 10&ndash;15%",
+     "The contingency the contractor holds in its own budget, usually 5%",
+     "The final profit margin released at closeout, usually 2&ndash;3%"],
+  a:0,
+  why:"<b>Retainage refers to the portion of the contract amount held back by the client or owner until the project is completed satisfactorily, usually 5&ndash;10% of the contract value.</b> Track it separately so it is included in cash flow forecasts."},
+
+ {t:"Short-term finance",
+  q:"Which of these does the lesson give as a con of using a line of credit?",
+  o:["It cannot be drawn on more than once",
+     "Interest costs, the need for good credit, and potential debt accumulation if not managed properly",
+     "It requires the client's written approval",
+     "Repayment terms are inflexible"],
+  a:1,
+  why:"Cons: <b>interest costs, the need for good credit, and potential debt accumulation if not managed properly.</b> The pros are quick access to funds, flexible repayment terms, and smoothing short-term liquidity issues."},
+
+ {t:"Payables",
+  q:"What does the lesson suggest to improve collection times?",
+  o:["Extend payment terms for all clients",
+     "Stop invoicing until the project is complete",
+     "Offer early payment discounts to encourage quicker payments",
+     "Increase retainage held from subcontractors"],
+  a:2,
+  why:"<b>Implement a robust invoicing system to ensure timely collections, offer early payment discounts to encourage quicker payments,</b> and use collection agencies or legal action if necessary. On the payable side, negotiate favourable terms with suppliers to extend accounts payable."},
+
+ {t:"Working capital",
+  q:"What is the formula for working capital?",
+  o:["Current assets / current liabilities",
+     "Revenue &ndash; direct costs",
+     "Total assets &ndash; total liabilities",
+     "Current Assets &ndash; Current Liabilities"],
+  a:3,
+  why:"<b>Working Capital = Current Assets &ndash; Current Liabilities.</b> It reflects the liquidity available to run day-to-day operations. The working capital <i>ratio</i> is the ratio of current assets to current liabilities."},
+
+ {t:"Working capital",
+  q:"What does negative working capital suggest?",
+  o:["A potential liquidity issue &mdash; the company may struggle to meet short-term obligations without additional financing",
+     "That the company is holding too much cash",
+     "That the project is ahead of schedule",
+     "That retainage has been released early"],
+  a:0,
+  why:"<b>Negative Working Capital: suggests a potential liquidity issue, as the company may struggle to meet short-term obligations without additional financing.</b> It may signal the need for short-term loans or external financing."},
+
+ {t:"KPIs",
+  q:"Which KPIs does the lesson name for measuring working capital efficiency?",
+  o:["ROI, NPV and IRR",
+     "The working capital ratio, days sales outstanding (DSO) and days payable outstanding (DPO)",
+     "CPI, SPI and EV",
+     "Gross margin, net margin and asset turnover"],
+  a:1,
+  why:"<b>Track KPIs like the working capital ratio, days sales outstanding (DSO), and days payable outstanding (DPO)</b> to measure working capital efficiency and identify potential cash flow issues."}
+ ]
+},
+{
+ id:"p7", n:"Lesson 8", title:"Financing Construction Projects",
+ blurb:"Sources of financing, capital budgeting techniques, and lease versus buy decisions.",
+ qs:[
+ {t:"Equity",
+  q:"How does Lesson 8 define equity financing?",
+  o:["Borrowing money that must be repaid with interest",
+     "Raising capital by selling ownership shares in a construction project",
+     "Receiving a government grant for an eligible project",
+     "Leasing equipment instead of buying it"],
+  a:1,
+  why:"<b>Equity financing involves raising capital by selling ownership shares in a construction project.</b> Investors provide capital in exchange for a stake in the project's profits or assets."},
+
+ {t:"Equity",
+  q:"Which pair does the lesson give as the cons of equity financing?",
+  o:["Dilution of control for project owners, and potential conflicts with investors over decision-making",
+     "Regular interest payments and risk of default",
+     "Higher long-term costs and lack of ownership",
+     "Large initial capital outlay and risk of obsolescence"],
+  a:0,
+  why:"Cons of equity financing: <b>dilution of control for project owners, and potential for conflicts with investors regarding decision-making.</b> Its pros are no repayment obligations and shared risk."},
+
+ {t:"Debt",
+  q:"Which pair does the lesson give as the pros of debt financing?",
+  o:["No repayment obligations and shared risk",
+     "Tax-free returns and guaranteed approval",
+     "Retaining full control over the project, and fixed repayment terms and interest rates",
+     "Flexible duration and no maintenance responsibility"],
+  a:2,
+  why:"Pros of debt financing: <b>retain full control over the project; fixed repayment terms and interest rates.</b> Its cons are regular interest and principal repayment obligations, and the risk of default if the project fails to generate enough revenue."},
+
+ {t:"Government",
+  q:"Which types of government financing does the lesson list?",
+  o:["Equity stakes and joint ventures",
+     "Mezzanine debt and crowdfunding",
+     "Performance and payment bonds",
+     "Grants, subsidies, low-interest loans, tax incentives and rebates"],
+  a:3,
+  why:"Types of government financing: <b>grants, subsidies, low-interest loans; tax incentives and rebates</b> &mdash; at municipal, provincial and federal levels."},
+
+ {t:"Joint ventures",
+  q:"How does the lesson describe joint ventures?",
+  o:["Partnerships between two or more entities to jointly finance and manage construction projects, sharing resources, risks and rewards",
+     "A lender taking an ownership stake in place of interest",
+     "A contractor subletting all work to specialist trades",
+     "A public body funding a private development outright"],
+  a:0,
+  why:"<b>Joint ventures (JVs) involve partnerships between two or more entities to jointly finance and manage construction projects,</b> with partners sharing resources, risks and rewards. In Canada, large infrastructure projects like bridges or highways often use JVs."},
+
+ {t:"Mezzanine",
+  q:"Where does mezzanine financing sit in the capital structure?",
+  o:["Ahead of senior debt as a first lien",
+     "Between senior debt (first lien) and equity, often structured as subordinated debt",
+     "Alongside government grants",
+     "Entirely outside the capital structure"],
+  a:1,
+  why:"<b>Often structured as subordinated debt, mezzanine financing sits between senior debt (first lien) and equity in the capital structure.</b> It is a hybrid of debt and equity, used when traditional financing is unavailable or insufficient."},
+
+ {t:"Crowdfunding",
+  q:"How does the lesson describe crowdfunding in construction?",
+  o:["Borrowing from a single institutional lender",
+     "Selling shares to accredited investors only",
+     "Raising small amounts of capital from a large number of individuals, often through online platforms",
+     "Government matching of private donations"],
+  a:2,
+  why:"<b>Crowdfunding involves raising small amounts of capital from a large number of individuals, often through online platforms,</b> and may support small-scale or community-based projects such as eco-friendly buildings or local developments."},
+
+ {t:"Capital budgeting",
+  q:"How does the lesson define capital budgeting in construction?",
+  o:["Setting the annual overhead recovery rate",
+     "Allocating cash to weekly payroll",
+     "Preparing the tender price for a single project",
+     "The process of evaluating and selecting long-term investments in line with the company's goals"],
+  a:3,
+  why:"<b>Capital budgeting is the process of evaluating and selecting long-term investments that are in line with the company's goals.</b> In construction it determines which projects are worth pursuing based on their financial viability."},
+
+ {t:"NPV",
+  q:"What does a positive NPV indicate?",
+  o:["That the project will add value to the company",
+     "That the project will break even exactly",
+     "That the discount rate was set too high",
+     "That the payback period is under one year"],
+  a:0,
+  why:"NPV <b>calculates the difference between the present value of cash inflows and the present value of cash outflows over a project's lifespan. A positive NPV indicates that a project will add value to the company.</b>"},
+
+ {t:"IRR",
+  q:"How is the Internal Rate of Return defined?",
+  o:["The average annual profit divided by the initial investment",
+     "The discount rate that makes the NPV of a project equal to zero",
+     "The rate charged by the lender on a construction loan",
+     "The ratio of present value of inflows to initial investment"],
+  a:1,
+  why:"<b>The Internal Rate of Return (IRR) is the discount rate that makes the NPV of a project equal to zero.</b> It represents the expected annual return on a project."},
+
+ {t:"IRR",
+  q:"Which limitation of IRR does the lesson give?",
+  o:["It cannot be expressed as a percentage",
+     "It always understates returns on large projects",
+     "It may give multiple IRR values for non-conventional cash flows, and assumes interim cash flows are reinvested at the same rate as IRR",
+     "It ignores the size of the initial investment entirely"],
+  a:2,
+  why:"Limitations of IRR: <b>may give multiple IRR values for non-conventional cash flows; assumes that all interim cash flows are reinvested at the same rate as IRR.</b>"},
+
+ {t:"Payback",
+  q:"For an investment of $2 million with annual cash inflows of $500,000, what payback period does the lesson give?",
+  o:["2 years","2.5 years","3 years","4 years"],
+  a:3,
+  why:"<b>For an investment of $2 million with annual cash inflows of $500,000, the payback period would be 4 years.</b> A shorter payback period indicates lower risk."},
+
+ {t:"Profitability index",
+  q:"If the present value of cash inflows is $5 million and the initial investment is $4 million, what is the PI and what does it mean?",
+  o:["1.25 &mdash; a PI greater than 1 indicates a good investment",
+     "0.8 &mdash; the project should be rejected",
+     "1.0 &mdash; the project exactly breaks even",
+     "5.0 &mdash; the project returns five times its cost"],
+  a:0,
+  why:"<b>If the present value of cash inflows is $5 million and the initial investment is $4 million, the PI would be 1.25. A PI greater than 1 indicates a good investment.</b>"},
+
+ {t:"Comparison",
+  q:"How does the lesson summarise NPV against the other capital budgeting methods?",
+  o:["Simple but doesn't account for the time value of money",
+     "Strongest indicator of value but sensitive to discount rates",
+     "Provides a percentage return, useful for comparing projects",
+     "Helps rank projects but can be misleading for mutually exclusive projects"],
+  a:1,
+  why:"<b>NPV: strongest indicator of value but sensitive to discount rates</b> (accurate but complex). The payback period is simple but ignores the time value of money; IRR gives a percentage return; PI helps rank projects."},
+
+ {t:"Lease vs buy",
+  q:"Which advantage of buying does the lesson highlight for tax purposes?",
+  o:["Lease payments are fully deductible",
+     "Purchases are exempt from provincial sales tax",
+     "Owning assets offers depreciation benefits, lowering taxable income",
+     "Ownership removes the need for insurance"],
+  a:2,
+  why:"<b>Depreciation &amp; Tax Benefits: owning assets offers depreciation benefits for tax purposes, lowering taxable income.</b> Buying also builds ownership and lets assets be used as collateral, but requires a large initial capital outlay and carries maintenance and obsolescence risk; leasing could instead provide tax deductions for rental payments."}
+ ]
+},
+{
+ id:"p8", n:"Lesson 9", title:"Risk Management in Construction",
+ blurb:"Identifying and assessing risks, risk mitigation strategies, and insurance and bonding in construction projects.",
+ qs:[
+ {t:"Definition",
+  q:"How does Lesson 9 define risk management?",
+  o:["The process of identifying, assessing, and managing risks that could impact a project",
+     "The purchase of insurance to cover all project losses",
+     "The transfer of every project risk to subcontractors",
+     "The recording of incidents after they occur"],
+  a:0,
+  why:"<b>Risk management is the process of identifying, assessing, and managing risks that could impact a project</b> &mdash; proactively addressing potential risks to reduce their impact on project objectives."},
+
+ {t:"Process",
+  q:"Which four stages make up the risk management process in the lesson?",
+  o:["Avoidance, reduction, transfer and acceptance",
+     "Identification, assessment, mitigation and monitoring",
+     "Planning, execution, control and closeout",
+     "Qualitative, quantitative, prioritization and scoring"],
+  a:1,
+  why:"Overview of the risk management process: <b>Identification, Assessment, Mitigation, Monitoring.</b> Avoidance, reduction, transfer and acceptance are the four mitigation <i>strategies</i>."},
+
+ {t:"Risk types",
+  q:"Labor strikes and supply chain breakdowns fall under which risk type?",
+  o:["Legal risks","Financial risks","Schedule risks","Operational risks"],
+  a:3,
+  why:"<b>Operational Risks: shortages of materials or workforce; labor strikes or supply chain breakdowns.</b>"},
+
+ {t:"Risk types",
+  q:"Contract disputes with clients, subcontractors or suppliers fall under which risk type?",
+  o:["Legal risks","Operational risks","Safety risks","Environmental risks"],
+  a:0,
+  why:"<b>Legal Risks: contract disputes with clients, subcontractors, or suppliers; changes in regulations or legislation affecting project delivery.</b>"},
+
+ {t:"Identification",
+  q:"Which of these does the lesson list as a risk identification method?",
+  o:["Monte Carlo simulation","Risk checklists and templates",
+     "Risk matrix plotting","Sensitivity analysis"],
+  a:1,
+  why:"Risk identification methods: <b>brainstorming sessions, expert judgment and consultation, historical data and lessons learned, and risk checklists and templates.</b> Monte Carlo belongs to quantitative risk analysis."},
+
+ {t:"Assessment",
+  q:"What does qualitative risk analysis involve?",
+  o:["Applying probability distributions to model financial impact",
+     "Calculating the exact dollar impact of each risk",
+     "Assessing the likelihood and impact of each risk as high, medium or low, and prioritizing accordingly",
+     "Assigning insurance coverage to each identified risk"],
+  a:2,
+  why:"<b>Qualitative Risk Analysis: assessing the likelihood and impact of each risk (e.g., high, medium, low)</b> and prioritizing risks based on severity and probability of occurrence."},
+
+ {t:"Assessment",
+  q:"Which technique does the lesson place under quantitative risk analysis?",
+  o:["Brainstorming sessions","Monte Carlo simulations and probability distributions",
+     "SWOT analysis","Risk checklists"],
+  a:1,
+  why:"<b>Quantitative Risk Analysis: applying mathematical models, such as Monte Carlo simulations or probability distributions, to assess risk impact</b> and calculate potential financial impact or schedule delays."},
+
+ {t:"Tools",
+  q:"How does the lesson describe the Delphi technique?",
+  o:["A software platform for logging risks",
+     "A method of categorizing risks into groups",
+     "A matrix plotting likelihood against impact",
+     "A structured communication technique that gathers input from a panel of experts to assess risks"],
+  a:3,
+  why:"<b>Delphi Technique: a structured communication technique that gathers input from a panel of experts to assess risks.</b> The Risk Breakdown Structure (RBS) is what categorizes risks into groups; risk registers and logs document and track them."},
+
+ {t:"Canada",
+  q:"Which Canadian legal and regulatory considerations does the lesson raise in risk assessment?",
+  o:["Compliance with Occupational Health and Safety (OHS) laws, Environmental Impact Assessments, and changes in building codes",
+     "IFRS and ASPE reporting standards",
+     "CRA revenue reporting and payroll deductions",
+     "Provincial lien legislation and holdback rules"],
+  a:0,
+  why:"<b>Compliance with Canadian Occupational Health and Safety (OHS) laws, Environmental Impact Assessments (EIA), and changes in building codes and regulations.</b>"},
+
+ {t:"Mitigation",
+  q:"Which four risk mitigation strategies does the lesson list?",
+  o:["Identify, assess, mitigate and monitor",
+     "Avoidance, reduction, transfer and acceptance",
+     "Insure, bond, subcontract and indemnify",
+     "Prevent, detect, correct and report"],
+  a:1,
+  why:"<b>Risk Avoidance</b> (altering the project plan to eliminate the risk), <b>Risk Reduction</b> (reducing likelihood or severity), <b>Risk Transfer</b> (shifting the risk to another party) and <b>Risk Acceptance</b> (acknowledging risks and preparing for them)."},
+
+ {t:"Avoidance",
+  q:"Which of these is given as a risk avoidance technique?",
+  o:["Introducing quality control measures",
+     "Securing insurance or bonds",
+     "Setting aside contingency funds",
+     "Avoiding high-risk contractors or suppliers by carefully vetting them"],
+  a:3,
+  why:"Risk avoidance techniques: <b>modifying project scope or objectives, changing construction methods or materials, and avoiding high-risk contractors or suppliers.</b> Quality control is risk reduction; insurance is risk transfer; contingency funds accompany risk acceptance."},
+
+ {t:"Transfer",
+  q:"Which of these does the lesson list as a risk transfer method?",
+  o:["Subcontracting high-risk elements to specialized contractors",
+     "Improving safety protocols and training",
+     "Using project management software to track risks",
+     "Narrowing down project goals"],
+  a:0,
+  why:"Risk transfer methods: <b>subcontracting high-risk elements, transferring risks through insurance or bonding, and shifting financial risks through joint ventures or partnerships.</b>"},
+
+ {t:"Insurance vs bonding",
+  q:"What key difference does the lesson draw between insurance and bonding?",
+  o:["Insurance is optional while bonding is always mandatory",
+     "Insurance covers unforeseen events and losses, while bonding guarantees performance and payment obligations",
+     "Insurance is issued by owners, bonding by contractors",
+     "Insurance applies before construction, bonding only after handover"],
+  a:1,
+  why:"<b>Insurance: covers unforeseen events and losses. Bonding: guarantees performance and payment obligations.</b>"},
+
+ {t:"Insurance",
+  q:"Which insurance covers design errors and omissions by architects and engineers?",
+  o:["General liability insurance","Builder's risk insurance",
+     "Professional liability insurance","Workers' compensation insurance"],
+  a:2,
+  why:"<b>Professional Liability Insurance: covers design errors and omissions by architects and engineers.</b> Builder's risk protects against damage to the project under construction; general liability covers third-party injuries and property damage."},
+
+ {t:"Bonds",
+  q:"Which bond protects owners if contractors fail to honor their bids?",
+  o:["Bid bond","Performance bond","Payment bond","Surety deposit"],
+  a:0,
+  why:"<b>Bid Bonds: protect owners if contractors fail to honor bids.</b> Performance bonds guarantee project completion; payment bonds ensure payment to subcontractors and suppliers."}
+ ]
+},
+{
+ id:"p9", n:"Lesson 10", title:"Financial Decision Making",
+ blurb:"Time value of money, investment appraisal techniques, and capital structure decisions for construction companies.",
+ qs:[
+ {t:"TVM",
+  q:"How does Lesson 10 define the time value of money?",
+  o:["The principle that a sum of money is worth more today than the same sum in the future due to its potential earning capacity",
+     "The rate at which construction costs inflate each year",
+     "The interest a contractor pays on a construction loan",
+     "The delay between invoicing a client and being paid"],
+  a:0,
+  why:"<b>TVM: the principle that a sum of money is worth more today than the same sum in the future due to its potential earning capacity.</b>"},
+
+ {t:"TVM",
+  q:"How does the lesson define present value (PV)?",
+  o:["The value of a current sum after being invested over time",
+     "The current value of future cash flows discounted at a specific rate",
+     "The rate used to discount future cash flows",
+     "The cash left after all project costs are paid"],
+  a:1,
+  why:"<b>Present Value (PV): the current value of future cash flows discounted at a specific rate.</b> Future Value (FV) is the value of a current sum after being invested over time; the discount rate is the rate used to discount future cash flows to the present."},
+
+ {t:"TVM",
+  q:"Which of these does the lesson list as a TVM application in construction?",
+  o:["Selecting a cost accounting system",
+     "Setting overhead recovery rates",
+     "Choosing a procurement route",
+     "Assessing financial feasibility by ensuring project returns exceed the cost of capital"],
+  a:3,
+  why:"TVM applications: <b>evaluating project cash flows, planning payment schedules, and assessing financial feasibility &mdash; ensuring project returns exceed cost of capital.</b>"},
+
+ {t:"NPV",
+  q:"How does the lesson define NPV?",
+  o:["The difference between the present value of cash inflows and the present value of cash outflows",
+     "The rate at which a project breaks even",
+     "The total of all cash inflows over a project's life",
+     "The value created per dollar invested"],
+  a:0,
+  why:"<b>NPV: the difference between the present value of cash inflows and the present value of cash outflows.</b> The lesson's case study uses an initial investment of $1,000,000, inflows of $400,000, $450,000 and $500,000 over years 1&ndash;3, and a discount rate of 7%."},
+
+ {t:"IRR",
+  q:"In the lesson's example, Project A has an IRR of 12% and Project B 9%. Which is chosen and why?",
+  o:["Project B, because a lower IRR means lower risk",
+     "Neither, because IRR cannot compare projects",
+     "Project A, for the higher return, assuming similar risk profiles",
+     "Project A, but only if its payback period is longer"],
+  a:2,
+  why:"<b>Choose Project A for higher return, assuming similar risk profiles.</b> IRR is the discount rate at which the NPV of a project equals zero, used to evaluate and compare profitability."},
+
+ {t:"Challenges",
+  q:"Which practical challenges in applying TVM does the lesson raise?",
+  o:["Lack of accounting software and staff training",
+     "Uncertainty in cash flow predictions and determining the appropriate discount rate",
+     "Difficulty obtaining surety bonds",
+     "Seasonal shutdowns and weather delays"],
+  a:1,
+  why:"Practical challenges: <b>uncertainty in cash flow predictions</b> (revenue and cost variability over time) and <b>determining the appropriate discount rate,</b> given market conditions and risk factors."},
+
+ {t:"Appraisal",
+  q:"How does the lesson define investment appraisal?",
+  o:["The evaluation of the profitability and risk of a potential investment",
+     "The audit of completed project accounts",
+     "The valuation of a contractor's equipment fleet",
+     "The comparison of tender prices received"],
+  a:0,
+  why:"<b>Investment appraisal is the evaluation of the profitability and risk of a potential investment,</b> helping stakeholders make informed decisions on capital-intensive construction projects."},
+
+ {t:"Appraisal",
+  q:"Which six common techniques does the lesson list for investment appraisal?",
+  o:["NPV, IRR, CPI, SPI, EV and PV",
+     "Top-down, bottom-up, parametric, analogous, three-point and Monte Carlo",
+     "Payback period, NPV, IRR, PI, sensitivity analysis and real options",
+     "Current ratio, quick ratio, gross margin, net margin, DSO and DPO"],
+  a:2,
+  why:"Common techniques: <b>Payback Period, Net Present Value (NPV), Internal Rate of Return (IRR), Profitability Index (PI), Sensitivity Analysis and Real Options.</b>"},
+
+ {t:"Payback",
+  q:"With an initial investment of $500,000 and an annual cash inflow of $100,000, what payback period does the lesson give?",
+  o:["2 years","3 years","4 years","5 years"],
+  a:3,
+  why:"<b>Initial Investment: $500,000; Annual Cash Inflow: $100,000; Payback Period = 5 years.</b> Its cons: it ignores cash flows after the payback period and the time value of money."},
+
+ {t:"NPV",
+  q:"Which pair does the lesson give as the pros and cons of NPV?",
+  o:["Simple and quick, but ignores the time value of money",
+     "Accounts for the time value of money and gives a direct profitability measure, but requires accurate estimation of the discount rate and cash flows",
+     "Easy to compare across projects, but may be misleading for mutually exclusive projects",
+     "Measures value per dollar invested, but lacks project scope"],
+  a:1,
+  why:"<b>Pros: accounts for time value of money and provides a direct profitability measure. Cons: requires accurate estimation of discount rate and cash flows.</b>"},
+
+ {t:"Profitability index",
+  q:"What is the PI decision rule, and what is the PI in the lesson's example ($600,000 PV of cash flows, $500,000 initial investment)?",
+  o:["Accept if PI &gt; 1; the example gives PI = 1.2 (acceptable)",
+     "Accept if PI &lt; 1; the example gives PI = 0.83",
+     "Accept if PI &gt; 2; the example gives PI = 1.2 (rejected)",
+     "Accept if PI = 1; the example gives PI = 1.0"],
+  a:0,
+  why:"<b>PI &gt; 1: accept the project; PI &lt; 1: reject the project.</b> With PV of cash flows $600,000 and an initial investment of $500,000, <b>PI = 1.2 (acceptable).</b>"},
+
+ {t:"Sensitivity",
+  q:"What does sensitivity analysis examine, in the lesson's words?",
+  o:["The likelihood that a risk will occur",
+     "The point at which a project breaks even",
+     "How changes in key variables impact project outcomes",
+     "The reinvestment rate of interim cash flows"],
+  a:2,
+  why:"<b>Sensitivity analysis examines how changes in key variables impact project outcomes,</b> identifying risk factors and helping contingency planning &mdash; for example analyzing the effect of a 10% increase in material costs on NPV."},
+
+ {t:"Real options",
+  q:"What flexibility does the real options approach give, according to the lesson?",
+  o:["The right to renegotiate the contract price annually",
+     "The ability to delay, expand, or abandon a project based on changing circumstances",
+     "The option to convert debt financing into equity",
+     "The choice between leasing and buying equipment"],
+  a:1,
+  why:"Key features: <b>the ability to delay, expand, or abandon a project based on changing circumstances</b> &mdash; such as delaying a high-rise project due to market conditions, or adding floors based on future demand."},
+
+ {t:"Capital structure",
+  q:"How does the lesson define capital structure?",
+  o:["The legal ownership structure of a construction firm",
+     "The breakdown of a project budget by trade",
+     "The schedule of loan repayments over a project's life",
+     "The mix of debt and equity used by a company to finance its operations and growth"],
+  a:3,
+  why:"<b>Capital structure refers to the mix of debt and equity used by a company to finance its operations and growth</b> &mdash; debt being loans, bonds and other borrowed funds, equity being shareholder contributions and retained earnings."},
+
+ {t:"Leverage",
+  q:"How does the lesson define leverage in construction finance?",
+  o:["The use of borrowed funds to increase potential returns to equity",
+     "The ability to negotiate better supplier terms through volume",
+     "The proportion of fixed costs in a project budget",
+     "The use of equipment as collateral for a lease"],
+  a:0,
+  why:"<b>Leverage: use of borrowed funds to increase potential returns to equity.</b> It can amplify profits during good times and increases risk during downturns; leverage ratios include debt-to-equity and interest coverage."}
+ ]
+}
+];
+
+/* ===================== render and scoring ===================== */
+const LET = ["a","b","c","d"];
+const state = LESSONS.map(L => new Array(L.qs.length).fill(null));
+const TOTAL = LESSONS.reduce((s,L) => s + L.qs.length, 0);
+
+function el(tag, cls, html){
+  const n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(html !== undefined) n.innerHTML = html;
+  return n;
+}
+
+const mount = document.getElementById("mount");
+let running = 0;
+
+LESSONS.forEach((L, li) => {
+  const head = el("div","part");
+  head.id = L.id;
+  head.appendChild(el("div","kicker", L.n + " &middot; 15 marks"));
+  head.appendChild(el("h2", null, L.title));
+  head.appendChild(el("p", null, L.blurb));
+  mount.appendChild(head);
+
+  const list = el("div","qlist");
+  list.dataset.lesson = li;
+  L.qs.forEach((item, i) => {
+    const num = ++running;
+    const wrap = el("div","q");
+    const qh = el("div","q-head");
+    qh.appendChild(el("span","q-num", num + "."));
+    qh.appendChild(el("p","q-text", item.q));
+    if(item.t) qh.appendChild(el("span","q-tag", item.t));
+    wrap.appendChild(qh);
+
+    const ul = el("ul","opts");
+    item.o.forEach((opt, j) => {
+      const li2 = document.createElement("li");
+      const b = el("button","opt");
+      b.type = "button";
+      b.appendChild(el("span","l", LET[j] + ")"));
+      b.appendChild(el("span",null, opt));
+      b.addEventListener("click", () => {
+        if(state[li][i] !== null) return;
+        state[li][i] = j;
+        paint(li, i);
+        update();
+      });
+      li2.appendChild(b);
+      ul.appendChild(li2);
+    });
+    wrap.appendChild(ul);
+    wrap.appendChild(el("div","why","<b>Why:</b> " + item.why));
+    list.appendChild(wrap);
+  });
+  mount.appendChild(list);
+});
+
+const lists = [...document.querySelectorAll(".qlist")];
+
+function paint(li, i, reveal){
+  const item = LESSONS[li].qs[i];
+  const wrap = lists[li].children[i];
+  const picked = state[li][i];
+  if(!(reveal || picked !== null)) return;
+  wrap.querySelectorAll(".opt").forEach((b, j) => {
+    b.disabled = true;
+    b.classList.remove("correct","wrong");
+    if(j === item.a) b.classList.add("correct");
+    if(picked !== null && j === picked && j !== item.a) b.classList.add("wrong");
+  });
+  wrap.querySelector(".why").classList.add("show");
+}
+
+function scoreOf(li){
+  return state[li].reduce((s, pick, i) => s + (pick === LESSONS[li].qs[i].a ? 1 : 0), 0);
+}
+
+function update(){
+  let total = 0, answered = 0;
+  LESSONS.forEach((L, li) => {
+    const s = scoreOf(li);
+    total += s;
+    answered += state[li].filter(v => v !== null).length;
+    document.getElementById("t-" + li).textContent = s;
+  });
+  document.getElementById("t-all").textContent = total;
+  document.getElementById("bar").style.width = (answered / TOTAL * 100) + "%";
+
+  const done = document.getElementById("done");
+  if(answered === TOTAL){
+    done.classList.add("show");
+    const per = LESSONS.map((L, li) => `${scoreOf(li)}/${L.qs.length} on ${L.n}`).join(", ");
+    document.getElementById("done-line").innerHTML =
+      `You scored <b>${total} out of ${TOTAL}</b> (${Math.round(total/TOTAL*100)}%) — ${per}.`;
+  } else {
+    done.classList.remove("show");
+  }
+}
+
+document.getElementById("btn-show").addEventListener("click", () => {
+  LESSONS.forEach((L, li) => L.qs.forEach((_, i) => paint(li, i, true)));
+});
+
+document.getElementById("btn-reset").addEventListener("click", () => {
+  LESSONS.forEach((L, li) => {
+    state[li].fill(null);
+    [...lists[li].children].forEach(wrap => {
+      wrap.querySelectorAll(".opt").forEach(b => {
+        b.disabled = false;
+        b.classList.remove("correct","wrong");
+      });
+      wrap.querySelector(".why").classList.remove("show");
+    });
+  });
+  update();
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+
+update();
+</script>
+
+</body>
+</html>

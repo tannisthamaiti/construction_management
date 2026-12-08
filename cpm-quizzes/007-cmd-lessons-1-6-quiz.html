@@ -1,0 +1,699 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>007-CMD Construction Cost &amp; Cost Control &mdash; Lessons 1&ndash;6 Quiz</title>
+<style>
+  :root{
+    --bg:#f4f6f8;
+    --card:#ffffff;
+    --ink:#1f2933;
+    --muted:#6b7683;
+    --line:#d9e0e6;
+    --accent:#0b6b6b;
+    --accent-soft:#e3f1f1;
+    --model:#1a5e2a;
+    --model-soft:#e9f6ec;
+    --expl:#274b8f;
+    --expl-soft:#eaf0fb;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+  }
+  header{
+    background:var(--accent);
+    color:#fff;
+    padding:28px 20px;
+    text-align:center;
+  }
+  header h1{margin:0 0 6px;font-size:1.5rem;}
+  header p{margin:2px 0;font-size:.9rem;opacity:.92;}
+  .wrap{max-width:900px;margin:0 auto;padding:24px 18px 60px;}
+  .intro{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:16px 20px;
+    margin-bottom:20px;
+    font-size:.92rem;
+  }
+  .intro b{color:var(--accent);}
+  .lesson-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+  .lesson-nav a{
+    text-decoration:none;
+    font-size:.82rem;
+    border:1px solid var(--accent);
+    color:var(--accent);
+    padding:5px 11px;
+    border-radius:20px;
+  }
+  .lesson-nav a:hover{background:var(--accent-soft);}
+  .controls{
+    position:sticky;top:0;z-index:10;
+    background:var(--bg);
+    padding:10px 0;
+    margin-bottom:16px;
+    display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+    border-bottom:1px solid var(--line);
+  }
+  .controls button{
+    border:1px solid var(--accent);
+    background:var(--accent);
+    color:#fff;
+    padding:8px 16px;
+    border-radius:6px;
+    font-size:.85rem;
+    cursor:pointer;
+  }
+  .controls button.secondary{background:#fff;color:var(--accent);}
+  .controls .score{margin-left:auto;font-weight:700;color:var(--accent);font-size:.9rem;}
+  footer{text-align:center;color:var(--muted);font-size:.82rem;padding:20px;}
+  .section-banner{
+    background:var(--accent);
+    color:#fff;
+    font-size:1.05rem;
+    font-weight:600;
+    padding:12px 16px;
+    border-radius:8px;
+    margin:30px 0 6px;
+    scroll-margin-top:60px;
+  }
+  .section-banner small{display:block;font-size:.8rem;font-weight:400;opacity:.9;margin-top:2px;}
+  .mcq{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:16px 20px;
+    margin-bottom:16px;
+    box-shadow:0 1px 2px rgba(0,0,0,.03);
+  }
+  .mcq-q{font-weight:600;margin-bottom:10px;}
+  .mcq-q .num{color:var(--accent);margin-right:6px;}
+  .opt{
+    display:block;
+    width:100%;
+    text-align:left;
+    border:1px solid var(--line);
+    background:#fbfcfd;
+    border-radius:7px;
+    padding:9px 13px;
+    margin-bottom:7px;
+    font-size:.93rem;
+    font-family:inherit;
+    color:var(--ink);
+    cursor:pointer;
+    transition:.12s;
+  }
+  .opt:hover:not(:disabled){background:#eef3f5;border-color:var(--accent);}
+  .opt:disabled{cursor:default;}
+  .opt.correct{background:var(--model-soft);border-color:var(--model);color:var(--model);font-weight:600;}
+  .opt.wrong{background:#fdecec;border-color:#c0392b;color:#c0392b;}
+  .opt .tick{float:right;font-weight:700;}
+  .mcq-feedback{font-size:.85rem;margin-top:6px;min-height:18px;font-weight:600;}
+  .mcq-feedback.right{color:var(--model);}
+  .mcq-feedback.miss{color:#c0392b;}
+  .mcq-expl{
+    display:none;
+    margin-top:10px;
+    background:var(--expl-soft);
+    border-left:4px solid var(--expl);
+    border-radius:8px;
+    padding:10px 14px;
+    font-size:.9rem;
+  }
+  .mcq-expl.show{display:block;}
+  .mcq-expl b{color:var(--expl);}
+</style>
+</head>
+<body>
+<style>.hub-back{max-width:1100px;margin:0 auto;padding:12px 16px;box-sizing:border-box;width:100%;font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;z-index:5}.hub-back a{color:inherit;opacity:.85;text-decoration:none;border-bottom:1px solid currentColor}.hub-back a:hover,.hub-back a:focus-visible{opacity:1}@media print{.hub-back{display:none}}</style>
+<nav class="hub-back" aria-label="Course hub"><a href="index.html">&larr; Back to course hub</a></nav>
+
+
+<header>
+  <h1>007-CMD, Lessons 1&ndash;6 Quiz</h1>
+  <p>Construction Cost &amp; Cost Control &mdash; Cost Management, Cost Estimation, Budgeting, Resource Allocation, Cost Control, Project Control Tools &amp; Software, and Project Evaluation &amp; Continuous Improvement</p>
+  <p>127 multiple-choice questions drawn directly from Lessons 1, 2, 3, 4, 5 and 6, each with a short explanation</p>
+</header>
+
+<div class="wrap">
+  <div class="intro">
+    Every question on this page comes from the content of <b>Lesson 1 (Construction Cost Management)</b>,
+    <b>Lesson 2 (Cost Estimation Techniques)</b>, <b>Lesson 3 (Budgeting and Resource Allocation)</b>,
+    <b>Lesson 4 (Construction Cost Control)</b> and
+    <b>Lesson 5 (Introduction to Project Control Tools and Software)</b> and
+    <b>Lesson 6 (Project Evaluation and Continuous Improvement)</b> &mdash;
+    nothing outside those six documents. Click an option to see whether it is right or wrong and read a one or two line
+    <b>Why</b> explanation. Your running score appears at the top right, and <b>Reset</b> clears every answer
+    so you can take the quiz again.
+    <div class="lesson-nav">
+      <a href="#L1A">1 &middot; Overview &amp; Components</a>
+      <a href="#L1B">1 &middot; Importance, Tools, Challenges</a>
+      <a href="#L1C">1 &middot; Why Estimation Matters</a>
+      <a href="#L1D">1 &middot; Stakeholders</a>
+      <a href="#L2A">2 &middot; Types of Cost</a>
+      <a href="#L2B">2 &middot; Roles &amp; Categorizing</a>
+      <a href="#L2C">2 &middot; Cost Influences</a>
+      <a href="#L2D">2 &middot; Estimation Methods</a>
+      <a href="#L3A">3 &middot; Developing Budgets</a>
+      <a href="#L3B">3 &middot; Resource Allocation</a>
+      <a href="#L3C">3 &middot; Budgetary Control</a>
+      <a href="#L3D">3 &middot; Forecasting &amp; Risk</a>
+      <a href="#L3E">3 &middot; Earned Value Management</a>
+      <a href="#L4A">4 &middot; Monitoring &amp; Reporting</a>
+      <a href="#L4B">4 &middot; Variance Analysis</a>
+      <a href="#L4C">4 &middot; Change Management</a>
+      <a href="#L4D">4 &middot; Value Engineering</a>
+      <a href="#L4E">4 &middot; Quality-Cost Trade-offs</a>
+      <a href="#L5A">5 &middot; Project Control Tools</a>
+      <a href="#L5B">5 &middot; Estimation &amp; Control Software</a>
+      <a href="#L5C">5 &middot; BIM in Cost Management</a>
+      <a href="#L6A">6 &middot; Post-Project Evaluation</a>
+      <a href="#L6B">6 &middot; Continuous Improvement</a>
+      <a href="#L6C">6 &middot; Future Trends</a>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button onclick="resetQuiz()">Reset all answers</button>
+    <button class="secondary" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top</button>
+    <span class="score" id="score"></span>
+  </div>
+
+  <div id="quiz"></div>
+
+  <footer>007-CMD Construction Cost and Construction Cost Control &mdash; practice quiz built from Lessons 1, 2, 3, 4, 5 and 6. Attempt each question before reading the explanation.</footer>
+</div>
+
+<script>
+const sections = [
+  {
+    id:"L1A",
+    title:"Lesson 1 &middot; Part 1 &mdash; Overview and Key Components",
+    subtitle:"What construction cost management is, and the six components that make it up.",
+    mcqs:[
+      {q:"How does the lesson define construction cost management?", opts:["The scheduling of trades and deliveries on site","The legal drafting of construction contracts","The physical inspection of completed work","The financial planning, monitoring and control of costs throughout a project's lifecycle"], correct:3,
+       expl:"It is the discipline of <b>financial planning, monitoring and control of costs across the whole project lifecycle</b>."},
+      {q:"What is the stated primary goal of construction cost management?", opts:["To finish the project as quickly as possible","To complete the project within the approved budget while maintaining the desired quality and scope","To spend the entire budget before year end","To minimise the number of subcontractors used"], correct:1,
+       expl:"The goal is delivery <b>within the approved budget while holding quality and scope</b>."},
+      {q:"What does the cost estimation stage often include?", opts:["Only a single lump-sum figure","Final account settlement","Feasibility studies, conceptual estimates and detailed cost breakdowns","Post-occupancy evaluation"], correct:2,
+       expl:"Estimation covers <b>feasibility studies, conceptual estimates and detailed cost breakdowns</b>, and sets the financial baseline."},
+      {q:"What does budgeting involve?", opts:["Recording transactions after the project closes","Selecting the architect","Allocating financial resources to different phases and activities within the project","Negotiating trade union agreements"], correct:2,
+       expl:"Budgeting <b>allocates funds across phases and activities</b> and acts as a roadmap for expenditure."},
+      {q:"Which techniques does the lesson name under cost control?", opts:["Mail merge, templates and macros","Value engineering, change order management and schedule adjustments","Bar bending, formwork and curing","Surveying, levelling and setting out"], correct:1,
+       expl:"Cost control uses <b>value engineering, change order management and schedule adjustments</b> to optimise costs."}
+    ]
+  },
+  {
+    id:"L1B",
+    title:"Lesson 1 &middot; Part 2 &mdash; Importance, Tools and Challenges",
+    subtitle:"Why cost management matters, the tools that support it, and what commonly goes wrong.",
+    mcqs:[
+      {q:"How does cost management contribute to risk mitigation?", opts:["By identifying and addressing potential cost overruns and financial risks early","By transferring all risk to subcontractors","By insuring the project against all losses","By removing the contingency fund"], correct:0,
+       expl:"It <b>identifies and addresses potential overruns and financial risks early</b> in the project."},
+      {q:"What does BIM stand for?", opts:["Budget Information Management","Bill of Interim Measures","Baseline Integrated Monitoring","Building Information Modeling"], correct:3,
+       expl:"<b>Building Information Modeling</b>, named alongside cost estimation software and project management platforms."},
+      {q:"What does Earned Value Management integrate?", opts:["Project scope, schedule and cost for performance measurement","Design, procurement and handover","Labour, plant and materials only","Safety, quality and environment"], correct:0,
+       expl:"EVM <b>integrates scope, schedule and cost</b> into a single performance measurement technique."},
+      {q:"How does the lesson define scope creep?", opts:["A gradual slowing of site productivity","The expansion of the site boundary","Changes in project scope without corresponding adjustments in budget or timeline","An increase in the number of stakeholders"], correct:2,
+       expl:"Scope creep is scope change <b>without matching adjustment to budget or timeline</b>."},
+      {q:"Which of these does the lesson list under \"unforeseen circumstances\"?", opts:["Delays, weather conditions and market fluctuations","Poor initial estimates","Uncontrolled scope changes","Team miscommunication"], correct:0,
+       expl:"Unforeseen circumstances are <b>delays, weather and market fluctuations</b> that disrupt budgets."}
+    ]
+  },
+  {
+    id:"L1C",
+    title:"Lesson 1 &middot; Part 3 &mdash; Importance of Cost Estimation and Control",
+    subtitle:"Ten reasons estimation and control matter, from budgeting through to long-term reputation.",
+    mcqs:[
+      {q:"What does cost estimation establish that guides planning and execution?", opts:["A construction programme","A quality management plan","A safety method statement","A clear financial framework"], correct:3,
+       expl:"Estimation gives <b>a clear financial framework</b> so stakeholders can anticipate expenses and allocate resources."},
+      {q:"How does cost estimation support risk mitigation?", opts:["By eliminating all project risk","By identifying potential cost overruns early, allowing contingency plans to be developed","By transferring risk to the client","By delaying procurement decisions"], correct:1,
+       expl:"Identifying overruns early <b>allows contingency plans</b> and provides a basis for managing unexpected expenses."},
+      {q:"How do transparent and realistic estimates affect the client relationship?", opts:["They build trust and reduce the likelihood of disputes","They increase the number of variations","They shorten the defects period","They remove the need for a contract"], correct:0,
+       expl:"Predictable costs <b>build trust and reduce disputes</b>, improving client satisfaction."},
+      {q:"Which compliance areas does cost estimation help address?", opts:["Zoning laws, environmental standards and safety regulations","Employment references and payroll dates","Advertising and marketing standards","Consumer returns policy"], correct:0,
+       expl:"It supports adherence to contracts and regulation &mdash; <b>zoning, environmental and safety</b> &mdash; reducing penalties and shutdowns."},
+      {q:"What do cost control mechanisms enable during the project?", opts:["Real-time monitoring of expenditures against the budget","Automatic approval of all variations","Removal of the reporting requirement","Fixed pricing for every trade"], correct:0,
+       expl:"They allow <b>real-time monitoring against budget</b>, so deviations are spotted and corrected promptly."}
+    ]
+  },
+  {
+    id:"L1D",
+    title:"Lesson 1 &middot; Part 4 &mdash; Role of Stakeholders in Cost Management",
+    subtitle:"Owners, contractors, project managers, quantity surveyors, suppliers and financial advisors.",
+    mcqs:[
+      {q:"What is the project owner's role in budget approval?", opts:["Preparing the bill of quantities","Supervising the trades on site","Auditing the contractor's accounts","Establishing the project's financial boundaries by approving initial budgets and revisions"], correct:3,
+       expl:"Owners <b>set the financial boundaries</b> by approving the initial budget and later revisions."},
+      {q:"What does the contractor's resource management responsibility cover?", opts:["Day-to-day operations, ensuring labour, materials and equipment are used efficiently to prevent wastage","Approving the client's funding sources","Issuing planning permits","Setting the project's financial boundaries"], correct:0,
+       expl:"Contractors run <b>day-to-day operations efficiently to prevent wastage</b>."},
+      {q:"What is the project manager's coordination role?", opts:["Physically inspecting every material delivery","Approving the project's funding","Acting as the central point of communication between clients, contractors, suppliers and other stakeholders","Preparing tax filings"], correct:2,
+       expl:"The PM is the <b>central communication point</b> aligning all parties on cost-related goals."},
+      {q:"What does tender preparation by the quantity surveyor include?", opts:["Selecting the winning contractor unilaterally","Compiling tender documents, including bills of quantities","Setting the client's funding limit","Auditing the project accounts"], correct:1,
+       expl:"QSs <b>compile tender documents including bills of quantities</b> to ensure competitive pricing."},
+      {q:"What is the supplier's cost forecasting responsibility?", opts:["Preparing the project's cash flow forecast","Estimating the contractor's overhead","Forecasting labour availability","Notifying stakeholders of potential price fluctuations due to market changes"], correct:3,
+       expl:"Suppliers <b>flag likely price fluctuations</b> so budgets can be adjusted preemptively."},
+      {q:"What is the purpose of the cost audits conducted by financial advisors or accountants?", opts:["To assess the quality of completed work","To set the construction programme","To negotiate supplier discounts","To verify expenditures, identify discrepancies and ensure compliance with financial regulations"], correct:3,
+       expl:"Audits <b>verify spend, find discrepancies and confirm regulatory compliance</b>."}
+    ]
+  },
+  {
+    id:"L2A",
+    title:"Lesson 2 &middot; Part 1 &mdash; Types of Construction Cost",
+    subtitle:"Direct, indirect, fixed, variable and overhead costs, and what falls under each.",
+    mcqs:[
+      {q:"Which three categories make up direct costs in the lesson?", opts:["Fixed, variable and overhead costs","Administrative, supervision and temporary facility costs","Labour, material and equipment costs","Insurance, legal and office costs"], correct:2,
+       expl:"Direct costs are split into <b>labour, material and equipment</b>."},
+      {q:"Besides the purchase price, what else falls under material costs?", opts:["Supervisor wages","Transportation, storage and handling costs","Equipment depreciation","Office communication tools"], correct:1,
+       expl:"Material costs include <b>transportation, storage and handling</b>, not just the raw purchase."},
+      {q:"Which costs fall under indirect administrative expenses?", opts:["Salaries for project managers, administrative staff and consultants","Wages for bricklayers and electricians","Concrete and steel purchases","Crane hire"], correct:0,
+       expl:"Administrative expenses are <b>PM, admin and consultant salaries</b>, plus office supplies and communication tools."},
+      {q:"Which of these is given as a fixed cost?", opts:["Material wastage from design changes","Overtime during peak periods","Additional materials for rectification","Site rent, including leasing the site, storage areas or office spaces"], correct:3,
+       expl:"<b>Site rent</b> is fixed, along with payments for permits or licences for land use."},
+      {q:"Which of these is a variable labour cost?", opts:["The site office lease","Liability insurance","Increased workforce hours due to changes in project scope or delays","Equipment depreciation"], correct:2,
+       expl:"Labour hours vary with <b>scope changes and delays</b>, and with seasonal wage adjustments in peak periods."},
+      {q:"What does the overhead category of insurance and legal fees cover?", opts:["Only workers' compensation","Only material warranties","Only equipment breakdown cover","Coverage for equipment, workers and liability, plus legal services for contracts and disputes"], correct:3,
+       expl:"It covers <b>equipment, worker and liability insurance</b> plus <b>legal services for contracts, disputes and compliance</b>."}
+    ]
+  },
+  {
+    id:"L2B",
+    title:"Lesson 2 &middot; Part 2 &mdash; Key Roles and Categorizing Costs",
+    subtitle:"Who manages construction costs day to day, and why cost categories matter.",
+    mcqs:[
+      {q:"Which task belongs to quantity surveyors and estimators?", opts:["Sourcing and delivering materials","Managing loans and grants","Operating site machinery","Preparing detailed project budgets and tender documents"], correct:3,
+       expl:"QSs <b>prepare budgets and tender documents</b>, track expenses against estimates and report on profitability."},
+      {q:"What financial reporting do financial advisors and accountants monitor?", opts:["Site diaries and progress photographs","Method statements","Balance sheets and cash flow","Drawing registers"], correct:2,
+       expl:"They monitor <b>balance sheets and cash flow</b>, and conduct cost audits to find inefficiencies."},
+      {q:"According to the lesson, categorizing construction costs helps project managers do what?", opts:["Reduce the number of trades on site","Shorten the construction programme","Develop more accurate budgets and forecasts","Avoid the need for a contingency"], correct:2,
+       expl:"Categorising costs supports <b>more accurate budgets and forecasts</b> and reveals areas for savings."},
+      {q:"Which additional benefit of categorizing costs does the lesson list?", opts:["Automatic regulatory approval","Guaranteed profit margins","Enhanced accountability and transparency for stakeholders","Elimination of market risk"], correct:2,
+       expl:"It <b>enhances accountability and transparency</b>, alongside efficient resource allocation and profitability."}
+    ]
+  },
+  {
+    id:"L2C",
+    title:"Lesson 2 &middot; Part 3 &mdash; Factors Influencing Construction Costs",
+    subtitle:"Size, location, market, design, labour, regulation, schedule and technology.",
+    mcqs:[
+      {q:"Why do complex projects tend to be costlier?", opts:["Because they always take place in cities","Because they use fewer subcontractors","Because intricate designs and unique requirements need specialised skills and resources","Because permits cost more for complex shapes"], correct:2,
+       expl:"Complexity demands <b>specialised skills and resources</b>, on top of the extra materials, labour and time larger projects need."},
+      {q:"Which three location factors does the lesson identify as affecting cost?", opts:["Land prices, site accessibility, and local labour and material costs","Inflation, shortages and demand fluctuations","Permits, sustainability requirements and environmental challenges","Overtime, expedited procurement and delays"], correct:0,
+       expl:"Location acts through <b>land prices, site accessibility, and local labour and material costs</b>."},
+      {q:"How does inflation affect construction costs?", opts:["It reduces the cost of imported goods","Rising prices for labour and materials increase costs over time","It only affects fixed costs","It has no effect once a contract is signed"], correct:1,
+       expl:"Inflation means <b>labour and material prices rise over time</b>, one of three market conditions listed."},
+      {q:"What is the cost effect of a skilled labour shortage?", opts:["Wages fall as work is rationed","Projects are legally suspended","A lack of tradespeople such as electricians, carpenters or masons increases wages and hiring costs","Material costs drop to compensate"], correct:2,
+       expl:"Shortages of skilled trades <b>raise wages and hiring costs</b>; niche skills add hiring and training expense."},
+      {q:"How do sustainability requirements affect cost?", opts:["They always reduce upfront cost","They have no cost impact","Green building standards can raise costs but offer long-term savings","They only affect the design fee"], correct:2,
+       expl:"Energy-efficient systems and renewable materials <b>raise upfront cost but deliver long-term savings</b>."},
+      {q:"What do accelerated timelines typically require?", opts:["Reducing the site workforce","Extending the defects period","Lowering the specification","Paying overtime and expedited procurement of materials at a premium"], correct:3,
+       expl:"Tight deadlines mean <b>overtime and premium-priced expedited procurement</b>; delays raise labour and overhead instead."}
+    ]
+  },
+  {
+    id:"L2D",
+    title:"Lesson 2 &middot; Part 4 &mdash; Cost Estimation Methods",
+    subtitle:"Analogous, parametric, bottom-up and three-point estimating, with their trade-offs.",
+    mcqs:[
+      {q:"How is analogous estimating defined?", opts:["It breaks the project into small tasks and sums them","It applies a statistical model to project parameters","It averages three cost scenarios","It uses costs from similar past projects as a basis for estimating the current project"], correct:3,
+       expl:"Analogous estimating <b>bases the current estimate on similar past projects</b>."},
+      {q:"How is parametric estimating defined?", opts:["It uses statistical models to calculate costs based on project parameters","It copies the cost of a similar past project","It aggregates task-level estimates","It uses three scenarios per task"], correct:0,
+       expl:"Parametric estimating <b>calculates cost from project parameters using statistical models</b>."},
+      {q:"How does bottom-up estimating work?", opts:["It scales a past project's total cost","It applies a rate per square foot","It breaks the project into smaller tasks, estimates each, and aggregates them","It averages three scenarios"], correct:2,
+       expl:"Bottom-up <b>estimates each small task and aggregates</b> them into a total."},
+      {q:"Which three scenarios does three-point estimating consider?", opts:["Best, average and worst supplier","Design, build and operate","Low, medium and high risk","Optimistic, pessimistic and most likely"], correct:3,
+       expl:"Three-point uses <b>Optimistic (O), Pessimistic (P) and Most Likely (M)</b> for each task."},
+      {q:"What is the three-point estimating formula given in the lesson?", opts:["Expected Cost = (O + 4M + P) / 6","Expected Cost = (O + M + P) / 3","Expected Cost = (O + P) / 2","Expected Cost = M &times; 1.15"], correct:0,
+       expl:"The weighted formula is <b>(O + 4M + P) / 6</b>, which weights the most likely case four times."},
+      {q:"In the lesson's worked example with O = $10,000, M = $15,000 and P = $25,000, what is the expected cost?", opts:["$16,667","$15,000","$18,333","$15,833"], correct:3,
+       expl:"(10,000 + 4&times;15,000 + 25,000) / 6 = 95,000 / 6 = <b>$15,833</b>."}
+    ]
+  },
+  {
+    id:"L3A",
+    title:"Lesson 3 &middot; Part 1 &mdash; Development of Construction Project Budgets",
+    subtitle:"Detailed estimates, stakeholder input and contingency, historical data, and phased breakdowns.",
+    mcqs:[
+      {q:"What must the labour cost estimate account for?", opts:["Wage rates, overtime, benefits, taxes and subcontractor costs","Only the hourly rate of skilled trades","Only permanent staff salaries","Only subcontractor lump sums"], correct:0,
+       expl:"Labour covers skilled and unskilled personnel, with <b>wage rates, overtime, benefits, taxes and subcontractors</b>."},
+      {q:"Who should be involved in identifying project requirements and contingencies?", opts:["Only the project owner","Only the main contractor","Project owners, architects, engineers and contractors","Only the design team"], correct:2,
+       expl:"Collaborate with <b>owners, architects, engineers and contractors</b> so all requirements and risks are captured."},
+      {q:"How are contingency funds typically allocated?", opts:["As a fixed sum set by regulation","As a percentage of the total budget","As the profit margin of the contractor","As the last month's expenditure"], correct:1,
+       expl:"Contingency is normally set <b>as a percentage of the total budget</b> to absorb unforeseen issues."},
+      {q:"What should historical data and industry standards be used for?", opts:["Benchmarking costs, understanding trends and validating estimates","Setting the construction programme only","Selecting the architect","Determining site safety rules"], correct:0,
+       expl:"Past projects, cost databases and software <b>benchmark and validate estimates</b>, adjusted for project-specific factors."},
+      {q:"Why must cost allocation align with the project schedule?", opts:["To track expenditures accurately against progress","To reduce the total budget","To satisfy the insurance provider","To shorten the programme"], correct:0,
+       expl:"Aligning cost with schedule lets the team <b>track expenditure accurately against milestones</b> like foundation completion."}
+    ]
+  },
+  {
+    id:"L3B",
+    title:"Lesson 3 &middot; Part 2 &mdash; Allocation of Resources",
+    subtitle:"Identifying resources, prioritising by critical activities, balancing availability, and the tools that help.",
+    mcqs:[
+      {q:"Which four resource categories does the lesson say must be identified?", opts:["Labour, plant, overhead and profit","Design, build, operate and maintain","Personnel, materials, equipment and financial assets","Time, cost, quality and scope"], correct:2,
+       expl:"The four are <b>personnel, materials, equipment and financial assets</b>."},
+      {q:"Which tools does the lesson name for critical path analysis?", opts:["Balance sheets and cash flow statements","Gantt charts or the Critical Path Method (CPM)","Bills of quantities","Value engineering workshops"], correct:1,
+       expl:"<b>Gantt charts or CPM</b> identify the tasks that directly drive the project timeline."},
+      {q:"What does workload distribution aim to avoid?", opts:["Excess material stock","Employee burnout and inefficiency","Equipment depreciation","Supplier disputes"], correct:1,
+       expl:"Monitoring workloads <b>avoids burnout and inefficiency</b>, using rotation policies or flexible hours."},
+      {q:"What is the purpose of buffering?", opts:["Delaying the project start","Maintaining a buffer for critical resources to address unexpected challenges or surges in demand","Holding back part of the contractor's payment","Reducing the contingency fund"], correct:1,
+       expl:"Buffers on critical resources absorb <b>unexpected challenges or demand surges</b>."},
+      {q:"What is the purpose of real-time monitoring in resource allocation?", opts:["Recording attendance for payroll","Archiving completed tasks","Publishing progress to the public","Using dashboards and analytics to monitor usage, identify bottlenecks and adjust"], correct:3,
+       expl:"Dashboards and analytics <b>monitor resource usage, expose bottlenecks and drive adjustments</b>."}
+    ]
+  },
+  {
+    id:"L3C",
+    title:"Lesson 3 &middot; Part 3 &mdash; Budgetary Control Techniques",
+    subtitle:"Variance analysis, ABC and ZBB, continuous monitoring, and adjusting budgets as needs change.",
+    mcqs:[
+      {q:"What is variance analysis used for?", opts:["Comparing actual financial performance against budgeted projections","Forecasting the weather impact on site","Selecting the lowest bidder","Scheduling trades on the critical path"], correct:0,
+       expl:"Variance analysis <b>compares actual performance against budget</b> and explains why differences occurred."},
+      {q:"What is a favorable variance?", opts:["Where actual costs exceed the budget","Where actual costs are lower than expected","Where the schedule is delayed","Where scope has increased"], correct:1,
+       expl:"<b>Favorable</b> means actual costs came in <b>below</b> what was budgeted."},
+      {q:"How does Activity-Based Costing (ABC) assign costs?", opts:["Evenly across all departments","Only to direct labour","Based on the previous year's budget","To specific activities rather than general cost categories"], correct:3,
+       expl:"ABC assigns cost <b>to specific activities</b>, revealing which consume the most resources."},
+      {q:"What is the defining feature of Zero-Based Budgeting (ZBB)?", opts:["It starts from zero each budgeting period, with all expenses justified anew","It adds a fixed percentage to last year's budget","It sets every budget line to zero permanently","It only applies to capital expenditure"], correct:0,
+       expl:"ZBB <b>starts from zero each period</b>, requiring every expense to be justified regardless of past budgets."},
+      {q:"What is reforecasting?", opts:["Repeating the original estimate unchanged","Forecasting only at project close","Re-evaluating and adjusting budgets in response to unforeseen changes","Predicting the weather for the programme"], correct:2,
+       expl:"Reforecasting <b>adjusts the budget</b> for new regulations, price hikes or scope changes."}
+    ]
+  },
+  {
+    id:"L3D",
+    title:"Lesson 3 &middot; Part 4 &mdash; Cost Forecasting and Risk Analysis",
+    subtitle:"Forecasting inputs, the three risk steps, sensitivity analysis, and feeding results back into the plan.",
+    mcqs:[
+      {q:"How does historical data support cost forecasting?", opts:["It replaces the need for a current estimate","It only matters for completed projects","It is used solely for tax purposes","Past costs, timeframes and outcomes inform more accurate estimates for future projects"], correct:3,
+       expl:"Past project data, including known overrun causes, <b>can be factored into current predictions</b>."},
+      {q:"Which models does the lesson name under predictive modeling?", opts:["Gantt charts and CPM","Regression analysis, time-series forecasting and machine learning","Bills of quantities","Balance sheets and cash flow"], correct:1,
+       expl:"Predictive modeling uses <b>regression analysis, time-series forecasting and machine learning</b> to project costs over time."},
+      {q:"Which methods are used to assess the likelihood and severity of each risk?", opts:["Only financial audits","Only site inspections","Qualitative methods such as expert judgment, or quantitative methods such as risk probability analysis","Only client interviews"], correct:2,
+       expl:"Assessment uses <b>qualitative (expert judgment) or quantitative (risk probability analysis)</b> methods."},
+      {q:"Which variables does the lesson name for sensitivity analysis?", opts:["Drawing revisions and meeting frequency","Site area and building height","Labour costs, material prices and exchange rates","Contract length and warranty period"], correct:2,
+       expl:"Sensitivity analysis flexes <b>labour costs, material prices or exchange rates</b> to see how sensitive the budget is."},
+      {q:"Which scenarios does scenario planning typically create?", opts:["Approved, rejected and pending","Design, build and operate","Short, medium and long term","Best-case, worst-case and most-likely-case"], correct:3,
+       expl:"Scenario planning builds <b>best-case, worst-case and most-likely-case</b> views of how conditions affect costs."}
+    ]
+  },
+  {
+    id:"L3E",
+    title:"Lesson 3 &middot; Part 5 &mdash; Earned Value Management (EVM) Principles",
+    subtitle:"Integrating scope, schedule and cost, the core metrics, performance indices, EAC formulas and variances.",
+    mcqs:[
+      {q:"What does Planned Value (PV) represent?", opts:["The budgeted amount for the work planned to be completed by a specific point in time","The actual money spent so far","The value of work actually completed","The total project budget"], correct:0,
+       expl:"PV, also called <b>Budgeted Cost of Work Scheduled (BCWS)</b>, is the baseline for how much work should be done by now."},
+      {q:"What is Earned Value (EV)?", opts:["The cash spent to date","The remaining budget","The value of the work actually completed, measured in terms of the original budget","The forecast final cost"], correct:2,
+       expl:"EV, also called <b>Budgeted Cost of Work Performed (BCWP)</b>, values completed work at budgeted rates."},
+      {q:"What does a Cost Performance Index (CPI) greater than 1 indicate?", opts:["The project is over budget","The project is ahead of schedule","The project is under budget, which is good performance","The project is behind schedule"], correct:2,
+       expl:"<b>CPI &gt; 1 means under budget</b>; CPI &lt; 1 means over budget."},
+      {q:"What does a Schedule Performance Index (SPI) below 1 indicate?", opts:["The project is ahead of schedule","The project is under budget","The project is behind schedule","The project is over budget"], correct:2,
+       expl:"<b>SPI &lt; 1 means behind schedule</b>; SPI &gt; 1 means ahead of schedule."},
+      {q:"When is EAC = BAC / CPI the appropriate formula?", opts:["When future work will be performed as originally planned","When future cost performance is expected to be similar to current performance","When both cost and schedule performance are expected to change","Only at the start of the project"], correct:1,
+       expl:"Use <b>BAC / CPI</b> when current cost performance is expected to continue."},
+      {q:"What does Cost Variance (CV) measure?", opts:["The difference between earned value and actual costs","The difference between earned value and planned value","The difference between planned value and actual cost","The difference between budget and forecast"], correct:0,
+       expl:"CV = EV &minus; AC. <b>CV &gt; 0 is under budget; CV &lt; 0 is over budget.</b>"}
+    ]
+  },
+  {
+    id:"L4A",
+    title:"Lesson 4 &middot; Part 1 &mdash; Cost Monitoring and Reporting",
+    subtitle:"Tracking actual costs, comparing against budget, the content of a cost report, and why monitoring matters.",
+    mcqs:[
+      {q:"What is the purpose of comparing actual costs against the pre-established budget?", opts:["To calculate the contractor's profit margin","To satisfy tax reporting requirements","To identify any deviations early on","To set the tender price for the next project"], correct:2,
+       expl:"Comparing actual against budgeted costs <b>helps identify deviations early</b>, so the reasons can be investigated."},
+      {q:"How does the lesson define variances?", opts:["The gap between tender price and contract price","The differences between actual costs and budgeted costs","The spread between the highest and lowest supplier quote","The change in cost from one month to the next"], correct:1,
+       expl:"Variances are the <b>differences between actual costs and budgeted costs</b>, and monitoring them assesses the project's financial health."},
+      {q:"What determines how frequently cost reporting should be done?", opts:["The size and complexity of the project","The preference of the accounting department","A fixed monthly schedule required by law","The number of subcontractors on site"], correct:0,
+       expl:"Reporting happens at regular intervals, with the frequency depending on <b>the size and complexity of the project</b>."},
+      {q:"Which items does the lesson say a clear financial summary should include?", opts:["Only the remaining contingency","Only the current month's invoices","Total project cost, cost-to-date and any major discrepancies","A list of every purchase order raised"], correct:2,
+       expl:"A clear summary covers <b>total project cost, cost-to-date and major discrepancies</b>, and shows trends over time."},
+      {q:"Which corrective actions might a cost report recommend?", opts:["Terminating the contract immediately","Cost-cutting measures, reallocation of funds or changes in project scope","Increasing the number of site meetings","Replacing the entire project team"], correct:1,
+       expl:"Based on financial status, reports may suggest <b>cost-cutting measures, reallocation of funds, or scope changes</b> to align with the budget."}
+    ]
+  },
+  {
+    id:"L4B",
+    title:"Lesson 4 &middot; Part 2 &mdash; Variance Analysis Techniques",
+    subtitle:"CV, SV, VAC, TCPI and EAC &mdash; their formulas, how to read them, and the benefits of variance analysis.",
+    mcqs:[
+      {q:"How does Lesson 4 define cost variance?", opts:["The difference between the planned cost of the work performed (Earned Value) and the actual cost incurred","The difference between the tender sum and the final account","The difference between planned value and budget at completion","The difference between this month's and last month's spend"], correct:0,
+       expl:"CV is the difference between the <b>planned cost of work performed (EV)</b> and the <b>actual cost incurred (AC)</b>: CV = EV &minus; AC."},
+      {q:"What does a positive Cost Variance indicate?", opts:["The project is over budget","The project is under budget &mdash; actual costs are less than planned","The project is ahead of schedule","The project is behind schedule"], correct:1,
+       expl:"A <b>positive CV means under budget</b>: actual costs are less than planned. A negative CV means over budget."},
+      {q:"What is the formula for Schedule Variance in this lesson?", opts:["SV = EV &minus; AC","SV = BAC &minus; EAC","SV = PV &minus; AC","SV = EV &minus; PV"], correct:3,
+       expl:"<b>SV = EV &minus; PV</b> &mdash; earned value minus the value of work that was planned to be completed by a certain time."},
+      {q:"What does Variance at Completion (VAC) forecast?", opts:["How much work remains to be done","How long the project will overrun","How much over or under budget the project will be at its completion","How many change orders will be raised"], correct:2,
+       expl:"VAC = BAC &minus; EAC, a forecast of <b>how much over or under budget the project will be at completion</b>."},
+      {q:"What does the To-Complete Performance Index (TCPI) calculate?", opts:["The total float remaining in the schedule","The percentage of the project completed to date","The number of resources still required","The cost efficiency required to complete the project within the approved budget"], correct:3,
+       expl:"TCPI is the <b>cost efficiency required to complete the project within the approved budget</b>."},
+      {q:"What is the Estimate at Completion (EAC) formula given in this lesson?", opts:["EAC = BAC &minus; AC","EAC = AC + (BAC &minus; EV) / CPI","EAC = EV &minus; AC","EAC = BAC &times; CPI"], correct:1,
+       expl:"<b>EAC = AC + (BAC &minus; EV) / CPI</b>, where CPI indicates how efficiently the project is using its budget."}
+    ]
+  },
+  {
+    id:"L4C",
+    title:"Lesson 4 &middot; Part 3 &mdash; Change Management and Its Impact on Costs",
+    subtitle:"Identifying, assessing, approving and recording changes &mdash; and the cost consequence of getting each step wrong.",
+    mcqs:[
+      {q:"What is the first step in change management?", opts:["Recognizing when a change needs to be made","Updating the project budget","Obtaining sponsor approval","Issuing a variation order to the contractor"], correct:0,
+       expl:"The first step is <b>recognizing when a change needs to be made</b>, then gathering information to understand the change request."},
+      {q:"Which factors are evaluated when assessing a change's impact on budget and schedule?", opts:["Only the cost of additional materials","Cost of additional materials or resources, labour costs, and time delays","Only the contractor's preferred sequence","Only the client's willingness to pay"], correct:1,
+       expl:"Assessment evaluates <b>the cost of additional materials or resources, labour costs, and time delays</b>."},
+      {q:"Who does the lesson say must approve changes before implementation?", opts:["The site supervisor alone","The relevant stakeholders, including project sponsors and team leads","Only the client's accountant","Only the design consultant"], correct:1,
+       expl:"Changes must be approved by <b>relevant stakeholders including project sponsors, team leads</b> and other decision-makers."},
+      {q:"What must happen immediately after a change is approved?", opts:["The change is implemented before any records are altered","The project's budget and timeline are updated to reflect the new requirements","The original baseline is deleted","The contingency fund is closed"], correct:1,
+       expl:"After approval, the <b>budget and timeline must be updated</b>, adjusting estimates for materials, labour and time under the new conditions."},
+      {q:"What does the lesson say properly handled changes can achieve?", opts:["A guaranteed reduction in the total project cost","Elimination of the need for stakeholder approval","Improved project efficiency, with resources allocated appropriately and unnecessary costs avoided","Completion of the project ahead of schedule in every case"], correct:2,
+       expl:"Properly handled changes <b>improve efficiency, ensuring resources are allocated appropriately and unnecessary costs are avoided</b>."}
+    ]
+  },
+  {
+    id:"L4D",
+    title:"Lesson 4 &middot; Part 4 &mdash; Value Engineering Principles",
+    subtitle:"Function analysis, alternative solutions, cost/value ratio and life-cycle costing, cross-disciplinary teamwork and continuous improvement.",
+    mcqs:[
+      {q:"What is the first step in value engineering?", opts:["Identifying the key functions that the product, system or project must perform","Selecting the cheapest available materials","Fixing the project budget","Appointing a cost consultant"], correct:0,
+       expl:"VE begins by <b>identifying the key functions</b> the product, system or project must perform, then examining each critically."},
+      {q:"What does the lesson say the goal of value engineering is &mdash; beyond reducing costs?", opts:["To shorten the design programme","To reduce the number of stakeholders involved","To standardise all materials across projects","To improve the function's performance while still meeting or exceeding required specifications"], correct:3,
+       expl:"The goal is not just cost reduction but <b>improving the function's performance</b> &mdash; altering materials, methods or approaches &mdash; while still meeting or exceeding specifications."},
+      {q:"What does the cost/value ratio help VE identify?", opts:["Functions that are costly but provide little value, or those that are over-designed","The cheapest supplier for each package","The optimum project duration","The correct level of contingency"], correct:0,
+       expl:"Assessing each function's cost against its value identifies <b>functions that are costly but low-value, or over-designed</b>, eliminating waste."},
+      {q:"Which costs does life-cycle costing take into account?", opts:["Only the initial capital cost","Only maintenance and operation","Initial costs plus long-term maintenance, operation and disposal costs","Only the costs incurred during the defects liability period"], correct:2,
+       expl:"Life-cycle costing considers <b>not just initial costs but maintenance, operation and disposal</b>, optimizing total life-cycle cost."},
+      {q:"How does VE distinguish value from price?", opts:["Value is the tender sum and price is the final account","Value and price are treated as identical","Value is what a project is worth and price is what it costs &mdash; higher upfront costs may be justified by long-term savings","Price is set by the client and value by the contractor"], correct:2,
+       expl:"VE separates <b>what a project is worth (value) from what it costs (price)</b>; higher upfront cost can be justified by long-term savings or performance gains."}
+    ]
+  },
+  {
+    id:"L4E",
+    title:"Lesson 4 &middot; Part 5 &mdash; Quality-Cost Considerations",
+    subtitle:"Material and method choices, total cost of ownership, risk from cheaper alternatives, and aligning quality with client expectations.",
+    mcqs:[
+      {q:"What trade-off does the lesson attach to high-quality materials?", opts:["A higher upfront cost, but enhanced durability, safety and aesthetics","A lower upfront cost and lower long-term cost","No difference in cost, only in appearance","A higher upfront cost with no long-term benefit"], correct:0,
+       expl:"High-quality materials <b>cost more upfront but enhance durability, safety and aesthetics</b>, often meaning fewer repairs and lower maintenance later."},
+      {q:"What does total cost of ownership (TCO) include?", opts:["The initial cost plus maintenance, repairs, energy consumption and operational costs throughout the building's life","Only the construction contract sum","The initial cost plus professional fees","Only the costs incurred after handover"], correct:0,
+       expl:"TCO covers <b>initial cost plus maintenance, repairs, energy consumption and operational costs across the building's life</b>."},
+      {q:"How does the lesson define value engineering in the quality-cost context?", opts:["A method of reducing the project scope until it fits the budget","A systematic method of improving a project's value by evaluating its functions and achieving the desired quality at lower cost","A procurement route for selecting the lowest bidder","A technique for accelerating the construction programme"], correct:1,
+       expl:"VE is a <b>systematic method of improving a project's value by evaluating functions and achieving the desired quality at lower cost</b>, often through trade-offs."},
+      {q:"What risks can opting for cheaper alternatives expose a project to?", opts:["Only reputational risk","Premature failures, safety issues, or the need for frequent repairs","Only the risk of programme delay","Loss of the client's warranty rights"], correct:1,
+       expl:"Cheaper alternatives can expose the project to <b>premature failures, safety issues or frequent repairs</b>, so upfront savings must be balanced against future costs."},
+      {q:"What does the lesson say is key to managing cost without over-delivering or cutting corners?", opts:["Always selecting the mid-priced option","Aligning quality expectations with project requirements","Fixing the budget before the design begins","Using the same specification on every project"], correct:1,
+       expl:"<b>Aligning quality expectations with project requirements</b> is key to managing cost without over-delivering or cutting corners."}
+    ]
+  },
+  {
+    id:"L5A",
+    title:"Lesson 5 &middot; Part 1 &mdash; Introduction to Project Control Tools",
+    subtitle:"What project control tools are for, and the five categories: scheduling, cost management, risk, collaboration and EVM.",
+    mcqs:[
+      {q:"What is the primary purpose of project control tools?", opts:["To replace the project manager's judgement","To maintain control over the key elements of a project &mdash; scope, time, cost and quality","To produce the tender documents","To store the contract correspondence"], correct:1,
+       expl:"Their primary purpose is <b>maintaining control over scope, time, cost and quality</b>."},
+      {q:"What is the purpose of scheduling software?", opts:["To record site safety incidents","To plan and control the project timeline, assign tasks, set deadlines and track completion of activities","To process supplier payments","To manage the document register only"], correct:1,
+       expl:"Scheduling software <b>plans and controls the timeline &mdash; assigning tasks, setting deadlines and tracking activity completion</b>."},
+      {q:"What do cost management tools focus on?", opts:["Monitoring and controlling project costs so the project stays within the approved budget","Designing the building services","Scheduling the trades","Managing the site workforce roster"], correct:0,
+       expl:"They focus on <b>monitoring and controlling project costs to stay within the approved budget</b>."},
+      {q:"What are risk management tools used for?", opts:["To identify, assess and mitigate risks that could impact the project","To insure the works","To allocate risk contractually","To record accidents after they occur"], correct:0,
+       expl:"They are used to <b>identify, assess and mitigate risks</b> that could impact the project."},
+      {q:"Which are given as examples of collaboration and communication tools?", opts:["Slack, Trello and Microsoft Teams","Primavera P6 and CostOS","RiskWatch and Deltek Cobra","SAP and Oracle"], correct:0,
+       expl:"The named examples are <b>Slack, Trello and Microsoft Teams</b>."},
+      {q:"What do Earned Value Management (EVM) systems provide?", opts:["A method to measure project performance and progress in terms of cost and schedule","A method of selecting subcontractors","A means of storing drawings","A way of issuing payment certificates"], correct:0,
+       expl:"EVM tools <b>measure project performance and progress in terms of cost and schedule</b>."}
+    ]
+  },
+  {
+    id:"L5B",
+    title:"Lesson 5 &middot; Part 2 &mdash; Software for Cost Estimation and Control",
+    subtitle:"What estimation software forecasts, what control software tracks, how the two integrate, and the four named platforms.",
+    mcqs:[
+      {q:"What is cost estimation software designed to do?", opts:["Record what has already been spent","Predict the expenses required to complete a project","Approve payment applications","Schedule the trades"], correct:1,
+       expl:"It is designed to <b>predict the expenses required to complete a project</b>, forecasting the cost of all project elements."},
+      {q:"Which four cost elements does cost estimation software help forecast?", opts:["Land, finance, insurance and tax","Materials, labour, equipment and other resources","Design, permits, inspection and handover","Profit, overhead, contingency and escalation"], correct:1,
+       expl:"It forecasts <b>materials, labour, equipment and other resources</b> such as subcontractors, overhead, transportation and logistics."},
+      {q:"What does cost control software help project managers do?", opts:["Track actual expenses in real time, compare them with estimated costs, and make adjustments as necessary","Produce the conceptual estimate","Draft the contract","Design the temporary works"], correct:0,
+       expl:"It <b>tracks actual expenses in real time, compares them with estimated costs, and supports adjustment</b> as necessary."},
+      {q:"What does the variance analysis function of cost control software do?", opts:["Automatically corrects the budget","Identifies and reports variances between estimated and actual costs","Sets the contingency percentage","Approves change orders"], correct:1,
+       expl:"It <b>automatically identifies and reports variances between estimated and actual costs</b>, showing where the budget deviates and why."},
+      {q:"What is the difference in when estimation and control software are used?", opts:["Both are used only during design","Estimation predicts costs before a project starts; control tracks and manages costs during the execution phase","Estimation is used at handover; control during design","There is no difference"], correct:1,
+       expl:"<b>Estimation software predicts costs before the project starts; control software is used during execution</b> to track and manage them."},
+      {q:"How is Oracle Primavera described?", opts:["A note-taking application","A comprehensive project management suite integrating cost, schedule and resource data, favoured in construction and engineering","A basic spreadsheet add-in","A messaging platform"], correct:1,
+       expl:"Primavera is a <b>comprehensive suite integrating cost, schedule and resource data in one platform</b>, particularly favoured in construction and engineering."}
+    ]
+  },
+  {
+    id:"L5C",
+    title:"Lesson 5 &middot; Part 3 &mdash; Building Information Modeling (BIM) in Cost Management",
+    subtitle:"Quantity takeoffs, design alternatives, budgeting accuracy, real-time monitoring and lifecycle cost management.",
+    mcqs:[
+      {q:"What does automatic quantity takeoff in BIM do?", opts:["Calculates quantities of materials needed automatically, reducing errors associated with manual takeoffs","Orders the materials directly from suppliers","Sets the contract sum","Produces the construction programme"], correct:0,
+       expl:"The model <b>automatically calculates material quantities</b>, reducing the risk of error in manual takeoffs and giving a more accurate estimate of material, labour and equipment cost."},
+      {q:"How does BIM produce a detailed cost breakdown?", opts:["By averaging cost per square metre","By breaking the building into individual components &mdash; walls, windows, doors, HVAC and electrical systems &mdash; and allocating costs to each","By splitting the budget evenly across trades","By using the previous project's final account"], correct:1,
+       expl:"BIM breaks the building into <b>individual components such as walls, windows, doors, HVAC and electrical systems</b>, allocating specific costs to each for a granular financial view."},
+      {q:"What does a virtual walkthrough in BIM allow a team to do?", opts:["Identify clashes or inefficiencies early in the design phase, reducing costly changes during construction","Replace the site inspection","Test the structure to failure","Market the building to buyers"], correct:0,
+       expl:"A virtual walkthrough helps <b>identify clashes or inefficiencies early in design</b> &mdash; addressing them then reduces costly changes during construction."},
+      {q:"How does BIM support change management?", opts:["By preventing changes from being made","By allowing cost managers to quickly assess the financial impact of changes, minimising cost overruns","By transferring change cost to the contractor","By deferring changes to the next project"], correct:1,
+       expl:"When changes arise from site conditions or client requests, BIM lets cost managers <b>quickly assess their financial impact</b>, enabling effective change management and minimising overruns."},
+      {q:"What sustainability information can a BIM model incorporate?", opts:["Information about the building's energy usage and environmental performance","Only the recycled content of materials","Only the carbon cost of transport","Only the waste generated on site"], correct:0,
+       expl:"BIM can incorporate <b>energy usage and environmental performance data</b>, helping owners manage long-term operating costs such as energy bills and optimise sustainability."}
+    ]
+  },
+  {
+    id:"L6A",
+    title:"Lesson 6 &middot; Part 1 &mdash; Post-Project Evaluation Techniques",
+    subtitle:"Cost analysis, schedule analysis, quality assessment, stakeholder feedback, risk review and performance metrics.",
+    mcqs:[
+      {q:"What is the formula for Cost Variance (CV)?", opts:["CV = AC &minus; EV","CV = EV &minus; AC","CV = EV / AC","CV = PV &minus; AC"], correct:1,
+       expl:"<b>CV = EV (Earned Value) &minus; AC (Actual Cost)</b> &mdash; the difference between the budgeted cost and the actual cost of work performed."},
+      {q:"What is the formula for the Cost Performance Index (CPI)?", opts:["CPI = EV / AC","CPI = AC / EV","CPI = EV &minus; AC","CPI = EV / PV"], correct:0,
+       expl:"<b>CPI = EV / AC</b> &mdash; a measure of cost efficiency."},
+      {q:"What is the formula for Schedule Variance (SV)?", opts:["SV = EV / PV","SV = PV &minus; EV","SV = EV &minus; PV","SV = AC &minus; PV"], correct:2,
+       expl:"<b>SV = EV &minus; PV (Planned Value)</b> &mdash; the difference between planned progress and actual progress."},
+      {q:"What is the formula for the Schedule Performance Index (SPI)?", opts:["SPI = EV / PV","SPI = PV / EV","SPI = EV &minus; PV","SPI = EV / AC"], correct:0,
+       expl:"<b>SPI = EV / PV</b> &mdash; a measure of schedule efficiency."},
+      {q:"Which two key components make up the quality assessment?", opts:["Inspection and testing, and defects and rework","Cost variance and schedule variance","Surveys and interviews","Risk identification and risk mitigation"], correct:0,
+       expl:"The components are <b>inspection and testing</b> (inspections, audits, product testing) and <b>defects and rework</b> tracked during and after the project."},
+      {q:"Which tools does the lesson name for gathering stakeholder feedback?", opts:["Surveys and one-on-one interviews","Site inspections and audits","Dashboards and variance reports","Risk registers"], correct:0,
+       expl:"<b>Surveys and one-on-one interviews</b> gather qualitative and quantitative data on stakeholders' experiences."}
+    ]
+  },
+  {
+    id:"L6B",
+    title:"Lesson 6 &middot; Part 2 &mdash; Continuous Improvement in Cost Management Processes",
+    subtitle:"Regular monitoring and reporting, feedback loops, process standardization, cost control tools and a collaborative approach.",
+    mcqs:[
+      {q:"What does the lesson call the foundation of effective cost management?", opts:["A large contingency","Consistent tracking &mdash; regularly comparing actual expenditure to the planned budget","A fixed-price contract","An experienced quantity surveyor"], correct:1,
+       expl:"<b>Consistent tracking</b> is the foundation &mdash; regularly comparing actual expenditure against the planned budget so discrepancies are caught before they escalate."},
+      {q:"What is the purpose of a feedback loop?", opts:["To collect data and insights from stakeholders to identify gaps or inefficiencies in the cost management process","To formalise complaints","To record change orders","To assess individual performance"], correct:0,
+       expl:"A feedback loop <b>collects data and insights from stakeholders to identify gaps or inefficiencies</b>, so improvements rest on real-world experience and lessons learned."},
+      {q:"Why standardize cost management procedures across projects?", opts:["To satisfy the auditor","To ensure consistency, efficiency and scalability","To reduce the number of staff needed","To allow fixed pricing"], correct:1,
+       expl:"Standardizing ensures <b>consistency, efficiency and scalability</b> &mdash; teams work faster, make fewer errors, and can apply lessons from previous projects."},
+      {q:"What is predictive analytics used for in cost control?", opts:["To allocate blame for overruns","To foresee potential cost overruns before they occur, allowing preventive action","To value the completed works","To select suppliers"], correct:1,
+       expl:"<b>Predictive analytics foresees potential cost overruns before they occur</b>, allowing preventive action."},
+      {q:"What does a collaborative approach to cost management foster?", opts:["A culture of shared responsibility for cost management","Competition between subcontractors","Centralised decision-making","Reduced reporting"], correct:0,
+       expl:"Collaboration among all stakeholders fosters <b>a culture of shared responsibility</b>, helping identify savings, mitigate financial risk and align objectives."}
+    ]
+  },
+  {
+    id:"L6C",
+    title:"Lesson 6 &middot; Part 3 &mdash; Future Trends in Construction Cost Management",
+    subtitle:"The eight trends the lesson expects to shape cost management in the coming years.",
+    mcqs:[
+      {q:"Which technologies does the lesson name under technology integration?", opts:["Building Information Modeling (BIM), Artificial Intelligence (AI) and automation","Robotics and 3D printing","Drones and laser scanning","Virtual reality and wearables"], correct:0,
+       expl:"Technology integration means increased use of <b>BIM, Artificial Intelligence and automation</b> to enhance cost forecasting and control."},
+      {q:"Which methods does the lesson name under risk management advances?", opts:["Digital twins and advanced simulation techniques","Insurance and bonding","Risk registers and matrices","Contingency and escalation allowances"], correct:0,
+       expl:"More sophisticated methods of managing cost-related risk, such as <b>digital twins or advanced simulation techniques</b>."},
+      {q:"What example does the lesson give of a collaborative contracting model?", opts:["Design and build","Integrated project delivery","Construction management at risk","Lump sum tendering"], correct:1,
+       expl:"The shift is towards more collaborative contracting such as <b>integrated project delivery</b>, emphasising cost efficiency and risk-sharing."},
+      {q:"How many future trends does the lesson list?", opts:["Five","Six","Eight","Ten"], correct:2,
+       expl:"<b>Eight</b> trends are listed."}
+    ]
+  }
+];
+
+// ---- render ----
+const letters = ['a','b','c','d'];
+const quiz = document.getElementById('quiz');
+let mcqCounter = 0;
+const mcqRegistry = {};
+let answered = {};
+
+sections.forEach(sec=>{
+  const banner = document.createElement('div');
+  banner.className = 'section-banner';
+  banner.id = sec.id;
+  banner.innerHTML = `${sec.title}<small>${sec.subtitle}</small>`;
+  quiz.appendChild(banner);
+
+  sec.mcqs.forEach(item=>{
+    mcqCounter++;
+    const id = mcqCounter;
+    mcqRegistry[id] = item;
+    const div = document.createElement('div');
+    div.className = 'mcq';
+    const optsHtml = item.opts.map((o,i)=>
+      `<button class="opt" onclick="pick(${id},${i},this)"><b>${letters[i]})</b> ${o}</button>`
+    ).join('');
+    div.innerHTML = `
+      <div class="mcq-q"><span class="num">${id}.</span>${item.q}</div>
+      ${optsHtml}
+      <div class="mcq-feedback" id="fb-${id}"></div>
+      <div class="mcq-expl" id="ex-${id}"><b>Why:</b> ${item.expl}</div>
+    `;
+    quiz.appendChild(div);
+  });
+});
+
+function pick(id, chosen, btn){
+  if(answered[id]!==undefined) return;
+  const item = mcqRegistry[id];
+  const group = btn.parentElement;
+  const buttons = group.querySelectorAll('.opt');
+  buttons.forEach((b,i)=>{
+    b.disabled = true;
+    if(i===item.correct){b.classList.add('correct');b.insertAdjacentHTML('beforeend','<span class="tick">&#10003;</span>');}
+  });
+  const fb = document.getElementById('fb-'+id);
+  if(chosen===item.correct){
+    fb.textContent = 'Correct';
+    fb.className = 'mcq-feedback right';
+    answered[id] = true;
+  } else {
+    btn.classList.add('wrong');
+    btn.insertAdjacentHTML('beforeend','<span class="tick">&#10007;</span>');
+    fb.textContent = 'Incorrect. Correct answer: '+letters[item.correct]+') '+item.opts[item.correct];
+    fb.className = 'mcq-feedback miss';
+    answered[id] = false;
+  }
+  document.getElementById('ex-'+id).classList.add('show');
+  updateScore();
+}
+
+function updateScore(){
+  const total = mcqCounter;
+  const done = Object.keys(answered).length;
+  const right = Object.values(answered).filter(Boolean).length;
+  const el = document.getElementById('score');
+  el.textContent = done ? `Score: ${right} / ${done} answered (of ${total})` : '';
+}
+
+function resetQuiz(){
+  answered = {};
+  document.querySelectorAll('.opt').forEach(b=>{
+    b.disabled=false;b.classList.remove('correct','wrong');
+    const tick=b.querySelector('.tick');if(tick)tick.remove();
+  });
+  document.querySelectorAll('.mcq-feedback').forEach(f=>{f.textContent='';f.className='mcq-feedback';});
+  document.querySelectorAll('.mcq-expl').forEach(e=>e.classList.remove('show'));
+  updateScore();
+}
+</script>
+<nav class="hub-back" aria-label="Course hub"><a href="index.html">&larr; Back to course hub</a></nav>
+</body>
+</html>

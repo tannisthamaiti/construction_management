@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>004-CMD Lessons 1&ndash;10 Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E1B2C;
+  --paper:#EDEFF3;
+  --card:#FFFFFF;
+  --rule:#C7CEDA;
+  --steel:#5B7C99;
+  --hivis:#F2B705;
+  --signal:#E8503A;
+  --signal-soft:#FBE9E6;
+  --good:#2E7D5B;
+  --good-soft:#E4F1EA;
+  --muted:#5A6676;
+  --sans:"Barlow","Helvetica Neue",Arial,sans-serif;
+  --cond:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:17px;line-height:1.55;font-variant-numeric:tabular-nums}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+a{color:var(--ink)}
+
+/* masthead */
+.mast{background:var(--ink);color:#fff;padding:36px 0 32px}
+.mast .kicker{font-family:var(--cond);font-size:19px;letter-spacing:.04em;color:var(--hivis);margin:0 0 6px}
+.mast h1{font-family:var(--cond);font-weight:700;text-transform:uppercase;
+  font-size:clamp(34px,6.6vw,64px);line-height:.94;margin:0 0 12px}
+.mast p{margin:0;max-width:64ch;color:#C6D0DE}
+.home-link{display:inline-block;font-family:var(--cond);font-size:17px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--hivis);text-decoration:none;border:1px solid #35496380;border-radius:2px;padding:6px 13px;margin-bottom:20px;
+  transition:background .15s,color .15s}
+.home-link:hover{background:var(--hivis);color:var(--ink);border-color:var(--hivis)}
+.home-link.on-paper{color:var(--muted);border-color:var(--rule);margin:0}
+.home-link.on-paper:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.bottom-nav{padding:26px 0 10px}
+
+/* sticky score */
+.scorebar{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff;
+  box-shadow:0 4px 14px rgba(14,27,44,.22)}
+.sb-in{max-width:980px;margin:0 auto;padding:9px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tally{font-family:var(--cond);font-size:19px;color:#B9C6D6;display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.tally span.p{white-space:nowrap}
+.tally b{color:var(--hivis);font-size:22px}
+.tally .tot{color:#fff;border-left:1px solid #354963;padding-left:12px}
+.tally .tot b{color:#fff}
+.sb-in .sp{flex:1;min-width:10px}
+.scorebar button{font-family:var(--cond);font-size:16px;letter-spacing:.04em;text-transform:uppercase;
+  background:transparent;color:var(--hivis);border:1px solid #35496380;padding:6px 13px;border-radius:2px;cursor:pointer}
+.scorebar button:hover{background:var(--hivis);color:var(--ink);border-color:var(--hivis)}
+.prog{height:4px;background:#233149}
+.prog span{display:block;height:100%;width:0;background:var(--hivis);transition:width .3s}
+
+/* intro */
+.intro{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--hivis);
+  border-radius:4px;padding:18px 22px;margin:26px 0 0}
+.intro p{margin:0 0 8px;max-width:none;font-size:16px}
+.intro p:last-child{margin-bottom:0}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.jump a{font-family:var(--cond);font-size:17px;text-decoration:none;border:1px solid var(--rule);
+  color:var(--muted);padding:5px 12px;border-radius:2px}
+.jump a:hover{border-color:var(--ink);color:var(--ink)}
+
+/* part heads */
+.part{margin:38px 0 18px;padding-bottom:10px;border-bottom:3px solid var(--ink);scroll-margin-top:64px}
+.part .kicker{font-family:var(--cond);font-size:17px;letter-spacing:.1em;text-transform:uppercase;color:var(--steel)}
+.part h2{font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:clamp(25px,4vw,38px);
+  line-height:1;margin:3px 0 0}
+.part p{margin:7px 0 0;color:var(--muted);font-size:15.5px}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:16px 20px;margin-bottom:13px}
+.q-head{display:flex;gap:11px;align-items:baseline}
+.q-num{font-family:var(--cond);font-size:21px;color:var(--steel);flex-shrink:0}
+.q-text{margin:0;font-size:16.5px;font-weight:500;max-width:none}
+.q-tag{margin-left:auto;flex-shrink:0;font-family:var(--cond);font-size:15px;color:var(--muted);
+  background:var(--paper);border:1px solid var(--rule);padding:1px 9px;border-radius:2px;white-space:nowrap}
+.opts{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.opt{width:100%;display:flex;gap:10px;align-items:baseline;text-align:left;
+  border:1px solid var(--rule);background:#fff;border-radius:3px;padding:9px 13px;
+  font-family:inherit;font-size:16px;color:inherit;cursor:pointer;transition:border-color .12s,background .12s}
+.opt:hover:not(:disabled){border-color:var(--steel);background:#F4F7FA}
+.opt:disabled{cursor:default}
+.opt .l{font-family:var(--cond);font-size:18px;color:var(--muted);flex-shrink:0;min-width:1.5em}
+.opt.correct{border-color:var(--good);background:var(--good-soft)}
+.opt.correct .l{color:var(--good)}
+.opt.wrong{border-color:var(--signal);background:var(--signal-soft)}
+.opt.wrong .l{color:var(--signal)}
+.cls-tag{margin-left:auto;flex-shrink:0;font-family:var(--cond);font-size:15px;font-weight:600;color:var(--ink);
+  background:var(--hivis);padding:1px 9px;border-radius:2px;white-space:nowrap;letter-spacing:.03em}
+.cls-tag + .q-tag{margin-left:0}
+.q.inclass{border-left:4px solid var(--hivis)}
+.class-only .q:not(.inclass){display:none}
+.why{display:none;margin-top:11px;padding:11px 14px;background:var(--ink);color:#DCE4EE;
+  border-radius:3px;font-size:15.5px}
+.why.show{display:block}
+.why b{color:var(--hivis)}
+
+.done{background:var(--ink);color:#fff;border-radius:4px;padding:20px 24px;margin-top:26px;display:none}
+.done.show{display:block}
+.done h3{font-family:var(--cond);font-size:26px;text-transform:uppercase;margin:0 0 6px;color:var(--hivis)}
+.done p{margin:5px 0;color:#DCE4EE;max-width:none;font-size:16px}
+
+footer{background:var(--ink);color:#8FA3BA;padding:28px 0;font-size:14.5px;margin-top:36px}
+footer b{color:#fff}
+
+@media print{
+  .scorebar,.jump,.home-link{display:none}
+  .why{display:block;background:#fff;color:#000;border:1px solid #999}
+  .why b{color:#000}
+  .q{page-break-inside:avoid}
+  body{background:#fff}
+}
+@media(max-width:620px){
+  .q{padding:14px 15px}
+  .q-tag,.cls-tag{margin-left:0;order:3}
+  .tally{font-size:17px}
+}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <a class="home-link" href="index.html">&larr; Back to course hub</a>
+    <p class="kicker">Human Resources / Lessons One to Ten</p>
+    <h1>100-Question<br>Lesson Quiz</h1>
+    <p>Ten auto-graded questions from each of the ten lesson documents &mdash; international human resource
+    management, the cultural context of IHRM, the organizational context, IHRM in cross-border alliances,
+    sourcing human resources, international performance management, international training and development,
+    international compensation, international industrial relations, and IHRM trends and future challenges. Pick an
+    answer and it locks, marks itself, and explains why.</p>
+  </div>
+</header>
+
+<div class="scorebar">
+  <div class="sb-in">
+    <div class="tally">
+      <span class="p">L1 <b id="t-0">0</b>/10</span>
+      <span class="p">L2 <b id="t-1">0</b>/10</span>
+      <span class="p">L3 <b id="t-2">0</b>/10</span>
+      <span class="p">L4 <b id="t-3">0</b>/10</span>
+      <span class="p">L5 <b id="t-4">0</b>/10</span>
+      <span class="p">L6 <b id="t-5">0</b>/10</span>
+      <span class="p">L7 <b id="t-6">0</b>/10</span>
+      <span class="p">L8 <b id="t-7">0</b>/10</span>
+      <span class="p">L9 <b id="t-8">0</b>/10</span>
+      <span class="p">L10 <b id="t-9">0</b>/10</span>
+      <span class="p tot">Total <b id="t-all">0</b>/100</span>
+    </div>
+    <div class="sp"></div>
+    <button type="button" id="btn-class" aria-pressed="false">In-class only</button>
+    <button type="button" id="btn-show">Show all answers</button>
+    <button type="button" id="btn-reset">Reset</button>
+  </div>
+  <div class="prog"><span id="bar"></span></div>
+</div>
+
+<div class="wrap">
+  <div class="intro">
+    <p><b>Every question comes from the lesson documents.</b> Ten questions per lesson, one hundred in total. The
+    explanations quote the slides directly wherever the lesson states something in its own words, so a wrong answer
+    tells you exactly which slide to go back to.</p>
+    <p><b>Five questions in every lesson are marked <span class="cls-tag" style="margin:0">In class</span></b> &mdash;
+    fifty in all, to work through together in class. Press <b>In-class only</b> to hide the rest; the other fifty
+    are for practice at home.</p>
+    <p>Correct answers are spread across all four positions in every lesson, so the letter pattern gives nothing away.</p>
+    <div class="jump">
+      <a href="#p0">L1 &middot; IHRM</a>
+      <a href="#p1">L2 &middot; Cultural context</a>
+      <a href="#p2">L3 &middot; Organizational context</a>
+      <a href="#p3">L4 &middot; Cross-border alliances</a>
+      <a href="#p4">L5 &middot; Sourcing human resources</a>
+      <a href="#p5">L6 &middot; Performance management</a>
+      <a href="#p6">L7 &middot; Training &amp; development</a>
+      <a href="#p7">L8 &middot; Compensation</a>
+      <a href="#p8">L9 &middot; Industrial relations</a>
+      <a href="#p9">L10 &middot; Trends &amp; future challenges</a>
+      <a href="004-cmd-workbook.html">3-hour class workbook</a>
+    </div>
+  </div>
+
+  <div id="mount"></div>
+
+  <div class="done" id="done">
+    <h3>All 100 answered</h3>
+    <p id="done-line"></p>
+    <p>Use <b>Show all answers</b> to read every explanation in one pass, or <b>Reset</b> to start again.</p>
+  </div>
+</div>
+
+<div class="wrap bottom-nav"><a class="home-link on-paper" href="index.html">&larr; Back to course hub</a></div>
+
+<footer>
+  <div class="wrap">
+    <b>004-CMD Human Resources &mdash; Lessons 1 to 10.</b>
+    One hundred questions built from the ten lesson documents, ten per lesson, five of each marked for class. Where an
+    explanation quotes a definition or list, the wording follows the lesson slides. Press Ctrl+P to print the quiz with
+    every explanation shown (switch on In-class only first to print just the class set).
+  </div>
+</footer>
+<script>
+const LESSONS = [
+{
+ id:"p0", n:"Lesson 1", title:"International Human Resource Management",
+ blurb:"Differences between domestic and international HRM, and the challenges faced by IHRM.",
+ qs:[
+ {t:"Organization types",
+  q:"How does Lesson 1 describe an international company?",
+  o:["It transports its business outside its home country, each operation replicating the company's domestic experience, structured geographically",
+     "It treats the entire world as though it were one large country",
+     "It uses specialized facilities to permit local responsiveness",
+     "It exports through agents without owning foreign operations"],
+  a:0,
+  why:"<b>International company &mdash; transports its business outside home country; each of its operations is a replication of the company's domestic experience; structured geographically; and involves subsidiary general managers.</b>"},
+
+ {t:"Organization types",
+  q:"Which organization type does the lesson describe as treating the entire world as though it were one large country?",
+  o:["International company",
+     "Multinational company",
+     "Global organization",
+     "Transnational organization"],
+  a:2,
+  why:"<b>Global organizations treat the entire world as though it were one large country.</b> This may be the entire company or one or more of its product lines, and it may operate with a mixture of two or more organizational structures simultaneously."},
+
+ {t:"Organization types",
+  q:"How does the lesson define a multinational company?",
+  o:["One that replicates its domestic experience in every country",
+     "One that grows and defines its business on a worldwide basis, but continues to allocate its resources among national or regional areas to maximize the total",
+     "One that uses a global matrix in every market",
+     "One that keeps all decision-making at head office"],
+  a:1,
+  why:"<b>Multinational company &mdash; grows and defines its business on a worldwide basis, but continues to allocate its resources among national or regional areas to maximize the total.</b>"},
+
+ {t:"Organization types",
+  q:"What distinguishes a transnational organization in the lesson's list?",
+  o:["It sells only through export departments",
+     "It abandons local adaptation in favour of one global standard",
+     "It operates in a single region with several product lines",
+     "It uses specialized facilities to permit local responsiveness, with more complex coordination mechanisms to provide global integration"],
+  a:3,
+  why:"<b>Transnational organization &mdash; use specialized facilities to permit local responsiveness; more complex coordination mechanism to provide global integration.</b>"},
+
+ {t:"HRM activities",
+  q:"Which of these does the lesson list as one of an organization's HRM activities?",
+  o:["Industrial relations",
+     "Product design",
+     "Facility maintenance",
+     "Tax auditing"],
+  a:0,
+  why:"HRM activities: <b>human resource planning; staffing (recruitment, selection, placement); performance management; training and development; compensation (remuneration) and benefits; and industrial relations.</b>"},
+
+ {t:"Domestic vs IHRM",
+  q:"The lesson lists taxation, culture orientation and administrative services as evidence of which difference between domestic HRM and IHRM?",
+  o:["A need for a broader perspective",
+     "More HR activities",
+     "More involvement in employees' personal lives",
+     "Broader external influences"],
+  a:1,
+  why:"<b>More HR activities: taxation, culture orientation, administrative services.</b>"},
+
+ {t:"Domestic vs IHRM",
+  q:"Adjustment, spouses and children are given as examples of which difference?",
+  o:["Risk exposure",
+     "Changes in emphasis as the workforce mix varies",
+     "More involvement in employees' personal lives",
+     "Broader external influences"],
+  a:2,
+  why:"<b>More involvement in employees' personal lives: adjustment, spouses, children.</b>"},
+
+ {t:"Domestic vs IHRM",
+  q:"Expatriate failure and terrorism are given as examples of which difference?",
+  o:["Risk exposure",
+     "More HR activities",
+     "A need for a broader perspective",
+     "Industrial relations"],
+  a:0,
+  why:"<b>Risk exposure: expatriate failure, terrorism.</b> Broader external influences covers government regulations and ways of conduct."},
+
+ {t:"Moderating variables",
+  q:"Which of these does the lesson name as a variable that moderates the differences between domestic and international HRM?",
+  o:["The size of the HR department",
+     "The age of the organization",
+     "The number of job applicants",
+     "Attitudes of senior management"],
+  a:3,
+  why:"The moderating variables are <b>the complexity involved in operating in different countries and varied nationalities of employees, the different cultural environment, the industry or industries with which the MNC is involved, attitudes of senior management, and the extent of reliance of the MNC on its home country domestic market.</b>"},
+
+ {t:"Challenges",
+  q:"Which of these appears in the lesson's Top 5 HR challenges international companies face?",
+  o:["Selecting an accounting system",
+     "Breaking local employment laws",
+     "Choosing a corporate logo",
+     "Setting transfer prices"],
+  a:1,
+  why:"Top 5 HR challenges: <b>breaking local employment laws; creating a healthy work environment; administering fair and ethical policies; training and development of talent; and managing people all over the world.</b>"}
+ ]
+},
+{
+ id:"p1", n:"Lesson 2", title:"Cultural Context of IHRM",
+ blurb:"The influence of the cultural environment on HRM practices, cross-cultural management research, and the GLOBE study.",
+ qs:[
+ {t:"Cultural values",
+  q:"How does Lesson 2 describe cultural values?",
+  o:["Part of the external factors that influence HR exercises, and they command employee behavior",
+     "An internal policy set by the HR department",
+     "A legal requirement in every host country",
+     "A measure of an organization's profitability"],
+  a:0,
+  why:"<b>Cultural values are part of the external factors that influence HR exercises. Cultural values command employee behavior.</b>"},
+
+ {t:"Cultural values",
+  q:"What does the lesson say about organizational cultures where employee engagement is common?",
+  o:["They have higher staff turnover",
+     "They need fewer HR staff",
+     "They are more likely to have higher employee satisfaction and encouragement",
+     "They avoid cross-cultural training"],
+  a:2,
+  why:"<b>In organizational cultures where employee engagement is common, it is more likely to have higher employee satisfaction and encouragement than the ones that do not favor employee involvement.</b>"},
+
+ {t:"Hofstede",
+  q:"What is Hofstede's cultural dimensions theory used for?",
+  o:["Measuring a company's financial performance",
+     "Comparing national cultures",
+     "Ranking employees by performance",
+     "Setting expatriate salaries"],
+  a:1,
+  why:"<b>Hofstede's cultural dimensions theory is used to compare national cultures.</b>"},
+
+ {t:"Power distance",
+  q:"How does the lesson describe countries with large power distance?",
+  o:["Open channels of communication with great attention to employees as individuals",
+     "Flat structures with shared decision-making",
+     "Strong trade union rights and social protections",
+     "Centralized and hierarchical, with subordinates having little authority"],
+  a:3,
+  why:"<b>Countries with large power-distance &mdash; centralized and hierarchical; sub-ordinates have little authority.</b>"},
+
+ {t:"Power distance",
+  q:"What does the lesson say about countries with small power distance?",
+  o:["More open channels of communication and greater attention to employees as individuals",
+     "Decisions are concentrated at the top of the organization",
+     "Employees have limited rights to organize",
+     "Owners dominate and shareholders have weak roles"],
+  a:0,
+  why:"<b>Countries with small power distance &mdash; more open channels of communication; greater attention to employees as individuals.</b>"},
+
+ {t:"Emerging MNEs",
+  q:"What does the lesson say about emerging MNEs?",
+  o:["They come mainly from small power distance countries with strong shareholder roles",
+     "They come mainly from countries of large power distance, with dominant owners and weak roles of shareholders and other stakeholders",
+     "They avoid operating in developing countries",
+     "They are always state owned"],
+  a:1,
+  why:"<b>Emerging MNEs &mdash; mainly from countries of large power distance, with dominant owners and weak roles of shareholders and other stakeholders.</b>"},
+
+ {t:"Institutions",
+  q:"What makes up the national institutional environment in the lesson?",
+  o:["Schools, universities and training providers",
+     "Trade associations and chambers of commerce",
+     "Public institutions, legal framework, judicial system and political system",
+     "Banks, insurers and pension funds"],
+  a:2,
+  why:"<b>National institutional environment &mdash; public institutions, legal framework, judicial system and political system.</b> Developed countries tend to have more highly developed institutions, including social protections, employee rights and trade union rights."},
+
+ {t:"Institutions",
+  q:"How does the lesson characterise developing countries?",
+  o:["Weak employee involvement, poor working conditions, little legal protection for employees and limited rights to organize",
+     "Strong employee involvement and extensive legal protection",
+     "Highly developed social protections and trade union rights",
+     "Identical institutional frameworks to developed countries"],
+  a:0,
+  why:"<b>Developing countries &mdash; tend towards weak employee involvement, poor working conditions, little legal protection for employees, limited rights to organize.</b> MNEs from developing and transitional economies generally reflect their weak national institutional frameworks."},
+
+ {t:"Cross-cultural training",
+  q:"Which of these does the lesson give as a benefit of cross-cultural training?",
+  o:["It removes the need for a local HR team",
+     "It guarantees a promotion on return",
+     "It replaces language training",
+     "It reduces the chances of relocation failure"],
+  a:3,
+  why:"Cross-cultural training <b>prepares the individual and family mentally for the move, removes some of the unknown, increases self-awareness and cross-cultural understanding, addresses questions and anxieties, motivates and excites, reduces stress, eases settling in, and reduces the chances of relocation failure.</b>"},
+
+ {t:"GLOBE",
+  q:"What is the GLOBE Project, and who founded it?",
+  o:["A survey of expatriate salaries founded by Hofstede in 1980",
+     "A study of cross-cultural leadership spanning over 60 countries and cultures, founded in 1993 by Robert J. House",
+     "A United Nations programme on labour standards begun in 2001",
+     "An index of global HR software adoption"],
+  a:1,
+  why:"<b>The GLOBE Project (Global Leadership and Organizational Behavior Effectiveness Project) is a study of cross-cultural leadership that spans over 60 countries and cultures, founded in 1993 by Robert J. House</b> to analyze the organizational norms, values and beliefs of leaders in different societies."}
+ ]
+},
+{
+ id:"p2", n:"Lesson 3", title:"Organizational Context",
+ blurb:"Standardization and localization, structural responses to international growth, control and coordination mechanisms, and their effect on HRM.",
+ qs:[
+ {t:"Structure",
+  q:"Which of these does Lesson 3 give as a reason organizational structures change?",
+  o:["The strain imposed by growth and geographical spread",
+     "A fall in the share price",
+     "The retirement of the founder",
+     "A change of auditor"],
+  a:0,
+  why:"Organizational structures change due to <b>the strain imposed by growth and geographical spread; the need for improved coordination and control across business units; and the constraints imposed by host-government regulations on ownership and equity.</b>"},
+
+ {t:"Structure",
+  q:"What are the two major issues of structure for MNEs?",
+  o:["Which currency to report in, and which accounting standard to use",
+     "Where to list the shares, and how to pay dividends",
+     "Whether key decisions are made at parent-country headquarters or at the subsidiary units, and the type or form of control the parent exerts over the subsidiary",
+     "How many expatriates to send, and how long they stay"],
+  a:2,
+  why:"The two major issues are <b>the extent to which key decisions are to be made at the parent-country headquarters or at the subsidiary units (centralization versus decentralization), and the type or form of control exerted by the parent over the subsidiary unit.</b>"},
+
+ {t:"Matrix",
+  q:"According to the lesson, what does dual reporting in an international matrix structure lead to?",
+  o:["Faster decisions",
+     "Conflict and confusion",
+     "Lower costs",
+     "Clearer accountability"],
+  a:1,
+  why:"The matrix is all but unmanageable because of <b>dual reporting, which leads to conflict and confusion.</b>"},
+
+ {t:"Matrix",
+  q:"What does the proliferation of communication channels create in a matrix structure?",
+  o:["Better coordination",
+     "Stronger local responsiveness",
+     "Reduced turf battles",
+     "Informational logjams"],
+  a:3,
+  why:"<b>The proliferation of communication channels creates informational logjams.</b>"},
+
+ {t:"Matrix",
+  q:"What does the lesson say overlapping responsibilities produce?",
+  o:["Turf battles and a loss of accountability",
+     "Shared ownership of results",
+     "Simpler reporting lines",
+     "Faster conflict resolution"],
+  a:0,
+  why:"<b>Overlapping responsibilities produce turf battles and a loss of accountability.</b>"},
+
+ {t:"Matrix",
+  q:"Which barriers does the lesson say make it difficult for managers to resolve conflicts and clarify confusion in a matrix?",
+  o:["Pay, promotion, training and tenure",
+     "Distance, language, time and culture",
+     "Tax, tariffs, quotas and duties",
+     "Software, data, hardware and networks"],
+  a:1,
+  why:"<b>The barriers of distance, language, time and culture often make it very difficult for managers to resolve conflicts and clarify confusion.</b>"},
+
+ {t:"Networked",
+  q:"Which of these is one of the five dimensions of the multi-centered networked organization?",
+  o:["Centralization of all decision-making at headquarters",
+     "Standardizing every HR practice worldwide",
+     "Delayering of organizational levels",
+     "Increasing formal bureaucratic procedures"],
+  a:2,
+  why:"The five dimensions are <b>delegation of decision-making authority to appropriate units and levels; geographical dispersal of key functions across units in different countries; delayering of organizational levels; de-bureaucratization of formal procedures; and differentiation of work, responsibility and authority across the networked subsidiaries.</b>"},
+
+ {t:"Networked",
+  q:"How does the lesson describe management in the multi-centered networked organization?",
+  o:["Less hierarchical in structure",
+     "More hierarchical, with tighter central control",
+     "Unchanged from the international division structure",
+     "Based entirely on expatriate managers"],
+  a:0,
+  why:"<b>Management involves less hierarchical structure</b> and features the five dimensions of delegation, geographical dispersal, delayering, de-bureaucratization and differentiation."},
+
+ {t:"Influence on IHRM",
+  q:"What does the lesson name as the most important influence on international HRM?",
+  o:["The size of the parent company",
+     "The language spoken at headquarters",
+     "The industry the firm competes in",
+     "The economic system of the country in which a facility is located"],
+  a:3,
+  why:"<b>The most important influence on international HRM is the economic system of the country in which a facility is located.</b>"},
+
+ {t:"Influence on IHRM",
+  q:"In which cultures does the lesson say job design aimed at empowerment is likely to be difficult?",
+  o:["Cultures with high uncertainty avoidance",
+     "Cultures with high power distance",
+     "Cultures with high gender egalitarianism",
+     "Cultures with high future orientation"],
+  a:1,
+  why:"<b>Job design aimed at empowerment is likely to be difficult in cultures with high power distance.</b> The lesson adds that companies usually prefer hiring parent-country nationals for filling positions in host countries."}
+ ]
+},
+{
+ id:"p3", n:"Lesson 4", title:"IHRM in Cross-border Alliances",
+ blurb:"Equity cross-border alliances — mergers, acquisitions and international joint ventures — and globalizing small and medium-sized enterprises.",
+ qs:[
+ {t:"Operation modes",
+  q:"In the lesson's diagram of foreign operation modes, which of these is shown as a non-equity mode?",
+  o:["Joint ventures",
+     "Subsidiaries",
+     "Licensing",
+     "Mergers and acquisitions"],
+  a:2,
+  why:"The diagram groups <b>subsidiaries, joint ventures and mergers and acquisitions as equity modes</b>, and <b>franchising, licensing, management contracts and subcontracting (outsourcing, offshoring) as non-equity modes.</b> &lsquo;Others&rsquo; is shown as mixed."},
+
+ {t:"M&amp;A problems",
+  q:"In the lesson's list of typical cross-border M&amp;A problems, how many executives may be lost within the first year of a merger?",
+  o:["Up to 20%",
+     "Up to 5%",
+     "Up to 45%",
+     "Up to 70%"],
+  a:0,
+  why:"<b>Within the first year of merger, up to 20% of executives may be lost, and over a longer time frame this tends to increase even further.</b> The lesson adds that <b>personnel issues are often neglected</b> and that <b>a high number of M&amp;As fail or do not produce the intended results.</b>"},
+
+ {t:"Merger vs acquisition",
+  q:"How does the lesson's diagram distinguish a merger from an acquisition?",
+  o:["In a merger one company buys the other; in an acquisition the two keep separate identities",
+     "A merger crosses borders, while an acquisition is always domestic",
+     "Both form a new company, but only an acquisition changes ownership",
+     "In a merger, Company A and Company B form together the new Company C; in an acquisition, Company A buys Company B and the result is still Company A"],
+  a:3,
+  why:"<b>Merger &mdash; company A and company B form together the new company C. Acquisition &mdash; company A buys company B and the result is company A.</b> The diagram labels the people problem in each as the <b>intra-merger HR challenge</b> and the <b>intra-acquisition HR challenge.</b>"},
+
+ {t:"M&amp;A phases",
+  q:"Designing key talent retention programs and developing employee culture-sensitive communication strategies belong to which phase of a cross-border M&amp;A?",
+  o:["Pre-M&amp;A phase",
+     "Integration planning phase",
+     "Due diligence phase",
+     "Implementation and assessment phase"],
+  a:1,
+  why:"The four phases are <b>pre-M&amp;A, due diligence, integration planning, and implementation and assessment.</b> The <b>integration planning phase</b> covers <b>developing employee culture-sensitive communication strategies; designing key talent retention programs; planning and leading integration efforts; developing a new strategy for the new entity; helping the organization cope with change; and defining an organizational blueprint and staffing plan.</b> Estimating people-related costs and assessing cultural issues sit in due diligence; forming the M&amp;A steering team sits in the pre-M&amp;A phase."},
+
+ {t:"Post-acquisition HRM",
+  q:"In the post-acquisition trends table, how is recruitment in Japan characterised?",
+  o:["Short term",
+     "Long term",
+     "Lifetime",
+     "Less short term than the USA"],
+  a:2,
+  why:"The table gives recruitment as <b>short term in the USA, lifetime in Japan, long term in Germany, French long (local less so) in France, and less short term than the USA in the UK.</b> Promotion follows the same logic: <b>slow and seniority based in Japan</b> against <b>fast and performance based in the USA.</b>"},
+
+ {t:"Joint ventures",
+  q:"Which of these does the lesson list as a main reason for engaging in an international joint venture (IJV)?",
+  o:["Host government insistence",
+     "Avoiding all financial risk",
+     "Removing the need for local managers",
+     "Eliminating competition in the home market"],
+  a:0,
+  why:"The main reasons for engaging in an IJV: <b>to gain knowledge and to transfer that knowledge; host government insistence; increased economies of scale; to gain local knowledge; to obtain vital raw materials; to spread the risks (e.g. share financial risks); to improve competitive advantage in the face of increasing global competition; and to provide a cost effective and efficient response forced by the globalization of markets.</b>"},
+
+ {t:"Joint ventures",
+  q:"In the table of IJV development stages, what are the HR implications at Stage 4, advancement and beyond?",
+  o:["Systematic partner selection is essential, and partners must be checked thoroughly for compatibility",
+     "Recruiting, selecting and managing senior staff are critical",
+     "Policies and practices need to be designed with local&ndash;global considerations",
+     "Partners need learning capacity, and HR systems need to be established to support knowledge flow to the parent"],
+  a:3,
+  why:"The four stages are <b>formation, development, implementation, and advancement and beyond.</b> At <b>Stage 4 the IJV learns from the partner and transfers new knowledge to the parents and to other locations, so partners need learning capacity and HR systems need to be established to support knowledge flow to the parent.</b> The other three options are the HR implications of Stages 1, 2 and 3 in order."},
+
+ {t:"SMEs",
+  q:"Which barrier heads the lesson's Top 10 barriers to international markets by SMEs?",
+  o:["Excessive transportation and insurance costs",
+     "Shortage of working capital to finance exports",
+     "Lack of home government assistance or incentives",
+     "Difficulty in managing competitors' prices"],
+  a:1,
+  why:"The list opens with <b>shortage of working capital to finance exports</b>, then identifying foreign business opportunities; limited information to locate/analyze markets; inability to contact potential overseas customers; obtaining reliable foreign representation; lack of managerial time to deal with internationalization; inadequate quantity of and/or untrained personnel; difficulty in managing competitor's prices; lack of home government assistance/incentives; and excessive transportation/insurance costs."},
+
+ {t:"SMEs",
+  q:"In the SME employer image cycle, what follows from an SME being perceived as an actor in a national niche?",
+  o:["A wider pool of internationally minded applicants",
+     "Faster access to reliable foreign representation",
+     "A low number of applicants interested in international operations",
+     "More working capital available to finance exports"],
+  a:2,
+  why:"The cycle runs <b>relatively low degree of SME internationalization &rarr; perception of the SME as an actor in a national niche &rarr; low number of applicants interested in international operations &rarr; problems in realizing internationalization strategies</b>, which feeds straight back into the low degree of internationalization."},
+
+ {t:"SMEs",
+  q:"What does the lesson say about the external organizational environment in learning in small organizations?",
+  o:["Formal and informal business networks provide the main source of knowledge, ideas, advice and support for &lsquo;boundary spanners&rsquo;",
+     "Learning is explicitly planned and formally evaluated",
+     "Local and national agencies are the main source of knowledge",
+     "Tacit knowledge plays very little part"],
+  a:0,
+  why:"<b>Formal and informal business networks provide the main source of knowledge, ideas, advice and support for &lsquo;boundary spanners&rsquo;, while local and national agencies are perceived as less relevant and are used less frequently.</b> On the individual side, <b>tacit knowledge is prevalent and learning is not explicitly planned or evaluated.</b>"}
+ ]
+},
+{
+ id:"p4", n:"Lesson 5", title:"Sourcing Human Resources",
+ blurb:"Approaches to staffing foreign operations, international assignments, expatriates and non-expatriates, and expatriate recruitment and selection issues.",
+ qs:[
+ {t:"Dimensions of IHRM",
+  q:"Which of these does Lesson 5 list as a main dimension of IHRM?",
+  o:["Setting the exchange rate used for subsidiary payroll",
+     "Management of the interface between labor and management to ensure smooth organizational functioning",
+     "Designing the product range offered in each market",
+     "Choosing the legal form of the foreign operation"],
+  a:1,
+  why:"Main dimensions of IHRM: <b>selection and recruitment of qualified individuals capable of furthering organizational goals; training and development of personnel at all levels to maximize organizational performance; assessment of employee performance to ensure that organizational goals are met; retention of competent corporate personnel; and management of the interface between labor and management to ensure smooth organizational functioning.</b>"},
+
+ {t:"Ethnocentric",
+  q:"How does the lesson describe an ethnocentric staffing policy?",
+  o:["Primary positions are filled by nationals of the host country",
+     "The best available manager is used, whatever their country of origin",
+     "Managers are drawn from countries within a geographic region",
+     "The home country's culture is imposed on subsidiaries, and key positions in domestic and foreign operations are held by headquarters' personnel"],
+  a:3,
+  why:"<b>Ethnocentric policy &mdash; &lsquo;home country's culture is to be imposed on subsidiaries&rsquo;. The MNC exports its HR policy from the home country to the foreign location, strategic decisions are made at headquarters, and key positions in domestic and foreign operations are held by headquarters' personnel.</b> Lines of communication are <b>one-directional &mdash; advice from headquarters &mdash; and home country attitude and culture dominates.</b>"},
+
+ {t:"Polycentric",
+  q:"Which of these does the lesson give as an advantage of a polycentric policy?",
+  o:["No language barrier and no hassles of cultural adjustment",
+     "Tighter control of subsidiaries from headquarters",
+     "One standard set of HR practices worldwide",
+     "Greater mobility of subsidiary managers into head office"],
+  a:0,
+  why:"Under a polycentric policy the <b>MNC seeks to adapt to the local cultural needs of subsidiaries: primary positions are filled by host-country nationals (HCNs), while PCNs are employed at headquarters.</b> Advantages: <b>less expensive; local managers easily take care of local dynamics; no language barrier and hassles of cultural adjustment; no problem of expatriate management; and local politics and administration are managed easily.</b>"},
+
+ {t:"Geocentric",
+  q:"What is the defining idea of the geocentric approach?",
+  o:["Every subsidiary recruits only from its own local labour market",
+     "Managers stay inside their own geographic region",
+     "The best available managers are used without regard for their country of origin &mdash; nationality is ignored in favour of ability",
+     "Headquarters personnel fill every senior role abroad"],
+  a:2,
+  why:"<b>The geocentric approach uses the best available managers for a business without regard for their country of origin.</b> It is a global approach aimed at worldwide integration, on the view that each part of the organization makes a unique contribution: <b>nationality is ignored in favor of ability &mdash; the best person for the job &mdash; and the colour of the passport does not matter when it comes to rewards, promotion and development.</b>"},
+
+ {t:"Regiocentric",
+  q:"What does the lesson say about managers under a regiocentric policy?",
+  o:["They are rotated through company headquarters every few years",
+     "They operate relatively independently in the region, but are not normally moved to company headquarters",
+     "They are always parent-country nationals",
+     "They report directly to the parent-country board"],
+  a:1,
+  why:"<b>The company's international business is divided into international geographic regions, and the regiocentric approach uses managers from various countries within the geographic regions of business. Although the managers operate relatively independently in the region, they are not normally moved to the company headquarters.</b>"},
+
+ {t:"Assignments",
+  q:"Which of these does the lesson give as a typical reason for an international assignment?",
+  o:["Reducing the parent company's tax bill",
+     "Replacing the local management team",
+     "Meeting a quota for expatriate postings",
+     "Transferring technology or knowledge to a worksite, or to a client's worksite"],
+  a:3,
+  why:"Typical reasons for an international assignment: <b>filling a need in an existing operation; transferring technology or knowledge to a worksite (or to a client's worksite); analyzing the market to see whether the company's products or services will attract clients and users; and launching a new product or service.</b>"},
+
+ {t:"Selection",
+  q:"What does the lesson say about the criteria organizations have traditionally used to select candidates for overseas assignments?",
+  o:["They have relied on technical, job-related skills, but assessing global mindset is equally, if not more, important",
+     "They have relied on language fluency above everything else",
+     "They have relied on seniority, which remains the best predictor of success",
+     "They have relied on family circumstances rather than on skills"],
+  a:0,
+  why:"<b>Traditionally, organizations have relied on technical, job-related skills as the main criteria for selecting candidates for overseas assignments, but assessing global mindset is equally, if not more, important for successful assignments</b> &mdash; especially as international assignments are increasingly key components of leadership and employee development. The purpose of the assignment guides the choice: <b>a technical person may be best suited for transferring technology, whereas a sales executive may be most effective launching a new product or service.</b>"},
+
+ {t:"Expatriate attributes",
+  q:"In the three major attributes of successful expatriates, what is psychological capital?",
+  o:["Knowledge, skills, understanding and cognitive complexity",
+     "The ability to build trusting relationships with local stakeholders",
+     "The ability to function successfully in the host country through internal acceptance of different cultures and a strong desire to learn from new experiences",
+     "The financial resources needed to support a family abroad"],
+  a:2,
+  why:"The three attributes are <b>intellectual capital &mdash; knowledge, skills, understanding and cognitive complexity; psychological capital &mdash; the ability to function successfully in the host country through internal acceptance of different cultures and a strong desire to learn from new experiences; and social capital &mdash; the ability to build trusting relationships with local stakeholders, whether they are employees, supply chain partners or customers.</b>"},
+
+ {t:"Expatriate traits",
+  q:"Resilience, adaptability and the ability to deal with ambiguity are grouped under which necessary trait for expatriates?",
+  o:["Confidence and self-reliance",
+     "Flexibility and problem-solving skills",
+     "Tolerance and interpersonal skills",
+     "Skill at handling and initiating change"],
+  a:1,
+  why:"Necessary traits for expatriates: <b>confidence and self-reliance &mdash; independence, perseverance, work ethic; flexibility and problem-solving skills &mdash; resilience, adaptability, ability to deal with ambiguity; tolerance and interpersonal skills &mdash; social sensitivity, observational capability, listening skills, communication skills; and skill at handling and initiating change &mdash; personal drivers and anchors, willingness to take risks.</b>"},
+
+ {t:"Expatriate failure",
+  q:"Which reason heads the lesson's list of reasons for expatriate failure?",
+  o:["The manager's lack of technical competence",
+     "The manager's lack of motivation to work overseas",
+     "The manager's personality or emotional immaturity",
+     "Inability of the manager's spouse to adjust to a different physical or cultural environment"],
+  a:3,
+  why:"The list opens with <b>inability of the manager's spouse to adjust to a different physical or cultural environment</b>, followed by the manager's own inability to adapt to a different physical or cultural environment; other family-related problems; the manager's personality or emotional immaturity; inability to cope with the responsibilities posed by overseas work; lack of technical competence; and lack of motivation to work overseas."}
+ ]
+},
+{
+ id:"p5", n:"Lesson 6", title:"International Performance Management",
+ blurb:"Multinational performance management, performance management of expatriates, and issues related to the performance appraisal.",
+ qs:[
+ {t:"Definition",
+  q:"How does Lesson 6 define performance management?",
+  o:["A once-a-year form completed by HR to set salaries",
+     "A method by which the job performance of an employee is documented and evaluated by outside appraisers",
+     "A process by which managers and employees work together to plan, monitor and review an employee's work objectives and overall contribution to the organization",
+     "A system for ranking subsidiaries against one another"],
+  a:2,
+  why:"<b>Performance management is a process by which managers and employees work together to plan, monitor and review an employee's work objectives and overall contribution to the organization.</b> It is used to determine excellence increases and performance feedback for the previous twelve months, to determine training needs, and as a key tool in succession planning."},
+
+ {t:"Performance appraisal",
+  q:"According to the lesson, who usually prepares the performance appraisal?",
+  o:["The employee's immediate supervisor",
+     "The head-office HR department",
+     "A panel of co-workers",
+     "The employee, as a self-assessment"],
+  a:0,
+  why:"<b>The appraisal is usually prepared by the employee's immediate supervisor.</b> The supervisor typically fills out a standardized assessment form that evaluates the individual on several different dimensions, then discusses the results with the employee."},
+
+ {t:"Performance appraisal",
+  q:"Which of these appears in the lesson's list on the importance of performance appraisal?",
+  o:["Setting the subsidiary's exchange-rate policy",
+     "Reducing the number of HR staff",
+     "Replacing the need for training",
+     "Providing legal defensibility for personnel decisions"],
+  a:3,
+  why:"The list includes <b>providing feedback; determining who gets promoted; encouraging performance improvement; motivating superior performance; setting and measuring goals; counseling poor performers; determining compensation changes; encouraging coaching and mentoring; supporting manpower or succession planning; determining individual and organizational training needs; confirming that good hiring decisions are being made; providing legal defensibility for personnel decisions; and improving overall organizational performance.</b>"},
+
+ {t:"Strategy-based PM",
+  q:"In the strategy-based performance management cycle, which phase is linked to judging strengths, weaknesses, compensation and potential?",
+  o:["Phase I: Performance Planning",
+     "Phase III: Performance Assessment",
+     "Phase II: Performance Execution",
+     "Phase IV: Performance Review"],
+  a:1,
+  why:"The cycle flows from the <b>overall organization strategy</b> into <b>Phase I Planning</b> (the &lsquo;what&rsquo; &mdash; objectives, standards, goals, results &mdash; and the &lsquo;how&rsquo; &mdash; competencies, behaviours, skills), <b>Phase II Execution</b>, <b>Phase III Assessment</b> and <b>Phase IV Review</b>. <b>Phase III feeds &lsquo;Judging&rsquo; (strengths, weaknesses, compensation, potential) and &lsquo;Coaching&rsquo; (training, development, career planning).</b>"},
+
+ {t:"MNE constraints",
+  q:"Which of these is one of the MNE performance management constraints listed in the lesson?",
+  o:["Too many qualified local applicants",
+     "A single, stable global business environment",
+     "Non-comparable data",
+     "Identical market maturity in every country"],
+  a:2,
+  why:"MNE performance management constraints: <b>whole vs. part; non-comparable data; volatility in the global business environment; separation by time and distance; and variable levels of maturity across markets &mdash; the need for relevant comparative data.</b> The lesson also notes that cultural influences on what counts as good performance complicate standardizing policies across countries."},
+
+ {t:"Expatriate performance",
+  q:"Which of these is one of the variables affecting expatriate performance in the lesson's diagram?",
+  o:["Headquarters' support",
+     "The parent company's share price",
+     "The number of host-country employees",
+     "The length of the flight home"],
+  a:0,
+  why:"The nested diagram shows five variables: <b>compensation package, task, headquarters' support, host environment, and cultural adjustment &mdash; self and family.</b>"},
+
+ {t:"Expatriate tasks",
+  q:"Which expatriate task involves reproducing a structure similar to what the expatriate knows from another part of the company?",
+  o:["Troubleshooter",
+     "Operative",
+     "CEO or subsidiary manager",
+     "Structure reproducer"],
+  a:3,
+  why:"<b>CEO or subsidiary manager</b> oversees and directs the entire foreign operation; <b>structure reproducer</b> reproduces a structure similar to what they know from another part of the company; <b>troubleshooter</b> analyzes and solves a particular operational problem; <b>operative</b> performs functional job tasks in an existing structure, generally in lower-level supervisory positions."},
+
+ {t:"Assignment types",
+  q:"Which type of expatriate assignment makes up the largest share, and what does it involve?",
+  o:["Strategic (10&ndash;15%) &mdash; high-profile activities for developing a global perspective",
+     "Functional (55&ndash;80%) &mdash; a more enduring two-way transfer of existing processes and practices",
+     "Technical (5&ndash;10%) &mdash; short-term knowledge transfer",
+     "Developmental (5&ndash;10%) &mdash; in-country performance and acquisition of local understanding"],
+  a:1,
+  why:"<b>Functional assignments (55&ndash;80%) &mdash; more enduring two-way transfer of existing processes and practices</b> &mdash; are by far the largest group. The others: technical (5&ndash;10%) short-term knowledge transfer; developmental (5&ndash;10%) in-country performance and acquisition of local understanding; strategic (10&ndash;15%) high-profile activities for developing a global perspective."},
+
+ {t:"Non-expatriates",
+  q:"Which of these does the lesson list as a challenge in non-expatriate performance management?",
+  o:["Criteria for performance are subject to cultural differences",
+     "Performance goals for non-standard work are always clear",
+     "Appraisals are simplified by the international context",
+     "Ways to improve and rewards are obvious"],
+  a:0,
+  why:"Challenges: <b>performance criteria and goals for non-standard work; criteria for performance subject to cultural differences; isolating the international dimensions of job performance is not as straightforward as for traditional expatriate jobs; outstanding/under-performance and failures challenge the appraisal process; appraisals are complicated by the international context and outside appraisers; ways to improve and rewards are unclear; and the impact of non-standard work on HCN co-workers.</b>"},
+
+ {t:"HCN role conception",
+  q:"In the HCN role conception diagram, what role does the HCN manager play?",
+  o:["Role sender, communicating across the cultural boundary to headquarters",
+     "Host-country stakeholder",
+     "Role recipient, receiving the role conception communicated by the parent company",
+     "An outside appraiser with no link to the parent company"],
+  a:2,
+  why:"<b>The parent company is the role sender and communicates the role conception across the cultural boundary to the HCN manager, the role recipient.</b> This shapes the <b>HCN manager's role behaviour</b>, which is also influenced by <b>host-country stakeholders (role senders)</b>."}
+ ]
+},
+{
+ id:"p6", n:"Lesson 7", title:"International Training, Development &amp; Careers",
+ blurb:"The role of training, effective training programs, and trends in international training and development.",
+ qs:[
+ {t:"Socialization",
+  q:"How does Lesson 7 describe socialization?",
+  o:["Building friendships with host-country nationals outside work",
+     "Becoming familiar with the organization's culture and way of doing things",
+     "Joining a trade union in the host country",
+     "Learning the host-country language before departure"],
+  a:1,
+  why:"<b>Socialization &mdash; becoming familiar with the organization's culture and way of doing things.</b> International training and development builds the competencies and skills of individual employees, and must fit with the organization's strategy and the individual employee's personal development."},
+
+ {t:"HR development policies",
+  q:"What does the lesson say determines HR development policies?",
+  o:["The host government's labour law alone",
+     "The preferences of each individual expatriate",
+     "The subsidiary's training budget",
+     "The parent company's HR strategy, which can tend towards global integration or local responsiveness"],
+  a:3,
+  why:"<b>Parent company HR strategy is determinant &mdash; it can tend towards global integration or local responsiveness.</b>"},
+
+ {t:"Skills",
+  q:"What does the lesson say about skills in the workforce?",
+  o:["They are a source of competitive advantage, and a skills shortage can hold back expansion",
+     "They matter less than the firm's capital base",
+     "They can always be bought in quickly from the local market",
+     "They are only relevant for expatriates"],
+  a:0,
+  why:"<b>Skills in the workforce are a source of competitive advantage, and its opposite &mdash; skills shortage &mdash; can hold back expansion.</b>"},
+
+ {t:"T&amp;D flow",
+  q:"In the lesson's international training and development diagram, training leads to development and to which other step, which in turn feeds international assignments?",
+  o:["Repatriation",
+     "Performance appraisal",
+     "Pre-departure training",
+     "Compensation review"],
+  a:2,
+  why:"The diagram runs <b>recruitment and selection &rarr; training &rarr; development &rarr; international team</b>, with <b>training also leading to pre-departure training &rarr; international assignments</b>, and international assignments linked both ways with development."},
+
+ {t:"International teams",
+  q:"In the diagram on developing international teams through international assignments, what does the international assignment feed into?",
+  o:["Repatriation and retirement",
+     "An international &lsquo;cadre&rsquo; and international teams (including virtual teams), which both lead to organizational development",
+     "Local recruitment and local orientation only",
+     "Expatriate compensation and tax equalization"],
+  a:1,
+  why:"<b>The international assignment links two ways with individual development, and feeds an international &lsquo;cadre&rsquo; and international teams (including virtual teams); both of these lead to organizational development.</b>"},
+
+ {t:"Cultural awareness",
+  q:"In the cultural awareness training and assignment performance model, which factors are grouped as individual differences?",
+  o:["Locus of control, efficacy expectations and outcome expectations",
+     "Time available, duration and nature, and cultural toughness",
+     "Self-dimension, relational and perceptual",
+     "Attention, retention and reproduction"],
+  a:0,
+  why:"<b>Individual differences &mdash; locus of control, efficacy expectations, outcome expectations.</b> The other groups: contextual and situational factors (time available, duration and nature, cultural toughness) and skill development (self-dimension, relational, perceptual)."},
+
+ {t:"Cultural awareness",
+  q:"In the same model, cultural awareness training passes through which sequence before skill development and adjustment and performance?",
+  o:["Planning &rarr; execution &rarr; assessment",
+     "Selection &rarr; orientation &rarr; repatriation",
+     "Motivation &rarr; incentives &rarr; feedback",
+     "Attention &rarr; retention &rarr; reproduction"],
+  a:3,
+  why:"<b>Cultural awareness training &rarr; attention &rarr; retention &rarr; reproduction &rarr; skill development &rarr; adjustment and performance.</b> Motivation and incentives act on all three stages, and the performance management system feeds incentives and loops back to cultural awareness training."},
+
+ {t:"Orientation",
+  q:"What does the lesson say about orientation for international assignees?",
+  o:["It is no longer needed once technical training is complete",
+     "It should be handled entirely by the host government",
+     "For longer projects local orientation is also important, alongside additional background information such as cultural practices and language",
+     "It replaces the need for pre-departure training"],
+  a:2,
+  why:"Orientation: <b>the traditional people involved still remain valid; there is a need for additional background information (e.g. cultural practices, language); and for longer projects local orientation is also important.</b>"},
+
+ {t:"Neglected T&amp;D",
+  q:"Which of these does the lesson give as a reason many companies neglect the training and development of expatriates?",
+  o:["The temporary nature of most assignments does not warrant budget expenditures for training",
+     "Host governments forbid pre-departure training",
+     "Expatriates refuse to attend training",
+     "Training always takes longer than the assignment itself"],
+  a:0,
+  why:"Reasons: <b>training is not thought to be effective; the time between selection and departure is short; the temporary nature of most assignments does not warrant budget expenditures for training; the individual dimensions needed for successful acculturation are not well enough known to devise sound programs; and a belief that technical skills are the main success factors for assignments abroad.</b>"},
+
+ {t:"IHRM trends",
+  q:"Which of these appears in the lesson's list of IHRM trends?",
+  o:["Abolishing performance reviews altogether",
+     "A move away from mobile technology",
+     "Fewer millennials in the workforce",
+     "Increase in Cloud usage"],
+  a:3,
+  why:"IHRM trends: <b>alteration in the rules of overtime; increased use of data and analytic tools; the need for an integrated workforce management system; priority engagement of the employee; more millennials; merging of business; remaking performance reviews; development in the &lsquo;human&rsquo; side of business; increase in Cloud usage; and going mobile.</b>"}
+ ]
+},
+{
+ id:"p7", n:"Lesson 8", title:"International Compensation",
+ blurb:"Domestic versus international compensation, global compensation and its approaches, and emerging trends in international compensation.",
+ qs:[
+ {t:"Base pay",
+  q:"How does Lesson 8 say base salary differs in an international setting compared with a domestic one?",
+  o:["It means either the comparable pay for the same job in the home country, or the pay the employee would receive for the job in the host country",
+     "It means the hourly pay or salary earned on a regular basis for performing the job, exactly as in a domestic setting",
+     "It means the base pay plus every allowance, benefit and incentive paid while the employee is on assignment",
+     "It means the pay set by the host government for all foreign workers, regardless of the job they perform"],
+  a:0,
+  why:"<b>In a domestic setting, base salary refers to the amount of pay (e.g., hourly pay or salary) that employees earn on a regular basis for performing their jobs. In an international setting, base salary refers to either the comparable pay that an employee receives for performing the same job in his/her home country or the amount of pay that an employee would receive for performing the job in the host country.</b>"},
+
+ {t:"Definition",
+  q:"How does the lesson define international compensation?",
+  o:["The salary paid by headquarters to parent-country nationals only, converted into the host currency",
+     "A fixed allowance paid to expatriates to cover the cost of living in the host country",
+     "The provision of monetary and non-monetary rewards valued by employees in accordance with their relative contributions to MNC performance",
+     "The difference between home-country and host-country pay, paid as a single premium each year"],
+  a:2,
+  why:"<b>International compensation can be defined as the provision of monetary and non-monetary rewards, including base salary, benefits, perquisites, long- and short-term incentives, valued by employees in accordance with their relative contributions to MNC performance.</b>"},
+
+ {t:"Objectives",
+  q:"Which of these is one of the objectives of international compensation listed in the lesson?",
+  o:["Pay every employee worldwide exactly the same salary, whatever their location",
+     "Facilitate the movement of expatriates between subsidiaries, from home to subsidiary, and back home",
+     "Keep pay levels at headquarters unrelated to pay in foreign subsidiaries",
+     "Maximize allowances so that assignments are as attractive as possible, whatever the cost"],
+  a:1,
+  why:"The objectives: <b>attract employees who are qualified, experienced and interested in international assignments; facilitate the movement of expatriates from one subsidiary to another, from home to subsidiary, and back from subsidiary to home; provide a consistent and reasonable relationship between the pay levels of employees at headquarters, domestic affiliates and foreign subsidiaries; be cost effective by reducing unnecessary expenses; and be easily understood and easy to administer.</b>"},
+
+ {t:"Elements",
+  q:"Which of these is NOT on the lesson's list of elements of international compensation?",
+  o:["Retention and referral bonuses",
+     "Allowances",
+     "Long-term benefits",
+     "Profit sharing with the host government"],
+  a:3,
+  why:"The elements of international compensation are <b>base pay, incentives, retention and referral bonuses, allowances, benefits, taxes, and long-term benefits.</b>"},
+
+ {t:"Allowances",
+  q:"An assignee to a politically violent location leaves their children at a home-country boarding school, and the company pays the fees. Which allowance is this?",
+  o:["Hardship allowance",
+     "Education allowance",
+     "Relocation allowance",
+     "Home leave"],
+  a:1,
+  why:"<b>Education: for assignees' children. This may involve compensation for language classes, books, and school fees. Home country boarding school fees may also be involved for assignees who opt not to take their children to isolated and or politically violent locations.</b> Hardship covers isolation, crime, natural hazards and political violence; relocation covers moving costs; home leave pays for periodic trips home."},
+
+ {t:"Allowances",
+  q:"What does the lesson say about foreign service premiums?",
+  o:["They are most common on long-term assignments (over one year) and more often paid to PCNs than to TCNs",
+     "They are paid only on short assignments of under three months, mainly to TCNs",
+     "They are set by International SOS for every country in which an MNC operates",
+     "They replace base pay for the length of the assignment"],
+  a:0,
+  why:"<b>Foreign service premiums: most common for employees on long-term assignments (over one year). More often paid to parent country nationals (PCNs) than to third country nationals (TCNs).</b> International SOS is named under hardship allowances, as a source of rates."},
+
+ {t:"Long-term benefits",
+  q:"Under which long-term benefit does the company sell shares to employees at a discount and deduct the purchase price from their salary each month?",
+  o:["Employee Stock Option Plan (ESOP)",
+     "Restricted Stock Unit (RSU)",
+     "Retention and referral bonus",
+     "Employee Stock Purchase Plan (ESPP)"],
+  a:3,
+  why:"<b>ESPP &mdash; company sells shares to its employees at a discount and deducts the purchase price every month from the employee's salary.</b> <b>ESOP &mdash; a certain number of shares are reserved for purchase and issuance to key employees. RSU &mdash; units of stock provided with restrictions on when they can be exercised, usually issued as partial compensation.</b>"},
+
+ {t:"Going rate",
+  q:"Which of these is a disadvantage of the going rate approach?",
+  o:["It is quite complex to administer",
+     "It creates no identification with the host country",
+     "Variation between assignments for the same employee, and potential re-entry problems",
+     "It creates inequity with local nationals"],
+  a:2,
+  why:"The going rate approach is <b>based on local market trends and rates and relies on survey comparisons.</b> Advantages: <b>equity with local nationals, simplicity, identification with host country, equity amongst different nationalities.</b> Disadvantages: <b>variation between assignments for the same employee, variation between expatriates of the same nationality in different countries, and potential re-entry problems.</b>"},
+
+ {t:"Balance sheet",
+  q:"Under the balance-sheet approach, savings, pension contributions, investments and education expenses fall into which category?",
+  o:["Reserve",
+     "Goods and services",
+     "Housing",
+     "Income taxes"],
+  a:0,
+  why:"The four categories: <b>goods and services &mdash; home-country outlays for food, personal care, clothing, furnishings, recreation, transportation and medical care; housing &mdash; the major costs of housing in the host country; income taxes &mdash; parent-country and host-country income taxes; reserve &mdash; contributions to savings, payments for benefits, pension contributions, investments, education expenses, social security taxes, etc.</b>"},
+
+ {t:"Balance sheet",
+  q:"Which of these is a disadvantage of the balance-sheet approach?",
+  o:["It makes expatriate re-entry harder",
+     "It can create great disparities between expatriates of different nationalities, and between expatriates and local nationals",
+     "It creates inequity between assignments for the same employee",
+     "It is hard to communicate to employees"],
+  a:1,
+  why:"Advantages: <b>equity between assignments and between expatriates of the same nationality; facilitates expatriate re-entry; easy to communicate to employees.</b> Disadvantages: <b>can result in great disparities between expatriates of different nationalities and between expatriates and local nationals; can be quite complex to administer.</b>"}
+ ]
+},
+{
+ id:"p8", n:"Lesson 9", title:"International Industrial Relations",
+ blurb:"Key issues in international industrial relations, trade unions, and recent trends and issues in the global workforce context.",
+ qs:[
+ {t:"Key issues",
+  q:"What does Lesson 9 say has shaped the evolution of industrial relations and the history of trade unions?",
+  o:["The size of each country's stock market",
+     "The policies of the International Labour Organization alone",
+     "The level of technology in each industry",
+     "To a considerable degree, the historical and ideological contexts"],
+  a:3,
+  why:"<b>Labor and industrial relations concepts differ according to country and region and according to the type of industry concerned.</b> <b>The evolution of labor or industrial relations, and the history of trade unions, has been determined to quite a considerable degree by the historical and ideological contexts.</b>"},
+
+ {t:"Strategies",
+  q:"Why does the lesson say the task of managing labour relations should be handled decentrally?",
+  o:["Because headquarters has no interest in subsidiary labour relations",
+     "Because labour relations systems differ between countries, due to context-related differences",
+     "Because unions refuse to negotiate with foreign headquarters",
+     "Because local managers are always cheaper than expatriates"],
+  a:1,
+  why:"<b>Due to the context-related differences, labor relations systems differ between countries and, hence, the task of managing labor relations should be handled decentrally.</b> Headquarters still usually tries to maintain some form of coordination and control."},
+
+ {t:"Strategies",
+  q:"What are the two fundamental reasons for headquarters' interest in subsidiary labour relations?",
+  o:["Subsidiary agreements may have spill-over effects on the organization's international plans, and may create precedents for negotiations in other countries",
+     "Subsidiaries cannot legally sign agreements, and unions must deal only with headquarters",
+     "Headquarters sets every local wage, and must approve each union member",
+     "Subsidiary agreements decide the parent's share price, and set its tax rate"],
+  a:0,
+  why:"<b>Two fundamental reasons for the headquarters interest in subsidiary labor and industrial relations are that agreements made by subsidiary units may have possible spill-over effects on the organization's international plans, and that they may create &ldquo;precedents&rdquo; for negotiations in other countries.</b>"},
+
+ {t:"Monitoring",
+  q:"What does the lesson say comparative labour performance data across subsidiaries can tell a firm?",
+  o:["Which union leaders to hire into management",
+     "How much to pay each individual expatriate",
+     "Where new units should be established, where capital should flow first, and where production capacity should be rationalized",
+     "Which countries have the lowest income taxes"],
+  a:2,
+  why:"<b>Comparative labor performance data have the advantage of yielding useful information as to where new subsidiary units should be established, where capital and investment should flow to on a priority basis, and where production capacities should be rationalized.</b> They are especially useful where subsidiaries undertake similar activities."},
+
+ {t:"Unions",
+  q:"Which of these is one of the three ways the lesson says unions may affect international organizations?",
+  o:["Setting the exchange rate between subsidiaries",
+     "Choosing which expatriates are sent abroad",
+     "Constraining the ability to change employment levels, e.g. by lobbying for redundancy legislation",
+     "Approving the organization's annual financial statements"],
+  a:2,
+  why:"Unions may affect international organizations by <b>influencing wage and salary levels, affecting cost-competitiveness; constraining the ability to change employment levels, e.g. by lobbying for redundancy legislation that makes dismissal subject to stringent conditions and expensive; and hindering or preventing global integration, which results in a suboptimal allocation of resources.</b>"},
+
+ {t:"Union concerns",
+  q:"During a strike, an MNC switches production to its plant in another country. Which union concern does this illustrate?",
+  o:["Lack of information",
+     "Superior knowledge and expertise in labour relations",
+     "The investment option",
+     "Alternative sources of supply"],
+  a:3,
+  why:"<b>Alternative Sources of Supply &mdash; international organizations can limit their vulnerability to labor and industrial action by adopting a dual sourcing policy and/or by switching production to other facilities.</b> The other concerns: financial resources, mobility of production facilities, lack of information, superior knowledge and expertise, and the investment option (refusing to invest more capital during disputes)."},
+
+ {t:"Union responses",
+  q:"Through which agencies does the lesson say unions try to exert influence on international corporations?",
+  o:["The International Labour Organization, UNCTAD, the OECD and the EU",
+     "The World Bank, the IMF and national central banks",
+     "Credit rating agencies and stock exchanges",
+     "International SOS and other consulting organizations"],
+  a:0,
+  why:"Union responses: <b>establish institutional links and exchange information through international trade secretariats; legislative and political lobbying to improve working conditions and pay; and exertion of influence on international corporations through agencies such as the International Labor Organization, the United Nations Conference on Trade and Development, the OECD and the EU.</b>"},
+
+ {t:"Parent involvement",
+  q:"When the outputs of one subsidiary are the inputs of another, what does research say about parent involvement in labour relations?",
+  o:["Involvement is low, because each subsidiary is self-contained",
+     "A high level of production integration determines a high level of centralization",
+     "Involvement depends only on the age of the subsidiary",
+     "Labour relations are handed entirely to the unions"],
+  a:1,
+  why:"<b>A high level of production integration between subsidiary units determines a high level of centralization &mdash; i.e. involvement by the parent organization &mdash; in determining labor and industrial relations throughout the organization.</b> A globally coordinated policy becomes important for a successful global production strategy."},
+
+ {t:"Parent involvement",
+  q:"Which staffing approach does research in the lesson find more prone to labour conflicts?",
+  o:["Polycentric",
+     "Geocentric",
+     "Regiocentric",
+     "Ethnocentric"],
+  a:3,
+  why:"<b>The type of staffing approach utilized by organizations has an effect on labor and industrial relations. Research indicated that an ethnocentric approach is more prone to labor conflicts than other staffing approaches.</b>"},
+
+ {t:"Trends",
+  q:"Which of these does the lesson give as a reason for the general trend away from unionization worldwide?",
+  o:["Growth in public-sector employment",
+     "Increased employment in manufacturing",
+     "Reduction in public-sector employment",
+     "Fewer legislative changes"],
+  a:2,
+  why:"Reasons for the trend away from unionization: <b>reduction in public-sector employment; reduced employment in the manufacturing sector; new forms of work organization; increased job competition and pressure on workers and employees; legislative changes; and the collapse of the communist bloc.</b>"}
+ ]
+},
+{
+ id:"p9", n:"Lesson 10", title:"IHRM Trends &amp; Future Challenges",
+ blurb:"International business ethics and HRM, mode of operation and IHRM, and safety, security and terrorism issues.",
+ qs:[
+ {t:"Ethics in HRM",
+  q:"Which of these does Lesson 10 list as an area of ethics in HRM?",
+  o:["Maximizing shareholder dividends",
+     "Privacy",
+     "Choosing the cheapest supplier",
+     "Reducing the tax bill"],
+  a:1,
+  why:"<b>Areas of ethics in HRM include safety in the workplace, respect, fairness, privacy, basic human rights, justifiable treatment of employees, and honestly based processes in the workplace.</b>"},
+
+ {t:"Factors",
+  q:"Which of these is an internal factor in the lesson's external vs internal factors?",
+  o:["Industry characteristics",
+     "Country-regional characteristics",
+     "Inter-organizational networks",
+     "Mode of operation"],
+  a:3,
+  why:"<b>External factors: industry characteristics, country-regional characteristics, inter-organizational networks. Internal factors: MNE structure, mode of operation, MNE strategy, experience in managing international operations, HQ international orientation.</b>"},
+
+ {t:"Universal standards",
+  q:"When does the lesson say applying universal ethical standards becomes problematic?",
+  o:["When the host country has the same business practices as the home country",
+     "When the MNC has only one subsidiary",
+     "When host countries are economically impoverished, have inadequate legal infrastructure, or have corrupt governments",
+     "When the host country has strong human rights protections"],
+  a:2,
+  why:"It is <b>problematic when operations are in host countries that have different standards of business practice, are economically impoverished, have inadequate legal infrastructure, where governments are corrupt, or where human rights are habitually violated.</b>"},
+
+ {t:"Ethical approaches",
+  q:"How does the lesson describe the ethical relativist?",
+  o:["There are no universal or international rights and wrongs; it all depends on a particular culture's values and beliefs",
+     "When in Rome, one should do what one would do at home, regardless of what the Romans do",
+     "There are universal principles, such as the UN Declaration of Human Rights, that apply everywhere",
+     "Ethics should be decided by each expatriate personally, whatever the culture"],
+  a:0,
+  why:"<b>For the ethical relativist, there are no universal or international rights and wrongs, it all depends on a particular culture's values and beliefs.</b> The three approaches are the <b>ethical relativist, the ethical absolutist and the ethical universalist.</b>"},
+
+ {t:"Ethical approaches",
+  q:"&ldquo;When in Rome, do what you would do at home, regardless of what the Romans do.&rdquo; Which approach does this describe?",
+  o:["The ethical relativist",
+     "The ethical universalist",
+     "Moral free space",
+     "The ethical absolutist (or imperialist)"],
+  a:3,
+  why:"<b>Unlike the relativist, the ethical absolutist (or imperialist) believes that when in Rome, one should do what one would do at home, regardless of what the Romans do. This view of ethics gives primacy to one's own cultural values.</b>"},
+
+ {t:"Universal principles",
+  q:"Where does the lesson say the existence of universal ethical principles can be seen?",
+  o:["In each host country's tax code",
+     "In the UN Declaration of Human Rights, the OECD guidelines for multinational enterprises, and the Caux Round Table principles",
+     "In the Foreign Corrupt Practices Act only",
+     "In each MNC's annual report"],
+  a:1,
+  why:"<b>Existence of universal ethical principles seen in the United Nations Declaration of Human Rights; in a number of international accords such as the guidelines for multinational enterprises adopted by OECD; and the Caux Round Table principles of business.</b> These give guidelines applicable to staffing, compensation, training and occupational health and safety."},
+
+ {t:"Bribery",
+  q:"Which two instruments does the lesson give under the criminalization of bribery?",
+  o:["The Foreign Corrupt Practices Act (FCPA) and the OECD Convention on Combating Bribery of Foreign Public Officials",
+     "The UN Declaration of Human Rights and the Caux Round Table principles",
+     "The GLOBE Project and Hofstede's dimensions",
+     "Redundancy legislation and minimum wage laws"],
+  a:0,
+  why:"<b>Criminalization of bribery: the Foreign Corrupt Practices Act (FCPA); the OECD Convention &mdash; adopted the Convention on Combating Bribery of Foreign Public Officials in International Business Transactions.</b>"},
+
+ {t:"Ownership",
+  q:"What does the lesson say about non-government organizations (NGOs)?",
+  o:["They operate only in low-risk areas",
+     "They have no HR concerns in common with for-profit firms",
+     "They are as active internationally as for-profit firms yet receive less attention, and often operate in high-risk areas",
+     "They are a sub-set of family-owned firms"],
+  a:2,
+  why:"<b>NGOs are as active internationally as for-profit firms yet receive less attention. It is reasonable to expect these organizations share similar management and HR concerns. They often operate in high risk areas of the globe.</b> Broadening the focus of IHRM is important."},
+
+ {t:"Ownership",
+  q:"Which issue does the lesson say presents special HR planning concerns for family-owned firms?",
+  o:["Management succession",
+     "Too many international staff",
+     "Excessive union density",
+     "Lack of tacit knowledge"],
+  a:0,
+  why:"<b>Family-owned firms: not just a sub-set of SMEs; management succession an issue &mdash; presents special HR planning concerns; the globalization of family-owned firms has been a remote topic in international business studies.</b>"},
+
+ {t:"Future challenges",
+  q:"Which of these is listed among the external factors in the future challenges for IHR?",
+  o:["Mode of operation and HRM",
+     "Family-owned firms",
+     "Cyber terrorism",
+     "NGOs"],
+  a:2,
+  why:"<b>External factors: challenges in an uncertain world; in-facility emergency and disaster preparedness; in-facility security; industrial espionage, theft and sabotage; cyber terrorism; out-of-facility fire and travel risks.</b> Internal factors: mode of operation and HRM, family-owned firms, NGOs. <b>Selection, training and performance appraisal should also be based on the ethical orientation of the expatriate.</b>"}
+ ]
+}
+];
+
+/* Questions to work through in class: question numbers within each lesson (1&ndash;10). */
+const IN_CLASS = {
+  p0:[2,4,6,8,10], p1:[3,4,5,9,10], p2:[2,3,7,9,10], p3:[3,4,6,7,8], p4:[2,3,4,5,10],
+  p5:[1,4,5,7,8],  p6:[1,2,6,7,9],  p7:[3,5,8,9,10], p8:[2,3,5,6,8], p9:[2,4,5,7,9]
+};
+
+/* ===================== render and scoring ===================== */
+const LET = ["a","b","c","d"];
+const state = LESSONS.map(L => new Array(L.qs.length).fill(null));
+const TOTAL = LESSONS.reduce((s,L) => s + L.qs.length, 0);
+
+function el(tag, cls, html){
+  const n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(html !== undefined) n.innerHTML = html;
+  return n;
+}
+
+const mount = document.getElementById("mount");
+let running = 0;
+
+LESSONS.forEach((L, li) => {
+  const head = el("div","part");
+  head.id = L.id;
+  head.appendChild(el("div","kicker", L.n + " &middot; " + L.qs.length + " marks &middot; " + (IN_CLASS[L.id] || []).length + " in class"));
+  head.appendChild(el("h2", null, L.title));
+  head.appendChild(el("p", null, L.blurb));
+  mount.appendChild(head);
+
+  const list = el("div","qlist");
+  list.dataset.lesson = li;
+  L.qs.forEach((item, i) => {
+    const num = ++running;
+    const wrap = el("div","q");
+    const qh = el("div","q-head");
+    qh.appendChild(el("span","q-num", num + "."));
+    qh.appendChild(el("p","q-text", item.q));
+    if((IN_CLASS[L.id] || []).includes(i + 1)){
+      wrap.classList.add("inclass");
+      qh.appendChild(el("span","cls-tag", "In class"));
+    }
+    if(item.t) qh.appendChild(el("span","q-tag", item.t));
+    wrap.appendChild(qh);
+
+    const ul = el("ul","opts");
+    item.o.forEach((opt, j) => {
+      const li2 = document.createElement("li");
+      const b = el("button","opt");
+      b.type = "button";
+      b.appendChild(el("span","l", LET[j] + ")"));
+      b.appendChild(el("span",null, opt));
+      b.addEventListener("click", () => {
+        if(state[li][i] !== null) return;
+        state[li][i] = j;
+        paint(li, i);
+        update();
+      });
+      li2.appendChild(b);
+      ul.appendChild(li2);
+    });
+    wrap.appendChild(ul);
+    wrap.appendChild(el("div","why","<b>Why:</b> " + item.why));
+    list.appendChild(wrap);
+  });
+  mount.appendChild(list);
+});
+
+const lists = [...document.querySelectorAll(".qlist")];
+
+function paint(li, i, reveal){
+  const item = LESSONS[li].qs[i];
+  const wrap = lists[li].children[i];
+  const picked = state[li][i];
+  if(!(reveal || picked !== null)) return;
+  wrap.querySelectorAll(".opt").forEach((b, j) => {
+    b.disabled = true;
+    b.classList.remove("correct","wrong");
+    if(j === item.a) b.classList.add("correct");
+    if(picked !== null && j === picked && j !== item.a) b.classList.add("wrong");
+  });
+  wrap.querySelector(".why").classList.add("show");
+}
+
+function scoreOf(li){
+  return state[li].reduce((s, pick, i) => s + (pick === LESSONS[li].qs[i].a ? 1 : 0), 0);
+}
+
+function update(){
+  let total = 0, answered = 0;
+  LESSONS.forEach((L, li) => {
+    const s = scoreOf(li);
+    total += s;
+    answered += state[li].filter(v => v !== null).length;
+    document.getElementById("t-" + li).textContent = s;
+  });
+  document.getElementById("t-all").textContent = total;
+  document.getElementById("bar").style.width = (answered / TOTAL * 100) + "%";
+
+  const done = document.getElementById("done");
+  if(answered === TOTAL){
+    done.classList.add("show");
+    const per = LESSONS.map((L, li) => `${scoreOf(li)}/${L.qs.length} on ${L.n}`).join(", ");
+    document.getElementById("done-line").innerHTML =
+      `You scored <b>${total} out of ${TOTAL}</b> (${Math.round(total/TOTAL*100)}%) — ${per}.`;
+  } else {
+    done.classList.remove("show");
+  }
+}
+
+const btnClass = document.getElementById("btn-class");
+btnClass.addEventListener("click", () => {
+  const on = document.body.classList.toggle("class-only");
+  btnClass.textContent = on ? "Show all 100" : "In-class only";
+  btnClass.setAttribute("aria-pressed", on);
+});
+
+document.getElementById("btn-show").addEventListener("click", () => {
+  LESSONS.forEach((L, li) => L.qs.forEach((_, i) => paint(li, i, true)));
+});
+
+document.getElementById("btn-reset").addEventListener("click", () => {
+  LESSONS.forEach((L, li) => {
+    state[li].fill(null);
+    [...lists[li].children].forEach(wrap => {
+      wrap.querySelectorAll(".opt").forEach(b => {
+        b.disabled = false;
+        b.classList.remove("correct","wrong");
+      });
+      wrap.querySelector(".why").classList.remove("show");
+    });
+  });
+  update();
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+
+update();
+</script>
+
+</body>
+</html>

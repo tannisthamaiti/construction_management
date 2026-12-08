@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OBC 2012 Compendium — Guided Class Workbook</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0d1b3e; --navy-mid: #152347; --navy-light: #1e3060;
+    --accent: #5b9cf6; --accent-glow: rgba(91,156,246,0.18);
+    --gold: #f0c040; --green: #3ecf8e; --red: #f06565;
+    --white: #ffffff; --off-white: #e8eef8; --muted: #8fa3c8;
+    --card-bg: rgba(255,255,255,0.04); --border: rgba(91,156,246,0.2);
+  }
+  body { font-family: 'Inter', sans-serif; background: var(--navy); color: var(--off-white); min-height: 100vh; }
+  .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #1a2f6e 100%); padding: 56px 24px 40px; text-align: center; position: relative; overflow: hidden; border-bottom: 1px solid var(--border); }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(91,156,246,0.12) 0%, transparent 70%); pointer-events: none; }
+  .hero-eyebrow { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(30px, 5vw, 50px); font-weight: 800; line-height: 1.06; color: var(--white); margin-bottom: 14px; }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub { font-size: 15px; color: var(--muted); max-width: 600px; margin: 0 auto 26px; line-height: 1.6; }
+  .home-link { display: inline-block; font-size: 13px; color: var(--muted); text-decoration: none; border: 1px solid var(--border); padding: 6px 16px; border-radius: 20px; transition: color .2s, border-color .2s; }
+  .home-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  .stepper { position: sticky; top: 0; z-index: 50; background: rgba(13,27,62,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 14px 24px; }
+  .stepper-inner { max-width: 900px; margin: 0 auto; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .step-chip { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--muted); border: 1px solid var(--border); border-radius: 20px; padding: 6px 14px; background: rgba(255,255,255,0.03); cursor: pointer; transition: color .2s, border-color .2s, background .2s; text-decoration: none; }
+  .step-chip:hover { color: var(--accent); border-color: var(--accent); }
+  .step-chip .n { font-family: 'Syne', sans-serif; font-weight: 800; width: 20px; height: 20px; border-radius: 50%; background: var(--accent-glow); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 11px; }
+  .step-chip.done { color: var(--green); border-color: rgba(62,207,142,0.4); }
+  .step-chip.done .n { background: rgba(62,207,142,0.2); color: var(--green); }
+
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+  .section { padding: 48px 0 8px; }
+  .sec-head { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+  .sec-badge { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 14px; width: 34px; height: 34px; border-radius: 10px; background: var(--accent-glow); border: 1px solid var(--border); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .sec-head h2 { font-family: 'Syne', sans-serif; font-size: clamp(22px, 3.4vw, 30px); font-weight: 800; color: var(--white); line-height: 1.1; }
+  .sec-intro { font-size: 14px; color: var(--muted); line-height: 1.65; margin: 6px 0 22px; }
+  .sec-intro strong { color: var(--off-white); }
+
+  .panel { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 24px 26px; margin-bottom: 18px; }
+  .panel h3 { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; color: var(--white); margin-bottom: 12px; display: flex; align-items: center; gap: 9px; }
+  .panel p { font-size: 14px; color: var(--off-white); line-height: 1.65; margin-bottom: 10px; }
+  .panel p.muted { color: var(--muted); }
+  ul.lst { list-style: none; display: flex; flex-direction: column; gap: 9px; margin: 6px 0 4px; }
+  ul.lst li { font-size: 14px; line-height: 1.55; color: var(--off-white); padding-left: 26px; position: relative; }
+  ul.lst li::before { content: '▸'; position: absolute; left: 6px; color: var(--accent); }
+  ul.lst li b { color: var(--accent); }
+  .vol-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 8px 0 4px; }
+  .vol { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+  .vol h4 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--gold); margin-bottom: 8px; }
+  .vol small { font-size: 12.5px; color: var(--muted); line-height: 1.55; display: block; }
+  @media (max-width: 620px) { .vol-grid { grid-template-columns: 1fr; } }
+
+  .check-list { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+  .check-item { display: flex; align-items: flex-start; gap: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(91,156,246,0.15); border-radius: 10px; padding: 12px 14px; cursor: pointer; transition: border-color .18s, background .18s; }
+  .check-item:hover { border-color: var(--accent); }
+  .check-item.checked { border-color: var(--green); background: rgba(62,207,142,0.07); }
+  .check-item input { width: 18px; height: 18px; margin-top: 1px; accent-color: var(--green); cursor: pointer; flex-shrink: 0; }
+  .check-item label { font-size: 14px; line-height: 1.5; cursor: pointer; }
+
+  .chooser { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 16px; }
+  .type-btn { font-size: 13.5px; font-weight: 600; padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border); color: var(--off-white); background: rgba(255,255,255,0.03); cursor: pointer; transition: all .18s; }
+  .type-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .type-btn.active { background: var(--accent-glow); border-color: var(--accent); color: var(--accent); }
+  .field { width: 100%; background: rgba(255,255,255,0.03); border: 1px solid rgba(91,156,246,0.15); border-radius: 10px; padding: 12px 14px; color: var(--off-white); font-family: 'Inter', sans-serif; font-size: 14px; transition: border-color .18s; }
+  .field:focus { outline: none; border-color: var(--accent); }
+  .field-label { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; margin: 14px 0 6px; display: block; }
+  .thread-tag { margin-top: 14px; font-size: 14px; color: var(--off-white); background: rgba(62,207,142,0.08); border: 1px solid rgba(62,207,142,0.3); border-radius: 10px; padding: 12px 16px; display: none; }
+  .thread-tag.show { display: block; }
+  .thread-tag b { color: var(--green); }
+  .map-box { margin-top: 12px; font-size: 13.5px; line-height: 1.6; color: var(--muted); }
+  .map-box b { color: var(--accent); }
+
+  /* quizzes */
+  .quiz-block { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; margin-bottom: 16px; }
+  .quiz-block h3 { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+  .quiz-block .qsub { font-size: 12.5px; color: var(--muted); margin-bottom: 16px; }
+  .q { margin-bottom: 18px; }
+  .q:last-child { margin-bottom: 0; }
+  .q-q { font-size: 14.5px; font-weight: 500; line-height: 1.5; margin-bottom: 10px; }
+  .q-q .qn { color: var(--accent); font-family: 'Syne', sans-serif; font-weight: 700; margin-right: 6px; }
+  .opts { display: flex; flex-direction: column; gap: 7px; }
+  .opt { display: flex; align-items: center; gap: 11px; background: rgba(255,255,255,0.03); border: 1px solid rgba(91,156,246,0.15); border-radius: 9px; padding: 10px 14px; cursor: pointer; text-align: left; transition: all .16s; width: 100%; color: var(--off-white); font-family: 'Inter', sans-serif; font-size: 13.5px; line-height: 1.4; }
+  .opt:hover:not(:disabled) { background: var(--accent-glow); border-color: var(--accent); }
+  .opt:disabled { cursor: default; }
+  .opt.correct { background: rgba(62,207,142,0.12); border-color: var(--green); color: var(--green); }
+  .opt.wrong { background: rgba(240,101,101,0.1); border-color: var(--red); color: var(--red); }
+  .opt .ol { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; width: 24px; height: 24px; border-radius: 6px; background: rgba(91,156,246,0.12); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--accent); }
+  .opt.correct .ol { background: rgba(62,207,142,0.2); color: var(--green); border-color: var(--green); }
+  .opt.wrong .ol { background: rgba(240,101,101,0.15); color: var(--red); border-color: var(--red); }
+  .fb { font-size: 12.5px; line-height: 1.5; margin-top: 8px; display: none; color: var(--muted); }
+  .fb.show { display: block; }
+  .fb b { color: var(--off-white); }
+  .quiz-score { font-size: 12.5px; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .quiz-score b { color: var(--gold); }
+
+  /* reading resources */
+  .resources { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+  .res-link { display: flex; align-items: flex-start; gap: 13px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px; text-decoration: none; transition: border-color .18s, background .18s; }
+  .res-link:hover { border-color: var(--accent); background: var(--accent-glow); }
+  .res-link .ico { font-size: 18px; line-height: 1.3; flex-shrink: 0; }
+  .res-link .rt { font-size: 14px; font-weight: 600; color: var(--off-white); margin-bottom: 2px; }
+  .res-link .rt b { color: var(--accent); }
+  .res-link .rd { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+  .read-note { font-size: 12.5px; color: var(--muted); font-style: italic; margin-top: 12px; }
+  .read-note b { color: var(--gold); font-style: normal; }
+
+  /* quiz hints */
+  .hint-btn { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; color: var(--gold); background: rgba(240,192,64,0.1); border: 1px solid rgba(240,192,64,0.32); border-radius: 8px; padding: 5px 13px; cursor: pointer; margin-bottom: 9px; transition: background .18s; }
+  .hint-btn:hover { background: rgba(240,192,64,0.2); }
+  .hint-txt { font-size: 12.5px; line-height: 1.55; color: var(--gold); background: rgba(240,192,64,0.07); border-left: 2px solid var(--gold); border-radius: 6px; padding: 9px 13px; margin-bottom: 11px; display: none; }
+  .hint-txt.show { display: block; }
+  .hint-txt b { color: var(--white); }
+  .proj-hint-btn { margin-top: 12px; align-self: flex-start; text-align: left; }
+  .proj .hint-txt { margin-bottom: 0; }
+
+  /* real case studies */
+  .case { background: var(--card-bg); border: 1px solid var(--border); border-left: 4px solid var(--red); border-radius: 16px; padding: 22px 24px; margin-bottom: 16px; }
+  .case-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+  .case-head h3 { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; color: var(--white); }
+  .case-year { font-size: 12px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+  .case-tag { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--red); background: rgba(240,101,101,0.12); border: 1px solid rgba(240,101,101,0.35); border-radius: 20px; padding: 4px 12px; display: inline-block; margin-bottom: 12px; }
+  .case p { font-size: 13.5px; color: var(--off-white); line-height: 1.62; margin-bottom: 10px; }
+  .case p b { color: var(--accent); }
+  .case .flagged { background: rgba(240,101,101,0.06); border: 1px solid rgba(240,101,101,0.18); border-radius: 8px; padding: 10px 13px; font-size: 13px; }
+  .case .flagged b { color: var(--red); }
+  .case .consequence { background: rgba(240,192,64,0.07); border: 1px solid rgba(240,192,64,0.22); border-radius: 8px; padding: 10px 13px; font-size: 13px; margin-bottom: 0; }
+  .case .consequence b { color: var(--gold); }
+  .case-links { margin-top: 13px; display: flex; flex-direction: column; gap: 7px; }
+  .case-links .cl-label { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 1px; }
+  .case-links a { font-size: 12.5px; color: var(--accent); text-decoration: none; line-height: 1.4; }
+  .case-links a:hover { text-decoration: underline; }
+
+  /* worked-example box + look-for list */
+  .example-box { background: rgba(62,207,142,0.06); border: 1px solid rgba(62,207,142,0.3); border-radius: 10px; padding: 15px 17px; margin-top: 6px; }
+  .example-box .eb-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green); margin-bottom: 9px; }
+  .example-box p { font-size: 13px; color: var(--off-white); line-height: 1.6; margin: 0 0 7px; }
+  .example-box p:last-child { margin-bottom: 0; }
+  .example-box p b { color: var(--green); }
+
+  /* example projects */
+  .proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 700px) { .proj-grid { grid-template-columns: 1fr; } }
+  .proj { background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; }
+  .proj .pt { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); background: var(--accent-glow); border: 1px solid var(--border); border-radius: 20px; padding: 3px 11px; align-self: flex-start; margin-bottom: 10px; }
+  .proj h4 { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 7px; line-height: 1.2; }
+  .proj p { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 12px; }
+  .proj .meta { font-size: 12px; color: var(--off-white); line-height: 1.6; border-top: 1px solid var(--border); padding-top: 10px; margin-top: auto; }
+  .proj .meta b { color: var(--gold); }
+
+  /* notes */
+  .note-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; margin-bottom: 16px; }
+  .note-card h3 { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 14px; }
+  .note-grid { display: flex; flex-direction: column; gap: 12px; }
+  .note-grid textarea { min-height: 64px; resize: vertical; }
+  .btn { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; border: none; border-radius: 11px; padding: 14px 30px; cursor: pointer; transition: opacity .2s, transform .15s; }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), #3b7de8); color: var(--white); }
+  .btn-primary:hover { opacity: .92; transform: translateY(-2px); }
+  .btn-ghost { background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--off-white); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+  .save-note { font-size: 12px; color: var(--green); margin-left: 4px; opacity: 0; transition: opacity .3s; }
+  .save-note.show { opacity: 1; }
+
+  .wrapup { background: linear-gradient(135deg, var(--navy-mid), var(--navy-light)); border: 1px solid var(--accent); border-radius: 18px; padding: 32px 30px; margin: 24px 0 64px; }
+  .wrapup h2 { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 800; color: var(--white); margin-bottom: 14px; }
+  footer { padding: 24px; text-align: center; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">Class Learning Material · Building Code</div>
+  <h1>OBC 2012 Compendium<br><span>Guided Class Workbook</span></h1>
+  <p class="hero-sub">A self-paced warm-up before our four classes. Skim the real Ontario Building Code Compendium (Vol. 1 &amp; 2) table of contents, choose one building project type as your personal thread, test yourself with three short quizzes, browse example projects, and capture notes on two of them to bring to class.</p>
+  <a class="home-link" href="index.html">← Back to course hub</a>
+</div>
+
+<div class="stepper">
+  <div class="stepper-inner">
+    <a class="step-chip" id="chip-1" href="#step1"><span class="n">1</span> Skim &amp; Choose</a>
+    <a class="step-chip" id="chip-2" href="#step2"><span class="n">2</span> 3 Quizzes</a>
+    <a class="step-chip" id="chip-3" href="#step3"><span class="n">3</span> Example Projects</a>
+    <a class="step-chip" id="chip-4" href="#step4"><span class="n">4</span> Your Notes</a>
+    <a class="step-chip" id="chip-5" href="#cases"><span class="n">★</span> Case Studies</a>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ───────── STEP 1 ───────── -->
+  <div class="section" id="step1">
+    <div class="sec-head"><div class="sec-badge">1</div><h2>Skim the Compendium &amp; choose your project type</h2></div>
+    <p class="sec-intro">Goal: get a feel for how the Code is laid out and pick <strong>one building project type you're genuinely curious about</strong>. That project type becomes your <strong>personal thread</strong> — you'll follow it through all four classes instead of working in the abstract.</p>
+
+    <div class="panel">
+      <h3>📖 First, how the Compendium is structured</h3>
+      <p class="muted">The OBC 2012 Compendium is published in two volumes. The Code itself is split into three <strong style="color:var(--off-white)">Divisions</strong>:</p>
+      <ul class="lst">
+        <li><b>Division A</b> — Compliance, Objectives &amp; Functional Statements (what the Code is trying to achieve).</li>
+        <li><b>Division B</b> — Acceptable Solutions: the detailed technical requirements, organised into <b>Parts 1–12</b>. This is where you'll spend most of your time.</li>
+        <li><b>Division C</b> — Administrative Provisions (permits, inspections, enforcement).</li>
+      </ul>
+      <div class="vol-grid">
+        <div class="vol"><h4>Volume 1</h4><small>Generally holds Division A plus the earlier Division B Parts — e.g. Part 1 General, Part 3 Fire Protection / Occupant Safety &amp; Accessibility, Part 4 Structural Design, Part 5 Environmental Separation, Parts 6–7 HVAC &amp; Plumbing.</small></div>
+        <div class="vol"><h4>Volume 2</h4><small>Generally holds the later Division B Parts — e.g. Part 8 Sewage Systems, <b style="color:var(--gold)">Part 9 Housing &amp; Small Buildings</b>, Part 10 Change of Use, Part 11 Renovation, Part 12 Resource Conservation — plus Division C.</small></div>
+      </div>
+      <p class="muted" style="margin-top:12px;font-size:12.5px;">Tip: check your own copy's contents page — exact Part placement between volumes can vary by printing. The point of skimming is to learn <em>where to look</em>, not to memorise it.</p>
+    </div>
+
+    <div class="panel">
+      <h3>📂 Open the actual Compendium — skim these two volumes</h3>
+      <p class="muted">Here is the full <strong style="color:var(--off-white)">Building Code Compendium</strong>, split into its two volumes. Open each one's table of contents and skim — this is the document the checklist below refers to.</p>
+      <div class="resources">
+        <a class="res-link" href="https://drive.google.com/file/d/1Cb38mmj0tDwVRIz50FPtmuRC7z9x1Rsw/view" target="_blank" rel="noopener">
+          <span class="ico">📘</span>
+          <span><span class="rt"><b>Building Code Compendium — Volume 1</b></span>
+          <span class="rd">Main provisions: Division A plus the earlier Division B Parts — General, Fire Protection / Occupant Safety &amp; Accessibility, Structural Design, Environmental Separation, HVAC &amp; Plumbing.</span></span>
+        </a>
+        <a class="res-link" href="https://drive.google.com/file/d/16phXTmL0rwHVGoAkQcXT8u_3LcYeEaya/view" target="_blank" rel="noopener">
+          <span class="ico">📙</span>
+          <span><span class="rt"><b>Building Code Compendium — Volume 2</b></span>
+          <span class="rd">Later Division B Parts — Sewage Systems, Housing &amp; Small Buildings, Change of Use, Renovation, Resource Conservation — plus Division C (administration).</span></span>
+        </a>
+      </div>
+      <p class="read-note"><b>Note:</b> these PDFs are the current <b>2024</b> edition of the Compendium. Use them to see the real structure and requirements — but where your assignment specifically asks for the <b>2012</b> edition, cite the 2012 Compendium.</p>
+    </div>
+
+    <div class="panel">
+      <h3>✅ Your skim checklist</h3>
+      <p class="muted">Open the table of contents for both volumes and tick these off as you go:</p>
+      <div class="check-list" id="skim-checks">
+        <div class="check-item"><input type="checkbox" id="sk1"><label for="sk1">Found the three Divisions (A, B, C) and read what each one covers.</label></div>
+        <div class="check-item"><input type="checkbox" id="sk2"><label for="sk2">Scanned the list of Division B Parts (1–12) and noted what each Part is about.</label></div>
+        <div class="check-item"><input type="checkbox" id="sk3"><label for="sk3">Located <b>Part 3</b> (large/complex buildings) and <b>Part 9</b> (housing &amp; small buildings).</label></div>
+        <div class="check-item"><input type="checkbox" id="sk4"><label for="sk4">Skimmed how a Part is sub-divided (Sections → Subsections → Articles → Sentences).</label></div>
+        <div class="check-item"><input type="checkbox" id="sk5"><label for="sk5">Found where the <b>occupancy classifications</b> (Groups A–F) are described.</label></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>🧭 Now pick your personal thread</h3>
+      <p class="muted">Choose the building project type you want to follow. Pick the one you're most curious about — there's no wrong answer.</p>
+      <div class="chooser" id="type-chooser">
+        <button class="type-btn" data-type="Residential">🏠 Residential</button>
+        <button class="type-btn" data-type="Mixed-use">🏢 Mixed-use</button>
+        <button class="type-btn" data-type="Institutional">🏛️ Institutional</button>
+        <button class="type-btn" data-type="Commercial / Retail">🛍️ Commercial / Retail</button>
+        <button class="type-btn" data-type="Industrial">🏭 Industrial</button>
+        <button class="type-btn" data-type="Care / Health">🏥 Care / Health</button>
+        <button class="type-btn" data-type="Assembly">🎭 Assembly</button>
+      </div>
+      <label class="field-label" for="own-type">…or describe your own</label>
+      <input class="field" type="text" id="own-type" placeholder="e.g. a small-town public library, a backyard laneway suite…">
+      <div class="thread-tag" id="thread-tag"></div>
+      <div class="map-box" id="type-map"></div>
+    </div>
+  </div>
+
+  <!-- ───────── STEP 2 ───────── -->
+  <div class="section" id="step2">
+    <div class="sec-head"><div class="sec-badge">2</div><h2>Three quick knowledge checks</h2></div>
+    <p class="sec-intro">Three short quizzes confirm you can <strong>navigate the Code, classify a building, and apply the right Part to a project</strong>. Every question has a <strong style="color:var(--gold)">💡 hint</strong> if you're stuck, and instant feedback once you answer. It's open-book — look things up as you go.</p>
+
+    <div class="panel">
+      <h3>📚 Read these first (about 5–10 minutes)</h3>
+      <p class="muted">These are the <strong style="color:var(--off-white)">real, free, official</strong> sources a designer or inspector actually uses. Skim them before the quizzes and keep one open in another tab while you answer.</p>
+      <div class="resources">
+        <a class="res-link" href="https://www.ontario.ca/laws/regulation/120332" target="_blank" rel="noopener">
+          <span class="ico">📖</span>
+          <span><span class="rt"><b>The Building Code itself</b> — O. Reg. 332/12 (e-Laws)</span>
+          <span class="rd">The full official text. Read the opening of <b>Division A</b> and scroll the table of contents to see the <b>Parts</b> — you don't need to read it all, just get a feel for the layout.</span></span>
+        </a>
+        <a class="res-link" href="https://www.ontario.ca/page/request-digital-copy-2012-building-code-compendium" target="_blank" rel="noopener">
+          <span class="ico">⬇️</span>
+          <span><span class="rt"><b>Get the free digital 2012 Compendium</b></span>
+          <span class="rd">Ontario offers the 2012 Building Code Compendium (Vol. 1 &amp; 2) as a free digital copy for personal use. Grab it — this is the Vol. 1 &amp; 2 document Step 1 asks you to skim.</span></span>
+        </a>
+        <a class="res-link" href="https://www.ontario.ca/page/building-code-updates" target="_blank" rel="noopener">
+          <span class="ico">🔄</span>
+          <span><span class="rt"><b>Building Code updates &amp; changes</b></span>
+          <span class="rd">Useful background on how the Code evolves — handy context and great for the assignment's "emerging trends" component later.</span></span>
+        </a>
+      </div>
+      <p class="read-note"><b>Remember:</b> the skill we're building is knowing <em>where to look</em>, not memorising. Using these sources during the quiz is encouraged.</p>
+    </div>
+
+    <div id="quiz-host"></div>
+  </div>
+
+  <!-- ───────── STEP 3 ───────── -->
+  <div class="section" id="step3">
+    <div class="sec-head"><div class="sec-badge">3</div><h2>Glance through example projects</h2></div>
+    <p class="sec-intro">Skim these six worked examples. For each, notice the <strong>major occupancy group</strong> and the <strong>key OBC Parts</strong> a designer would reach for. Click <strong style="color:var(--gold)">💡 Detailed hint</strong> on any card to see exactly how a code consultant reasons it through — grounded in the real 2024 Compendium (occupancy Table 3.1.2.1 and the Part-3-vs-Part-9 triggers). You'll choose two to take notes on in the next step.</p>
+
+    <div class="panel">
+      <h3>🔍 How to read each card</h3>
+      <ul class="lst">
+        <li><b>Occupancy group (A–F)</b> — the letter tells you the building's use-and-risk family, which drives its fire and safety rules. (A Assembly, B Care/Detention, C Residential, D Business, E Mercantile, F Industrial.)</li>
+        <li><b>Key Parts</b> — small building ⟶ <b>Part 9</b>; large or complex ⟶ <b>Part 3</b>; plus supporting Parts like <b>4</b> (structure), <b>6</b> (HVAC), <b>7</b> (plumbing).</li>
+        <li><b>Then ask "why?"</b> — why would <em>this</em> building need <em>those</em> Parts? That reasoning is exactly what earns marks in the assignment, so practise it here.</li>
+      </ul>
+      <p class="read-note">Want to check a classification for real? The occupancy groups are defined in <b>Part 3</b> of the <a href="https://www.ontario.ca/laws/regulation/120332" target="_blank" rel="noopener" style="color:var(--accent);">official Building Code</a>.</p>
+    </div>
+
+    <div class="proj-grid" id="proj-grid"></div>
+  </div>
+
+  <!-- ───────── STEP 4 ───────── -->
+  <div class="section" id="step4">
+    <div class="sec-head"><div class="sec-badge">4</div><h2>Pick two projects &amp; make a few notes</h2></div>
+    <p class="sec-intro">Choose <strong>two</strong> example projects (or use your own thread). For each, jot a few quick notes using the prompts. Your notes save automatically in this browser — finish by exporting them to bring to class.</p>
+
+    <div class="panel">
+      <h3>✍️ Not sure what to write? Here's a worked example</h3>
+      <p class="muted">You don't need full sentences — a phrase or two per prompt is plenty. This model just shows the depth we're aiming for.</p>
+      <div class="example-box">
+        <div class="eb-label">Model note · Five-storey mixed-use building</div>
+        <p><b>Major occupancy group &amp; why:</b> Groups C (apartments above) + E (shops at street level) — "mixed" because two uses share one building, each carrying its own risks.</p>
+        <p><b>Key OBC Part(s):</b> Part 3 — the building is above Part 9's size/height limits — plus fire separations between the residential and mercantile areas.</p>
+        <p><b>One requirement to investigate:</b> the fire-resistance rating required for the floor assembly that separates the shops from the apartments above.</p>
+        <p><b>One question to ask in class:</b> How is the occupant load of the ground-floor shops calculated, and how does that set the number and width of exits?</p>
+      </div>
+    </div>
+
+    <div id="note-host"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="downloadWorkbook()">⬇ Export my workbook</button>
+      <button class="btn btn-ghost" onclick="clearAll()">Reset everything</button>
+      <span class="save-note" id="save-note">Saved ✓</span>
+    </div>
+  </div>
+
+  <!-- ───────── REAL CASE STUDIES ───────── -->
+  <div class="section" id="cases">
+    <div class="sec-head"><div class="sec-badge">★</div><h2>Real Ontario case studies — when compliance fails</h2></div>
+    <p class="sec-intro">Three real Ontario projects that were <strong>flagged for Building Code / Building Code Act failures</strong> — each a different failure mode. These are ideal for the <strong>Case Study Analysis</strong> component of the major assignment: every claim below is backed by the linked news and legal articles, which you can read and cite.</p>
+
+    <div class="case">
+      <div class="case-head"><h3>1. Albion Building Consultant Inc.</h3><span class="case-year">Charges 2024 · fined 2025</span></div>
+      <span class="case-tag">Illegal / unlicensed homebuilding</span>
+      <p>The company and its director built <b>39 new homes without the required HCRA licence</b> and without enrolling them in Ontario's mandatory <b>Tarion</b> new-home warranty — bypassing the oversight that ensures code-compliant construction.</p>
+      <p class="flagged"><b>Flagged for:</b> 124 charges laid by the Home Construction Regulatory Authority (its largest-ever investigation) for building without a valid licence and failing to enrol homes with Tarion. A repeat offender — over $200,000 in fines already in 2022.</p>
+      <p class="consequence"><b>Consequence:</b> court-ordered fines totalling <b>$1,018,750</b>, and the builder's licence was revoked.</p>
+      <div class="case-links">
+        <span class="cl-label">Read &amp; cite</span>
+        <a href="https://globalnews.ca/news/11578658/albion-builders-hrca-fine/" target="_blank" rel="noopener">Global News — Toronto company fined over $1M for illegal homebuilding →</a>
+        <a href="https://ontarioconstructionnews.com/toronto-builder-fined-record-1-million-for-illegal-construction-of-39-homes" target="_blank" rel="noopener">Ontario Construction News — record $1M fine for 39 illegal homes →</a>
+        <a href="https://constructionlinks.ca/news/ontario-builder-fined-1m-after-pleading-guilty-to-illegal-home-construction/" target="_blank" rel="noopener">Construction Links — builder fined $1M+ after guilty plea →</a>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-head"><h3>2. Algo Centre Mall, Elliot Lake</h3><span class="case-year">Collapse 2012 · inquiry 2014</span></div>
+      <span class="case-tag">Fatal structural failure &amp; enforcement breakdown</span>
+      <p>Part of the mall's rooftop-parking roof <b>collapsed in June 2012, killing two people and injuring nineteen</b>. The public inquiry traced it to a corroded, failed weld connection caused by chronic water leakage and road-salt corrosion — worsened by <b>decades of neglect by owners, engineers and municipal officials who failed to enforce property standards</b>.</p>
+      <p class="flagged"><b>Flagged for:</b> repeatedly ignored complaints about leaks and structural corrosion. The inquiry called it a story of "human, not material, failure." (The mall met the 1975 code in force when it was built — the failure was in <b>maintenance, inspection and enforcement</b>, a key lesson for your analysis.)</p>
+      <p class="consequence"><b>Consequence:</b> two deaths, a full public inquiry, and sweeping recommendations on structural inspections and building-code enforcement across Ontario.</p>
+      <div class="case-links">
+        <span class="cl-label">Read &amp; cite</span>
+        <a href="https://www.cbc.ca/news/canada/sudbury/elliot-lake-fatal-mall-collapse-comes-down-to-human-failure-report-says-1.2799021" target="_blank" rel="noopener">CBC News — collapse comes down to 'human failure,' report says →</a>
+        <a href="https://www.theglobeandmail.com/news/national/elliot-lake-report/article21104270/" target="_blank" rel="noopener">Globe and Mail — Greed, neglect behind deadly collapse: inquiry →</a>
+        <a href="https://www.canadianconsultingengineer.com/features/the-elliot-lake-report/" target="_blank" rel="noopener">Canadian Consulting Engineer — The Elliot Lake Report →</a>
+        <a href="https://en.wikipedia.org/wiki/Algo_Centre_Mall" target="_blank" rel="noopener">Wikipedia — Algo Centre Mall (overview &amp; inquiry findings) →</a>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-head"><h3>3. Town of Ajax v. 1940475 Ontario Inc.</h3><span class="case-year">2025 ONSC 5325</span></div>
+      <span class="case-tag">Building without a permit → demolition ordered</span>
+      <p>A developer of a four-storey mixed-use building <b>began above-grade construction with only a conditional permit</b> (limited to footings, foundations and site services), <b>skipped mandatory inspections</b>, and <b>ignored stop-work orders and a court injunction</b>.</p>
+      <p class="flagged"><b>Flagged for:</b> exceeding the permit scope, missing mandatory footing/foundation inspections, and defying enforcement orders — a deliberate "seek forgiveness rather than permission" approach the court rejected.</p>
+      <p class="consequence"><b>Consequence:</b> the Ontario Superior Court ordered <b>complete demolition</b> of the above-grade structure; arguments about money already invested were dismissed.</p>
+      <div class="case-links">
+        <span class="cl-label">Read &amp; cite</span>
+        <a href="https://www.glaholt.com/resources/publications/publication/demolition-ordered--a-cautionary-tale-for-unpermitted-above-grade-construction" target="_blank" rel="noopener">Glaholt LLP — Demolition Ordered: A Cautionary Tale for Unpermitted Construction →</a>
+        <a href="https://www.blg.com/en/insights/2024/05/ontario-court-municipalities-have-an-ongoing-duty-to-monitor-open-building-permit-files" target="_blank" rel="noopener">BLG — Municipalities have an ongoing duty to monitor building permit files →</a>
+      </div>
+    </div>
+
+    <p class="read-note"><b>For the assignment:</b> pick one case, evaluate its impact on <b>timeline, cost and quality</b>, then recommend the compliance strategies (permits, inspections, licensing, maintenance) that could have prevented it.</p>
+  </div>
+
+  <div class="wrapup">
+    <h2>🎒 Bring to class</h2>
+    <ul class="lst">
+      <li>Your chosen <b>project type</b> (your personal thread for all four classes).</li>
+      <li>Your <b>two project notes</b> — occupancy group, key Parts, and the questions you wrote.</li>
+      <li>Any term or requirement in the Code you skimmed that you'd like explained.</li>
+      <li>One <b>real case study</b> from the section above you could use in the assignment's Case Study Analysis.</li>
+    </ul>
+    <p style="margin-top:14px;color:var(--muted);font-size:13.5px;line-height:1.6;">Use <b style="color:var(--off-white)">Export my workbook</b> above to download everything as a single text file.</p>
+  </div>
+</div>
+
+<footer>Construction Project Management · Class Learning Material · OBC 2012 Compendium Vol. 1 &amp; 2</footer>
+
+<script>
+/* ============ STORAGE ============ */
+const KEY = 'obc-workbook-v1';
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { store = {}; }
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e) {}
+  const n = document.getElementById('save-note');
+  if (n) { n.classList.add('show'); clearTimeout(window._st); window._st = setTimeout(() => n.classList.remove('show'), 1200); }
+}
+
+/* ============ STEP 1: skim checks + project type ============ */
+const skimIds = ['sk1','sk2','sk3','sk4','sk5'];
+skimIds.forEach(id => {
+  const box = document.getElementById(id);
+  box.checked = !!(store.skim && store.skim[id]);
+  box.parentElement.classList.toggle('checked', box.checked);
+  box.addEventListener('change', () => {
+    store.skim = store.skim || {}; store.skim[id] = box.checked;
+    box.parentElement.classList.toggle('checked', box.checked);
+    save(); refreshChips();
+  });
+});
+
+const typeMaps = {
+  "Residential": "Most single houses & small residential buildings → <b>Part 9 (Housing & Small Buildings)</b>, occupancy <b>Group C – Residential</b>. Larger apartment buildings → <b>Part 3</b>.",
+  "Mixed-use": "Often above Part 9 size/height limits → <b>Part 3 (Fire Protection, Occupant Safety & Accessibility)</b>, with multiple groups e.g. <b>Group C (residential)</b> over <b>Group E (mercantile)</b>.",
+  "Institutional": "Schools, libraries, places of worship → usually <b>Part 3</b>, occupancy <b>Group A – Assembly</b> (a school is Group A, Division 2).",
+  "Commercial / Retail": "Stores & shops → <b>Part 3</b>, occupancy <b>Group E – Mercantile</b>; offices fall under <b>Group D – Business & Personal Services</b>.",
+  "Industrial": "Factories & warehouses → <b>Part 3</b>, occupancy <b>Group F – Industrial</b> (sub-divided by hazard: F1 high, F2 medium, F3 low).",
+  "Care / Health": "Hospitals, long-term care → <b>Part 3</b>, occupancy <b>Group B – Care, Care & Treatment, or Detention</b>.",
+  "Assembly": "Theatres, arenas, restaurants → <b>Part 3</b>, occupancy <b>Group A – Assembly</b> (Divisions 1–4 by use).",
+  "_custom": "Skim the Part list and ask: is it a small building (likely <b>Part 9</b>) or a large/complex one (likely <b>Part 3</b>)? Then find its <b>occupancy group (A–F)</b>."
+};
+function setType(type, isCustom) {
+  store.projectType = type;
+  document.querySelectorAll('.type-btn').forEach(b => b.classList.toggle('active', !isCustom && b.dataset.type === type));
+  const tag = document.getElementById('thread-tag');
+  if (type) { tag.classList.add('show'); tag.innerHTML = `Your thread for the next four classes: <b>${type}</b>`; }
+  else { tag.classList.remove('show'); }
+  document.getElementById('type-map').innerHTML = type ? (typeMaps[type] || typeMaps._custom) : '';
+  save(); refreshChips(); renderNotes();
+}
+document.querySelectorAll('.type-btn').forEach(btn => {
+  btn.addEventListener('click', () => { document.getElementById('own-type').value=''; setType(btn.dataset.type, false); });
+});
+const ownInput = document.getElementById('own-type');
+ownInput.addEventListener('input', () => { if (ownInput.value.trim()) setType(ownInput.value.trim(), true); else setType('', false); });
+// restore
+if (store.projectType) {
+  const known = [...document.querySelectorAll('.type-btn')].some(b => b.dataset.type === store.projectType);
+  if (!known) ownInput.value = store.projectType;
+  setType(store.projectType, !known);
+}
+
+/* ============ STEP 2: quizzes ============ */
+const quizzes = [
+  { title: "Quiz 1 — Code Structure & Navigation", sub: "Find your way around the Compendium.", qs: [
+    { q: "The OBC is organised into three Divisions. Which one contains the 'Acceptable Solutions' — the detailed technical requirements?", o: ["Division A","Division B","Division C","Division D"], a: 1, hint: "One Division is the 'why' (goals), one is the 'how' (the actual technical rules, in Parts 1–12), and one is the 'who/process' (admin). You want the 'how'. Also — there are only three Divisions.", f: "Division B holds the Acceptable Solutions (Parts 1–12) — the bulk of the technical requirements you'll design to." },
+    { q: "Which Part of Division B deals specifically with 'Housing and Small Buildings'?", o: ["Part 3","Part 4","Part 9","Part 11"], a: 2, hint: "It's the Part that small-home builders live in — houses and small buildings under set size and height limits. Check the Part list you skimmed in Step 1.", f: "Part 9 covers Housing & Small Buildings (within set size and height limits). Larger/complex buildings use Part 3." },
+    { q: "Division A of the OBC mainly sets out:", o: ["Permits and enforcement","Compliance, objectives and functional statements","Structural design loads","Plumbing requirements"], a: 1, hint: "Division A is about the 'why' behind the Code — its goals — not the detailed rules or the paperwork. Permits/enforcement live in Division C.", f: "Division A covers compliance, objectives and functional statements — the 'why' behind the Code. Administration (permits/enforcement) is Division C." }
+  ]},
+  { title: "Quiz 2 — Occupancy Classification", sub: "Match a building to its major occupancy group (A–F).", qs: [
+    { q: "A school or a place of worship falls under which major occupancy group?", o: ["Group A – Assembly","Group C – Residential","Group E – Mercantile","Group F – Industrial"], a: 0, hint: "Think about what people do there: they gather / assemble. Which group name means exactly that?", f: "Assembly occupancies (Group A) cover buildings where people gather — schools, places of worship, theatres, restaurants." },
+    { q: "Houses and apartment buildings are classified as:", o: ["Group B","Group C – Residential","Group D","Group E"], a: 1, hint: "Where people live and sleep. The group letter even lines up with the word for the use.", f: "Group C – Residential covers dwellings and similar sleeping accommodation." },
+    { q: "A retail store is classified as:", o: ["Group A","Group D – Business","Group E – Mercantile","Group F – Industrial"], a: 2, hint: "'Mercantile' means the selling of goods. Don't mix it up with offices — those are Group D (Business & Personal Services).", f: "Shops and stores are Group E – Mercantile. Offices, by contrast, are Group D – Business & Personal Services." }
+  ]},
+  { title: "Quiz 3 — Applying the Code to a Project", sub: "Reach for the right Part.", qs: [
+    { q: "For a small single-detached house, the designer would primarily work from:", o: ["Part 3","Part 9","Part 11","Division C"], a: 1, hint: "Small + residential points to one specific 'housing' Part.", f: "A small house is designed using Part 9 (Housing & Small Buildings)." },
+    { q: "A large mixed-use building above Part 9's size/height limits is generally designed using:", o: ["Part 9","Part 3 – Fire Protection, Occupant Safety & Accessibility","Part 8","Division A"], a: 1, hint: "Once a building is too big or too tall for Part 9, it 'graduates' to the Part covering fire protection, occupant safety and accessibility.", f: "Once a building exceeds Part 9 limits, it is designed under Part 3." },
+    { q: "Which Part addresses Structural Design?", o: ["Part 3","Part 4","Part 5","Part 6"], a: 1, hint: "Count along the Parts: 3 is fire/safety, then structure, then 5 is environmental separation and 6 is HVAC. So structure sits right between 3 and 5.", f: "Part 4 covers Structural Design. (Part 5 is Environmental Separation; Part 6 is HVAC.)" }
+  ]}
+];
+function buildQuizzes() {
+  const host = document.getElementById('quiz-host');
+  store.quiz = store.quiz || {};
+  quizzes.forEach((quiz, qi) => {
+    const block = document.createElement('div');
+    block.className = 'quiz-block';
+    let html = `<h3>${quiz.title}</h3><div class="qsub">${quiz.sub}</div>`;
+    quiz.qs.forEach((q, idx) => {
+      const opts = q.o.map((opt, oi) => `<button class="opt" id="o-${qi}-${idx}-${oi}" onclick="answer(${qi},${idx},${oi})"><span class="ol">${'ABCD'[oi]}</span><span>${opt}</span></button>`).join('');
+      const hint = q.hint ? `<button class="hint-btn" id="hb-${qi}-${idx}" onclick="toggleHint(${qi},${idx})">💡 Need a hint?</button><div class="hint-txt" id="ht-${qi}-${idx}">${q.hint}</div>` : '';
+      html += `<div class="q"><div class="q-q"><span class="qn">Q${idx+1}.</span>${q.q}</div>${hint}<div class="opts">${opts}</div><div class="fb" id="fb-${qi}-${idx}"></div></div>`;
+    });
+    html += `<div class="quiz-score" id="score-${qi}">Score: <b>0 / ${quiz.qs.length}</b></div>`;
+    block.innerHTML = html;
+    host.appendChild(block);
+  });
+}
+function toggleHint(qi, idx) {
+  const h = document.getElementById(`ht-${qi}-${idx}`);
+  const b = document.getElementById(`hb-${qi}-${idx}`);
+  const shown = h.classList.toggle('show');
+  b.textContent = shown ? '💡 Hide hint' : '💡 Need a hint?';
+}
+const quizState = quizzes.map(q => ({ answered: new Array(q.qs.length).fill(null), score: 0 }));
+function answer(qi, idx, oi) {
+  const st = quizState[qi];
+  if (st.answered[idx] !== null) return;
+  const q = quizzes[qi].qs[idx];
+  st.answered[idx] = oi;
+  const correct = oi === q.a;
+  if (correct) st.score++;
+  q.o.forEach((_, k) => {
+    const b = document.getElementById(`o-${qi}-${idx}-${k}`);
+    b.disabled = true;
+    if (k === q.a) b.classList.add('correct');
+    else if (k === oi) b.classList.add('wrong');
+  });
+  const fb = document.getElementById(`fb-${qi}-${idx}`);
+  fb.className = 'fb show';
+  fb.innerHTML = (correct ? '<b>Correct.</b> ' : '<b>Not quite.</b> ') + q.f;
+  document.getElementById(`score-${qi}`).innerHTML = `Score: <b>${st.score} / ${quizzes[qi].qs.length}</b>`;
+  store.quiz['q'+qi] = st.score; save(); refreshChips();
+}
+buildQuizzes();
+
+/* ============ STEP 3: example projects ============ */
+const projects = [
+  { type: "Residential", name: "Two-storey single-detached house", desc: "A new-build family home in a suburban lot, wood-frame construction.", group: "Group C – Residential", parts: "Part 9 (Housing & Small Buildings); Part 4 if any engineered elements.",
+    hint: "<b>Step 1 – occupancy:</b> Table 3.1.2.1 classifies a house as <b>Group C – residential</b>. <b>Step 2 – which Part governs?</b> Article 1.3.3.3 sends buildings of <b>3 storeys or fewer AND 600 m² or less</b> in building area to <b>Part 9 (Housing &amp; Small Buildings)</b> — a two-storey house sits comfortably inside those limits, so Part 9 is your primary reference. <b>Step 3 – what to look up:</b> Part 9 is mostly <b>prescriptive</b>, so you read tables directly — joist/rafter <b>span tables</b>, stair, guard and handrail dimensions (9.8), the fire separation between the house and an <b>attached garage</b>, and <b>bedroom egress windows</b>. Energy and insulation come from <b>Part 12 (Resource Conservation)</b> and Supplementary Standard SB-12. Any engineered beam beyond the span tables jumps to <b>Part 4 (Structural Design)</b>. <b>The 'why':</b> occupants sleep here, so the Code concentrates on escape from bedrooms and separating the living space from a fire that starts in the garage." },
+  { type: "Mixed-use", name: "Five-storey mixed-use building", desc: "Ground-floor shops with four storeys of apartments above, on a main street.", group: "Groups C + E", parts: "Part 3 (above Part 9 limits); fire separations between occupancies.",
+    hint: "<b>Two occupancies:</b> Article 3.1.2.1(2) says a building used for more than one major occupancy is classified by <b>all</b> of them — here <b>Group C</b> (apartments) over <b>Group E – mercantile</b> (shops). <b>Which Part?</b> At <b>5 storeys</b> it is above Part 9's 3-storey limit, so Article 1.3.3.2 places it under <b>Part 3</b>. <b>Key thing to investigate:</b> the boundary between the two uses — <b>Subsection 3.1.3 and Table 3.1.3.1</b> set the required <b>fire-resistance rating of the fire separation</b> between major occupancies. Then work through building size &amp; construction type and whether it must be <b>sprinklered</b> (3.2), <b>exiting</b> (3.4), and <b>barrier-free access</b> (3.8). <b>The 'why':</b> a fire starting in the shops must be prevented from spreading up to sleeping residents, so the rated floor separation is the heart of the design." },
+  { type: "Institutional", name: "Single-storey elementary school", desc: "Classrooms, gym and admin wing on a community campus.", group: "Group A, Division 2 – Assembly", parts: "Part 3; accessibility & egress; Part 4 structure.",
+    hint: "<b>Watch the trap:</b> 'single-storey' does <b>not</b> mean Part 9. A school is an <b>assembly</b> use, and Article 1.3.3.2(1)(b)(i) makes <b>Group A always Part 3</b>, regardless of size or height. In Table 3.1.2.1 a school is <b>Group A, Division 2</b> (assembly not elsewhere classified). <b>The driver is people:</b> calculate the <b>occupant load</b> (Table 3.1.17.1), which sets the required <b>number and width of exits</b> (Section 3.4) and the fire-alarm/notification requirements (3.2.4). Because children and members of the public use it, <b>barrier-free design (Section 3.8)</b> is central. Structure is <b>Part 4</b>. <b>The 'why':</b> a large group — many of them children — must be able to leave quickly and be alerted reliably, so egress capacity and alarms dominate." },
+  { type: "Care / Health", name: "Long-term care home", desc: "120-bed residential care facility with assisted-living suites.", group: "Group B – Care occupancy", parts: "Part 3; compartmentation & sprinklers; Part 6 HVAC.",
+    hint: "<b>Occupancy:</b> Table 3.1.2.1 splits Group B into <b>B1 detention, B2 care and treatment, and B3 care</b>. A long-term care home is a <b>care occupancy</b> — usually <b>B2 or B3</b> depending on the level of treatment provided. <b>Which Part?</b> Article 1.3.3.2(1)(b)(ii) makes <b>Group B always Part 3</b>, whatever its size. <b>The governing idea:</b> occupants <b>cannot self-evacuate</b>, so rather than everyone leaving, the Code relies on <b>compartmentation, sprinklers and staff-assisted horizontal ('defend-in-place') evacuation</b> — study the care-occupancy provisions in 3.3.3 and the sprinkler/fire-alarm rules in 3.2. Add <b>barrier-free design (3.8)</b> throughout and <b>Part 6 (HVAC)</b> for thermal comfort and infection control. <b>The 'why':</b> you protect vulnerable occupants in place and move them sideways to a safe zone, not down a stair." },
+  { type: "Industrial", name: "Distribution warehouse", desc: "Large single-storey storage and logistics facility with loading docks.", group: "Group F, Division 2/3 – Industrial", parts: "Part 3; spatial separation; sprinklers; Part 4 structure.",
+    hint: "<b>Occupancy depends on what is stored:</b> Table 3.1.2.1 divides Group F into <b>F1 high-hazard</b> (highly combustible, flammable or explosive materials), <b>F2 medium-hazard</b> and <b>F3 low-hazard</b>. A general distribution warehouse is normally <b>F2 or F3</b>; if it held flammables it would be <b>F1</b>, which is <b>always Part 3</b> under Article 1.3.3.2. <b>Which Part?</b> A warehouse easily exceeds 600 m² in area, so even as F2/F3 it lands in <b>Part 3</b>. <b>What to investigate:</b> <b>3.2.2</b> building size versus construction type and sprinkler requirements, <b>3.2.3 spatial separation / limiting distance</b> for those large exterior walls, and the provisions for <b>high-piled storage</b>. The long-span roof and any storage racking are a <b>Part 4 (Structural Design)</b> question. <b>The 'why':</b> big open floor areas plus a high fire load mean sprinklers, fire separations and firefighter access are the priorities." },
+  { type: "Assembly", name: "Restaurant fit-out", desc: "Tenant fit-out of a 90-seat restaurant in an existing retail unit.", group: "Group A, Division 2 – Assembly", parts: "Part 3 + Part 11 (Renovation); occupant load & exits; Part 7 plumbing.",
+    hint: "<b>Two clues drive this one.</b> First, a restaurant is an <b>assembly</b> use — Table 3.1.2.1 makes it <b>Group A, Division 2</b>, which is <b>always Part 3</b>. Second, it is a <b>fit-out of an existing unit</b>, not a new building, so <b>Part 11 (Renovation)</b> also applies — you will meet the <b>construction index</b> concept used to rate existing buildings. <b>The critical recalculation:</b> the <b>occupant load</b> for the new 90 seats (Table 3.1.17.1) resets the required <b>number and width of exits</b> (Section 3.4, typically with panic hardware) and the number of <b>plumbing fixtures (Part 7)</b>. Don't forget the commercial <b>kitchen exhaust and make-up air (Part 6, HVAC)</b> and <b>barrier-free access (3.8)</b>. <b>The 'why':</b> packing diners into an existing shell changes the exit and washroom demand, and doing the work inside an existing building brings the renovation rules into play." }
+];
+function buildProjects() {
+  const grid = document.getElementById('proj-grid');
+  projects.forEach((p, i) => {
+    const el = document.createElement('div');
+    el.className = 'proj';
+    el.innerHTML = `<span class="pt">${p.type}</span><h4>${p.name}</h4><p>${p.desc}</p>`
+      + `<div class="meta"><b>Occupancy:</b> ${p.group}<br><b>Key Parts:</b> ${p.parts}</div>`
+      + `<button class="hint-btn proj-hint-btn" id="phb-${i}" onclick="toggleProjHint(${i})">💡 Detailed hint — how a consultant reasons this out</button>`
+      + `<div class="hint-txt" id="pht-${i}">${p.hint}</div>`;
+    grid.appendChild(el);
+  });
+}
+function toggleProjHint(i) {
+  const h = document.getElementById(`pht-${i}`);
+  const b = document.getElementById(`phb-${i}`);
+  const shown = h.classList.toggle('show');
+  b.textContent = shown ? '💡 Hide detailed hint' : '💡 Detailed hint — how a consultant reasons this out';
+}
+buildProjects();
+
+/* ============ STEP 4: notes ============ */
+const notePrompts = [
+  { k: "group", label: "Major occupancy group (A–F) and why" },
+  { k: "parts", label: "Key OBC Part(s) you'd open first" },
+  { k: "req",   label: "One specific requirement you want to investigate" },
+  { k: "q",     label: "One question to ask in class" }
+];
+function projectOptions(selected) {
+  let opts = '<option value="">— choose a project —</option>';
+  projects.forEach(p => { opts += `<option value="${p.name}" ${selected===p.name?'selected':''}>${p.type} · ${p.name}</option>`; });
+  const t = store.projectType;
+  if (t) opts += `<option value="My thread: ${t}" ${selected==='My thread: '+t?'selected':''}>★ My own thread · ${t}</option>`;
+  return opts;
+}
+function renderNotes() {
+  const host = document.getElementById('note-host');
+  store.notes = store.notes || [{},{}];
+  host.innerHTML = '';
+  [0,1].forEach(n => {
+    const data = store.notes[n] || {};
+    const card = document.createElement('div');
+    card.className = 'note-card';
+    let inner = `<h3>Project ${n+1}</h3><div class="note-grid">`;
+    inner += `<select class="field" onchange="setNote(${n},'project',this.value)">${projectOptions(data.project)}</select>`;
+    notePrompts.forEach(pr => {
+      inner += `<div><label class="field-label">${pr.label}</label><textarea class="field" oninput="setNote(${n},'${pr.k}',this.value)" placeholder="Your notes…">${data[pr.k]||''}</textarea></div>`;
+    });
+    inner += `</div>`;
+    card.innerHTML = inner;
+    host.appendChild(card);
+  });
+}
+function setNote(n, key, val) {
+  store.notes = store.notes || [{},{}];
+  store.notes[n] = store.notes[n] || {};
+  store.notes[n][key] = val;
+  save(); refreshChips();
+}
+renderNotes();
+
+/* ============ progress chips ============ */
+function refreshChips() {
+  const s1 = !!store.projectType && skimIds.some(id => store.skim && store.skim[id]);
+  const s2 = store.quiz && Object.keys(store.quiz).length >= 3;
+  const s4 = store.notes && store.notes.filter(x => x && x.project).length >= 2;
+  document.getElementById('chip-1').classList.toggle('done', s1);
+  document.getElementById('chip-2').classList.toggle('done', !!s2);
+  document.getElementById('chip-4').classList.toggle('done', !!s4);
+}
+refreshChips();
+
+/* ============ export & reset ============ */
+function downloadWorkbook() {
+  const L = [];
+  L.push('OBC 2012 COMPENDIUM — MY CLASS WORKBOOK');
+  L.push('========================================');
+  L.push('');
+  L.push('MY PROJECT THREAD: ' + (store.projectType || '(not chosen yet)'));
+  L.push('');
+  L.push('SKIM CHECKLIST:');
+  const labels = { sk1:'Found Divisions A/B/C', sk2:'Scanned Division B Parts 1–12', sk3:'Located Part 3 & Part 9', sk4:'Saw how a Part subdivides', sk5:'Found occupancy groups A–F' };
+  skimIds.forEach(id => L.push('  [' + ((store.skim && store.skim[id]) ? 'x' : ' ') + '] ' + labels[id]));
+  L.push('');
+  L.push('QUIZ SCORES:');
+  quizzes.forEach((q, i) => L.push('  ' + q.title + ': ' + ((store.quiz && store.quiz['q'+i] != null) ? store.quiz['q'+i] : 0) + ' / ' + q.qs.length));
+  L.push('');
+  L.push('MY TWO PROJECT NOTES:');
+  (store.notes || []).forEach((nt, i) => {
+    if (!nt) return;
+    L.push('');
+    L.push('  Project ' + (i+1) + ': ' + (nt.project || '(none)'));
+    notePrompts.forEach(pr => L.push('    - ' + pr.label + ': ' + (nt[pr.k] || '')));
+  });
+  const blob = new Blob([L.join('\n')], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'OBC-class-workbook.txt';
+  a.click();
+}
+function clearAll() {
+  if (!confirm('Clear all your selections, quiz results and notes?')) return;
+  store = {}; try { localStorage.removeItem(KEY); } catch(e) {}
+  location.reload();
+}
+</script>
+</body>
+</html>

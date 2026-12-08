@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>005-CMD Lessons 1&ndash;6 Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E1B2C;
+  --paper:#EDEFF3;
+  --card:#FFFFFF;
+  --rule:#C7CEDA;
+  --steel:#5B7C99;
+  --hivis:#F2B705;
+  --signal:#E8503A;
+  --signal-soft:#FBE9E6;
+  --good:#2E7D5B;
+  --good-soft:#E4F1EA;
+  --muted:#5A6676;
+  --sans:"Barlow","Helvetica Neue",Arial,sans-serif;
+  --cond:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:17px;line-height:1.55;font-variant-numeric:tabular-nums}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+a{color:var(--ink)}
+
+/* masthead */
+.mast{background:var(--ink);color:#fff;padding:36px 0 32px}
+.mast .kicker{font-family:var(--cond);font-size:19px;letter-spacing:.04em;color:var(--hivis);margin:0 0 6px}
+.mast h1{font-family:var(--cond);font-weight:700;text-transform:uppercase;
+  font-size:clamp(34px,6.6vw,64px);line-height:.94;margin:0 0 12px}
+.mast p{margin:0;max-width:64ch;color:#C6D0DE}
+.home-link{display:inline-block;font-family:var(--cond);font-size:17px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--hivis);text-decoration:none;border:1px solid #35496380;border-radius:2px;padding:6px 13px;margin-bottom:20px;
+  transition:background .15s,color .15s}
+.home-link:hover{background:var(--hivis);color:var(--ink);border-color:var(--hivis)}
+.home-link.on-paper{color:var(--muted);border-color:var(--rule);margin:0}
+.home-link.on-paper:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.bottom-nav{padding:26px 0 10px}
+
+/* sticky score */
+.scorebar{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff;
+  box-shadow:0 4px 14px rgba(14,27,44,.22)}
+.sb-in{max-width:980px;margin:0 auto;padding:9px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tally{font-family:var(--cond);font-size:19px;color:#B9C6D6;display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.tally span.p{white-space:nowrap}
+.tally b{color:var(--hivis);font-size:22px}
+.tally .tot{color:#fff;border-left:1px solid #354963;padding-left:12px}
+.tally .tot b{color:#fff}
+.sb-in .sp{flex:1;min-width:10px}
+.scorebar button{font-family:var(--cond);font-size:16px;letter-spacing:.04em;text-transform:uppercase;
+  background:transparent;color:var(--hivis);border:1px solid #35496380;padding:6px 13px;border-radius:2px;cursor:pointer}
+.scorebar button:hover{background:var(--hivis);color:var(--ink);border-color:var(--hivis)}
+.prog{height:4px;background:#233149}
+.prog span{display:block;height:100%;width:0;background:var(--hivis);transition:width .3s}
+
+/* intro */
+.intro{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--hivis);
+  border-radius:4px;padding:18px 22px;margin:26px 0 0}
+.intro p{margin:0 0 8px;max-width:none;font-size:16px}
+.intro p:last-child{margin-bottom:0}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.jump a{font-family:var(--cond);font-size:17px;text-decoration:none;border:1px solid var(--rule);
+  color:var(--muted);padding:5px 12px;border-radius:2px}
+.jump a:hover{border-color:var(--ink);color:var(--ink)}
+
+/* part heads */
+.part{margin:38px 0 18px;padding-bottom:10px;border-bottom:3px solid var(--ink);scroll-margin-top:64px}
+.part .kicker{font-family:var(--cond);font-size:17px;letter-spacing:.1em;text-transform:uppercase;color:var(--steel)}
+.part h2{font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:clamp(25px,4vw,38px);
+  line-height:1;margin:3px 0 0}
+.part p{margin:7px 0 0;color:var(--muted);font-size:15.5px}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:16px 20px;margin-bottom:13px}
+.q-head{display:flex;gap:11px;align-items:baseline}
+.q-num{font-family:var(--cond);font-size:21px;color:var(--steel);flex-shrink:0}
+.q-text{margin:0;font-size:16.5px;font-weight:500;max-width:none}
+.q-tag{margin-left:auto;flex-shrink:0;font-family:var(--cond);font-size:15px;color:var(--muted);
+  background:var(--paper);border:1px solid var(--rule);padding:1px 9px;border-radius:2px;white-space:nowrap}
+.opts{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.opt{width:100%;display:flex;gap:10px;align-items:baseline;text-align:left;
+  border:1px solid var(--rule);background:#fff;border-radius:3px;padding:9px 13px;
+  font-family:inherit;font-size:16px;color:inherit;cursor:pointer;transition:border-color .12s,background .12s}
+.opt:hover:not(:disabled){border-color:var(--steel);background:#F4F7FA}
+.opt:disabled{cursor:default}
+.opt .l{font-family:var(--cond);font-size:18px;color:var(--muted);flex-shrink:0;min-width:1.5em}
+.opt.correct{border-color:var(--good);background:var(--good-soft)}
+.opt.correct .l{color:var(--good)}
+.opt.wrong{border-color:var(--signal);background:var(--signal-soft)}
+.opt.wrong .l{color:var(--signal)}
+.why{display:none;margin-top:11px;padding:11px 14px;background:var(--ink);color:#DCE4EE;
+  border-radius:3px;font-size:15.5px}
+.why.show{display:block}
+.why b{color:var(--hivis)}
+
+.done{background:var(--ink);color:#fff;border-radius:4px;padding:20px 24px;margin-top:26px;display:none}
+.done.show{display:block}
+.done h3{font-family:var(--cond);font-size:26px;text-transform:uppercase;margin:0 0 6px;color:var(--hivis)}
+.done p{margin:5px 0;color:#DCE4EE;max-width:none;font-size:16px}
+
+footer{background:var(--ink);color:#8FA3BA;padding:28px 0;font-size:14.5px;margin-top:36px}
+footer b{color:#fff}
+
+@media print{
+  .scorebar,.jump,.home-link{display:none}
+  .why{display:block;background:#fff;color:#000;border:1px solid #999}
+  .why b{color:#000}
+  .q{page-break-inside:avoid}
+  body{background:#fff}
+}
+@media(max-width:620px){
+  .q{padding:14px 15px}
+  .q-tag{margin-left:0;order:3}
+  .tally{font-size:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <a class="home-link" href="index.html">&larr; Back to course hub</a>
+    <p class="kicker">Construction Project Management / Lessons One to Six</p>
+    <h1>70-Question<br>Lesson Quiz</h1>
+    <p>Seventy auto-graded questions from all six lessons &mdash; ten on foundations of project management,
+    ten on execution and control, twenty on project control, ten on sustainable projects, ten on procurement
+    and contracts, and ten on communication management. Pick an answer and it locks, marks itself, and explains why.</p>
+  </div>
+</header>
+
+<div class="scorebar">
+  <div class="sb-in">
+    <div class="tally">
+      <span class="p">L1 <b id="t-0">0</b>/10</span>
+      <span class="p">L2 <b id="t-1">0</b>/10</span>
+      <span class="p">L3 <b id="t-2">0</b>/20</span>
+      <span class="p">L4 <b id="t-3">0</b>/10</span>
+      <span class="p">L5 <b id="t-4">0</b>/10</span>
+      <span class="p">L6 <b id="t-5">0</b>/10</span>
+      <span class="p tot">Total <b id="t-all">0</b>/70</span>
+    </div>
+    <div class="sp"></div>
+    <button type="button" id="btn-show">Show all answers</button>
+    <button type="button" id="btn-reset">Reset</button>
+  </div>
+  <div class="prog"><span id="bar"></span></div>
+</div>
+
+<div class="wrap">
+  <div class="intro">
+    <p><b>Every question comes from the lesson slides.</b> Ten questions each on Lessons 1, 2, 4, 5 and 6 and twenty on Lesson 3, seventy in total. The
+    explanations quote the slides directly wherever the lesson states something in its own words, so a wrong answer
+    tells you exactly which slide to go back to. Three questions ask you to calculate: a PERT estimate, a schedule variance, and a cost variance.</p>
+    <p>Correct answers are spread across all four positions in every lesson, so the letter pattern gives nothing away.</p>
+    <div class="jump">
+      <a href="#p0">L1 &middot; Foundations</a>
+      <a href="#p1">L2 &middot; Execution &amp; control</a>
+      <a href="#p2">L3 &middot; Project control</a>
+      <a href="#p3">L4 &middot; Sustainable projects</a>
+      <a href="#p4">L5 &middot; Procurement &amp; contracts</a>
+      <a href="#p5">L6 &middot; Communication</a>
+      <a href="005-cmd-foundations-of-project-management.html">Lesson 1 workbook</a>
+    </div>
+  </div>
+
+  <div id="mount"></div>
+
+  <div class="done" id="done">
+    <h3>All 70 answered</h3>
+    <p id="done-line"></p>
+    <p>Use <b>Show all answers</b> to read every explanation in one pass, or <b>Reset</b> to start again.</p>
+  </div>
+</div>
+
+<div class="wrap bottom-nav"><a class="home-link on-paper" href="index.html">&larr; Back to course hub</a></div>
+
+<footer>
+  <div class="wrap">
+    <b>005-CMD Construction Project Management &mdash; Lessons 1 to 6.</b>
+    Seventy questions built from all six lesson slide decks: ten each on Lessons 1, 2, 4, 5 and 6, twenty on Lesson 3. Where an explanation quotes a
+    definition or list, the wording follows the lesson slides. Press Ctrl+P to print the quiz with every explanation
+    shown.
+  </div>
+</footer>
+
+<script>
+const LESSONS = [
+{
+ id:"p0", n:"Lesson 1", title:"Foundations of Project Management",
+ blurb:"What construction project management covers, key roles and phases, initiation and feasibility, stakeholders, scope and the WBS, and planning techniques.",
+ qs:[
+ {t:"Definition",
+  q:"Construction Project Management delivers a project while balancing which four objectives?",
+  o:["Profit, marketing, staffing, and sales",
+     "Time, cost, scope, and quality",
+     "Design, permits, safety, and insurance",
+     "Speed, price, size, and appearance"],
+  a:1,
+  why:"<b>CPM integrates technical skills, knowledge, tools, and techniques to ensure the successful delivery of a project while balancing time, cost, scope, and quality objectives.</b>"},
+
+ {t:"Key roles",
+  q:"Who focuses on on-site activities, supervises the construction team, and oversees safety protocols and day-to-day operations?",
+  o:["The project manager",
+     "The architect",
+     "The engineer",
+     "The construction manager"],
+  a:3,
+  why:"<b>Construction Manager: focuses on on-site construction activities and supervises the construction team; oversees resource allocation, safety protocols, and day-to-day operations.</b> The project manager is responsible for overall execution, decision-making, and communication."},
+
+ {t:"Phases",
+  q:"In which phase is progress tracked against KPIs such as time, cost, and quality, and deviations from the plan identified and mitigated?",
+  o:["Monitoring &amp; Control",
+     "Initiation",
+     "Closure",
+     "Planning"],
+  a:0,
+  why:"<b>Monitoring &amp; Control: project progress is tracked against key performance indicators (KPIs) such as time, cost, and quality. Issues, risks, and deviations from plans are identified and mitigated.</b>"},
+
+ {t:"Initiation",
+  q:"What is a project charter?",
+  o:["A detailed schedule of every task with its start and finish dates",
+     "The construction contract signed with the general contractor",
+     "A high-level document that formally authorizes the project",
+     "The final report of lessons learned written at closure"],
+  a:2,
+  why:"<b>Create a Project Charter: a high-level document that formally authorizes the project.</b> It includes the title and description, business case, objectives and success criteria, key deliverables, roles and responsibilities, and high-level timeline and budget estimates."},
+
+ {t:"Feasibility",
+  q:"Assessing staff readiness, training needs, and the impact on day-to-day operations belongs to which feasibility dimension?",
+  o:["Technical feasibility",
+     "Operational feasibility",
+     "Financial feasibility",
+     "Environmental feasibility"],
+  a:1,
+  why:"<b>Operational Feasibility: determine if the project can be integrated seamlessly into existing organizational processes and workflows. Assess staff readiness, training needs, and operational capacity.</b>"},
+
+ {t:"Go/No-Go",
+  q:"What happens when a feasibility analysis ends in a No-Go decision?",
+  o:["The project is deemed unviable and resources are redirected to other initiatives",
+     "The project goes ahead, but with a smaller budget and a later finish date",
+     "The project moves straight into execution without a detailed planning phase",
+     "The project is handed to a new project manager for a second feasibility study"],
+  a:0,
+  why:"<b>Go: the project is feasible and aligned with objectives, warranting further planning and execution. No-Go: the project is deemed unviable, and resources are redirected to alternative initiatives.</b>"},
+
+ {t:"RACI",
+  q:"In a RACI chart, what does the \"A\" (Accountable) role answer?",
+  o:["Who does the task?",
+     "Who provides input?",
+     "Who needs to be kept updated?",
+     "Who ensures the task is done?"],
+  a:3,
+  why:"<b>Responsible: who does the task? Accountable: who ensures the task is done? Consulted: who provides input? Informed: who needs to be kept updated?</b>"},
+
+ {t:"WBS",
+  q:"In the WBS hierarchy, what sits at Level 3?",
+  o:["The project title",
+     "Major phases",
+     "Deliverables / work packages",
+     "Activities / tasks"],
+  a:2,
+  why:"<b>Level 1: Project Title. Level 2: Major Phases (Initiation, Planning, Execution, Closure). Level 3: Deliverables/Work Packages. Level 4: Activities/Tasks.</b>"},
+
+ {t:"CPM",
+  q:"In the Critical Path Method, what is float (slack)?",
+  o:["The time a task can be delayed without affecting the project's overall duration",
+     "The earliest time a task can start once its predecessors are complete",
+     "The total duration of all the tasks that make up the critical path",
+     "The extra budget set aside for tasks that might run late"],
+  a:0,
+  why:"<b>Float/Slack: the amount of time a task can be delayed without affecting the project's overall duration.</b> Tasks on the critical path have no float, so any delay to them delays completion."},
+
+ {t:"PERT",
+  q:"A task has an optimistic estimate of 4 days, a most likely estimate of 6 days, and a pessimistic estimate of 14 days. What is the PERT estimate?",
+  o:["6 days",
+     "7 days",
+     "8 days",
+     "14 days"],
+  a:1,
+  why:"<b>PERT Estimate = (O + 4M + P) ÷ 6</b> = (4 + 4×6 + 14) ÷ 6 = 42 ÷ 6 = <b>7 days</b>. PERT gives a weighted average that leans toward the most likely value. 8 days is the simple average, which ignores the weighting."}
+ ]
+},
+{
+ id:"p1", n:"Lesson 2", title:"Execution &amp; Control",
+ blurb:"Project organization and team development, resource allocation and management, and time management and scheduling.",
+ qs:[
+ {t:"Organization",
+  q:"When developing a hierarchy or matrix organizational structure, what does it define?",
+  o:["The project budget by cost category",
+     "The order in which tasks must be done",
+     "Reporting relationships",
+     "The training each team member needs"],
+  a:2,
+  why:"<b>Organizational Structure: develop a hierarchy or matrix structure that defines reporting relationships</b> &mdash; for example, the project manager, team members, and stakeholders."},
+
+ {t:"Team dynamics",
+  q:"According to the lesson, what does building trust within a team require?",
+  o:["Recognizing contributions, addressing conflicts constructively, and promoting a supportive environment",
+     "Keeping difficult decisions within management so the team is not distracted by them",
+     "Avoiding any conflict by assigning each member work that never overlaps with others",
+     "Holding only formal meetings so that every conversation is recorded"],
+  a:0,
+  why:"<b>Develop Trust: encourage respect, honesty, and transparency among team members. Building trust requires recognizing contributions, addressing conflicts constructively, and promoting a supportive environment.</b>"},
+
+ {t:"Training",
+  q:"What is the purpose of a skill assessment?",
+  o:["To rank team members for promotion at the end of the project",
+     "To decide which software licences to buy for the project team",
+     "To set the KPIs that every team member will be measured against",
+     "To identify training needs and address skill gaps or new requirements"],
+  a:3,
+  why:"<b>Skill Assessment: identify the training needs of team members to address skill gaps or new requirements for the project.</b> Training programs, access to tools, and ongoing support follow from it."},
+
+ {t:"Performance",
+  q:"What is a feedback loop in performance monitoring?",
+  o:["A monthly report sent from the project manager to the client",
+     "A two-way system where team members can also share concerns or suggestions",
+     "An automatic alert that fires when a task misses its deadline",
+     "A performance review held once at the end of the project"],
+  a:1,
+  why:"<b>Feedback Loop: create a two-way feedback system where team members can also share concerns or suggestions for improving processes.</b>"},
+
+ {t:"Resources",
+  q:"Why does the lesson warn against underutilizing resources?",
+  o:["It leads to burnout and inefficiency in the people involved",
+     "It breaks the dependencies set out in the project schedule",
+     "It increases the risk of safety incidents on site",
+     "It wastes potential productivity"],
+  a:3,
+  why:"<b>Avoid overloading individuals or resources, as this can lead to burnout or inefficiency. Similarly, avoid underutilization, which wastes potential productivity.</b>"},
+
+ {t:"Constraints",
+  q:"Which technique adjusts tasks and resource assignments to avoid conflicts or overuse of resources?",
+  o:["Resource leveling",
+     "Analogous estimating",
+     "Stakeholder mapping",
+     "Scope definition"],
+  a:0,
+  why:"<b>Manage Constraints: resource leveling techniques can be employed to adjust tasks and resource assignments to avoid conflicts or overuse.</b>"},
+
+ {t:"Tracking",
+  q:"Which examples does the lesson give of tracking resource usage?",
+  o:["Client satisfaction scores, survey results, and online reviews",
+     "Tender prices, bid bonds, and insurance premiums",
+     "Personnel hours, material usage, and equipment downtime",
+     "Design changes, RFIs, and drawing revisions"],
+  a:2,
+  why:"<b>Tracking personnel hours, material usage, or equipment downtime helps in pinpointing areas for improvement. Adjust allocations promptly to optimize resource use.</b>"},
+
+ {t:"Dependencies",
+  q:"Drywall cannot start until framing is complete. Which dependency is this?",
+  o:["Start-to-start",
+     "Finish-to-start",
+     "Finish-to-finish",
+     "Start-to-finish"],
+  a:1,
+  why:"<b>Establish Dependencies: identify which tasks must be completed before others can begin (e.g., finish-to-start dependencies). This ensures logical sequencing of activities.</b>"},
+
+ {t:"Milestones",
+  q:"Which of these is a purpose of milestones given in the lesson?",
+  o:["Replacing the detailed schedule once the project is under way",
+     "Recording the cost of each work package as it is completed",
+     "Fixing the date by which each subcontractor must be paid",
+     "Acting as benchmarks to show whether the project is on schedule"],
+  a:3,
+  why:"<b>Progress Tracking: use milestones as indicators of whether the project is on schedule. They act as benchmarks for performance and facilitate reporting to stakeholders.</b> They also mark key checkpoints and keep the team motivated."},
+
+ {t:"Best practice",
+  q:"What does \"Plan for Contingencies\" mean as a resource management best practice?",
+  o:["Develop backup plans for resource shortages or unexpected challenges",
+     "Hold extra staff on the payroll in case the scope grows later",
+     "Leave a gap at the end of the schedule that nobody may use",
+     "Ask the client to approve every resource change in advance"],
+  a:0,
+  why:"<b>Plan for Contingencies: develop backup plans for resource shortages or unexpected challenges to maintain project momentum.</b>"}
+ ]
+},
+{
+ id:"p2", n:"Lesson 3", title:"Project Control",
+ blurb:"Cost estimation and budgeting, quality management, risk management, health and safety, monitoring and control with EVM, and project closure.",
+ qs:[
+ {t:"Cost elements",
+  q:"In cost estimation, what does overhead cover?",
+  o:["Wages, salaries, and benefits for the workforce",
+     "Raw materials, supplies, and consumables",
+     "Tools, machinery, and technology for the project",
+     "Indirect costs such as utilities, rent, and administrative expenses"],
+  a:3,
+  why:"<b>Labor: wages, salaries, and benefits. Materials: raw materials, supplies, and consumables. Equipment: tools, machinery, and technology. Overhead: indirect costs such as utilities, rent, and administrative expenses.</b>"},
+
+ {t:"Estimating",
+  q:"An estimator prices a building at a set cost per square metre. Which technique is this?",
+  o:["Analogous estimating",
+     "Parametric estimating",
+     "Bottom-up estimating",
+     "Three-point estimating"],
+  a:1,
+  why:"<b>Parametric Estimating uses statistical relationships between project variables (e.g., cost per square meter for construction projects).</b> It offers improved accuracy over analogous methods."},
+
+ {t:"Estimating",
+  q:"Which technique estimates each work item and adds them up, making it highly detailed and accurate but time-intensive?",
+  o:["Bottom-up estimating",
+     "Analogous estimating",
+     "Parametric estimating",
+     "Three-point estimating"],
+  a:0,
+  why:"<b>Bottom-Up Estimating involves estimating costs for individual work items and aggregating them. Highly detailed and accurate but time-intensive.</b> Analogous estimating is quick but less precise."},
+
+ {t:"Contingency",
+  q:"What should the size of a contingency budget be based on?",
+  o:["A fixed 10% on every project, whatever its size",
+     "Whatever is left after the contractor's profit is added",
+     "The project's risk assessment and complexity",
+     "The client's preference on the day the budget is set"],
+  a:2,
+  why:"<b>Incorporate a Contingency Budget: allocate a percentage of the total budget to cover unforeseen risks or changes in scope. Base contingency funds on the project's risk assessment and complexity.</b>"},
+
+ {t:"Quality",
+  q:"What does ISO 9001 provide, according to the lesson?",
+  o:["A framework for a systematic approach to quality",
+     "The minimum safety standards for scaffolding and fall protection",
+     "A rating system for green and energy-efficient buildings",
+     "A standard form of construction contract for public projects"],
+  a:0,
+  why:"<b>ISO 9001 provides a framework for developing a systematic approach to quality.</b> Its principles include customer focus, leadership involvement, and continuous improvement."},
+
+ {t:"Risk assessment",
+  q:"A 5×5 likelihood-impact matrix scores risks across what range?",
+  o:["1 to 5",
+     "0 to 10",
+     "1 to 100",
+     "1 to 25"],
+  a:3,
+  why:"<b>Example: a 5x5 risk matrix scores risks from 1 (low likelihood, low impact) to 25 (high likelihood, high impact).</b> Likelihood (1&ndash;5) multiplied by impact (1&ndash;5) gives the score."},
+
+ {t:"Mitigation",
+  q:"A contractor buys insurance to cover the cost of possible flood damage. Which mitigation strategy is this?",
+  o:["Avoidance",
+     "Transfer",
+     "Reduction",
+     "Acceptance"],
+  a:1,
+  why:"<b>Transfer: shift the risk to another party (e.g., insurance or outsourcing).</b> Avoidance eliminates the activity, reduction adds controls, and acceptance monitors low-priority risks without immediate action."},
+
+ {t:"Safety",
+  q:"What does the lesson say permit-to-work systems are used for?",
+  o:["Allowing visitors to enter the site without a safety induction",
+     "Approving the building permit before construction starts",
+     "High-risk activities such as hot work, confined spaces, and crane operations",
+     "Recording the hours each worker spends on site each week"],
+  a:2,
+  why:"<b>Permit-to-Work Systems: use permits for high-risk activities such as hot work, confined spaces, and crane operations.</b>"},
+
+ {t:"EVM",
+  q:"At month 4, Planned Value is $100,000, Earned Value is $80,000, and Actual Cost is $90,000. What is the Schedule Variance?",
+  o:["SV = +$10,000, so the project is ahead of schedule",
+     "SV = &minus;$20,000, so the project is behind schedule",
+     "SV = &minus;$10,000, so the project is behind schedule",
+     "SV = +$20,000, so the project is ahead of schedule"],
+  a:1,
+  why:"<b>SV = EV &minus; PV</b> = 80,000 &minus; 100,000 = <b>&minus;$20,000</b>. A negative SV means less work is done than planned, so the project is behind schedule. (CV = EV &minus; AC = &minus;$10,000, so it is also over budget.)"},
+
+ {t:"Closure",
+  q:"At project closure, what confirms that stakeholders accept the deliverables?",
+  o:["The contractor's final invoice",
+     "The lessons learned report",
+     "Formal sign-off from the stakeholders",
+     "Releasing the team and its resources"],
+  a:2,
+  why:"<b>Deliver All Project Outputs to Stakeholders: ensure deliverables meet the agreed-upon quality standards, provide documentation and training if required, and obtain formal sign-off from stakeholders confirming acceptance of deliverables.</b>"},
+
+ {t:"Estimating",
+  q:"Which technique bases the estimate on the costs of previous, similar projects, making it quick but less precise?",
+  o:["Analogous estimating",
+     "Parametric estimating",
+     "Bottom-up estimating",
+     "Three-point estimating"],
+  a:0,
+  why:"<b>Analogous Estimating: based on the costs of previous, similar projects. Quick but less precise.</b> Three-point estimating uses optimistic, pessimistic, and most-likely estimates to account for uncertainty."},
+
+ {t:"EVM",
+  q:"Earned Value is $150,000 and Actual Cost is $165,000. What is the Cost Variance?",
+  o:["CV = +$15,000, so the project is under budget",
+     "CV = &minus;$15,000, so the project is behind schedule",
+     "CV = +$15,000, so the project is over budget",
+     "CV = &minus;$15,000, so the project is over budget"],
+  a:3,
+  why:"<b>CV = EV &minus; AC</b> = 150,000 &minus; 165,000 = <b>&minus;$15,000</b>. A negative CV means the work done cost more than its budgeted value, so the project is over budget. Being behind schedule is measured by SV, not CV."},
+
+ {t:"Risk register",
+  q:"Which of these is NOT something the lesson says a risk register tracks?",
+  o:["Assigned ownership of each risk",
+     "The contractor's profit margin",
+     "Mitigation strategies",
+     "Monitoring status"],
+  a:1,
+  why:"<b>A risk register tracks identified risks, their assessments (likelihood and impact), assigned ownership, mitigation strategies, and monitoring status.</b> It <b>serves as a living document updated throughout the project lifecycle.</b>"},
+
+ {t:"Mitigation",
+  q:"To remove the risk of a night-time crane lift, the team drops the night lift from the plan altogether. Which strategy is this?",
+  o:["Transfer",
+     "Acceptance",
+     "Avoidance",
+     "Reduction"],
+  a:2,
+  why:"<b>Avoidance: eliminate activities that introduce the risk.</b> Reduction would keep the lift but add controls such as better lighting; transfer would shift the risk to another party."},
+
+ {t:"Regulations",
+  q:"How does the lesson say occupational health and safety is regulated in Canada?",
+  o:["By OSHA, the United States federal agency",
+     "By the EU's Construction (Design and Management) Regulations",
+     "By a single national code enforced by the federal government",
+     "Provincially, for example by the Ontario Ministry of Labour"],
+  a:3,
+  why:"<b>In Canada: Occupational Health and Safety (OHS) laws regulated provincially (e.g., Ontario Ministry of Labour).</b> OSHA governs the United States, CDM applies in Europe, and WHS in Australia."},
+
+ {t:"Quality tools",
+  q:"What do corrective action procedures do?",
+  o:["Address non-conformance by finding root causes and preventing recurrence",
+     "Score each risk from 1 to 25 by likelihood and impact",
+     "List the protective equipment every worker must wear",
+     "Allocate the estimated costs to each phase of the project"],
+  a:0,
+  why:"<b>Corrective Action Procedures: address non-conformance issues systematically by identifying root causes; develop and implement solutions to prevent recurrence; track and evaluate the effectiveness of corrective measures over time.</b>"},
+
+ {t:"Quality plan",
+  q:"Which of these belongs in a quality management plan?",
+  o:["The tender price for each subcontract package",
+     "The list of team members to release at closure",
+     "Criteria for acceptance, rejection, and corrective actions",
+     "The schedule of crane and hot-work permits"],
+  a:2,
+  why:"A quality management plan should <b>define quality objectives and standards; identify critical processes and deliverables for quality monitoring; establish criteria for acceptance, rejection, and corrective actions; and assign roles and responsibilities for quality assurance and control.</b>"},
+
+ {t:"Risk identification",
+  q:"Which approach does the lesson give for identifying risks?",
+  o:["Waiting until risks occur, then recording them in the register",
+     "Leaving risk identification to the project manager alone",
+     "Running a Monte Carlo simulation before any risks are listed",
+     "Brainstorming with stakeholders, risk workshops, and historical data"],
+  a:3,
+  why:"<b>Conduct brainstorming sessions with stakeholders to capture diverse perspectives; facilitate risk workshops with cross-functional teams; use historical data, lessons learned, and industry benchmarks to identify similar risks.</b> Monte Carlo belongs to quantitative assessment, after risks are identified."},
+
+ {t:"Change management",
+  q:"What does the lesson say must happen before a change to scope, schedule, or budget is implemented?",
+  o:["The change is made first and the paperwork is completed later",
+     "Its impact is evaluated and approvals are secured",
+     "The contractor decides alone if the change is small",
+     "The change is only recorded at project closure"],
+  a:1,
+  why:"<b>Change Management: implement a formal process for handling changes to project scope, schedule, or budget. Evaluate the impact of changes and secure approvals before implementation.</b>"},
+
+ {t:"Closure",
+  q:"What does archiving project records and releasing resources involve at closure?",
+  o:["Storing records, releasing people, tools, and materials, and holding exit interviews",
+     "Starting the next phase of construction with the same team",
+     "Reopening the tender so the work can be priced again",
+     "Destroying contracts and communication logs once the project ends"],
+  a:0,
+  why:"<b>Safely store project documentation, including contracts, reports, and communication logs. Release team members, tools, and materials used in the project. Conduct exit interviews with team members to gather feedback on their experiences.</b>"}
+ ]
+},
+{
+ id:"p3", n:"Lesson 4", title:"Sustainable Projects",
+ blurb:"Sustainability in construction projects: definition, key principles, environmental, economic and social benefits, implementation strategies, challenges and solutions, and examples of sustainable practice.",
+ qs:[
+ {t:"Definition",
+  q:"How does the lesson define sustainability in construction?",
+  o:["Building as cheaply as possible so that more projects can be funded",
+     "Using only materials that are produced within the local region",
+     "Practices that meet the needs of the present without compromising the ability of future generations to meet their own needs",
+     "Designing buildings that achieve the highest possible energy rating"],
+  a:2,
+  why:"<b>Practices that meet the needs of the present without compromising the ability of future generations to meet their own needs.</b>"},
+
+ {t:"Definition",
+  q:"Sustainable construction focuses on which three kinds of impact throughout the project lifecycle?",
+  o:["Environmental, economic, and social",
+     "Cost, time, and quality",
+     "Legal, contractual, and financial",
+     "Design, construction, and demolition"],
+  a:0,
+  why:"Sustainability in construction means a <b>focus on environmental, economic, and social impacts throughout the lifecycle of a construction project.</b> The lesson then sets out benefits under each of those three headings."},
+
+ {t:"Key principles",
+  q:"Designing a structure to have a long lifespan and to be adaptable for future uses is which key principle?",
+  o:["Resource efficiency",
+     "Energy efficiency",
+     "Eco-friendly materials",
+     "Durability and adaptability"],
+  a:3,
+  why:"<b>Durability and Adaptability: Design structures to have a long lifespan and be adaptable for future uses.</b> The other principles are resource efficiency, energy efficiency, water efficiency, and eco-friendly materials."},
+
+ {t:"Key principles",
+  q:"Which examples does the lesson give of eco-friendly materials?",
+  o:["Imported marble and exotic hardwoods",
+     "Sustainably sourced timber or recycled steel",
+     "Vinyl siding and solvent-based coatings",
+     "Single-use formwork and new aggregate"],
+  a:1,
+  why:"<b>Eco-Friendly Materials: Use materials with low environmental impact, such as sustainably sourced timber or recycled steel.</b>"},
+
+ {t:"Economic benefits",
+  q:"According to the lesson, how do eco-friendly certifications such as LEED and BREEAM deliver an economic benefit?",
+  o:["They remove the need for building permits",
+     "They increase property value",
+     "They guarantee a lower construction cost",
+     "They exempt the owner from property tax"],
+  a:1,
+  why:"Economic benefits: <b>lower operational costs due to energy and resource savings; increased property value through eco-friendly certifications (e.g., LEED, BREEAM); and enhanced return on investment (ROI) for green-certified projects.</b>"},
+
+ {t:"Social benefits",
+  q:"Which of these does the lesson list as a <i>social</i> benefit of sustainable construction?",
+  o:["Reduction in carbon footprint",
+     "Lower operational costs from energy savings",
+     "Preservation of natural habitats and biodiversity",
+     "Job creation in the green construction industry"],
+  a:3,
+  why:"Social benefits: <b>healthier living and working environments due to better air quality and natural lighting; promotion of sustainable communities through eco-conscious urban planning; and job creation in the green construction industry.</b> Carbon footprint and habitats are environmental benefits; lower operational costs is economic."},
+
+ {t:"Strategies",
+  q:"What is a Lifecycle Assessment (LCA) used for?",
+  o:["To evaluate the environmental impact of materials and construction techniques",
+     "To calculate the payback period on solar panels",
+     "To schedule maintenance over the building's life",
+     "To estimate the demolition cost at the end of the building's life"],
+  a:0,
+  why:"<b>Lifecycle Assessment (LCA): Evaluate the environmental impact of materials and construction techniques.</b> Other strategies are sustainable design, renewable energy integration, waste management plans, and stakeholder engagement."},
+
+ {t:"Challenges",
+  q:"How does the lesson say the challenge of high initial costs is addressed?",
+  o:["By using cheaper, conventional materials instead",
+     "By passing the extra cost to subcontractors",
+     "It is offset by long-term savings in operations and maintenance",
+     "By leaving sustainability features out of the first phase"],
+  a:2,
+  why:"<b>High Initial Costs: Offset by long-term savings in operations and maintenance.</b>"},
+
+ {t:"Challenges",
+  q:"What solution does the lesson give for regulatory barriers to sustainable construction?",
+  o:["Provide training and education for construction professionals",
+     "Build outside the municipality to avoid the rules",
+     "Apply for exemptions on a project-by-project basis",
+     "Advocate for supportive policies and green building codes"],
+  a:3,
+  why:"<b>Regulatory Barriers: Advocate for supportive policies and green building codes.</b> Training and education is the solution given for <b>knowledge gaps</b>."},
+
+ {t:"Practices",
+  q:"Which sustainable practice does the lesson give for minimizing construction waste?",
+  o:["Prefabricated and modular construction",
+     "Green walls and vertical gardens",
+     "Rainwater harvesting systems",
+     "Passive solar design"],
+  a:0,
+  why:"<b>Use of prefabricated and modular construction to minimize waste.</b> Rainwater harvesting and greywater recycling save water, and green walls and vertical gardens provide insulation and aesthetics."}
+ ]
+},
+{
+ id:"p4", n:"Lesson 5", title:"Procurement &amp; Contracts",
+ blurb:"Procurement and contract management: the key steps and types of procurement, its objectives, the key phases of contract management, and the critical components of a contract.",
+ qs:[
+ {t:"Procurement",
+  q:"How does the lesson define procurement?",
+  o:["Negotiating the price of the main construction contract with the owner",
+     "Acquiring goods, services, or works from external sources in the most cost-effective and efficient manner",
+     "Managing the storage of materials once they arrive on site",
+     "Hiring permanent staff for the project team"],
+  a:1,
+  why:"<b>The process of acquiring goods, services, or works from external sources, ensuring they are obtained in the most cost-effective and efficient manner.</b>"},
+
+ {t:"Key steps",
+  q:"Which procurement step identifies what is required and why?",
+  o:["Market research",
+     "Supplier selection",
+     "Budgeting",
+     "Needs assessment"],
+  a:3,
+  why:"<b>Needs Assessment: Identify what is required and why.</b> The steps run: needs assessment, market research, budgeting, supplier selection, tendering/bidding, evaluation, and negotiation."},
+
+ {t:"Key steps",
+  q:"In the tendering/bidding step, what is issued to invite suppliers to bid?",
+  o:["A request for proposal (RFP) or request for quotation (RFQ)",
+     "A change order",
+     "A service-level agreement (SLA)",
+     "A certificate of substantial completion"],
+  a:0,
+  why:"<b>Tendering/Bidding: Issue a request for proposal (RFP) or request for quotation (RFQ) to invite suppliers to bid.</b>"},
+
+ {t:"Key steps",
+  q:"In the evaluation step, how are bids assessed?",
+  o:["By choosing the lowest price, whatever the quality",
+     "By choosing the supplier the project manager knows best",
+     "Against predetermined criteria to ensure value for money",
+     "By drawing lots among the qualified bidders"],
+  a:2,
+  why:"<b>Evaluation: Assess bids based on predetermined criteria to ensure value for money.</b> Supplier selection likewise uses criteria such as cost, quality, reliability, and compliance with standards."},
+
+ {t:"Procurement types",
+  q:"A contractor buys concrete and rebar for the structure it is building. Which type of procurement is this?",
+  o:["Direct procurement",
+     "Indirect procurement",
+     "Service procurement",
+     "Emergency procurement"],
+  a:0,
+  why:"<b>Direct Procurement: Goods/services directly related to core operations (e.g., raw materials).</b> <b>Indirect Procurement</b> covers supportive goods/services such as office supplies and maintenance."},
+
+ {t:"Objectives",
+  q:"Which of these is one of the objectives of procurement given in the lesson?",
+  o:["Always select the cheapest supplier",
+     "Keep supplier terms confidential from the project team",
+     "Optimize cost savings without compromising quality",
+     "Change suppliers on every project to keep prices low"],
+  a:2,
+  why:"Procurement objectives: <b>ensure transparency and accountability; optimize cost savings without compromising quality; and build and maintain strong supplier relationships.</b>"},
+
+ {t:"Contract management",
+  q:"How does the lesson define contract management?",
+  o:["Writing the contract and filing it once both parties sign",
+     "Resolving disputes in court after a contract is breached",
+     "Choosing the supplier with the best bid",
+     "Overseeing the creation, execution, and evaluation of contracts so both parties fulfill their obligations"],
+  a:3,
+  why:"<b>The process of overseeing the creation, execution, and evaluation of contracts to ensure both parties fulfill their obligations.</b>"},
+
+ {t:"Key phases",
+  q:"Midway through a contract, the scope needs adjusting. Which phase of contract management covers this, and on what condition?",
+  o:["Closure and renewal, once the contract ends",
+     "Amendments and modifications, ensuring mutual agreement",
+     "Approval and execution, with a new sign-off from the owner alone",
+     "Monitoring and compliance, at the contractor's discretion"],
+  a:1,
+  why:"<b>Amendments and Modifications: Make adjustments when necessary, ensuring mutual agreement.</b> The phases are drafting and negotiation, approval and execution, monitoring and compliance, amendments and modifications, and closure and renewal."},
+
+ {t:"Critical components",
+  q:"What does a Service-Level Agreement (SLA) define?",
+  o:["Expected levels of service performance",
+     "The conditions under which the contract can be ended",
+     "Mechanisms such as arbitration or mediation",
+     "A detailed description of tasks and deliverables"],
+  a:0,
+  why:"<b>Service-Level Agreements (SLAs): Define expected levels of service performance.</b> Termination clauses set conditions for ending the contract, dispute resolution covers arbitration and mediation, and the Scope of Work describes tasks and deliverables."},
+
+ {t:"Critical components",
+  q:"Which contract component specifies milestones, payment schedules, and penalties for delays?",
+  o:["Scope of Work",
+     "Termination clauses",
+     "Dispute resolution",
+     "Payment terms"],
+  a:3,
+  why:"<b>Payment Terms: Specify milestones, payment schedules, and penalties for delays.</b>"}
+ ]
+},
+{
+ id:"p5", n:"Lesson 6", title:"Communication Management",
+ blurb:"Stakeholder engagement: its definition, the steps for engagement and best practices; and conflict resolution and negotiation techniques, steps and tips.",
+ qs:[
+ {t:"Definition",
+  q:"How does the lesson define stakeholder engagement?",
+  o:["Sending the client a monthly progress report",
+     "Getting formal sign-off on deliverables at project closure",
+     "Actively involving individuals or groups who are impacted by or can influence a project",
+     "Selecting suppliers through a competitive tender"],
+  a:2,
+  why:"<b>Stakeholder engagement refers to the process of actively involving individuals or groups who are impacted by or can influence a project or initiative.</b> The goal is to ensure their concerns, insights, and inputs are considered in decision-making."},
+
+ {t:"Analysis",
+  q:"In the analysis step, which tools are used to classify stakeholders by their ability to impact the project and their interest in it?",
+  o:["Stakeholder maps, influence-interest matrices, or power grids",
+     "Gantt charts, critical path diagrams, and PERT estimates",
+     "Risk registers, 5×5 matrices, and Monte Carlo simulations",
+     "RFPs, RFQs, and bid evaluation sheets"],
+  a:0,
+  why:"<b>Analysis: Assess each stakeholder's level of influence, interest, and expectations regarding the project.</b> <b>Use tools like stakeholder maps, influence-interest matrices, or power grids to classify stakeholders.</b>"},
+
+ {t:"Steps",
+  q:"In which step of engagement do you create a comprehensive list of everyone affected by the project or able to influence it?",
+  o:["Analysis",
+     "Involvement",
+     "Measurement",
+     "Identification"],
+  a:3,
+  why:"<b>Identification: Create a comprehensive list of all stakeholders</b> &mdash; customers, employees, suppliers, investors, government agencies, and community members. The steps run identification, analysis, then involvement."},
+
+ {t:"Involvement",
+  q:"Under the involvement step, what does \"Communicate\" mean?",
+  o:["Send every stakeholder the same full technical report",
+     "Provide regular updates tailored to stakeholders' preferences and needs",
+     "Share information only when a stakeholder asks for it",
+     "Communicate only with the stakeholders who hold the most power"],
+  a:1,
+  why:"Involvement means: <b>Collaborate</b> (include key stakeholders in decisions that affect them), <b>Communicate: provide regular updates tailored to stakeholders' preferences and needs (e.g., newsletters, meetings, or reports)</b>, and <b>Address Concerns</b> promptly."},
+
+ {t:"Best practices",
+  q:"Why does the lesson warn against withholding critical information from stakeholders?",
+  o:["It breaks the terms of the construction contract",
+     "It slows down the procurement process",
+     "It increases the project's cost variance",
+     "It can erode trust and create resistance"],
+  a:3,
+  why:"<b>Maintain Transparency: share information openly about project objectives, timelines, challenges, and progress. Avoid withholding critical information, as this can erode trust and create resistance.</b>"},
+
+ {t:"Best practices",
+  q:"How does the lesson suggest measuring the effectiveness of stakeholder engagement?",
+  o:["By counting how many meetings were held",
+     "Using surveys, feedback sessions, and performance metrics",
+     "By checking whether the project finished on budget",
+     "It cannot be measured, only assumed"],
+  a:1,
+  why:"<b>Measure Engagement Effectiveness: regularly assess the quality of stakeholder relationships and the impact of engagement efforts. Use surveys, feedback sessions, and performance metrics to evaluate success and identify areas for improvement.</b>"},
+
+ {t:"Conflict steps",
+  q:"In the \"Identify\" step of conflict resolution, what should you do?",
+  o:["Understand the root cause and separate symptoms from the actual issues",
+     "Choose the technique that ends the dispute fastest",
+     "Bring in a neutral third party straight away",
+     "Set the ground rules for a respectful discussion"],
+  a:0,
+  why:"<b>Identify: clearly understand the root cause of the conflict; separate symptoms of the conflict from the actual issues; gather all relevant information.</b> Setting ground rules belongs to the <b>Engage</b> step; exploring solutions belongs to <b>Resolve</b>."},
+
+ {t:"Techniques",
+  q:"Two subcontractors each give up part of what they asked for to reach a middle ground. Which technique is this?",
+  o:["Collaborative approach",
+     "Mediation",
+     "Compromise",
+     "Active listening"],
+  a:2,
+  why:"<b>Compromise: seek a middle ground where each party concedes something. Ensure that the compromise is fair and sustainable.</b> The collaborative approach aims for a win-win where all parties' needs are met."},
+
+ {t:"Negotiation",
+  q:"In the negotiation tip \"Prepare Thoroughly\", what does BATNA stand for?",
+  o:["Best Alternative to a Negotiated Agreement",
+     "Balanced Approach To New Agreements",
+     "Baseline Agreement for Terms and Notices",
+     "Best Available Terms for Next Award"],
+  a:0,
+  why:"<b>Understand your needs, goals, and alternatives (your \"BATNA\" &mdash; Best Alternative to a Negotiated Agreement).</b> Also research the needs and positions of the other parties."},
+
+ {t:"Negotiation",
+  q:"What does the tip \"Focus on Interests, Not Positions\" ask negotiators to do?",
+  o:["Hold firm on your opening position until the other side gives way",
+     "Restate key points periodically to confirm agreement",
+     "Stay calm and avoid reacting to provocations",
+     "Explore the underlying interests behind each party's stance"],
+  a:3,
+  why:"<b>Focus on Interests, Not Positions: explore the underlying interests behind each party's stance. Addressing interests often leads to innovative and satisfying solutions.</b> Restating key points is <b>Summarize and Clarify</b>; staying calm is <b>Keep Emotions in Check</b>."}
+ ]
+}
+];
+
+/* ===================== render and scoring ===================== */
+const LET = ["a","b","c","d"];
+const state = LESSONS.map(L => new Array(L.qs.length).fill(null));
+const TOTAL = LESSONS.reduce((s,L) => s + L.qs.length, 0);
+
+function el(tag, cls, html){
+  const n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(html !== undefined) n.innerHTML = html;
+  return n;
+}
+
+const mount = document.getElementById("mount");
+let running = 0;
+
+LESSONS.forEach((L, li) => {
+  const head = el("div","part");
+  head.id = L.id;
+  head.appendChild(el("div","kicker", L.n + " &middot; " + L.qs.length + " marks"));
+  head.appendChild(el("h2", null, L.title));
+  head.appendChild(el("p", null, L.blurb));
+  mount.appendChild(head);
+
+  const list = el("div","qlist");
+  list.dataset.lesson = li;
+  L.qs.forEach((item, i) => {
+    const num = ++running;
+    const wrap = el("div","q");
+    const qh = el("div","q-head");
+    qh.appendChild(el("span","q-num", num + "."));
+    qh.appendChild(el("p","q-text", item.q));
+    if(item.t) qh.appendChild(el("span","q-tag", item.t));
+    wrap.appendChild(qh);
+
+    const ul = el("ul","opts");
+    item.o.forEach((opt, j) => {
+      const li2 = document.createElement("li");
+      const b = el("button","opt");
+      b.type = "button";
+      b.appendChild(el("span","l", LET[j] + ")"));
+      b.appendChild(el("span",null, opt));
+      b.addEventListener("click", () => {
+        if(state[li][i] !== null) return;
+        state[li][i] = j;
+        paint(li, i);
+        update();
+      });
+      li2.appendChild(b);
+      ul.appendChild(li2);
+    });
+    wrap.appendChild(ul);
+    wrap.appendChild(el("div","why","<b>Why:</b> " + item.why));
+    list.appendChild(wrap);
+  });
+  mount.appendChild(list);
+});
+
+const lists = [...document.querySelectorAll(".qlist")];
+
+function paint(li, i, reveal){
+  const item = LESSONS[li].qs[i];
+  const wrap = lists[li].children[i];
+  const picked = state[li][i];
+  if(!(reveal || picked !== null)) return;
+  wrap.querySelectorAll(".opt").forEach((b, j) => {
+    b.disabled = true;
+    b.classList.remove("correct","wrong");
+    if(j === item.a) b.classList.add("correct");
+    if(picked !== null && j === picked && j !== item.a) b.classList.add("wrong");
+  });
+  wrap.querySelector(".why").classList.add("show");
+}
+
+function scoreOf(li){
+  return state[li].reduce((s, pick, i) => s + (pick === LESSONS[li].qs[i].a ? 1 : 0), 0);
+}
+
+function update(){
+  let total = 0, answered = 0;
+  LESSONS.forEach((L, li) => {
+    const s = scoreOf(li);
+    total += s;
+    answered += state[li].filter(v => v !== null).length;
+    document.getElementById("t-" + li).textContent = s;
+  });
+  document.getElementById("t-all").textContent = total;
+  document.getElementById("bar").style.width = (answered / TOTAL * 100) + "%";
+
+  const done = document.getElementById("done");
+  if(answered === TOTAL){
+    done.classList.add("show");
+    const per = LESSONS.map((L, li) => `${scoreOf(li)}/${L.qs.length} on ${L.n}`).join(", ");
+    document.getElementById("done-line").innerHTML =
+      `You scored <b>${total} out of ${TOTAL}</b> (${Math.round(total/TOTAL*100)}%) — ${per}.`;
+  } else {
+    done.classList.remove("show");
+  }
+}
+
+document.getElementById("btn-show").addEventListener("click", () => {
+  LESSONS.forEach((L, li) => L.qs.forEach((_, i) => paint(li, i, true)));
+});
+
+document.getElementById("btn-reset").addEventListener("click", () => {
+  LESSONS.forEach((L, li) => {
+    state[li].fill(null);
+    [...lists[li].children].forEach(wrap => {
+      wrap.querySelectorAll(".opt").forEach(b => {
+        b.disabled = false;
+        b.classList.remove("correct","wrong");
+      });
+      wrap.querySelector(".why").classList.remove("show");
+    });
+  });
+  update();
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+
+update();
+</script>
+
+</body>
+</html>

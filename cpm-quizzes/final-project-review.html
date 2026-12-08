@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Final Project Presentation &amp; Review — Eglinton Crosstown LRT</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0d1b3e; --navy-mid: #152347; --navy-light: #1e3060;
+    --accent: #5b9cf6; --accent-glow: rgba(91,156,246,0.18);
+    --gold: #f0c040; --green: #3ecf8e; --red: #f06565;
+    --white: #ffffff; --off-white: #e8eef8; --muted: #8fa3c8;
+    --card-bg: rgba(255,255,255,0.04); --border: rgba(91,156,246,0.2);
+  }
+  body { font-family: 'Inter', sans-serif; background: var(--navy); color: var(--off-white); min-height: 100vh; line-height: 1.6; }
+
+  .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #1a2f6e 100%); padding: 56px 24px 44px; text-align: center; position: relative; overflow: hidden; border-bottom: 1px solid var(--border); }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(91,156,246,0.12) 0%, transparent 70%); pointer-events: none; }
+  .hero > * { position: relative; }
+  .home-link { display: inline-block; margin-bottom: 24px; font-size: 13px; color: var(--muted); text-decoration: none; border: 1px solid var(--border); padding: 6px 16px; border-radius: 20px; transition: color .2s, border-color .2s; }
+  .home-link:hover { color: var(--accent); border-color: var(--accent); }
+  .hero-eyebrow { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(30px, 5vw, 52px); font-weight: 800; line-height: 1.05; color: var(--white); margin-bottom: 14px; }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub { font-size: 15px; color: var(--muted); max-width: 660px; margin: 0 auto 26px; }
+  .hero-tags { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .tag { font-size: 12px; font-weight: 600; padding: 5px 14px; border-radius: 20px; border: 1px solid var(--border); color: var(--accent); background: var(--accent-glow); }
+
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 24px 70px; }
+
+  .callout { background: var(--card-bg); border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 12px; padding: 20px 24px; margin: 36px 0 8px; font-size: 14px; color: var(--muted); }
+  .callout b { color: var(--off-white); }
+
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 28px 0 8px; }
+  .fact { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px 14px; text-align: center; }
+  .fact-num { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 800; color: var(--gold); display: block; line-height: 1.15; }
+  .fact-num.r { color: var(--red); } .fact-num.g { color: var(--green); }
+  .fact-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 5px; display: block; }
+
+  .sec-head { display: flex; align-items: center; gap: 14px; margin: 52px 0 6px; }
+  .sec-pill { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; background: var(--accent-glow); border: 1px solid var(--border); color: var(--accent); padding: 5px 13px; border-radius: 20px; white-space: nowrap; }
+  .sec-line { flex: 1; height: 1px; background: var(--border); }
+  h2.sec-title { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; color: var(--white); margin: 12px 0 6px; }
+  .sec-intro { font-size: 14px; color: var(--muted); margin-bottom: 22px; }
+
+  .map { display: grid; grid-template-columns: 1fr 1.45fr; gap: 0; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 16px; }
+  .ask { background: rgba(91,156,246,0.06); padding: 20px 22px; border-right: 1px solid var(--border); }
+  .ans { background: var(--card-bg); padding: 20px 22px; }
+  .ask h3 { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+  .ask p { font-size: 13px; color: var(--muted); }
+  .ans h4 { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  .ans p { font-size: 14px; margin-bottom: 10px; }
+  .ans p:last-child { margin-bottom: 0; }
+  .ans ul { margin: 8px 0 0 18px; font-size: 14px; }
+  .ans li { margin-bottom: 7px; }
+
+  .bars { background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 24px; margin: 18px 0; }
+  .bar-row { margin-bottom: 18px; }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+  .bar-label .n { color: var(--muted); }
+  .bar-track { height: 26px; background: rgba(255,255,255,0.05); border-radius: 6px; overflow: hidden; position: relative; }
+  .bar-fill { height: 100%; border-radius: 6px; display: flex; align-items: center; padding-left: 10px; font-size: 12px; font-weight: 600; color: var(--navy); }
+  .bar-plan { background: linear-gradient(90deg, var(--accent), #7fb4f8); }
+  .bar-act { background: linear-gradient(90deg, var(--red), #f79090); color: var(--white); }
+
+  .tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; margin: 16px 0; }
+  table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 13.5px; }
+  th { background: rgba(91,156,246,0.1); font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+  td { padding: 12px 14px; border-bottom: 1px solid rgba(91,156,246,0.12); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  .pill { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 12px; white-space: nowrap; display: inline-block; }
+  .p-red { background: rgba(240,101,101,0.15); color: var(--red); border: 1px solid rgba(240,101,101,0.4); }
+  .p-gold { background: rgba(240,192,64,0.15); color: var(--gold); border: 1px solid rgba(240,192,64,0.4); }
+  .p-green { background: rgba(62,207,142,0.15); color: var(--green); border: 1px solid rgba(62,207,142,0.4); }
+
+  .quote { border-left: 3px solid var(--accent); background: rgba(91,156,246,0.06); padding: 16px 20px; border-radius: 0 10px 10px 0; margin: 14px 0; font-size: 14px; font-style: italic; color: var(--off-white); }
+  .quote cite { display: block; margin-top: 8px; font-style: normal; font-size: 12.5px; color: var(--muted); }
+
+  .agenda { background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin: 16px 0; }
+  .ag-row { display: flex; gap: 16px; padding: 14px 20px; border-bottom: 1px solid rgba(91,156,246,0.12); align-items: baseline; }
+  .ag-row:last-child { border-bottom: none; }
+  .ag-time { font-family: 'Syne', sans-serif; font-weight: 700; color: var(--gold); font-size: 13px; white-space: nowrap; min-width: 62px; }
+  .ag-body b { display: block; font-size: 14px; color: var(--white); margin-bottom: 3px; }
+  .ag-body span { font-size: 13px; color: var(--muted); }
+
+  .sources { margin-top: 46px; padding-top: 22px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+  .sources h3 { font-family: 'Syne', sans-serif; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  .sources li { margin-bottom: 8px; margin-left: 18px; }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .disclaim { margin-top: 18px; font-size: 12.5px; color: var(--muted); font-style: italic; }
+
+  @media (max-width: 700px) {
+    .map { grid-template-columns: 1fr; }
+    .ask { border-right: none; border-bottom: 1px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <a class="home-link" href="index.html">← Back to quiz home</a>
+  <div class="hero-eyebrow">Module 6 · Lesson 6 · Section 4</div>
+  <h1>Final Project <span>Presentation &amp; Review</span></h1>
+  <p class="hero-sub">A worked, real-world example — the <b>Eglinton Crosstown LRT (Line 5)</b>, opened 8 February 2026 after 15 years of construction. Every heading the lesson asks for, filled in with what actually happened on a real Ontario megaproject.</p>
+  <div class="hero-tags">
+    <span class="tag">Real Project</span>
+    <span class="tag">Closeout Review</span>
+    <span class="tag">Toronto, Ontario</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="callout">
+    <b>How to read this page.</b> Lesson 6, Section 4 gives you the <i>skeleton</i> of a final presentation — Project Summary, Challenges &amp; Solutions, Lessons Learned, Stakeholder Feedback, Application of Feedback. On the left of each block you'll see <b>what the lesson asks for</b>; on the right, <b>how a real project answers it</b>. Use the left column as your template and the right column as the standard to aim for.
+  </div>
+
+  <div class="facts">
+    <div class="fact"><span class="fact-num">19 km</span><span class="fact-label">Line length</span></div>
+    <div class="fact"><span class="fact-num">2011</span><span class="fact-label">Construction start</span></div>
+    <div class="fact"><span class="fact-num r">6 yrs</span><span class="fact-label">Schedule slip</span></div>
+    <div class="fact"><span class="fact-num r">~$13B</span><span class="fact-label">Final cost</span></div>
+    <div class="fact"><span class="fact-num g">8 Feb 2026</span><span class="fact-label">Opened to public</span></div>
+  </div>
+
+  <!-- ─────────── 1. PROJECT SUMMARY ─────────── -->
+  <div class="sec-head"><span class="sec-pill">Part 1</span><div class="sec-line"></div></div>
+  <h2 class="sec-title">Project Summary</h2>
+  <p class="sec-intro">The lesson splits the summary into four movements: Inception, Execution, Completion, and Risks &amp; Mitigation. Tell the story in that order — how it started, how it ran, how it ended, and what threatened it throughout.</p>
+
+  <div class="map">
+    <div class="ask">
+      <h3>Inception</h3>
+      <p>Introduce the project: objectives, goals, initial planning. How was it conceived, what analysis guided initiation, how was scope defined? Touch on key deliverables and timelines.</p>
+    </div>
+    <div class="ans">
+      <h4>Eglinton Crosstown LRT</h4>
+      <p><b>Objective:</b> deliver a 19 km light rail line across Eglinton Avenue — roughly 10 km of it in twin bored tunnels — to cut a cross-town transit trip that had been bus-dependent for decades.</p>
+      <p><b>Delivery model:</b> a Design-Build-Finance-Maintain (DBFM) public-private partnership. Metrolinx, the provincial agency, was the owner; <b>Crosslinx Transit Solutions</b>, a consortium of construction and finance partners, held the contract to design, build, finance and then maintain the line for 30 years.</p>
+      <p><b>Baseline:</b> construction began in <b>2011</b>, with an original cost estimate near <b>$4.6 billion</b> and an opening target of <b>2020</b>. Those three numbers are the baseline every later variance is measured against.</p>
+    </div>
+  </div>
+
+  <div class="map">
+    <div class="ask">
+      <h3>Execution</h3>
+      <p>Review the steps taken to implement: resources involved, major milestones, key decision points. Include challenges such as time constraints, resource allocation, or unexpected developments that altered the project's course.</p>
+    </div>
+    <div class="ans">
+      <h4>What actually happened</h4>
+      <ul>
+        <li><b>Tunnelling and station boxes (2011–2016):</b> the civil works largely progressed, though underground surprises emerged — including cavities found in concrete station structures beneath the existing Eglinton subway station.</li>
+        <li><b>Systems and integration (2017–2023):</b> the phase that broke the schedule. Interfaces between civil infrastructure, the vehicles and the signalling systems did not come together as planned, and software and signalling problems persisted.</li>
+        <li><b>Deficiency backlog:</b> more than <b>260 construction deficiencies</b> had to be closed out before the line could carry passengers.</li>
+        <li><b>COVID-19 (2020–2022):</b> pandemic disruption hit an already-slipping schedule and became the trigger for the contractual fight that followed.</li>
+        <li><b>Key decision point (2023):</b> Crosslinx notified Metrolinx it intended to litigate and halt work, arguing it should not carry responsibility for pandemic-related delay. Confidential documents reported that year said there was no "credible plan" to finish the line.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="map">
+    <div class="ask">
+      <h3>Completion</h3>
+      <p>Summarize the final stages: final deliverables and their alignment with original goals, outcomes against stakeholder expectations. If the project deviated from plan, explain why and how it was addressed.</p>
+    </div>
+    <div class="ans">
+      <h4>Delivered — but not to baseline</h4>
+      <p>Line 5 Eglinton opened to the public on <b>8 February 2026</b> in a phased opening, roughly <b>six years behind</b> the original target and at a final cost of about <b>$13 billion</b> — more than $1 billion above even the revised budget set out in a 2018 Auditor General report, and nearly triple the original $4.6 billion estimate.</p>
+      <p><b>Scope was delivered in full:</b> the line that opened is the line that was promised. The deviation was entirely in <i>time</i> and <i>cost</i>, not in the deliverable — which is the classic signature of a project whose scope was fixed and whose risk was mispriced.</p>
+      <p>Opening-day reception from the riding public was largely positive, even as the delivery record drew heavy criticism.</p>
+    </div>
+  </div>
+
+  <div class="bars">
+    <div class="bar-row">
+      <div class="bar-label"><span>Schedule — planned</span><span class="n">2011 → 2020 · 9 years</span></div>
+      <div class="bar-track"><div class="bar-fill bar-plan" style="width:60%">9 yrs</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label"><span>Schedule — actual</span><span class="n">2011 → 2026 · 15 years</span></div>
+      <div class="bar-track"><div class="bar-fill bar-act" style="width:100%">15 yrs · +67%</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label"><span>Cost — original estimate</span><span class="n">~$4.6 billion</span></div>
+      <div class="bar-track"><div class="bar-fill bar-plan" style="width:35%">$4.6B</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label"><span>Cost — final</span><span class="n">~$13 billion</span></div>
+      <div class="bar-track"><div class="bar-fill bar-act" style="width:100%">$13B · ~2.8×</div></div>
+    </div>
+  </div>
+
+  <div class="map">
+    <div class="ask">
+      <h3>Risks &amp; Mitigation Strategies</h3>
+      <p>Review the risks identified through the project, their potential impact, and how they were mitigated. Discuss contingency plans and their effectiveness — if a risk management framework was applied, explain how it helped.</p>
+    </div>
+    <div class="ans">
+      <h4>Risk register, reviewed at closeout</h4>
+      <p>Lesson 6 gives four responses to a risk: <b>avoid, reduce, transfer, accept</b>. A closeout review scores which ones actually worked. Eglinton's central failure was over-reliance on <b>transfer</b>.</p>
+    </div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>Risk (from Lesson 6)</th><th>Response chosen</th><th>What happened</th><th>Verdict</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Cost overrun</b></td>
+          <td>Transfer — fixed-price DBFM contract moved cost risk to the consortium</td>
+          <td>The private partner underestimated risk while bidding against incomplete design specifications. When costs blew past the bid, the risk came back to the public owner through claims and litigation.</td>
+          <td><span class="pill p-red">Failed</span></td>
+        </tr>
+        <tr>
+          <td><b>Delays</b></td>
+          <td>Transfer + contractual penalty</td>
+          <td>Penalties gave the contractor an incentive to argue about fault rather than to finish. Six years of slip.</td>
+          <td><span class="pill p-red">Failed</span></td>
+        </tr>
+        <tr>
+          <td><b>Unforeseen site conditions</b></td>
+          <td>Reduce — survey and design review</td>
+          <td>Cavities in concrete station boxes beneath the existing subway were still found mid-build; approval processes for alternative plans proved too slow to absorb the surprise.</td>
+          <td><span class="pill p-gold">Partial</span></td>
+        </tr>
+        <tr>
+          <td><b>Health &amp; safety / pandemic</b></td>
+          <td>Accept — treated as force majeure</td>
+          <td>Responsibility for pandemic delay was never clearly allocated in advance, so COVID-19 became the trigger for the 2023 litigation threat.</td>
+          <td><span class="pill p-red">Failed</span></td>
+        </tr>
+        <tr>
+          <td><b>Systems integration &amp; testing</b></td>
+          <td>Not treated as a distinct top-tier risk early enough</td>
+          <td>Interface issues between civil works, vehicles and signalling became the critical path at the end of the job — the single largest driver of the final delay.</td>
+          <td><span class="pill p-red">Failed</span></td>
+        </tr>
+        <tr>
+          <td><b>Scope creep</b></td>
+          <td>Avoid — scope locked at contract</td>
+          <td>Scope held. The line delivered is the line specified.</td>
+          <td><span class="pill p-green">Worked</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ─────────── 2. CHALLENGES ─────────── -->
+  <div class="sec-head"><span class="sec-pill">Part 2</span><div class="sec-line"></div></div>
+  <h2 class="sec-title">Challenges Faced &amp; Solutions</h2>
+  <p class="sec-intro">The lesson asks four things of every challenge: what it was, how it was identified, what was done about it, and the outcome plus lesson learned. Below, each real challenge is walked through those four steps.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>Challenge</th><th>How it surfaced</th><th>Response</th><th>Outcome &amp; lesson</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Adversarial contract relationship</b></td>
+          <td>Claims volume rose steadily; by 2023 Crosslinx signalled it would litigate and stop work.</td>
+          <td>Negotiated settlements and eventual agreement to complete; disputes ran in parallel with construction.</td>
+          <td>Work continued but attention shifted from delivery to legal position. <b>Lesson:</b> when partners litigate, nobody is managing the critical path.</td>
+        </tr>
+        <tr>
+          <td><b>Systems integration failure</b></td>
+          <td>Testing and commissioning repeatedly failed to clear; signalling and software defects persisted.</td>
+          <td>Extended testing campaigns and a deficiency close-out programme covering 260+ items before opening.</td>
+          <td>Opening slipped years. <b>Lesson:</b> commissioning and interface testing must be planned and resourced from day one, not treated as a tail-end activity.</td>
+        </tr>
+        <tr>
+          <td><b>Unforeseen underground conditions</b></td>
+          <td>Cavities discovered in concrete station structures below the existing subway.</td>
+          <td>Redesign and remediation, held up by slow approval of alternative plans.</td>
+          <td>Avoidable time lost. <b>Lesson:</b> pre-agree a fast-track approval route for design changes before you need one.</td>
+        </tr>
+        <tr>
+          <td><b>Consortium infighting</b></td>
+          <td>Disputes among the partner companies inside Crosslinx itself.</td>
+          <td>Managed reactively as they arose.</td>
+          <td>Added friction to every decision. <b>Lesson:</b> resolve the internal governance of a joint venture at contract formation, not mid-project.</td>
+        </tr>
+        <tr>
+          <td><b>Community &amp; business disruption</b></td>
+          <td>Years of construction along Eglinton Avenue; local councillor reported hundreds of business closures.</td>
+          <td>Limited compensation mechanisms for affected businesses and residents.</td>
+          <td>Lasting reputational damage. <b>Lesson:</b> third-party impact is a project risk with a real cost, and belongs in the register.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ─────────── 3. LESSONS LEARNED ─────────── -->
+  <div class="sec-head"><span class="sec-pill">Part 3</span><div class="sec-line"></div></div>
+  <h2 class="sec-title">Lessons Learned</h2>
+  <p class="sec-intro">The lesson names four lenses. Note how each one produces a different lesson from the same project — that is the point of the framework.</p>
+
+  <div class="map">
+    <div class="ask">
+      <h3>Process Improvement</h3>
+      <p>Where could the project have been improved? A more efficient way to allocate resources? Did the methodology need adjusting? Did anything work better than planned?</p>
+    </div>
+    <div class="ans">
+      <h4>The contracting model itself was the defect</h4>
+      <p>The fixed-price DBFM bundle asked a consortium to price 15 years of risk from preliminary design. That is not a scheduling error; it is a <i>procurement</i> error that made every later scheduling problem harder to solve.</p>
+      <p><b>What changed:</b> Metrolinx has moved to mostly <b>progressive contracts</b>, where the owner and private partner develop the design together and settle a final price once the design is mature enough to price honestly.</p>
+    </div>
+  </div>
+
+  <div class="map">
+    <div class="ask">
+      <h3>Communication Insights</h3>
+      <p>How did communication affect success? Were channels effective? Did stakeholders have sufficient visibility into progress? Were there breakdowns that hindered the project?</p>
+    </div>
+    <div class="ans">
+      <h4>Confidence outran candour</h4>
+      <p>Opening dates were announced and missed repeatedly. Internally, confidential 2023 documents concluded there was no credible plan to finish — while public messaging stayed far more optimistic.</p>
+      <p>The identified fix is straightforward and appears in Lesson 6's own communication section: publish <b>ranges</b>, not single-point promises, and update stakeholders on schedule changes as they are known rather than when they become undeniable.</p>
+    </div>
+  </div>
+
+  <div class="map">
+    <div class="ask">
+      <h3>Decision-making &amp; Risk Management</h3>
+      <p>Reflect on how decisions were made in times of uncertainty. Were risk strategies effective at identifying and mitigating issues? Were contingency plans successful when applied?</p>
+    </div>
+    <div class="ans">
+      <h4>Transferred risk is not eliminated risk</h4>
+      <p>This is the single most transferable lesson on the page. The contract moved cost and schedule risk onto the consortium — but when the risk exceeded the consortium's capacity to absorb it, the exposure returned to the public owner as litigation, delay and cost.</p>
+      <p><b>Rule of thumb for your own projects:</b> risk transfer only works to the limit of the other party's ability to carry it. Past that line, you still own the risk — you have just added a lawsuit to it.</p>
+    </div>
+  </div>
+
+  <div class="map">
+    <div class="ask">
+      <h3>Team Dynamics &amp; Leadership</h3>
+      <p>Evaluate collaboration and leadership. What worked in team coordination? Were there leadership challenges that affected performance? How can the approach improve?</p>
+    </div>
+    <div class="ans">
+      <h4>Two organisations, no shared objective</h4>
+      <p>Owner and contractor ended up optimising for different outcomes — Metrolinx for opening the line, Crosslinx for limiting liability. Disputes <i>within</i> the consortium compounded it.</p>
+      <p>The stated leadership correction is a deliberate shift away from adversarial dispute resolution toward collaborative problem-solving, with the incentive structure aligned so both sides win by finishing.</p>
+      <div class="quote">
+        "A look-in-the-mirror moment" — with "overconfidence in the public-private partnership model," where "giant bundled contracts… have really struggled with big infrastructure projects."
+        <cite>— Matti Siemiatycki, Director, Infrastructure Institute, University of Toronto</cite>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────── 4. STAKEHOLDER FEEDBACK ─────────── -->
+  <div class="sec-head"><span class="sec-pill">Part 4</span><div class="sec-line"></div></div>
+  <h2 class="sec-title">Stakeholder Feedback</h2>
+  <p class="sec-intro">The lesson asks for feedback in four areas. Real feedback is rarely uniform — notice that the riding public and the affected community reached opposite conclusions about the same project.</p>
+
+  <div class="map">
+    <div class="ask">
+      <h3>Communication Effectiveness</h3>
+      <p>How did stakeholders perceive communication? Was it timely and clear? Did they feel informed and involved in decisions?</p>
+    </div>
+    <div class="ans">
+      <h4>Poorly rated</h4>
+      <p>Repeatedly announced and missed opening dates were the dominant public complaint. Details remained scarce close to opening — the TTC board chair remarked that "there might be some surprises yet" as the launch approached.</p>
+    </div>
+  </div>
+
+  <div class="map">
+    <div class="ask">
+      <h3>Project Management &amp; Execution</h3>
+      <p>Did it meet the timeline? Was the budget adhered to? Were objectives clearly defined and met?</p>
+    </div>
+    <div class="ans">
+      <h4>Timeline and budget failed; objective met</h4>
+      <p>Six years late and roughly $13 billion against a $4.6 billion original estimate. The Premier declined to call a public inquiry into the overruns.</p>
+      <div class="quote">
+        "It's been incompetent" — pointing to hundreds of business closures along the corridor.
+        <cite>— Councillor Josh Matlow, whose ward includes Eglinton West</cite>
+      </div>
+    </div>
+  </div>
+
+  <div class="map">
+    <div class="ask">
+      <h3>Satisfaction with Final Deliverables</h3>
+      <p>Were stakeholders satisfied with quality and scope? Did deliverables meet expectations? Did unforeseen issues arise in the final stages?</p>
+    </div>
+    <div class="ans">
+      <h4>Positive from riders — with a caveat</h4>
+      <p>The line drew cheering crowds on opening day and mostly good public reviews. The open concern is <b>surface running</b>: stops where vehicles negotiate traffic signals, echoing the Finch West LRT where buses have been reported to travel faster than the light rail.</p>
+      <div class="quote">
+        "All the money and all the pain and suffering along Eglinton — and then the project is slower than the existing bus… will chip away at public confidence."
+        <cite>— Matti Siemiatycki, University of Toronto</cite>
+      </div>
+    </div>
+  </div>
+
+  <div class="map">
+    <div class="ask">
+      <h3>Suggestions for Improvement</h3>
+      <p>Ask for constructive criticism. What would stakeholders have handled differently in planning, execution, or post-project evaluation?</p>
+    </div>
+    <div class="ans">
+      <h4>Three consistent asks</h4>
+      <ul>
+        <li><b>Compensate affected third parties.</b> Businesses and residents on a multi-year corridor build need a compensation mechanism designed in from the start (Steven Farber, U of T Mobility Network).</li>
+        <li><b>Fix the contracting model</b> rather than the individual project — the failure was structural, not a one-off.</li>
+        <li><b>Publish honest ranges</b> for cost and schedule instead of single-point dates that are later missed.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ─────────── 5. APPLICATION OF FEEDBACK ─────────── -->
+  <div class="sec-head"><span class="sec-pill">Part 5</span><div class="sec-line"></div></div>
+  <h2 class="sec-title">Application of Feedback</h2>
+  <p class="sec-intro">The lesson's final requirement: don't stop at collecting feedback — state what will change because of it. This is what separates a real closeout from a post-mortem nobody acts on.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>Feedback received</th><th>Change committed</th><th>Applies to</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Fixed-price bids on immature design mispriced the risk</td><td>Shift to <b>progressive contracts</b> — design developed jointly, price fixed when design is mature</td><td>Current subway programme</td></tr>
+        <tr><td>Litigation displaced delivery</td><td>Fewer legal battles; collaborative dispute resolution as the default posture</td><td>Agency-wide contracting strategy</td></tr>
+        <tr><td>Slow approvals turned surprises into delays</td><td>Fast-track approval procedures for alternative plans</td><td>Project controls</td></tr>
+        <tr><td>Integration and testing left too late</td><td>Earlier, dedicated focus on commissioning and interface testing</td><td>Schedule design</td></tr>
+        <tr><td>Consortium internal disputes</td><td>Resolve joint-venture governance at contract formation</td><td>Procurement</td></tr>
+        <tr><td>Community impact under-managed</td><td>Better public engagement on cost ranges and schedule change</td><td>Stakeholder plan</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout" style="border-left-color: var(--red);">
+    <b>The warning attached to all of this.</b> Reviewers of the project flagged the risk of <b>"institutional amnesia"</b> — lessons documented at closeout and then quietly forgotten before the next project starts. In your own final presentation, the Application of Feedback section is the one that decides whether the review was worth doing.
+  </div>
+
+  <!-- ─────────── PRESENTING IT ─────────── -->
+  <div class="sec-head"><span class="sec-pill">Delivering it</span><div class="sec-line"></div></div>
+  <h2 class="sec-title">A 15-minute presentation structure</h2>
+  <p class="sec-intro">The same five parts, timed. Front-load the facts, spend your middle on analysis, and finish on what changes — assessors reward the last section most, and it is the one students most often rush.</p>
+
+  <div class="agenda">
+    <div class="ag-row"><span class="ag-time">0:00</span><span class="ag-body"><b>Project summary</b><span>Inception, execution, completion. Open with the three baseline numbers and the three actual numbers — the gap is your whole story.</span></span></div>
+    <div class="ag-row"><span class="ag-time">3:00</span><span class="ag-body"><b>Risks &amp; mitigation</b><span>Walk the register. For each risk state the response chosen (avoid / reduce / transfer / accept) and whether it worked.</span></span></div>
+    <div class="ag-row"><span class="ag-time">6:00</span><span class="ag-body"><b>Challenges &amp; solutions</b><span>Two or three challenges, each through all four steps: what, how spotted, what was done, outcome.</span></span></div>
+    <div class="ag-row"><span class="ag-time">9:00</span><span class="ag-body"><b>Lessons learned</b><span>One lesson per lens — process, communication, decision-making, team. Don't give four versions of the same lesson.</span></span></div>
+    <div class="ag-row"><span class="ag-time">12:00</span><span class="ag-body"><b>Stakeholder feedback &amp; application</b><span>Quote real feedback, including the critical kind, then state exactly what changes next time.</span></span></div>
+    <div class="ag-row"><span class="ag-time">14:00</span><span class="ag-body"><b>Questions</b><span>Expect: "what would you have done differently at the very start?" For Eglinton the answer is the procurement model.</span></span></div>
+  </div>
+
+  <div class="sources">
+    <h3>Sources</h3>
+    <ul>
+      <li><a href="https://ontario.transportaction.ca/lessons-learned-from-eglinton-crosstown-lrt-project/" target="_blank" rel="noopener">Transport Action Ontario — Lessons Learned from Eglinton Crosstown LRT Project</a></li>
+      <li><a href="https://www.cp24.com/local/toronto/2026/02/08/a-look-in-the-mirror-the-lessons-buried-beneath-the-eglinton-crosstown-lrt/" target="_blank" rel="noopener">CP24 — "A look in the mirror": the lessons buried beneath the Eglinton Crosstown LRT</a></li>
+      <li><a href="https://canada.constructconnect.com/dcn/news/projects/2026/02/cheering-crowds-mark-opening-of-torontos-long-delayed-eglinton-crosstown-lrt" target="_blank" rel="noopener">Daily Commercial News — Cheering crowds mark opening of Toronto's long-delayed Eglinton Crosstown LRT</a></li>
+      <li><a href="https://www.theglobeandmail.com/canada/article-eglinton-crosstown-lrt-railway-project-wrong-toronto/" target="_blank" rel="noopener">The Globe and Mail — How the Eglinton Crosstown LRT went so wrong, for so long</a></li>
+      <li><a href="https://www.cbc.ca/news/canada/toronto/eglinton-crosstown-lrt-9.7077497" target="_blank" rel="noopener">CBC — The Eglinton Crosstown LRT is more than $1B over budget</a></li>
+      <li><a href="https://www.cbc.ca/news/canada/toronto/confidential-documents-eglinton-crosstown-lrt-1.6675131" target="_blank" rel="noopener">CBC — No "credible plan" to complete the Eglinton Crosstown, confidential documents say</a></li>
+      <li><a href="https://globalnews.ca/news/11666624/metrolinx-legal-strategy-change/" target="_blank" rel="noopener">Global News — Metrolinx CEO promises fewer legal battles on future Ontario transit projects</a></li>
+    </ul>
+    <p class="disclaim">Figures are as reported in the sources above and rounded for teaching purposes — the ~$4.6B original estimate, ~$13B final cost and 260+ deficiency count are widely reported approximations, not audited totals. Verify against a primary source (Auditor General of Ontario, Metrolinx) before citing any figure in graded work.</p>
+  </div>
+
+</div>
+</body>
+</html>

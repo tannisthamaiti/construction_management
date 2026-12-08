@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>002-CMD 90-Minute Review Session</title>
+<style>
+  :root{
+    --bg:#f4f6f8;
+    --card:#ffffff;
+    --ink:#1f2933;
+    --muted:#6b7683;
+    --line:#d9e0e6;
+    --accent:#0b6b6b;
+    --accent-soft:#e3f1f1;
+    --model:#1a5e2a;
+    --model-soft:#e9f6ec;
+    --expl:#274b8f;
+    --expl-soft:#eaf0fb;
+    --warm:#8a5a00;
+    --warm-soft:#fdf3e0;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+  }
+  header.page{
+    background:var(--accent);
+    color:#fff;
+    padding:26px 20px 22px;
+    text-align:center;
+  }
+  header.page h1{margin:0 0 6px;font-size:1.55rem;}
+  header.page p{margin:2px 0;font-size:.9rem;opacity:.92;}
+  .wrap{max-width:960px;margin:0 auto;padding:22px 18px 70px;}
+
+  /* ---------- timer ---------- */
+  .timerbar{
+    position:sticky;top:0;z-index:20;
+    background:#fff;
+    border-bottom:1px solid var(--line);
+    box-shadow:0 2px 6px rgba(0,0,0,.06);
+    padding:10px 18px;
+  }
+  .timerbar-inner{
+    max-width:960px;margin:0 auto;
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  }
+  .clock{
+    font-variant-numeric:tabular-nums;
+    font-size:1.5rem;font-weight:700;color:var(--accent);
+    min-width:82px;
+  }
+  .now{flex:1;min-width:200px;font-size:.88rem;}
+  .now b{display:block;font-size:.95rem;}
+  .now span{color:var(--muted);}
+  .timerbar button{
+    border:1px solid var(--accent);
+    background:var(--accent);color:#fff;
+    padding:7px 15px;border-radius:6px;font-size:.85rem;cursor:pointer;
+  }
+  .timerbar button.secondary{background:#fff;color:var(--accent);}
+  .progress{
+    max-width:960px;margin:8px auto 0;height:6px;
+    background:var(--line);border-radius:4px;overflow:hidden;
+  }
+  .progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .5s linear;}
+
+  /* ---------- agenda ---------- */
+  .agenda{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:18px 20px;margin-bottom:24px;
+  }
+  .agenda h2{margin:0 0 4px;font-size:1.1rem;color:var(--accent);}
+  .agenda .lede{font-size:.9rem;color:var(--muted);margin:0 0 14px;}
+  .agenda ol{margin:0;padding:0;list-style:none;}
+  .agenda li{
+    display:flex;gap:12px;align-items:baseline;
+    padding:7px 0;border-bottom:1px dashed var(--line);font-size:.92rem;
+  }
+  .agenda li:last-child{border-bottom:none;}
+  .agenda .t{
+    font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent);
+    min-width:92px;flex-shrink:0;font-size:.85rem;
+  }
+  .agenda .d{color:var(--muted);font-size:.82rem;margin-left:auto;flex-shrink:0;}
+  .agenda a{color:inherit;text-decoration:none;}
+  .agenda a:hover{color:var(--accent);text-decoration:underline;}
+
+  /* ---------- segments ---------- */
+  .seg{
+    background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);
+    border-radius:10px;padding:18px 22px;margin-bottom:20px;
+    scroll-margin-top:96px;
+    box-shadow:0 1px 2px rgba(0,0,0,.03);
+  }
+  .seg.active{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);}
+  .seg.break{border-left-color:var(--warm);background:var(--warm-soft);}
+  .seg-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px;}
+  .seg-time{
+    font-variant-numeric:tabular-nums;font-weight:700;font-size:.8rem;
+    background:var(--accent-soft);color:var(--accent);
+    padding:3px 10px;border-radius:20px;
+  }
+  .seg.break .seg-time{background:#f6e6c4;color:var(--warm);}
+  .seg-dur{font-size:.8rem;color:var(--muted);}
+  .seg h2{margin:0;font-size:1.18rem;}
+  .seg .source{font-size:.78rem;color:var(--muted);margin:2px 0 14px;}
+
+  .block{margin:16px 0 0;}
+  .block-label{
+    font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:6px;
+  }
+  .block ul{margin:0;padding-left:20px;font-size:.93rem;}
+  .block li{margin-bottom:5px;}
+  .block li b{color:var(--ink);}
+  .keyterm{
+    background:var(--accent-soft);border-radius:4px;padding:1px 5px;
+    font-weight:600;color:var(--accent);
+  }
+
+  .ask{margin-top:14px;}
+  .ask .qa{
+    border:1px solid var(--line);border-radius:8px;
+    padding:10px 14px;margin-bottom:8px;background:#fbfcfd;
+  }
+  .ask .q{font-weight:600;font-size:.93rem;}
+  .ask .a{
+    display:none;margin-top:8px;padding-top:8px;
+    border-top:1px dashed var(--line);
+    font-size:.9rem;color:var(--model);
+  }
+  .ask .qa.open .a{display:block;}
+  .ask button{
+    margin-top:8px;border:1px solid var(--accent);background:#fff;color:var(--accent);
+    padding:4px 12px;border-radius:5px;font-size:.78rem;cursor:pointer;
+  }
+  .ask button:hover{background:var(--accent-soft);}
+
+  table.grid{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:10px;}
+  table.grid th,table.grid td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top;}
+  table.grid th{background:var(--accent-soft);color:var(--accent);}
+
+  .linkrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+  .linkrow a{
+    font-size:.83rem;text-decoration:none;border:1px solid var(--accent);
+    color:var(--accent);padding:6px 13px;border-radius:20px;
+  }
+  .linkrow a:hover{background:var(--accent-soft);}
+
+  footer{text-align:center;color:var(--muted);font-size:.82rem;padding:24px 20px;}
+
+  @media print{
+    .timerbar,.progress,.ask button,.linkrow{display:none;}
+    .ask .a{display:block;}
+    .seg{page-break-inside:avoid;box-shadow:none;}
+    body{background:#fff;}
+  }
+</style>
+</head>
+<body>
+
+<header class="page">
+  <h1>002-CMD Computer Applications &mdash; 90-Minute Review Session</h1>
+  <p>A full revision pass across all six lessons: MS Office, Word, Excel, PowerPoint, Outlook, Publisher &amp; OneNote</p>
+  <p>Built from the six lesson documents &middot; paced for 1.5 hours of study</p>
+</header>
+
+<div class="timerbar">
+  <div class="timerbar-inner">
+    <div class="clock" id="clock">00:00</div>
+    <div class="now">
+      <b id="now-title">Not started &mdash; press Start when you begin</b>
+      <span id="now-sub">90 minutes total &middot; 10 segments</span>
+    </div>
+    <button id="btn-start" onclick="toggleTimer()">Start</button>
+    <button class="secondary" onclick="resetTimer()">Reset</button>
+    <button class="secondary" onclick="jumpToActive()">Jump to now</button>
+  </div>
+  <div class="progress"><span id="bar"></span></div>
+</div>
+
+<div class="wrap">
+
+  <div class="agenda">
+    <h2>Session plan &mdash; 90 minutes</h2>
+    <p class="lede">Every segment reviews content that appears in the lesson documents, then gives you questions to test
+    yourself on before you move on. Timings are a guide &mdash; start the timer above and it tracks where you should be.</p>
+    <ol id="agenda-list"></ol>
+    <div class="linkrow">
+      <a href="index.html">&larr; Course hub</a>
+      <a href="002-cmd-lessons-1-6-quiz.html">155-question quiz</a>
+      <a href="002-cmd-theory-test-cheat-sheet.html">Theory test cheat sheet</a>
+    </div>
+  </div>
+
+  <!-- ============ 1. OPENING ============ -->
+  <section class="seg" id="seg-0">
+    <div class="seg-head">
+      <span class="seg-time">0:00 &ndash; 0:05</span>
+      <span class="seg-dur">5 min</span>
+    </div>
+    <h2>Opening &mdash; what this course actually asks of you</h2>
+    <p class="source">Framing for Lessons 1&ndash;6</p>
+
+    <div class="block">
+      <div class="block-label">How the six lessons fit together</div>
+      <ul>
+        <li>Six lessons, six applications, one idea: <b>pick the right tool for the task, then use it properly.</b></li>
+        <li>Lesson 1 is the map &mdash; <span class="keyterm">Word</span> for text documents, <span class="keyterm">Excel</span>
+            for numerical data, <span class="keyterm">PowerPoint</span> for presenting, <span class="keyterm">Outlook</span>
+            for email and personal information, <span class="keyterm">Publisher</span> for desktop publishing,
+            <span class="keyterm">OneNote</span> for notes.</li>
+        <li>Lessons 2&ndash;6 each open one of those up in detail.</li>
+        <li>Three themes run through every lesson and are worth naming now, because questions keep returning to them:
+            <b>collaboration</b> (real-time editing, comments), <b>version control</b> (Track Changes, document history),
+            and <b>consistency</b> (styles, themes, templates).</li>
+      </ul>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself</div>
+      <div class="qa">
+        <div class="q">Someone has to send the same letter to 200 clients, each personally addressed. Which application, and which feature?</div>
+        <div class="a"><b>Word &mdash; mail merge.</b> Lesson 2 lists mail merge under automation: it is the feature for creating
+        personalised documents in bulk.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. LESSON 1 ============ -->
+  <section class="seg" id="seg-1">
+    <div class="seg-head">
+      <span class="seg-time">0:05 &ndash; 0:18</span>
+      <span class="seg-dur">13 min</span>
+    </div>
+    <h2>Lesson 1 &mdash; MS Office: the suite as one system</h2>
+    <p class="source">Office Fundamentals &middot; Online Collaborations and Files &middot; Graphics and Formatting &middot; Professional Correspondence</p>
+
+    <div class="block">
+      <div class="block-label">The four core applications and what each is <i>for</i></div>
+      <ul>
+        <li><b>Word</b> &mdash; word processing: reports, letters, memos, proposals, with advanced formatting.</li>
+        <li><b>Excel</b> &mdash; spreadsheets: budgets, financial models, numerical data through formulas and charts.</li>
+        <li><b>PowerPoint</b> &mdash; slideshows for business presentations and lectures, where visual communication matters.</li>
+        <li><b>Outlook</b> &mdash; email client and personal information manager: email, calendars, tasks, contacts.</li>
+      </ul>
+      <p style="font-size:.9rem;margin:8px 0 0;">The lesson is explicit that it is not about knowing how to open them &mdash;
+      it is about <b>understanding the specific purpose each one serves</b> so you can choose the right tool.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">The seven areas of Office competence</div>
+      <table class="grid">
+        <tr><th style="width:34%">Area</th><th>What the lesson expects you to know</th></tr>
+        <tr><td>1. Essential software components</td><td>The purpose and strengths of Word, Excel, PowerPoint, Outlook.</td></tr>
+        <tr><td>2. Document creation &amp; editing</td><td>Reports, memos, proposals; formatting, <b>styles</b> for consistency, and <b>templates</b> as a standard starting point.</td></tr>
+        <tr><td>3. Data management &amp; analysis</td><td>Sorting, filtering, grouping; PivotTables and charts; basic formulas such as <code>=SUM(A1:A10)</code>; SUM, AVERAGE, MAX, MIN; conditional formatting.</td></tr>
+        <tr><td>4. Presentation skills</td><td>Message clarity, logical structure, visual consistency, typography and colour, multimedia, animations and transitions, audience engagement, rehearsal and timing.</td></tr>
+        <tr><td>5. Communication &amp; organisation</td><td>Compose/receive email, organise the inbox with folders and rules, calendar scheduling with reminders, task creation and tracking.</td></tr>
+        <tr><td>6. Collaborative work</td><td>Real-time editing, commenting, file sharing via OneDrive or SharePoint, and version control.</td></tr>
+        <tr><td>7. Efficient workflow</td><td>Keyboard shortcuts (Ctrl+C, Alt+Tab, Ctrl+Z / Ctrl+Y), custom shortcuts, linked data between apps, <b>macros</b> for repetitive tasks, and Single Sign-On.</td></tr>
+      </table>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Office files in the work environment</div>
+      <ul>
+        <li><b>Collaborative editing</b> &mdash; real-time co-authoring; comments and chat inside the document.</li>
+        <li><b>Version control</b> &mdash; <b>Track Changes</b> highlights additions, deletions and formatting changes to accept or reject; <b>document history</b> restores previous versions.</li>
+        <li><b>Integration</b> &mdash; share straight into Microsoft Teams channels; attach and preview files in Outlook.</li>
+        <li><b>Security &amp; access control</b> &mdash; password protection on sensitive files; access permissions defining who may view, edit or share.</li>
+        <li><b>Sharing &amp; cloud storage</b> &mdash; email a file directly or generate a shareable link; OneDrive makes files reachable from any connected device.</li>
+        <li><b>Automation</b> &mdash; macros for repetitive tasks; SharePoint and Power Automate for workflows such as document approval.</li>
+        <li><b>Training &amp; support</b> &mdash; company training resources and IT support keep the workflow moving.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Working online &mdash; the trade-off (a favourite exam question)</div>
+      <table class="grid">
+        <tr><th style="width:50%">Pros</th><th>Cons</th></tr>
+        <tr>
+          <td>Real-time collaboration regardless of location; access from any connected device; automatic versioning that prevents version conflicts; changes saved instantly, reducing data loss; always the latest features and security updates; less dependence on local storage.</td>
+          <td>Requires a stable internet connection and offline work is difficult; security concerns storing sensitive data online and risk if credentials are compromised; a learning curve that may need training; subscription costs that accumulate over time.</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Graphics tools, application by application</div>
+      <ul>
+        <li><b>Word</b> &mdash; image insertion, shapes, SmartArt; charts inside a business report.</li>
+        <li><b>Excel</b> &mdash; charts, graphs and sparklines; a dynamic chart of quarterly revenue growth.</li>
+        <li><b>PowerPoint</b> &mdash; multimedia, animations and transitions for a client pitch.</li>
+        <li><b>Publisher</b> &mdash; desktop publishing with precise layout control for brochures and newsletters.</li>
+        <li><b>OneNote</b> &mdash; insert and annotate images, draw, build multimedia notes in a meeting.</li>
+        <li><b>Across the suite</b> &mdash; a branded template built in Word can carry the same colours and logo into PowerPoint and Excel.</li>
+      </ul>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself</div>
+      <div class="qa">
+        <div class="q">Name the two features Lesson 1 gives you for managing changes when several people edit the same document.</div>
+        <div class="a"><b>Track Changes</b> (highlights each addition, deletion and formatting change so it can be accepted or
+        rejected) and <b>document history / version control</b> (view and restore earlier versions).</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Give one pro and one con of working with Office files online.</div>
+        <div class="a">Any pair from the table above &mdash; for example the pro of automatic versioning preventing version
+        conflicts, against the con of internet dependency making offline work difficult.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============ 3. LESSON 2 ============ -->
+  <section class="seg" id="seg-2">
+    <div class="seg-head">
+      <span class="seg-time">0:18 &ndash; 0:31</span>
+      <span class="seg-dur">13 min</span>
+    </div>
+    <h2>Lesson 2 &mdash; MS Word: documents that look professional</h2>
+    <p class="source">Word Basics and Processing &middot; Enhancing Word Documents &middot; Business Document Handling &middot; Office Efficiency Tools</p>
+
+    <div class="block">
+      <div class="block-label">What word processing means</div>
+      <ul>
+        <li>The <b>creation, editing, formatting and manipulation</b> of text documents &mdash; the lesson stresses it goes far beyond simple typing.</li>
+        <li>The interface: a <b>ribbon</b> of tabs &mdash; Home, Insert, Page Layout and more.</li>
+        <li>Word covers document creation from scratch or from templates, text formatting, editing and proofreading,
+            inserting multimedia, saving in various formats with <b>autosave</b>, and collaboration through track changes and comments.</li>
+        <li><b>Mail merge</b> is the named automation feature for personalised documents in bulk.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Adding text &mdash; the sequence the lesson gives</div>
+      <ul>
+        <li>Open the document &rarr; place the cursor &rarr; type &rarr; format the text.</li>
+        <li>Copy and paste from another source, or drag and drop within the document.</li>
+        <li>Apply bullets or numbering for lists, run a <b>spell check</b>, save regularly, then review and edit for coherence and accuracy.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">The nine ways to enhance a document</div>
+      <ul>
+        <li><b>Formatting styles</b> &mdash; larger bold headings, italic or coloured subheadings, standard body text.</li>
+        <li><b>Images and graphics</b> &mdash; bar chart for trends, pie chart for percentages, relevant photographs and diagrams.</li>
+        <li><b>Page layout and design</b> &mdash; margins for balance, sections with clear headings.</li>
+        <li><b>Headers and footers</b> &mdash; page numbers for navigation, document title for identification.</li>
+        <li><b>Bullet points and numbering</b> &mdash; bullets for key points, numbers where sequence matters.</li>
+        <li><b>Hyperlinks and cross-references</b> &mdash; links out to websites or addresses, cross-references to related sections inside the document.</li>
+        <li><b>Tables and borders</b> &mdash; rows and columns for data, borders to separate or highlight.</li>
+        <li><b>Watermarks and backgrounds</b> &mdash; a &ldquo;Draft&rdquo; watermark to show status; a subtle background colour.</li>
+        <li><b>Document themes</b> &mdash; font themes and colour themes that hold the whole document together and carry branding.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">The ten business documents &mdash; know the purpose, not just the name</div>
+      <table class="grid">
+        <tr><th style="width:26%">Document</th><th>Purpose</th></tr>
+        <tr><td>Report</td><td>Detailed information, analysis and findings for informed decision-making.</td></tr>
+        <tr><td>Memorandum (memo)</td><td>Internal communication conveying brief, important information within an organisation.</td></tr>
+        <tr><td>Business letter</td><td>Formal communication with external entities, clients or partners.</td></tr>
+        <tr><td>Presentation</td><td>Communicating information visually and verbally &mdash; training, sales pitches, business updates.</td></tr>
+        <tr><td>Spreadsheet</td><td>Organising and analysing numerical data efficiently.</td></tr>
+        <tr><td>Invoices &amp; receipts</td><td>Documenting financial transactions and facilitating payment.</td></tr>
+        <tr><td>Business plan</td><td>Goals, strategies and financial forecasts for internal planning or external investment.</td></tr>
+        <tr><td>Contract</td><td>Legally binding agreement defining terms and conditions between parties.</td></tr>
+        <tr><td>Form</td><td>Collecting standardised information efficiently.</td></tr>
+        <tr><td>Policy document</td><td>Communicating rules, guidelines and procedures for consistency and compliance.</td></tr>
+      </table>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Reviewing a document before it goes out</div>
+      <ul>
+        <li><b>Content accuracy</b> &mdash; proofread word by word; fact-check data and statistics against reliable sources.</li>
+        <li><b>Consistency and coherence</b> &mdash; uniform fonts, sizes and spacing; ideas in a logical sequence.</li>
+        <li><b>Compliance and standards</b> &mdash; company or industry guidelines, and legal and regulatory standards.</li>
+        <li><b>Required elements</b> &mdash; headers, footers, mandatory sections, attachments and references correctly cited.</li>
+        <li><b>Feedback and collaboration</b> &mdash; comments and annotations; every contributor gets a chance to review.</li>
+        <li><b>Version control</b> &mdash; confirm you are reviewing the correct, most recent version.</li>
+        <li><b>Final approval, accessibility and security</b> &mdash; stakeholder authorisation; readable font size and contrast; confidentiality and access controls.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Why memos matter (eight roles)</div>
+      <ul>
+        <li>A written communication channel and record; official announcements; instructions and guidelines;
+        documentation of decisions; internal reminders; formal but internal communication; legal and compliance notices;
+        feedback and recognition.</li>
+      </ul>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself</div>
+      <div class="qa">
+        <div class="q">What is the difference between a memo and a business letter?</div>
+        <div class="a">A <b>memo is internal</b> &mdash; brief, important information circulated within the organisation.
+        A <b>business letter is external</b> &mdash; formal communication with clients, partners or other outside entities.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Name three benefits of sourcing a template from the internet rather than starting from scratch.</div>
+        <div class="a">Any three of: <b>time efficiency</b>, <b>professionalism</b> (designed by professionals),
+        <b>diverse options</b>, <b>customisation</b>, <b>consistency</b> across a series of documents,
+        a <b>learning resource</b> in good layout, <b>community input</b> through reviews, <b>adaptability</b> to different
+        software, and <b>cost-effectiveness</b> since many are free.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============ 4. LESSON 3 ============ -->
+  <section class="seg" id="seg-3">
+    <div class="seg-head">
+      <span class="seg-time">0:31 &ndash; 0:41</span>
+      <span class="seg-dur">10 min</span>
+    </div>
+    <h2>Lesson 3 &mdash; MS Excel: from data to insight</h2>
+    <p class="source">Excel Fundamentals &middot; Data Manipulation &middot; Visualization Skills</p>
+
+    <div class="block">
+      <div class="block-label">Fundamentals</div>
+      <ul>
+        <li>Excel is a <b>spreadsheet program built on a grid of rows and columns</b>, known for computational power and statistical analysis.</li>
+        <li>The workspace: the <b>ribbon interface</b> organising commands into tabs; <b>cells</b> gathered into <b>worksheets</b>, and worksheets into a workbook.</li>
+        <li>Data entry accepts text, numbers and dates; <b>sorting</b> arranges ascending or descending and <b>filtering</b> narrows to a subset.</li>
+        <li><b>Conditional formatting</b> applies formatting based on a condition, making patterns and outliers visible.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Formulas and functions</div>
+      <ul>
+        <li>A <b>formula</b> is an equation that performs a calculation. Every formula <b>starts with an equal sign (=)</b> and may combine numbers, cell references, operators and functions.</li>
+        <li>A <b>function</b> is a predefined formula that simplifies a complex calculation.</li>
+        <li>Common: <span class="keyterm">SUM</span>, <span class="keyterm">AVERAGE</span>, <span class="keyterm">COUNT</span>, <span class="keyterm">VLOOKUP</span>.</li>
+        <li><b>Nested functions</b> combine several in one formula &mdash; the lesson's example is IF together with VLOOKUP for decisions based on criteria.</li>
+        <li>Data retrieval and analysis: <b>VLOOKUP, HLOOKUP, INDEX-MATCH</b>. Financial modelling: <b>NPV</b> (net present value) and <b>IRR</b> (internal rate of return).</li>
+        <li>Cross-sheet reference example from the lesson: <code>=SUM(Jan:Dec!B2)</code>.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Building a workbook &mdash; the eight steps</div>
+      <ul>
+        <li>Open a new workbook &rarr; organise data onto separate sheets (one per region) &rarr; enter and format data
+        (bold headers, colour coding, currency format).</li>
+        <li>Structure the workbook by grouping related sheets &rarr; use cell references and formulas to total across sheets.</li>
+        <li>Use templates and themes (the lesson's example is a <b>Gantt chart template</b> for a project timeline).</li>
+        <li>Apply <b>data validation</b> &mdash; the example restricts satisfaction scores to values between 1 and 5, which keeps the data accurate.</li>
+        <li>Collaborate: share the workbook, Excel tracks who changed what and when, and colleagues can comment on cells.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Charts &mdash; choose by the job it has to do</div>
+      <table class="grid">
+        <tr><th style="width:32%">Chart type</th><th>What it is for</th></tr>
+        <tr><td>Bar / column chart</td><td>Comparing quantities.</td></tr>
+        <tr><td>Line chart</td><td>Showing trends over time.</td></tr>
+        <tr><td>Pie chart</td><td>Illustrating proportions.</td></tr>
+        <tr><td>Scatter plot</td><td>Revealing relationships between variables.</td></tr>
+      </table>
+      <ul style="margin-top:10px;">
+        <li>To create: <b>select your data, go to the Insert tab, choose the chart type.</b></li>
+        <li>Charts update dynamically when the underlying data changes.</li>
+        <li>Enhance with labelled axes, titles, consistent colour schemes and annotations that point at the takeaway.</li>
+        <li>Before charting: prepare the data &mdash; clean it and handle outliers and missing values. Statistical measures such as
+        <b>mean, median and standard deviation</b> add context, and the lesson closes on <b>storytelling with data</b>.</li>
+      </ul>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself</div>
+      <div class="qa">
+        <div class="q">Monthly sales for three years, and you want to show the trend. Which chart &mdash; and why not a pie chart?</div>
+        <div class="a"><b>A line chart</b>, because line charts visualise trends over time. A pie chart illustrates
+        proportions of a whole, which is not what a time series is asking.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">What does every Excel formula begin with, and what is the difference between a formula and a function?</div>
+        <div class="a">Every formula begins with an <b>equal sign (=)</b>. A formula is any equation you build;
+        a <b>function</b> is a predefined formula supplied by Excel, such as SUM or AVERAGE, that simplifies a complex calculation.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============ 5. BREAK ============ -->
+  <section class="seg break" id="seg-4">
+    <div class="seg-head">
+      <span class="seg-time">0:41 &ndash; 0:46</span>
+      <span class="seg-dur">5 min</span>
+    </div>
+    <h2>Break</h2>
+    <p class="source">Halfway &mdash; three lessons down, three to go</p>
+    <div class="block">
+      <ul>
+        <li>One sentence to hold on to from the first half: <i>Word writes it, Excel calculates it, PowerPoint presents it.</i></li>
+        <li>After the break the emphasis shifts from producing documents to <b>presenting, communicating and organising</b>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 6. LESSON 4 ============ -->
+  <section class="seg" id="seg-5">
+    <div class="seg-head">
+      <span class="seg-time">0:46 &ndash; 0:58</span>
+      <span class="seg-dur">12 min</span>
+    </div>
+    <h2>Lesson 4 &mdash; MS PowerPoint: design that carries a message</h2>
+    <p class="source">PowerPoint Overview and Functions &middot; Creating Visually Compelling Presentations &middot; Presentation Themes &middot; Effective Slide Creation &middot; Captivating your Audience</p>
+
+    <div class="block">
+      <div class="block-label">The functions available</div>
+      <ul>
+        <li><b>Navigation</b> &mdash; the ribbon and its tabs; moving between slides, the slide sorter view, the zoom feature.</li>
+        <li><b>Slides</b> &mdash; slide layouts chosen to suit the content type; text, image and shape formatting.</li>
+        <li><b>Multimedia</b> &mdash; inserting and resizing images with Picture Tools; embedding video and audio with playback control.</li>
+        <li><b>Animations</b> &mdash; the four types named in the lesson: <b>entrance, emphasis, exit and motion path</b>. <b>Transitions</b> handle the move between slides.</li>
+        <li><b>Collaboration</b> &mdash; real-time co-authoring; sharing by file or through OneDrive and SharePoint.</li>
+        <li><b>Master slide</b> &mdash; controls the overall design of the presentation; edit it to keep one consistent theme. Templates do the same job across presentations.</li>
+        <li><b>Presenter view</b> &mdash; shows upcoming slides, speaker notes and elapsed time, with annotation tools while you present.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">A visually compelling slide show &mdash; the design rules</div>
+      <ul>
+        <li><b>Consistency</b> &mdash; the same colours, fonts and layouts across every slide.</li>
+        <li><b>Simplicity</b> &mdash; clean visuals that do not overwhelm; the audience stays on the message.</li>
+        <li><b>Multimedia with purpose</b> &mdash; high-quality images that support the content rather than decorate it; video used sparingly, with formats checked in advance.</li>
+        <li><b>Structure and flow</b> &mdash; a logical sequence; transitions and animations used judiciously, never distracting.</li>
+        <li><b>Storytelling</b> &mdash; a narrative with anecdotes and real examples; data presented in clear charts.</li>
+        <li><b>Interaction</b> &mdash; planned Q&amp;A time, polls and surveys, real-time feedback.</li>
+        <li><b>Rehearsal</b> &mdash; practise repeatedly, seek feedback from colleagues, test on different devices.</li>
+        <li><b>Accessibility</b> &mdash; descriptive <b>alt text</b> on images and adequate <b>colour contrast</b>.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Themes and slide content</div>
+      <ul>
+        <li>A <b>theme</b> is more than a template: it sets colour schemes, fonts, backgrounds and stylistic elements, and it carries branding.</li>
+        <li>Choose it for the <b>audience</b> and for <b>content alignment</b> &mdash; the theme should complement the message, never overshadow it.</li>
+        <li>On each slide: define the goal, know the audience, keep the message clear and brief, and build a
+        <b>visual hierarchy</b> with bold text, larger sizes and contrasting colours so the main point is immediately apparent.</li>
+        <li>Support data with charts and tables, and give <b>interpretation guidance</b> &mdash; tell them what the data means.</li>
+        <li>To captivate: emotional connection, varied content formats, audience-centric language without unnecessary jargon,
+        reading non-verbal cues, <b>memorable takeaways</b> and <b>visual anchors</b>, and confident delivery built on rehearsal.</li>
+      </ul>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself</div>
+      <div class="qa">
+        <div class="q">Name the four animation types, and say what a master slide controls.</div>
+        <div class="a">Animations: <b>entrance, emphasis, exit, motion path</b>. The <b>master slide controls the overall
+        design of the presentation</b> &mdash; edit it to maintain a consistent theme across every slide.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Two accessibility steps the lesson asks for in a presentation?</div>
+        <div class="a"><b>Descriptive alt text</b> on images for people using screen readers, and checked
+        <b>colour contrast</b> so text and visuals are discernible for people with colour vision deficiencies.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============ 7. LESSON 5 ============ -->
+  <section class="seg" id="seg-6">
+    <div class="seg-head">
+      <span class="seg-time">0:58 &ndash; 1:08</span>
+      <span class="seg-dur">10 min</span>
+    </div>
+    <h2>Lesson 5 &mdash; MS Outlook: email, calendar, contacts, tasks</h2>
+    <p class="source">Outlook Essentials &middot; Email Management &middot; Advanced Functions &middot; Time and Personalization</p>
+
+    <div class="block">
+      <div class="block-label">What Outlook is</div>
+      <ul>
+        <li>A <b>personal information manager</b> that integrates <b>email, calendar, contacts and tasks</b> into one platform &mdash;
+        that four-part definition is worth memorising exactly.</li>
+        <li>Collaboration through shared calendars, meeting invitations and group emails; integration with Word and Excel;
+        access from desktop, laptop, tablet and phone; security through <b>spam filtering and encryption</b>.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Everyday email functions</div>
+      <ul>
+        <li>Compose and send; receive and organise with <b>folders and categories</b>; reply and forward.</li>
+        <li>Attachments and embedded multimedia; <b>search and filters</b>; <b>flagging and priority marking</b> for follow-up.</li>
+        <li><b>Autoresponders</b> for periods of absence and <b>rules</b> that sort incoming mail automatically against criteria.</li>
+        <li>Advanced: rich text formatting, <b>read receipts</b>, <b>delivery options</b> (schedule an email for later),
+        <b>templates and signatures</b>, and <b>conversation view</b> which groups related emails into a thread.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Screening junk email</div>
+      <ul>
+        <li><b>Spam filtering</b> with algorithms that adapt over time; identified junk goes to the <b>Junk Email folder</b>, which you review periodically for false positives.</li>
+        <li><b>Safe senders and domains</b> are never flagged; <b>blocked senders</b> never reach the inbox.</li>
+        <li><b>Phishing protection</b> blocks deceptive emails trying to extract sensitive information.</li>
+        <li>Users can adjust the <b>filtering level</b>, mark mail as &ldquo;Not Junk&rdquo;, and <b>whitelist</b> trusted sources.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Two procedures worth rehearsing</div>
+      <table class="grid">
+        <tr><th style="width:50%">Add a sender to Contacts</th><th>Schedule an appointment</th></tr>
+        <tr>
+          <td>Open the email &rarr; hover over the sender's name &rarr; click <b>Add to Contacts</b> &rarr; complete the contact details &rarr; save.</td>
+          <td>Open the Calendar &rarr; select the date and time &rarr; <b>New Appointment</b> &rarr; enter subject, location, duration and a reminder &rarr; invite attendees (optional) &rarr; categorise and set recurrence.</td>
+        </tr>
+      </table>
+      <ul style="margin-top:10px;">
+        <li>Outlook then <b>tracks responses</b> &mdash; who accepted, declined or tentatively accepted.</li>
+        <li>Personalisation: right-click the <b>navigation bar</b> &rarr; <b>Navigation Options</b> &rarr; add, remove or reorder the
+        Mail, Calendar, People and Tasks modules; colour-code categories; choose themes and display settings.</li>
+      </ul>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself</div>
+      <div class="qa">
+        <div class="q">Four things Outlook integrates into one platform?</div>
+        <div class="a"><b>Email, calendar, contacts and tasks.</b></div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">You are away for a week and you want mail from the site engineer filed automatically and everyone else told you are out. Which two features?</div>
+        <div class="a"><b>Rules</b> to organise incoming email automatically against predefined criteria, and an
+        <b>autoresponder</b> for automated replies during your absence.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============ 8. LESSON 6 ============ -->
+  <section class="seg" id="seg-7">
+    <div class="seg-head">
+      <span class="seg-time">1:08 &ndash; 1:18</span>
+      <span class="seg-dur">10 min</span>
+    </div>
+    <h2>Lesson 6 &mdash; MS Publisher &amp; OneNote: publishing and organising</h2>
+    <p class="source">Introduction to Publisher and OneNote &middot; Publication and Printing &middot; Editing Mastery &middot; Note Organization and Sharing</p>
+
+    <div class="block">
+      <div class="block-label">Two applications, two jobs</div>
+      <table class="grid">
+        <tr><th style="width:50%">Publisher &mdash; desktop publishing</th><th>OneNote &mdash; digital note-taking</th></tr>
+        <tr>
+          <td>Flyers, brochures, newsletters, business cards, banners. Templates for design and layout, tools for graphics and
+          imagery, control over typography and text, and output for both professional print and digital sharing.</td>
+          <td>A digital notebook. Notes typed, handwritten with a stylus, or captured as images and audio. Built for
+          collaboration and available across Windows, Mac, iOS and Android.</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="block">
+      <div class="block-label">The OneNote hierarchy &mdash; say it three times</div>
+      <ul>
+        <li><b>Notebooks &rarr; sections &rarr; pages.</b> Notebooks hold related content, sections work like dividers, pages are where you write.</li>
+        <li>Create one with <b>File &rarr; New &rarr; Notebook</b>, then name it and choose a storage location such as OneDrive or the local device.</li>
+        <li>Organise with <b>tags</b>, <b>colour-coding</b>, <b>search</b>, and tables. Notebooks <b>sync across devices</b> when signed in with a Microsoft account.</li>
+        <li>Editing tools: text formatting, bullets and numbered lists, rich media, drawing and handwriting,
+        <b>ink to text conversion</b>, linking and embedding, tagging, and <b>version history</b>.</li>
+        <li>Sharing: whole notebooks or single sections, real-time collaborative editing, <b>access control</b> (view-only or editing rights), and <b>link sharing</b> to a specific page.</li>
+        <li>For people without OneNote: <b>export as PDF</b>, share by email or cloud storage, send a <b>OneNote Online</b> link they open in a browser, or print.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Publisher &mdash; saving for photo centre printing (the exam-friendly checklist)</div>
+      <ul>
+        <li>Use <b>high-resolution images</b>.</li>
+        <li>Set the document to <b>CMYK colour mode</b>, the profile professional printers work in.</li>
+        <li>Set up <b>bleed</b> where design elements run to the edge, so there are no white borders.</li>
+        <li>Save as a <b>high-quality PDF</b>, which preserves layout, fonts and images.</li>
+        <li><b>Embed the fonts</b> so the printer has exactly the typefaces you used.</li>
+        <li>Check the <b>resolution</b> settings before sending.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Editing precedents in Publisher</div>
+      <ul>
+        <li>Customising a supplied template: modify text, replace placeholder images, adjust colours and styles,
+        add or remove elements, and change the layout.</li>
+        <li>Why it is worth doing: <b>time efficiency, consistency, personalisation and adaptability</b>.</li>
+      </ul>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself</div>
+      <div class="qa">
+        <div class="q">Give the OneNote hierarchy, top to bottom.</div>
+        <div class="a"><b>Notebook &rarr; section &rarr; page.</b></div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Which colour mode and which file format for professional photo centre printing?</div>
+        <div class="a"><b>CMYK</b> colour mode, saved as a high-quality <b>PDF</b> with the fonts embedded.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Your client does not have OneNote. Name two ways to get your notes to them.</div>
+        <div class="a">Any two of: <b>export as PDF</b> and email it or put it in cloud storage; share a
+        <b>OneNote Online</b> link they open in a browser; use the sharing features so they view and edit in a browser; or <b>print</b> a hard copy.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============ 9. RAPID FIRE ============ -->
+  <section class="seg" id="seg-8">
+    <div class="seg-head">
+      <span class="seg-time">1:18 &ndash; 1:28</span>
+      <span class="seg-dur">10 min</span>
+    </div>
+    <h2>Rapid-fire recall &mdash; all six lessons</h2>
+    <p class="source">Twelve questions, roughly 45 seconds each. Answer each one in your head first, then reveal it.</p>
+
+    <div class="ask">
+      <div class="qa">
+        <div class="q">1. Which application would you use for a budget, and which for a proposal?</div>
+        <div class="a">Excel for the budget (numerical data, formulas, charts); Word for the proposal (text document with objectives, timelines, cost estimates).</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">2. What does Track Changes do?</div>
+        <div class="a">Monitors edits by different collaborators, highlighting additions, deletions and formatting changes so they can be reviewed and accepted or rejected.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">3. Name three functions in Excel.</div>
+        <div class="a">Any of SUM, AVERAGE, COUNT, MAX, MIN, VLOOKUP, HLOOKUP, INDEX-MATCH, NPV, IRR.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">4. What is conditional formatting for?</div>
+        <div class="a">Applying formatting based on specific conditions, so particular data points, patterns or outliers stand out visually.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">5. Which chart shows proportions, and which shows relationships between two variables?</div>
+        <div class="a">Pie chart for proportions; scatter plot for relationships between variables.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">6. What is the difference between a template and a theme?</div>
+        <div class="a">A template is a pre-designed document with a set structure and formatting you start from. A theme is a consistent set of design elements &mdash; colours, fonts, effects &mdash; applied across a document or presentation.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">7. Name the four PowerPoint animation types.</div>
+        <div class="a">Entrance, emphasis, exit, motion path.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">8. What does presenter view show you?</div>
+        <div class="a">A preview of upcoming slides, your speaker notes, and elapsed time &mdash; plus annotation tools during the presentation.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">9. What are the four modules on the Outlook navigation bar?</div>
+        <div class="a">Mail, Calendar, People and Tasks.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">10. What is conversation view?</div>
+        <div class="a">An Outlook view that groups related emails together so a thread or discussion reads as one coherent set.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">11. Publisher or OneNote &mdash; which one for a company newsletter, and which for meeting minutes shared with the team?</div>
+        <div class="a">Publisher for the newsletter (desktop publishing, layout, print output); OneNote for the shared minutes (collaborative notebook, real-time editing, sharing).</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">12. Give two pros and two cons of storing Office files online.</div>
+        <div class="a">Pros: real-time collaboration from any location, automatic version control, instant saving and automatic updates, less local storage needed. Cons: dependence on a stable internet connection, security concerns for sensitive data, a learning curve, and subscription costs.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 10. CLOSE ============ -->
+  <section class="seg" id="seg-9">
+    <div class="seg-head">
+      <span class="seg-time">1:28 &ndash; 1:30</span>
+      <span class="seg-dur">2 min</span>
+    </div>
+    <h2>Close &mdash; what to do before the test</h2>
+    <div class="block">
+      <ul>
+        <li>Re-read the <b>purpose statement</b> of each of the six applications. Most questions start there.</li>
+        <li>Memorise the short lists: the four Outlook modules, the four animation types, the OneNote hierarchy,
+        the chart types and what each is for, and the pros and cons of working online.</li>
+        <li>Then work the questions &mdash; the 155-question quiz for coverage, the theory test cheat sheet for exam-style
+        Word command questions.</li>
+      </ul>
+    </div>
+    <div class="linkrow">
+      <a href="002-cmd-lessons-1-6-quiz.html">Take the 155-question quiz &rarr;</a>
+      <a href="002-cmd-theory-test-cheat-sheet.html">Theory test cheat sheet &rarr;</a>
+      <a href="index.html">&larr; Back to the course hub</a>
+    </div>
+  </section>
+
+</div>
+
+<footer>002-CMD Computer Applications &middot; 90-minute review of Lessons 1&ndash;6 &middot; Press Ctrl+P to print it as study notes with all answers shown</footer>
+
+<script>
+const SEGMENTS = [
+  {id:'seg-0', title:'Opening — what this course asks of you',        mins:5},
+  {id:'seg-1', title:'Lesson 1 — MS Office: the suite as one system', mins:13},
+  {id:'seg-2', title:'Lesson 2 — MS Word',                            mins:13},
+  {id:'seg-3', title:'Lesson 3 — MS Excel',                           mins:10},
+  {id:'seg-4', title:'Break',                                         mins:5},
+  {id:'seg-5', title:'Lesson 4 — MS PowerPoint',                      mins:12},
+  {id:'seg-6', title:'Lesson 5 — MS Outlook',                         mins:10},
+  {id:'seg-7', title:'Lesson 6 — MS Publisher & OneNote',             mins:10},
+  {id:'seg-8', title:'Rapid-fire recall — all six lessons',           mins:10},
+  {id:'seg-9', title:'Close — what to do before the test',            mins:2}
+];
+
+const TOTAL = SEGMENTS.reduce((s,x)=>s+x.mins,0) * 60;
+
+/* ---- build the agenda from the same data, so the two never disagree ---- */
+(function buildAgenda(){
+  const list = document.getElementById('agenda-list');
+  let at = 0;
+  SEGMENTS.forEach(seg=>{
+    const start = at, end = at + seg.mins*60;
+    at = end;
+    const li = document.createElement('li');
+    li.innerHTML = `<span class="t">${fmt(start)} – ${fmt(end)}</span>`
+                 + `<a href="#${seg.id}">${seg.title}</a>`
+                 + `<span class="d">${seg.mins} min</span>`;
+    list.appendChild(li);
+  });
+})();
+
+function fmt(sec){
+  const m = Math.floor(sec/60), s = sec%60;
+  return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+
+let elapsed = 0, running = false, ticker = null;
+
+function toggleTimer(){
+  running = !running;
+  document.getElementById('btn-start').textContent = running ? 'Pause' : 'Start';
+  if(running){
+    ticker = setInterval(()=>{ elapsed++; render(); }, 1000);
+  } else {
+    clearInterval(ticker);
+  }
+}
+
+function resetTimer(){
+  clearInterval(ticker);
+  running = false; elapsed = 0;
+  document.getElementById('btn-start').textContent = 'Start';
+  render();
+}
+
+function currentIndex(){
+  let at = 0;
+  for(let i=0;i<SEGMENTS.length;i++){
+    at += SEGMENTS[i].mins*60;
+    if(elapsed < at) return i;
+  }
+  return SEGMENTS.length - 1;
+}
+
+function render(){
+  document.getElementById('clock').textContent = fmt(Math.min(elapsed, TOTAL));
+  document.getElementById('bar').style.width = Math.min(100, elapsed/TOTAL*100) + '%';
+
+  const i = currentIndex();
+  const seg = SEGMENTS[i];
+  let startOf = 0;
+  for(let k=0;k<i;k++) startOf += SEGMENTS[k].mins*60;
+  const left = Math.max(0, startOf + seg.mins*60 - elapsed);
+
+  const title = document.getElementById('now-title');
+  const sub   = document.getElementById('now-sub');
+
+  if(elapsed === 0 && !running){
+    title.textContent = 'Not started — press Start when you begin';
+    sub.textContent = '90 minutes total · ' + SEGMENTS.length + ' segments';
+  } else if(elapsed >= TOTAL){
+    title.textContent = 'Time is up — 90 minutes elapsed';
+    sub.textContent = 'Finish the section you are on, then go to the quiz.';
+  } else {
+    title.textContent = 'Now: ' + seg.title;
+    sub.textContent = fmt(left) + ' left in this segment · segment ' + (i+1) + ' of ' + SEGMENTS.length;
+  }
+
+  document.querySelectorAll('.seg').forEach(el=>el.classList.remove('active'));
+  if(elapsed > 0 && elapsed < TOTAL){
+    const el = document.getElementById(seg.id);
+    if(el) el.classList.add('active');
+  }
+}
+
+function jumpToActive(){
+  const el = document.getElementById(SEGMENTS[currentIndex()].id);
+  if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function toggleQA(btn){
+  const qa = btn.parentElement;
+  qa.classList.toggle('open');
+  btn.textContent = qa.classList.contains('open') ? 'Hide answer' : 'Show answer';
+}
+
+render();
+</script>
+</body>
+</html>

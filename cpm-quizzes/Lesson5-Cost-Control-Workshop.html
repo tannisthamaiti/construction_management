@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 5 Workshop, Construction Cost &amp; Cost Control Tools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0A1733; --ink2:#0F1E42; --ink3:#16294F; --ink4:#1D3463;
+  --line:rgba(143,199,232,.18); --line2:rgba(143,199,232,.34);
+  --sky:#8FC7E8; --skyd:#5E9CC4;
+  --paper:#F1F4F9; --paper2:#E4E9F1; --paper3:#D3DBE7;
+  --amber:#F0B429; --red:#E15C4F; --green:#2FA37C; --violet:#A88BE0;
+  --txt:#DEE6F3; --dim:#93A6C4;
+  --pink:#0A1733; --pdim:#5A6B87;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,Segoe UI,sans-serif;
+  --disp:'Anton',Impact,'IBM Plex Sans',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--ink);color:var(--txt);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+/* ============ TOP BAR ============ */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(10,23,51,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+.topbar-in{max-width:1440px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:10px;margin-right:auto}
+.brand .lz{font-family:var(--disp);font-size:22px;letter-spacing:.02em;color:#fff;text-transform:uppercase;line-height:1}
+.brand .ls{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--sky);text-transform:uppercase}
+.clock{font-family:var(--mono);font-size:22px;font-weight:500;color:#fff;letter-spacing:.04em;min-width:82px;text-align:center;font-variant-numeric:tabular-nums}
+.tbtn{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:transparent;color:var(--sky);border:1px solid var(--line2);padding:7px 12px;border-radius:2px;cursor:pointer;transition:background .18s,color .18s}
+.tbtn:hover{background:var(--sky);color:var(--ink)}
+.tbtn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.tbtn.on{background:var(--amber);color:var(--ink);border-color:var(--amber)}
+.tgroup{display:flex;gap:6px;align-items:center}
+.pbar{position:absolute;left:0;bottom:-1px;height:2px;background:var(--sky);width:0;transition:width .2s}
+
+/* ============ SHELL ============ */
+.shell{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:236px 1fr;gap:0}
+.rail{position:sticky;top:57px;align-self:start;height:calc(100vh - 57px);overflow-y:auto;padding:26px 14px 60px;border-right:1px solid var(--line)}
+.rail-h{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--pdim);text-transform:uppercase;padding:0 10px 10px}
+.rl{display:block;text-decoration:none;color:var(--dim);padding:9px 10px;border-left:2px solid transparent;font-size:13.5px;transition:color .16s,border-color .16s,background .16s}
+.rl:hover{color:#fff;background:rgba(143,199,232,.06)}
+.rl.act{color:#fff;border-left-color:var(--sky);background:rgba(143,199,232,.08)}
+.rl .n{font-family:var(--mono);font-size:10px;color:var(--skyd);margin-right:8px}
+.rl.sub{padding-left:32px;font-size:12.5px}
+.rl .mins{float:right;font-family:var(--mono);font-size:10px;color:var(--pdim)}
+main{padding:0 0 120px;min-width:0}
+
+/* ============ SECTIONS ============ */
+section{padding:64px 44px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--sky);margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--line)}
+h1.big{font-family:var(--disp);font-size:clamp(38px,6vw,74px);line-height:.92;letter-spacing:.005em;text-transform:uppercase;color:#fff;margin:0 0 18px}
+h2.sec{font-family:var(--disp);font-size:clamp(30px,4.4vw,52px);line-height:.95;text-transform:uppercase;color:#fff;margin:0 0 8px;letter-spacing:.005em}
+h3{font-size:19px;font-weight:600;color:#fff;margin:34px 0 12px;letter-spacing:-.01em}
+h4{font-size:15px;font-weight:600;color:#fff;margin:0 0 6px}
+p{margin:0 0 14px;color:var(--txt);max-width:74ch}
+.lede{font-size:18px;color:var(--dim);max-width:64ch}
+.dim{color:var(--dim)}
+.hl{color:var(--sky)}
+
+/* ============ HERO ============ */
+.hero{padding:52px 44px 56px;background:linear-gradient(180deg,#0C1B3C 0%,var(--ink) 100%);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:52px 52px;opacity:.5;mask-image:radial-gradient(ellipse 80% 70% at 78% 20%,#000,transparent 72%)}
+.hero>*{position:relative}
+.hero-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:48px;align-items:end}
+.goals{display:grid;gap:0;margin-top:26px;border-top:1px solid var(--line)}
+.goal{display:flex;gap:16px;padding:16px 4px;border-bottom:1px solid var(--line);align-items:baseline}
+.goal .ar{color:var(--sky);font-family:var(--mono);font-size:13px}
+.goal b{color:#fff;font-weight:600}
+.runsheet{background:var(--ink2);border:1px solid var(--line);padding:22px}
+.runsheet .rh{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--sky);margin-bottom:14px}
+.rrow{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.rrow:last-child{border-bottom:0}
+.rrow span:last-child{font-family:var(--mono);color:var(--dim);font-size:12px;white-space:nowrap}
+
+/* ============ CARD GRIDS ============ */
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--ink2);border:1px solid var(--line);padding:20px;position:relative}
+.card .k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--skyd);margin-bottom:9px}
+.card p{font-size:14px;margin:0;color:var(--dim)}
+
+/* accordion tool categories */
+.acc{border:1px solid var(--line);background:var(--ink2);margin-bottom:8px}
+.acc-h{width:100%;background:none;border:0;color:#fff;text-align:left;padding:18px 20px;display:flex;align-items:center;gap:16px;cursor:pointer;font-family:var(--sans);font-size:16px;font-weight:600}
+.acc-h .idx{font-family:var(--mono);font-size:11px;color:var(--skyd);letter-spacing:.1em}
+.acc-h .cat{margin-right:auto}
+.acc-h .tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);padding:3px 8px}
+.acc-h .chev{color:var(--sky);transition:transform .22s;font-size:12px}
+.acc.open .chev{transform:rotate(90deg)}
+.acc-b{display:none;padding:0 20px 22px;border-top:1px solid var(--line)}
+.acc.open .acc-b{display:block}
+.deffield{display:grid;grid-template-columns:118px 1fr;gap:10px 18px;padding-top:16px;font-size:14.5px}
+.deffield dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--skyd);padding-top:4px}
+.deffield dd{margin:0;color:var(--txt)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--mono);font-size:11.5px;background:var(--ink3);border:1px solid var(--line);padding:4px 9px;color:var(--txt)}
+.chip.new{border-color:rgba(240,180,41,.5);color:var(--amber)}
+
+/* practice callouts */
+.note{margin:14px 0 0;border-left:3px solid var(--amber);background:rgba(240,180,41,.07);padding:14px 16px}
+.note .nl{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:5px}
+.note p{font-size:14px;margin:0 0 8px;color:#EFE3C6}
+.note p:last-child{margin-bottom:0}
+.note .q{color:#fff;font-weight:500}
+
+/* ============ DEMO BENCH (light) ============ */
+.bench{background:var(--paper);color:var(--pink);margin:38px -44px 0;padding:34px 44px 40px;border-top:3px solid var(--sky)}
+.bench h3,.bench h4{color:var(--pink)}
+.bench p{color:#37455F}
+.bench-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.bench-h .lab{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;background:var(--pink);color:var(--sky);padding:5px 10px}
+.bench-h .ttl{font-family:var(--disp);font-size:26px;text-transform:uppercase;letter-spacing:.01em;line-height:1}
+.bench-h .app{font-family:var(--mono);font-size:11px;color:var(--pdim);margin-left:auto}
+.bench-sub{font-size:14.5px;color:#3D4C66;max-width:78ch;margin-bottom:22px}
+.panel{background:#fff;border:1px solid var(--paper3);padding:20px}
+.plabel{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--pdim);margin-bottom:12px;display:block}
+.ctrl{margin-bottom:16px}
+.ctrl label{display:flex;justify-content:space-between;font-size:13px;font-weight:500;margin-bottom:6px;gap:10px}
+.ctrl label .v{font-family:var(--mono);color:var(--pink);background:var(--paper2);padding:1px 7px;font-size:12.5px;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:3px;background:var(--paper3);border-radius:0;outline-offset:6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;background:var(--ink);border:3px solid var(--sky);border-radius:50%;cursor:pointer}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--ink);border:3px solid var(--sky);border-radius:50%;cursor:pointer;border-radius:50%}
+input[type=number],input[type=text],select{font-family:var(--mono);font-size:13px;border:1px solid var(--paper3);background:#fff;padding:6px 8px;color:var(--pink);width:100%;border-radius:0}
+input[type=number]:focus,select:focus{border-color:var(--skyd)}
+.readout{display:grid;gap:1px;background:var(--paper3);border:1px solid var(--paper3)}
+.ro{background:#fff;padding:12px 14px}
+.ro .rk{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--pdim);display:block}
+.ro .rv{font-family:var(--mono);font-size:21px;font-weight:500;color:var(--pink);font-variant-numeric:tabular-nums;line-height:1.25}
+.ro .rn{font-size:11.5px;color:var(--pdim);display:block;line-height:1.35}
+.ro.good .rv{color:var(--green)} .ro.bad .rv{color:var(--red)} .ro.warn .rv{color:#C48A0A}
+.verdict{padding:14px 16px;border-left:3px solid var(--pink);background:var(--paper2);font-size:14px;margin-top:14px}
+.verdict.bad{border-left-color:var(--red);background:rgba(225,92,79,.09)}
+.verdict.good{border-left-color:var(--green);background:rgba(47,163,124,.1)}
+.verdict.warn{border-left-color:var(--amber);background:rgba(240,180,41,.13)}
+.verdict b{font-weight:600}
+table.dt{width:100%;border-collapse:collapse;font-size:13px}
+table.dt th{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--pdim);text-align:right;padding:8px 10px;border-bottom:1px solid var(--paper3);font-weight:500;white-space:nowrap}
+table.dt th:first-child,table.dt td:first-child{text-align:left}
+table.dt td{padding:7px 10px;border-bottom:1px solid var(--paper2);text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+table.dt td.nm{font-family:var(--sans);white-space:normal}
+table.dt tr.tot td{border-top:2px solid var(--pink);border-bottom:0;font-weight:600;padding-top:10px}
+table.dt tr.flag td{background:rgba(225,92,79,.08)}
+table.dt input{width:96px;text-align:right;padding:3px 6px;font-size:12.5px}
+.pos{color:var(--green)} .neg{color:var(--red)}
+.bbtn{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:var(--pink);color:#fff;border:0;padding:9px 14px;cursor:pointer;transition:background .18s}
+.bbtn:hover{background:var(--ink4)}
+.bbtn.ghost{background:transparent;color:var(--pink);border:1px solid var(--paper3)}
+.bbtn.ghost:hover{background:var(--paper2)}
+.bbtn.on{background:var(--sky);color:var(--pink)}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:var(--pdim);margin-top:10px}
+.legend i{display:inline-block;width:16px;height:3px;margin-right:6px;vertical-align:middle}
+.demo-grid{display:grid;grid-template-columns:290px 1fr;gap:18px;align-items:start}
+.stepnote{font-family:var(--mono);font-size:11.5px;color:var(--pdim);border-top:1px dashed var(--paper3);padding-top:12px;margin-top:16px}
+.stepnote b{color:var(--pink);font-weight:600}
+
+.qbtn{display:block;width:100%;text-align:left;margin-bottom:6px;background:transparent;color:var(--txt);border:1px solid var(--line);font-family:var(--sans);font-size:14px;padding:11px 13px;line-height:1.45;cursor:pointer;transition:background .16s,border-color .16s}
+.qbtn:hover{background:rgba(143,199,232,.09);border-color:var(--line2)}
+.qbtn[disabled]{cursor:default}
+.projtag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#5A6B87;border-top:1px solid var(--paper3);border-bottom:1px solid var(--paper3);padding:7px 0;margin:0 0 18px;display:block}
+/* dark note inside bench */
+.bench .note{background:rgba(240,180,41,.12);border-left-color:#C48A0A}
+.bench .note .nl{color:#8A6100}
+.bench .note p{color:#4A3A12}
+.bench .note .q{color:#241C05}
+
+@media(max-width:1080px){
+  .shell{grid-template-columns:1fr}
+  .rail{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:12px}
+  .rail-h{display:none}
+  .rl{white-space:nowrap;border-left:0;border-bottom:2px solid transparent;padding:8px 12px}
+  .rl.act{border-left:0;border-bottom-color:var(--sky)}
+  .rl .mins{display:none}
+  .rl.sub{display:none}
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .demo-grid{grid-template-columns:1fr}
+  .g3,.g4{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:680px){
+  section,.hero{padding:40px 18px}
+  .bench{margin:30px -18px 0;padding:26px 18px 32px}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .deffield{grid-template-columns:1fr;gap:2px 0}
+  .deffield dd{margin-bottom:10px}
+  .clock{font-size:18px;min-width:66px}
+  .brand .lz{font-size:17px}
+  .tblwrap{overflow-x:auto}
+}
+.tblwrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<style>.hub-back{max-width:1100px;margin:0 auto;padding:12px 16px;box-sizing:border-box;width:100%;font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;z-index:5}.hub-back a{color:inherit;opacity:.85;text-decoration:none;border-bottom:1px solid currentColor}.hub-back a:hover,.hub-back a:focus-visible{opacity:1}@media print{.hub-back{display:none}}</style>
+<nav class="hub-back" aria-label="Course hub"><a href="index.html">&larr; Back to course hub</a></nav>
+
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="lz">Cost Control</span>
+      <span class="ls">Lesson 5 &middot; Practice Workshop</span>
+    </div>
+    <div class="tgroup">
+      <span class="clock" id="clock">00:00</span>
+      <button class="tbtn" id="btnTimer">Start</button>
+      <button class="tbtn" id="btnReset">Reset</button>
+    </div>
+  </div>
+  <div class="pbar" id="pbar"></div>
+</header>
+
+<div class="shell">
+  <nav class="rail" id="rail">
+    <div class="rail-h">Contents</div>
+    <a class="rl" href="#plan"><span class="n">00</span>Start here</a>
+    <a class="rl" href="#m1"><span class="n">01</span>Project control tools</a>
+    <a class="rl sub" href="#d-evm">Practice, EVM cockpit</a>
+    <a class="rl sub" href="#d-risk">Practice, risk register</a>
+    <a class="rl" href="#m2"><span class="n">02</span>Estimating &amp; control software</a>
+    <a class="rl sub" href="#d-est">Practice, build an estimate</a>
+    <a class="rl sub" href="#d-ctrl">Practice, cost report</a>
+    <a class="rl" href="#m3"><span class="n">03</span>BIM in cost management</a>
+    <a class="rl sub" href="#d-5d">Practice, 5D takeoff</a>
+    <a class="rl sub" href="#d-curve">Practice, cost of change</a>
+    <a class="rl" href="#stack"><span class="n">04</span>The real software stack</a>
+    <a class="rl" href="#check"><span class="n">05</span>Knowledge check</a>
+    <a class="rl" href="#close"><span class="n">06</span>Close &amp; practice tasks</a>
+  </nav>
+
+  <main>
+
+<!-- ============ HERO ============ -->
+<div class="hero" id="plan">
+  <div class="eyebrow">Construction cost &amp; cost control &middot; Lesson five</div>
+  <div class="hero-grid">
+    <div>
+      <h1 class="big">Tools &amp;<br>software</h1>
+      <p class="lede">You already know what a budget is. This session is about the machinery that keeps one honest: what the tools do, where they lie to you, and how to drive them.</p>
+      <div class="goals">
+        <div class="goal"><span class="ar">&rarr;</span><div><b>Explore</b> project control tools and what each category is actually for.</div></div>
+        <div class="goal"><span class="ar">&rarr;</span><div><b>Understand</b> software for cost estimation and control, including where estimating hands over to controlling.</div></div>
+        <div class="goal"><span class="ar">&rarr;</span><div><b>Examine</b> Building Information Modeling in cost management, from quantity takeoff through to handover data.</div></div>
+      </div>
+      <div class="note">
+        <span class="nl">Hold this question</span>
+        <p>Picture a job that went 11% over and nobody knew until month seven. What would have had to be true for someone to catch it in month two? Every tool in this session is an answer to that question.</p>
+        <p class="q">If you were asked right now &mdash; "are we over budget?" &mdash; could you answer within an hour, and with what?</p>
+      </div>
+    </div>
+    <div class="runsheet">
+      <div class="rh">What you will work through</div>
+      <div class="rrow"><span>01 Project control tools</span><span>read</span></div>
+      <div class="rrow"><span>Practice, EVM cockpit</span><span>hands on</span></div>
+      <div class="rrow"><span>Practice, risk register</span><span>hands on</span></div>
+      <div class="rrow"><span>02 Estimating and control</span><span>read</span></div>
+      <div class="rrow"><span>Practice, estimate build up</span><span>hands on</span></div>
+      <div class="rrow"><span>Practice, monthly cost report</span><span>hands on</span></div>
+      <div class="rrow"><span>03 BIM in cost management</span><span>read</span></div>
+      <div class="rrow"><span>Practice, 5D takeoff</span><span>hands on</span></div>
+      <div class="rrow"><span>Practice, cost of change</span><span>hands on</span></div>
+      <div class="rrow"><span>04 Software stack tour</span><span>read</span></div>
+      <div class="rrow"><span>05 Knowledge check</span><span>6 questions</span></div>
+      <div class="rrow"><span>06 Close and practice tasks</span><span>take away</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODULE 1 ============ -->
+<section id="m1">
+  <div class="eyebrow">Module 01</div>
+  <h2 class="sec">Introduction to<br>project control tools</h2>
+  <p class="lede">Control tools exist to hold four things steady at once: scope, time, cost, and quality. Everything else is packaging.</p>
+
+  <h3>What they are actually for</h3>
+  <div class="grid g3">
+    <div class="card"><div class="k">01 / Monitoring progress</div><h4>Where are we against the plan?</h4><p>Track progress against milestones and deadlines, not against feelings. A task is 60% complete when a rule says it is, not when the foreman says it is.</p></div>
+    <div class="card"><div class="k">02 / Budget adherence</div><h4>Are we still inside the number?</h4><p>Track expenditure and compare it against the planned budget so financial control is continuous rather than discovered at month end.</p></div>
+    <div class="card"><div class="k">03 / Quality standards</div><h4>Is the work acceptable?</h4><p>Monitor the quality of deliverables so the project meets or exceeds the standards defined before work started. Rework is a cost line, not a quality line.</p></div>
+    <div class="card"><div class="k">04 / Risk identification</div><h4>What could still hurt us?</h4><p>Surface potential risks early enough to take preventive or corrective action while options are still cheap.</p></div>
+    <div class="card"><div class="k">05 / Decision making</div><h4>Can we decide today?</h4><p>Provide current, accurate information so decisions are made on data rather than on the loudest opinion in the room.</p></div>
+    <div class="card" style="background:var(--ink3);border-color:var(--line2)"><div class="k" style="color:var(--amber)">The honest version</div><h4>None of this happens by itself</h4><p>A tool gives you a place to put the truth. Someone still has to put it there, on time, every period. The discipline is the product; the software is the container.</p></div>
+  </div>
+
+  <div class="note">
+    <span class="nl">Remember</span>
+    <p>These five are a loop, not a list. Monitor, compare, spot, decide, act, then monitor again. If any one of the five is missing the loop is open and the project drifts.</p>
+    <p class="q">Which of the five would be weakest on a job you know? Note it now and come back to it at the close.</p>
+  </div>
+
+  <h3>The five categories of tool</h3>
+  <p class="dim" style="font-size:14.5px">Expand each one. The examples in bold are what the lesson notes list; the practice note is what you will actually meet on a live job in 2026.</p>
+  <div id="cats"></div>
+
+  <h3>Why the effort pays back</h3>
+  <div class="grid g3">
+    <div class="card"><div class="k">Improved decision making</div><p>Real time data and predictive insight let you decide early, while a decision is still cheap.</p></div>
+    <div class="card"><div class="k">Increased efficiency</div><p>Automated tracking of tasks, costs and risks cuts administrative work so the team can spend time on the actual problem.</p></div>
+    <div class="card"><div class="k">Enhanced visibility</div><p>One comprehensive view of the project, so stakeholders are looking at the same numbers on the same day.</p></div>
+    <div class="card"><div class="k">Risk reduction</div><p>Integrated risk features surface issues while mitigation is still an option rather than a claim.</p></div>
+    <div class="card"><div class="k">Better resource management</div><p>Allocation, usage and performance are tracked, so crews and plant are levelled instead of guessed.</p></div>
+    <div class="card"><div class="k">Accountability</div><p>Detailed tracking and reporting make status visible to everyone, which is uncomfortable and exactly the point.</p></div>
+  </div>
+</section>
+
+<!-- ============ DEMO 1: EVM ============ -->
+<section id="d-evm" style="padding-top:0;padding-bottom:0;border-bottom:0">
+  <div class="bench">
+    <div class="bench-h">
+      <span class="lab">Hands on 01</span>
+      <span class="ttl">The EVM cockpit</span>
+      <span class="app">Deltek Cobra &middot; MS Project &middot; Primavera P6 + Unifier</span>
+    </div>
+    <span class="projtag">Example job A &middot; 12 month fit out &middot; budget set by the slider</span>
+    <p class="bench-sub">Earned Value Management is the only method that answers "are we ahead or behind" and "are we over or under" with the same three numbers. Drive the sliders and watch the verdict change. This is the screen every one of those products is drawing for you.</p>
+    <div class="demo-grid">
+      <div class="panel">
+        <span class="plabel">Project inputs</span>
+        <div class="ctrl">
+          <label for="e_bac">Budget at completion (BAC) <span class="v" id="e_bac_v">$2,400,000</span></label>
+          <input type="range" id="e_bac" min="500000" max="6000000" step="50000" value="2400000">
+        </div>
+        <div class="ctrl">
+          <label for="e_t">Data date, month <span class="v" id="e_t_v">6 of 12</span></label>
+          <input type="range" id="e_t" min="1" max="12" step="1" value="6">
+        </div>
+        <div class="ctrl">
+          <label for="e_pct">Actual % complete <span class="v" id="e_pct_v">42%</span></label>
+          <input type="range" id="e_pct" min="0" max="100" step="1" value="42">
+        </div>
+        <div class="ctrl">
+          <label for="e_ac">Actual cost to date (AC) <span class="v" id="e_ac_v">$1,150,000</span></label>
+          <input type="range" id="e_ac" min="0" max="4000000" step="10000" value="1150000">
+        </div>
+        <div class="btnrow">
+          <button class="bbtn ghost" data-evm="healthy">Healthy job</button>
+          <button class="bbtn ghost" data-evm="creep">Slow bleed</button>
+          <button class="bbtn ghost" data-evm="trouble">In trouble</button>
+        </div>
+        <div class="stepnote"><b>Try this:</b> set % complete to 42 and actual cost to 1.6M. CPI drops below 1.0 and the forecast overrun appears instantly. That is the number you take to the client, not the raw spend.</div>
+      </div>
+      <div>
+        <div class="panel" style="margin-bottom:14px">
+          <span class="plabel">Cumulative cost curve, planned against earned against actual</span>
+          <div id="evmChart"></div>
+          <div class="legend">
+            <span><i style="background:#5E9CC4"></i>PV, planned value</span>
+            <span><i style="background:#2FA37C"></i>EV, earned value</span>
+            <span><i style="background:#E15C4F"></i>AC, actual cost</span>
+            <span><i style="background:#0A1733;height:0;border-top:2px dashed #0A1733"></i>Forecast to EAC</span>
+          </div>
+        </div>
+        <div class="readout" style="grid-template-columns:repeat(4,1fr)" id="evmRead"></div>
+        <div id="evmVerdict"></div>
+      </div>
+    </div>
+    <div class="note">
+      <span class="nl">Work it in this order</span>
+      <p>Read PV, EV and AC first. Then the two variances. Then the two indices. Do not move on to EAC until you can say out loud what a CPI of 0.86 means: for every dollar spent you are getting 86 cents of work.</p>
+      <p class="q">Practise the trap: set % complete to 20 and AC to 400,000. You get a &ldquo;great&rdquo; CPI on a job that is failing &mdash; it looks under budget only because it is behind schedule and has not spent the money yet.</p>
+      <p>Percent complete is the input everyone fudges. Whoever sets that number controls the entire report, so ask how it was arrived at before you trust any index built on it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEMO 2: RISK ============ -->
+<section id="d-risk" style="padding-top:0;padding-bottom:0;border-bottom:0">
+  <div class="bench" style="border-top-color:var(--amber)">
+    <div class="bench-h">
+      <span class="lab">Hands on 02</span>
+      <span class="ttl">Risk register to contingency</span>
+      <span class="app">Primavera Cloud risk register &middot; Predict! &middot; Safran Risk &middot; Deltek Acumen Risk</span>
+    </div>
+    <span class="projtag">Example job B &middot; 5.5M commercial build &middot; same job as demos 03 and 04</span>
+    <p class="bench-sub">A risk register is not a list of worries. It is a costing device. Probability times impact gives expected monetary value, and the sum of EMV is the arithmetic behind your contingency ask. Move the sliders and watch the contingency line move.</p>
+    <div class="demo-grid">
+      <div class="panel">
+        <span class="plabel">5 by 5 exposure matrix</span>
+        <div id="riskMatrix"></div>
+        <div class="readout" style="grid-template-columns:1fr;margin-top:14px" id="riskRead"></div>
+      </div>
+      <div class="panel">
+        <span class="plabel">Register, adjust probability and impact</span>
+        <div class="tblwrap"><table class="dt" id="riskTable"></table></div>
+        <div class="stepnote"><b>Notice:</b> the top risk by EMV is often not the one people are most afraid of. Fear tracks impact; money tracks probability times impact.</div>
+      </div>
+    </div>
+    <div class="note">
+      <span class="nl">Remember</span>
+      <p>Contingency is not a slush fund and it is not 10% because 10% feels right. It is the sum of expected monetary values, adjusted for correlation and for the risk appetite of whoever carries it. That is a defensible number in front of a client.</p>
+      <p class="q">On a job you have seen, where did the contingency number come from? If the answer is &ldquo;the estimator's judgement&rdquo;, that is the gap this tool closes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODULE 2 ============ -->
+<section id="m2">
+  <div class="eyebrow">Module 02</div>
+  <h2 class="sec">Software for cost<br>estimation and control</h2>
+  <p class="lede">Two different jobs, often two different products. Estimation predicts the number before you start. Control defends the number while you build.</p>
+
+  <div class="grid g2" style="margin-top:30px">
+    <div class="card" style="border-left:3px solid var(--sky)">
+      <div class="k">Before the job / Estimation</div>
+      <h4>Predicting what it will cost</h4>
+      <p>Estimation software forecasts the expense of every project element using historical data, industry standards and project specific detail. It typically integrates with ERP or procurement systems for a fuller cost picture.</p>
+      <dl class="deffield">
+        <dt>Materials</dt><dd>Quantity and cost of raw materials, parts and products.</dd>
+        <dt>Labour</dt><dd>Cost driven by headcount, trade rate, skill level and hours per task.</dd>
+        <dt>Equipment</dt><dd>Rental, mobilisation, maintenance and operating cost.</dd>
+        <dt>Other</dt><dd>Subcontractors, overhead, transport and logistics.</dd>
+      </dl>
+      <div class="chips" style="margin-top:16px">
+        <span class="chip">Accuracy, fewer manual errors</span>
+        <span class="chip">Efficiency on large scopes</span>
+        <span class="chip">Scenario planning</span>
+      </div>
+    </div>
+    <div class="card" style="border-left:3px solid var(--amber)">
+      <div class="k">During the job / Control</div>
+      <h4>Defending the number</h4>
+      <p>Control software tracks actual spend in real time, compares it against the estimate and forces the difference into the open. It pulls from invoices, receipts and timesheets rather than from memory.</p>
+      <dl class="deffield">
+        <dt>Actual cost</dt><dd>What has been spent against what was projected, live.</dd>
+        <dt>Variance</dt><dd>Automatic reporting of where the budget deviates and by how much.</dd>
+        <dt>Change</dt><dd>Tracks movement away from the original cost baseline, documented and justified.</dd>
+        <dt>Forecast</dt><dd>Projects future spend so budget risk is anticipated, not discovered.</dd>
+      </dl>
+      <div class="chips" style="margin-top:16px">
+        <span class="chip">Budget threshold alerts</span>
+        <span class="chip">Stakeholder reporting</span>
+        <span class="chip">Change order trail</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="nl">The joint everyone gets wrong</span>
+    <p>The handover from estimate to budget is where most cost control fails. If the estimate is structured by trade and the control system is structured by cost code, nobody can compare them and you spend the job arguing about mapping. Insist that both sides use one breakdown structure, MasterFormat or UniFormat or your own, agreed before award.</p>
+    <p class="q">Test it: take a line from a winning estimate and find the same line in this month's cost report. If it takes you more than a minute, the two structures do not match.</p>
+  </div>
+
+  <h3>Where the two meet</h3>
+  <p>Some platforms integrate both functions so the estimate becomes the budget baseline without re-keying. That gives one view of financial health across planning, execution and completion. Where a single platform is not realistic, the integration lives in the cost breakdown structure and in a scheduled export, and someone owns it by name.</p>
+
+  <h3>The products named in the lesson</h3>
+  <div id="prods"></div>
+
+  <h3>What you get for the licence fee</h3>
+  <div class="grid g3">
+    <div class="card"><div class="k">Data accuracy</div><p>Automating calculation and tracking removes the transcription errors that spreadsheets quietly accumulate.</p></div>
+    <div class="card"><div class="k">Transparency</div><p>Clear reports the client can read without a translator, which shortens payment arguments.</p></div>
+    <div class="card"><div class="k">Risk mitigation</div><p>Continuous cost monitoring catches the trend before it becomes an overrun.</p></div>
+    <div class="card"><div class="k">Improved decisions</div><p>Real time data and predictive analytics support scope and resource calls while they still matter.</p></div>
+    <div class="card"><div class="k">Time savings</div><p>Data entry, invoicing and reporting stop eating the week.</p></div>
+    <div class="card" style="background:var(--ink3);border-color:var(--line2)"><div class="k" style="color:var(--amber)">And the cost</div><p>Licences, implementation, and the retraining of people who liked the old spreadsheet. Budget for all three or the rollout stalls at month four.</p></div>
+  </div>
+</section>
+
+<!-- ============ DEMO 3: ESTIMATE ============ -->
+<section id="d-est" style="padding-top:0;padding-bottom:0;border-bottom:0">
+  <div class="bench">
+    <div class="bench-h">
+      <span class="lab">Hands on 03</span>
+      <span class="ttl">Build the estimate</span>
+      <span class="app">RIB CostX &middot; CostOS &middot; Sage Estimating &middot; Candy</span>
+    </div>
+    <span class="projtag">Example job B &middot; 4,200 m2 GFA &middot; tender stage</span>
+    <p class="bench-sub">A tender price is not one number, it is a stack. Direct cost, then site overhead, then head office, then risk, then margin. Edit any quantity or rate and watch the whole stack move. This is what an estimating package is doing behind the interface.</p>
+    <div class="demo-grid" style="grid-template-columns:1fr 320px">
+      <div class="panel">
+        <span class="plabel">Direct cost, editable</span>
+        <div class="tblwrap"><table class="dt" id="estTable"></table></div>
+        <div class="btnrow">
+          <button class="bbtn ghost" data-est="steel">Scenario: steel up 12%</button>
+          <button class="bbtn ghost" data-est="labour">Scenario: labour rate up 8%</button>
+          <button class="bbtn ghost" data-est="value">Scenario: value engineer facade</button>
+          <button class="bbtn" data-est="reset">Reset to base</button>
+        </div>
+        <div class="stepnote"><b>Scenario planning is the feature people underuse.</b> Run all three scenarios and note which one the tender is most sensitive to. That is where you spend your procurement effort.</div>
+      </div>
+      <div>
+        <div class="panel" style="margin-bottom:14px">
+          <span class="plabel">Mark ups</span>
+          <div class="ctrl"><label for="m_site">Site overhead <span class="v" id="m_site_v">8%</span></label><input type="range" id="m_site" min="0" max="20" step="0.5" value="8"></div>
+          <div class="ctrl"><label for="m_ho">Head office overhead <span class="v" id="m_ho_v">5%</span></label><input type="range" id="m_ho" min="0" max="15" step="0.5" value="5"></div>
+          <div class="ctrl"><label for="m_cont">Contingency <span class="v" id="m_cont_v">8%</span></label><input type="range" id="m_cont" min="0" max="20" step="0.5" value="8"></div>
+          <div class="ctrl"><label for="m_esc">Escalation <span class="v" id="m_esc_v">3%</span></label><input type="range" id="m_esc" min="0" max="12" step="0.5" value="3"></div>
+          <div class="ctrl" style="margin-bottom:0"><label for="m_profit">Profit <span class="v" id="m_profit_v">7%</span></label><input type="range" id="m_profit" min="0" max="20" step="0.5" value="7"></div>
+        </div>
+        <div class="panel">
+          <span class="plabel">Build up to tender price</span>
+          <div id="estStack"></div>
+        </div>
+      </div>
+    </div>
+    <div class="note">
+      <span class="nl">Practise</span>
+      <p class="q">The client wants 5% off the tender. Work down the stack and decide where you take it from before you read on.</p>
+      <p>Most people reach for profit first. Try a 12% productivity gain on the labour lines instead &mdash; it is worth more than the entire profit line. And note that cutting contingency is not a saving at all, it is a transfer of risk onto you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEMO 4: COST CONTROL ============ -->
+<section id="d-ctrl" style="padding-top:0;padding-bottom:0;border-bottom:0">
+  <div class="bench" style="border-top-color:var(--red)">
+    <div class="bench-h">
+      <span class="lab">Hands on 04</span>
+      <span class="ttl">The monthly cost report</span>
+      <span class="app">Procore &middot; Oracle Primavera Unifier &middot; InEight Control &middot; SAP</span>
+    </div>
+    <span class="projtag">Example job B &middot; month 9 of 18 &middot; post award, budget 5.5M</span>
+    <p class="bench-sub">This is the report you will be asked to defend every month. Budget, committed, spent, forecast final, variance. Edit the spend and progress columns to simulate a bad month, and set the exception threshold that decides which lines you have to explain.</p>
+    <div class="panel">
+      <div style="display:flex;gap:20px;align-items:flex-end;flex-wrap:wrap;margin-bottom:16px">
+        <div style="flex:1;min-width:220px"><label for="c_thresh" style="display:flex;justify-content:space-between;font-size:13px;font-weight:500;margin-bottom:6px">Exception threshold <span class="v" id="c_thresh_v" style="font-family:var(--mono);background:var(--paper2);padding:1px 7px">5.0%</span></label><input type="range" id="c_thresh" min="0" max="20" step="0.5" value="5"></div>
+        <button class="bbtn ghost" data-ctrl="bad">Simulate a bad month</button>
+        <button class="bbtn ghost" data-ctrl="claim">Approve a change order</button>
+        <button class="bbtn" data-ctrl="reset">Reset</button>
+      </div>
+      <div class="tblwrap"><table class="dt" id="ctrlTable"></table></div>
+      <div class="readout" style="grid-template-columns:repeat(4,1fr);margin-top:18px" id="ctrlRead"></div>
+      <div id="ctrlVerdict"></div>
+    </div>
+    <div class="note">
+      <span class="nl">Watch for</span>
+      <p>Forecast final cost here is spend divided by percent complete, the simplest possible extrapolation. Real systems let you override it line by line, and a good cost engineer overrides most of them. Automatic forecasts are a starting hypothesis, never the answer.</p>
+      <p class="q">Practise: which is the more dangerous line &mdash; the one 20% over on a small budget, or the one 3% over on the largest package? Compute both in dollars before you answer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODULE 3 ============ -->
+<section id="m3">
+  <div class="eyebrow">Module 03</div>
+  <h2 class="sec">Building information<br>modeling in cost management</h2>
+  <p class="lede">BIM is not a 3D picture. It is a database with geometry attached. The cost value comes from the data, and the data is only as good as the modelling discipline behind it.</p>
+
+  <h3>The dimensions, and which ones pay</h3>
+  <div id="dims"></div>
+
+  <h3>Enhanced cost estimation</h3>
+  <div class="grid g3">
+    <div class="card"><div class="k">Automatic quantity takeoff</div><p>The model calculates material quantities directly, removing the error rate that comes with manual measurement and giving a firmer basis for material, labour and equipment cost.</p></div>
+    <div class="card"><div class="k">Material cost and pricing</div><p>Live pricing for materials and labour can be linked in, so estimates reflect current market conditions rather than last year's rate library.</p></div>
+    <div class="card"><div class="k">Detailed cost breakdown</div><p>Cost attaches to components, walls, windows, doors, HVAC, electrical, giving a granular view instead of a lump sum per trade.</p></div>
+  </div>
+
+  <h3>Visualisation and cost impact</h3>
+  <div class="grid g2">
+    <div class="card"><div class="k">Identify issues early</div><p>A virtual walkthrough exposes clashes and inefficiencies during design, when fixing them costs a drawing revision rather than a demolition crew.</p></div>
+    <div class="card"><div class="k">Evaluate design alternatives</div><p>Design options and their costs can be compared directly, so the cheapest option that still meets the functional and aesthetic brief is a calculation rather than an argument.</p></div>
+  </div>
+
+  <h3>Budgeting, resourcing and live control</h3>
+  <div class="grid g3">
+    <div class="card"><div class="k">Accurate budgeting</div><p>Estimates rest on precise specification rather than approximation, which means fewer late financial surprises.</p></div>
+    <div class="card"><div class="k">Resource allocation</div><p>Clear visibility of required materials, labour and plant means resources are levelled and available when needed, not stockpiled or missing.</p></div>
+    <div class="card"><div class="k">Track and control</div><p>Ongoing tracking against the initial budget, with variance detected early enough to act on.</p></div>
+    <div class="card"><div class="k">Real time updates</div><p>The model is updated as construction progresses, so projected and actual cost stay comparable rather than drifting apart.</p></div>
+    <div class="card"><div class="k">Change management</div><p>When site conditions or client requests force a change, the financial impact can be assessed quickly instead of estimated in a meeting.</p></div>
+    <div class="card"><div class="k">Collaboration</div><p>Architects, engineers, contractors and cost managers work from one shared, current model, which is the only reliable cure for version conflict.</p></div>
+  </div>
+
+  <h3>Lifecycle cost, the part owners care about</h3>
+  <div class="grid g2">
+    <div class="card"><div class="k">Maintenance and repairs</div><p>Maintenance schedules, warranties and operational data can live in the model, so future repair and replacement cost can be predicted and budgeted rather than absorbed as a shock.</p></div>
+    <div class="card"><div class="k">Energy and sustainability</div><p>Energy usage and environmental performance data support long term operating cost management and sustainability targets. Capital cost is a fraction of lifetime cost, and owners increasingly buy on the whole figure.</p></div>
+  </div>
+
+  <div class="note">
+    <span class="nl">Plainly</span>
+    <p>BIM does not make estimating free. It moves the effort earlier and changes what the estimator does: less measuring, more interrogating the model for what is missing. An object with no material assigned still gets a quantity of zero, and zero is the most expensive number in cost management.</p>
+    <p class="q">Practise: the model says 412 doors, the drawings say 430. Which do you price, and what process would settle that before tender?</p>
+  </div>
+</section>
+
+<!-- ============ DEMO 5: 5D TAKEOFF ============ -->
+<section id="d-5d" style="padding-top:0;padding-bottom:0;border-bottom:0">
+  <div class="bench">
+    <div class="bench-h">
+      <span class="lab">Hands on 05</span>
+      <span class="ttl">5D quantity takeoff</span>
+      <span class="app">Revit &middot; Navisworks Quantification &middot; RIB CostX &middot; Autodesk Takeoff</span>
+    </div>
+    <span class="projtag">Example job C &middot; single storey light industrial &middot; design stage</span>
+    <p class="bench-sub">A single storey, 1,180 square metres. Click an element class to isolate it and pull its quantity into the estimate, exactly as a model based takeoff does. Then switch the facade option and watch cost, and only cost, change.</p>
+    <div class="demo-grid" style="grid-template-columns:1fr 1fr">
+      <div class="panel">
+        <span class="plabel">Federated model, plan view &middot; click an element class in the plan or the table</span>
+        <div id="planView"></div>
+        <div class="btnrow">
+          <button class="bbtn" id="btnAuto">Run auto takeoff</button>
+          <button class="bbtn ghost" id="btnClearTo">Clear</button>
+        </div>
+        <div class="stepnote"><b>The point:</b> the quantity was already in the model. Nobody measured anything. What the estimator now spends time on is checking that every object carries the right type and material.</div>
+      </div>
+      <div class="panel">
+        <span class="plabel">Quantification, live</span>
+        <div class="tblwrap"><table class="dt" id="toTable"></table></div>
+        <div style="margin-top:18px">
+          <span class="plabel">Facade design option</span>
+          <div class="btnrow" style="margin-top:0">
+            <button class="bbtn on" data-opt="A">Option A, punched windows</button>
+            <button class="bbtn ghost" data-opt="B">Option B, full curtain wall</button>
+          </div>
+          <div id="optOut" style="margin-top:14px"></div>
+        </div>
+      </div>
+    </div>
+    <div class="note">
+      <span class="nl">Practise</span>
+      <p class="q">Option B costs more. Under what circumstances would you still recommend it? Push your answer past &ldquo;the architect wants it&rdquo; to daylighting, lettable value, programme duration and facade installation crew size. Cost management is not the same as cost cutting.</p>
+      <p>Then flip it: the model gave you the delta in seconds. How long would that comparison have taken by hand, and would anyone have bothered to ask for it?</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEMO 6: COST OF CHANGE ============ -->
+<section id="d-curve" style="padding-top:0;padding-bottom:0;border-bottom:0">
+  <div class="bench" style="border-top-color:var(--violet)">
+    <div class="bench-h">
+      <span class="lab">Hands on 06</span>
+      <span class="ttl">The cost of changing your mind</span>
+      <span class="app">The MacLeamy curve, and why BIM shifts effort left</span>
+    </div>
+    <span class="projtag">Illustrative index &middot; shape matters, the numbers do not</span>
+    <p class="bench-sub">The single most useful diagram in this lesson. Your ability to influence cost falls as the job progresses while the cost of making a change rises. Drag the marker through the phases and read what a change costs at that point.</p>
+    <div class="demo-grid" style="grid-template-columns:1fr 300px">
+      <div class="panel">
+        <div id="curveChart"></div>
+        <div class="ctrl" style="margin:16px 0 0">
+          <label for="ph">Phase <span class="v" id="ph_v">Design development</span></label>
+          <input type="range" id="ph" min="0" max="100" step="1" value="28">
+        </div>
+        <div class="legend">
+          <span><i style="background:#2FA37C"></i>Ability to influence cost</span>
+          <span><i style="background:#E15C4F"></i>Cost of a change</span>
+          <span><i style="background:#8FC7E8"></i>Traditional effort</span>
+          <span><i style="background:#A88BE0"></i>BIM led effort</span>
+        </div>
+      </div>
+      <div>
+        <div class="readout" style="grid-template-columns:1fr" id="curveRead"></div>
+        <div class="panel" style="margin-top:14px">
+          <span class="plabel">Same change, four moments</span>
+          <div id="curveTable"></div>
+        </div>
+      </div>
+    </div>
+    <div class="note">
+      <span class="nl">The takeaway</span>
+      <p>The indices here are illustrative, not a published rate card. The shape is what matters and the shape is not controversial: everything you defer gets more expensive. BIM's cost argument is simply that it makes early decisions cheap enough to be worth making early.</p>
+      <p class="q">Name one decision on a job you know that is being deferred right now. What does this curve say it will cost?</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STACK ============ -->
+<section id="stack">
+  <div class="eyebrow">Module 04</div>
+  <h2 class="sec">The real<br>software stack</h2>
+  <p class="lede">Named products, what each is for, and where it sits. Filter by job to be done. Nothing here is a recommendation to buy, it is a map so you recognise the names in a meeting.</p>
+  <div class="chips" id="stackFilters" style="margin:24px 0 18px"></div>
+  <div class="grid g3" id="stackGrid"></div>
+  <div class="note">
+    <span class="nl">Naming warning</span>
+    <p>Autodesk renamed Construction Cloud to Forma in March 2026, so Autodesk Docs, Build and BIM Collaborate Pro are now Forma Data Management, Forma Build and Forma Design Collaboration. The older BIM 360 line is a generation before that again. If you are reading a comparison article, check its date before you trust its product names, because there are three naming generations in circulation and most published guides conflict.</p>
+    <p class="q">Quoting a tool name wrongly in front of a client is a small error, but it costs you the room. Check before you speak.</p>
+  </div>
+</section>
+
+<!-- ============ CHECK ============ -->
+<section id="check">
+  <div class="eyebrow">Module 05</div>
+  <h2 class="sec">Knowledge check</h2>
+  <p class="lede">Six questions. Commit to an answer before you reveal it, and work out why each wrong option is wrong &mdash; that is where the marks are.</p>
+  <div id="quiz" style="margin-top:26px"></div>
+  <div id="quizScore"></div>
+</section>
+
+<!-- ============ CLOSE ============ -->
+<section id="close" style="border-bottom:0">
+  <div class="eyebrow">Module 06</div>
+  <h2 class="sec">Close</h2>
+  <div class="grid g2" style="margin-top:24px">
+    <div class="card">
+      <div class="k">What to take away</div>
+      <ul style="margin:8px 0 0;padding-left:18px;color:var(--dim);font-size:14.5px;line-height:1.85">
+        <li>Control tools close a loop: monitor, compare, decide, act.</li>
+        <li>EVM is the only method that answers cost and schedule with the same three numbers.</li>
+        <li>Estimation predicts, control defends. One breakdown structure joins them.</li>
+        <li>Contingency is arithmetic, not a feeling.</li>
+        <li>BIM's cost value is the data, not the picture.</li>
+        <li>Every deferred decision gets more expensive. That is the whole curve.</li>
+      </ul>
+    </div>
+    <div class="card" style="background:var(--ink3);border-color:var(--line2)">
+      <div class="k" style="color:var(--amber)">Practise before next session</div>
+      <p style="color:var(--txt)">Pick one cost code on a job you can get data for. Write down three numbers: budget, committed, and spend to date. Compute CPI. Then say in one sentence whether that code is in trouble and what you would do about it this week.</p>
+      <p style="color:var(--txt);margin-top:12px">Second, open a cost system you have access to and find the change order log. Count how many changes are open with no cost agreed. That number is your answer.</p>
+      <div class="note" style="margin-top:16px">
+        <span class="nl">Finish where you started</span>
+        <p>Go back to the weakest loop step you noted in module 1. Which tool from this session addresses it, and what would the first step be to put it in place? Answer with something specific enough to act on.</p>
+      </div>
+    </div>
+  </div>
+  <p class="dim" style="font-size:12.5px;margin-top:34px;font-family:var(--mono)">Built from Lesson 5, Construction Cost &amp; Cost Control, Tools &amp; Software. All figures in the demos are illustrative teaching data. Product naming verified August 2026.</p>
+</section>
+
+  </main>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+function money(n){var s=n<0?"-":"";n=Math.abs(Math.round(n));return s+"$"+n.toLocaleString("en-US");}
+function moneyK(n){var s=n<0?"-":"";var a=Math.abs(n);if(a>=1e6)return s+"$"+(a/1e6).toFixed(2)+"M";if(a>=1000)return s+"$"+Math.round(a/1000)+"k";return s+"$"+Math.round(a);}
+function num(n,d){return Number(n).toFixed(d===undefined?2:d);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function el(tag,attrs,html){var e=document.createElement(tag);for(var k in attrs){e.setAttribute(k,attrs[k]);}if(html!=null)e.innerHTML=html;return e;}
+
+/* ---------- session timer ---------- */
+var secs=0,tick=null;
+function paint(){var m=Math.floor(secs/60),s=secs%60;$("#clock").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;}
+$("#btnTimer").addEventListener("click",function(){
+  if(tick){clearInterval(tick);tick=null;this.textContent="Start";this.classList.remove("on");}
+  else{tick=setInterval(function(){secs++;paint();},1000);this.textContent="Pause";this.classList.add("on");}
+});
+$("#btnReset").addEventListener("click",function(){secs=0;paint();});
+paint();
+
+/* ---------- scrollspy + progress ---------- */
+var links=$$(".rl"),targets=links.map(function(a){return document.getElementById(a.getAttribute("href").slice(1));});
+function spy(){
+  var y=window.scrollY+140,best=0;
+  targets.forEach(function(t,i){if(t&&t.offsetTop<=y)best=i;});
+  links.forEach(function(a,i){a.classList.toggle("act",i===best);});
+  var h=document.body.scrollHeight-window.innerHeight;
+  $("#pbar").style.width=(h>0?(window.scrollY/h*100):0)+"%";
+}
+window.addEventListener("scroll",spy,{passive:true});spy();
+
+/* ============================================================
+   MODULE 1, tool category accordions
+   ============================================================ */
+var CATS=[
+ {c:"Scheduling software",tag:"Time",
+  purpose:"Plan and control the project timeline, assign tasks, set deadlines, and track completion of activities.",
+  ex:["Microsoft Project","Primavera P6","Smartsheet"],
+  feat:"Task dependencies, Gantt charts, critical path analysis, resource allocation.",
+  ben:"Deadlines get met because progress is tracked against the timeline and adjusted as delays appear.",
+  prac:"On heavy civil and large build, Primavera P6 EPPM is still the contractual schedule of record and the XER file is what gets exchanged. Microsoft Project suits fit-out and smaller packages. Elecosoft Powerproject is common in UK contracting. If your team lives in a spreadsheet, Smartsheet is the honest upgrade path.",
+  news:["Oracle Primavera Cloud","Powerproject"]},
+ {c:"Cost management software",tag:"Money",
+  purpose:"Monitor and control project cost so the job stays inside the approved budget.",
+  ex:["SAP","Oracle Primavera","Procore"],
+  feat:"Budget tracking, cost forecasting, expense recording, financial reporting.",
+  ben:"Visibility of cost variance early enough to act, plus cleaner cash flow management.",
+  prac:"Procore is the default for North American general contractors. Oracle Primavera Unifier handles owner side cost control and connects cost codes to the P6 work breakdown. SAP or Oracle ERP sits behind both as the book of record. InEight Control is strong on self perform earned value.",
+  news:["Primavera Unifier","InEight Control","Kahua"]},
+ {c:"Risk management systems",tag:"Exposure",
+  purpose:"Identify, assess and mitigate the risks that could damage the project.",
+  ex:["Risk register","Active Risk Manager","RiskWatch"],
+  feat:"Risk identification, assessment by likelihood and impact, mitigation strategy, response planning.",
+  ben:"Problems get addressed before they arrive, because someone analysed them and wrote down a response.",
+  prac:"Most projects start with a register in a spreadsheet and that is fine until the register is the only artefact. For quantitative schedule risk, Safran Risk, Deltek Acumen Risk and Primavera Cloud risk analysis run Monte Carlo over the schedule to produce a P80 completion date. That is the number a board actually wants.",
+  news:["Safran Risk","Deltek Acumen Risk","Predict!"]},
+ {c:"Collaboration and communication",tag:"People",
+  purpose:"Help the project team communicate, share documents and work together without version conflict.",
+  ex:["Slack","Trello","Microsoft Teams"],
+  feat:"Task assignment, file sharing, real time messaging, collaborative document editing.",
+  ben:"Fewer misunderstandings and fewer delays, because the same information reaches everyone at the same time.",
+  prac:"Chat tools are not a document control system. On a real project the common data environment is separate and contractual: Autodesk Forma Data Management, Bentley ProjectWise, Trimble Unity Construct or Oracle Aconex, usually under ISO 19650 naming. Keep decisions in the CDE and banter in Teams.",
+  news:["Oracle Aconex","Bentley ProjectWise","Revizto"]},
+ {c:"Earned value management systems",tag:"Performance",
+  purpose:"Measure project performance and progress in cost and schedule terms at the same time.",
+  ex:["Deltek Cobra","Microsoft Project with EVM capability"],
+  feat:"Integration of cost and schedule performance, variance analysis, performance forecasting.",
+  ben:"You can state whether the project is ahead or behind, over or under, and whether corrective action is needed.",
+  prac:"Deltek Cobra is the standard where EVM is contractually mandated, typically defence and government work under EIA-748. On commercial construction the same maths often runs inside the cost system or in a controlled spreadsheet. The maths matters more than the badge, which is what the next demo is about.",
+  news:["EIA-748 compliant","Primavera P6 + Unifier"]}
+];
+(function(){
+  var host=$("#cats");
+  CATS.forEach(function(c,i){
+    var d=el("div",{"class":"acc"});
+    d.innerHTML='<button class="acc-h" aria-expanded="false"><span class="idx">'+("0"+(i+1)).slice(-2)+'</span>'+
+      '<span class="cat">'+esc(c.c)+'</span><span class="tag">'+esc(c.tag)+'</span><span class="chev">&#9656;</span></button>'+
+      '<div class="acc-b"><dl class="deffield">'+
+      '<dt>Purpose</dt><dd>'+esc(c.purpose)+'</dd>'+
+      '<dt>Examples</dt><dd><div class="chips">'+c.ex.map(function(x){return '<span class="chip">'+esc(x)+'</span>';}).join("")+'</div></dd>'+
+      '<dt>Features</dt><dd>'+esc(c.feat)+'</dd>'+
+      '<dt>Benefits</dt><dd>'+esc(c.ben)+'</dd>'+
+      '<dt>In practice</dt><dd>'+esc(c.prac)+'<div class="chips" style="margin-top:10px">'+c.news.map(function(x){return '<span class="chip new">'+esc(x)+'</span>';}).join("")+'</div></dd>'+
+      '</dl></div>';
+    d.querySelector(".acc-h").addEventListener("click",function(){
+      var open=d.classList.toggle("open");
+      this.setAttribute("aria-expanded",open?"true":"false");
+    });
+    host.appendChild(d);
+  });
+})();
+
+/* ---------- module 2 products ---------- */
+var PRODS=[
+ {n:"Oracle Primavera",d:"A full project management suite with advanced cost estimation and control. Integrates cost, schedule and resource data in one platform, which is why it dominates large scale construction and engineering.",note:"In practice this means P6 EPPM for schedule, Unifier for cost and contracts, Primavera Cloud for the newer collaborative and risk pieces. They are separate products that talk to each other."},
+ {n:"Microsoft Project",d:"Widely used, with cost tracking alongside task scheduling and resource management. Set baseline budgets, track actual cost and report on project financials.",note:"More basic than Primavera, and that is often the right answer. Ideal for smaller projects or organisations already standardised on Microsoft."},
+ {n:"CostOS",d:"Specialised cost estimation and control software for cost modelling, estimating and budgeting. Common in construction and manufacturing, with strong cost planning, risk analysis and detailed project tracking.",note:"Sits in the same competitive space as RIB CostX and Candy. All three are estimator tools first, and all three live or die on the quality of your rate library."},
+ {n:"Procore",d:"Primarily a construction management platform, combining cost estimation, budget management and change order tracking in one interface, with real time collaboration between team, subcontractors and suppliers.",note:"Its real strength is the change order and commitment workflow. If you want to know why the budget moved, Procore keeps the paper trail that answers it."}
+];
+(function(){
+  var host=$("#prods");
+  PRODS.forEach(function(p,i){
+    var d=el("div",{"class":"acc"});
+    d.innerHTML='<button class="acc-h" aria-expanded="false"><span class="idx">'+("0"+(i+1)).slice(-2)+'</span><span class="cat">'+esc(p.n)+'</span><span class="chev">&#9656;</span></button>'+
+      '<div class="acc-b"><dl class="deffield"><dt>What it does</dt><dd>'+esc(p.d)+'</dd><dt>PM note</dt><dd>'+esc(p.note)+'</dd></dl></div>';
+    d.querySelector(".acc-h").addEventListener("click",function(){var o=d.classList.toggle("open");this.setAttribute("aria-expanded",o?"true":"false");});
+    host.appendChild(d);
+  });
+})();
+
+/* ============================================================
+   DEMO 1, EVM COCKPIT
+   ============================================================ */
+var EV={bac:2400000,t:6,pct:42,ac:1150000,T:12};
+function scurve(p){p=Math.max(0,Math.min(1,p));return p*p*(3-2*p);}
+function evmCalc(){
+  var plannedPct=scurve(EV.t/EV.T);
+  var PV=EV.bac*plannedPct, EVv=EV.bac*(EV.pct/100), AC=EV.ac;
+  var CV=EVv-AC, SV=EVv-PV;
+  var CPI=AC>0?EVv/AC:0, SPI=PV>0?EVv/PV:0;
+  var EAC=CPI>0?EV.bac/CPI:EV.bac*4;
+  var VAC=EV.bac-EAC, ETC=EAC-AC;
+  var TCPI=(EV.bac-AC)!==0?(EV.bac-EVv)/(EV.bac-AC):0;
+  return {PV:PV,EV:EVv,AC:AC,CV:CV,SV:SV,CPI:CPI,SPI:SPI,EAC:EAC,VAC:VAC,ETC:ETC,TCPI:TCPI,plannedPct:plannedPct};
+}
+function evmChart(r){
+  var W=640,H=290,L=64,R=16,Tp=14,B=34;
+  var maxY=Math.max(EV.bac,r.EAC,r.AC)*1.06;
+  var x=function(m){return L+(m/EV.T)*(W-L-R);};
+  var y=function(v){return Tp+(1-v/maxY)*(H-Tp-B);};
+  function path(fn,to,scale){
+    var d="",n=48;
+    for(var i=0;i<=n;i++){
+      var m=to*i/n;
+      var v=fn(m)*scale;
+      d+=(i?"L":"M")+num(x(m),1)+" "+num(y(v),1);
+    }
+    return d;
+  }
+  var s=[];
+  s.push('<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block" role="img" aria-label="Cumulative cost curve">');
+  for(var g=0;g<=4;g++){
+    var vy=y(maxY*g/4);
+    s.push('<line x1="'+L+'" y1="'+num(vy,1)+'" x2="'+(W-R)+'" y2="'+num(vy,1)+'" stroke="#D3DBE7" stroke-width="1"/>');
+    s.push('<text x="'+(L-8)+'" y="'+num(vy+4,1)+'" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5A6B87">'+moneyK(maxY*g/4)+'</text>');
+  }
+  for(var m=0;m<=EV.T;m+=2){
+    s.push('<text x="'+num(x(m),1)+'" y="'+(H-14)+'" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5A6B87">M'+m+'</text>');
+  }
+  // planned value full curve
+  s.push('<path d="'+path(function(m){return scurve(m/EV.T);},EV.T,EV.bac)+'" fill="none" stroke="#5E9CC4" stroke-width="2.5"/>');
+  // forecast dashed from today to EAC
+  s.push('<path d="M'+num(x(EV.t),1)+' '+num(y(r.AC),1)+' L'+num(x(EV.T),1)+' '+num(y(r.EAC),1)+'" fill="none" stroke="#0A1733" stroke-width="2" stroke-dasharray="5 4" opacity=".75"/>');
+  // earned + actual to date
+  var denom=scurve(EV.t/EV.T)||1e-6;
+  s.push('<path d="'+path(function(m){return scurve(m/EV.T)/denom;},EV.t,r.EV)+'" fill="none" stroke="#2FA37C" stroke-width="3"/>');
+  s.push('<path d="'+path(function(m){return scurve(m/EV.T)/denom;},EV.t,r.AC)+'" fill="none" stroke="#E15C4F" stroke-width="3"/>');
+  // today line
+  s.push('<line x1="'+num(x(EV.t),1)+'" y1="'+Tp+'" x2="'+num(x(EV.t),1)+'" y2="'+(H-B)+'" stroke="#0A1733" stroke-width="1" stroke-dasharray="2 3"/>');
+  s.push('<text x="'+num(x(EV.t)+6,1)+'" y="'+(Tp+11)+'" font-family="IBM Plex Mono, monospace" font-size="10" fill="#0A1733">DATA DATE</text>');
+  // markers
+  [[r.PV,"#5E9CC4","PV"],[r.EV,"#2FA37C","EV"],[r.AC,"#E15C4F","AC"]].forEach(function(p){
+    s.push('<circle cx="'+num(x(EV.t),1)+'" cy="'+num(y(p[0]),1)+'" r="4.5" fill="'+p[1]+'" stroke="#fff" stroke-width="1.5"/>');
+  });
+  s.push('<circle cx="'+num(x(EV.T),1)+'" cy="'+num(y(r.EAC),1)+'" r="4" fill="#0A1733"/>');
+  s.push('<text x="'+num(x(EV.T)-4,1)+'" y="'+num(y(r.EAC)-9,1)+'" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="#0A1733">EAC '+moneyK(r.EAC)+'</text>');
+  s.push('</svg>');
+  return s.join("");
+}
+function evmRender(){
+  $("#e_bac_v").textContent=money(EV.bac);
+  $("#e_t_v").textContent=EV.t+" of "+EV.T;
+  $("#e_pct_v").textContent=EV.pct+"%";
+  $("#e_ac_v").textContent=money(EV.ac);
+  var r=evmCalc();
+  $("#evmChart").innerHTML=evmChart(r);
+  function ro(k,v,n,cls){return '<div class="ro '+(cls||"")+'"><span class="rk">'+k+'</span><span class="rv">'+v+'</span><span class="rn">'+n+'</span></div>';}
+  var out="";
+  out+=ro("PV planned value",moneyK(r.PV),"Budget for work scheduled by now");
+  out+=ro("EV earned value",moneyK(r.EV),"Budget for work actually done");
+  out+=ro("AC actual cost",moneyK(r.AC),"What we have spent");
+  out+=ro("BAC budget",moneyK(EV.bac),"Total approved budget");
+  out+=ro("CV cost variance",moneyK(r.CV),r.CV<0?"Over budget on work done":"Under budget on work done",r.CV<0?"bad":"good");
+  out+=ro("SV schedule variance",moneyK(r.SV),r.SV<0?"Behind the plan":"Ahead of the plan",r.SV<0?"bad":"good");
+  out+=ro("CPI",num(r.CPI),"Work earned per dollar spent",r.CPI<0.95?"bad":(r.CPI<1?"warn":"good"));
+  out+=ro("SPI",num(r.SPI),"Work earned per dollar planned",r.SPI<0.95?"bad":(r.SPI<1?"warn":"good"));
+  out+=ro("EAC forecast",moneyK(r.EAC),"BAC divided by CPI",r.EAC>EV.bac?"bad":"good");
+  out+=ro("ETC to complete",moneyK(r.ETC),"Still to spend from today");
+  out+=ro("VAC variance at completion",moneyK(r.VAC),r.VAC<0?"Forecast overrun":"Forecast underrun",r.VAC<0?"bad":"good");
+  out+=ro("TCPI",num(r.TCPI),"Efficiency needed to still hit BAC",r.TCPI>1.05?"bad":(r.TCPI>1?"warn":"good"));
+  $("#evmRead").innerHTML=out;
+  var sched=r.SPI<0.98?"behind schedule":(r.SPI>1.02?"ahead of schedule":"on schedule");
+  var cost=r.CPI<0.98?"over budget":(r.CPI>1.02?"under budget":"on budget");
+  var cls=(r.SPI<0.98&&r.CPI<0.98)?"bad":((r.SPI>=0.98&&r.CPI>=0.98)?"good":"warn");
+  var extra="";
+  if(r.CPI>=1&&r.SPI<0.9)extra=" Careful: the cost picture looks good largely because the work has not been done yet. Do not report this as a healthy job.";
+  else if(r.TCPI>1.1)extra=" To still land on budget the team would need to run at "+num(r.TCPI)+" efficiency for the rest of the job, which has not happened so far. Re-baseline or escalate.";
+  else if(cls==="good")extra=" Keep the reporting cadence, and check that percent complete is being measured rather than estimated.";
+  $("#evmVerdict").innerHTML='<div class="verdict '+cls+'"><b>Verdict at month '+EV.t+':</b> the project is '+sched+' and '+cost+'. Forecast final cost '+money(r.EAC)+' against a budget of '+money(EV.bac)+', a variance at completion of '+money(r.VAC)+'.'+extra+'</div>';
+}
+["e_bac","e_t","e_pct","e_ac"].forEach(function(id){
+  $("#"+id).addEventListener("input",function(){
+    var v=parseFloat(this.value);
+    if(id==="e_bac")EV.bac=v; else if(id==="e_t")EV.t=v; else if(id==="e_pct")EV.pct=v; else EV.ac=v;
+    evmRender();
+  });
+});
+$$("[data-evm]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var k=this.getAttribute("data-evm");
+    if(k==="healthy"){EV.bac=2400000;EV.t=6;EV.pct=52;EV.ac=1210000;}
+    if(k==="creep"){EV.bac=2400000;EV.t=6;EV.pct=46;EV.ac=1290000;}
+    if(k==="trouble"){EV.bac=2400000;EV.t=8;EV.pct=51;EV.ac=1720000;}
+    $("#e_bac").value=EV.bac;$("#e_t").value=EV.t;$("#e_pct").value=EV.pct;$("#e_ac").value=EV.ac;
+    evmRender();
+  });
+});
+evmRender();
+
+/* ============================================================
+   DEMO 2, RISK REGISTER
+   ============================================================ */
+var RISKS=[
+ {id:"R1",n:"Ground conditions worse than the borehole log suggests",p:35,i:240000,r:"Early trial pits, provisional sum in the contract"},
+ {id:"R2",n:"Curtain wall supplier lead time slips past the sequence",p:45,i:120000,r:"Place the order at 60% design, hold a second source"},
+ {id:"R3",n:"Winter weather stops concrete pours",p:60,i:65000,r:"Move slab pours forward, price heating and hoarding"},
+ {id:"R4",n:"Electrical subcontractor becomes insolvent",p:12,i:480000,r:"Credit check quarterly, hold a named alternate"},
+ {id:"R5",n:"Late client change to the level 3 layout",p:55,i:90000,r:"Freeze design gate with a signed sign off"},
+ {id:"R6",n:"Permit approval delayed beyond Q3",p:25,i:310000,r:"Pre application meeting, resequence to enabling works"}
+];
+var riskSel=0;
+function band(v,cuts){for(var i=0;i<cuts.length;i++){if(v<cuts[i])return i+1;}return 5;}
+function pBand(p){return band(p,[10,30,50,70]);}
+function iBand(v){return band(v,[25000,75000,150000,300000]);}
+function cellColor(score){if(score<=4)return "#2FA37C";if(score<=9)return "#8CBF3F";if(score<=14)return "#F0B429";if(score<=19)return "#E58A2E";return "#E15C4F";}
+function riskRender(){
+  var total=0,top=null;
+  RISKS.forEach(function(r){r.emv=r.p/100*r.i;total+=r.emv;if(!top||r.emv>top.emv)top=r;});
+  var t='<thead><tr><th>Risk</th><th>Prob</th><th>Impact</th><th>EMV</th><th>Score</th></tr></thead><tbody>';
+  RISKS.forEach(function(r,i){
+    var sc=pBand(r.p)*iBand(r.i);
+    t+='<tr data-ri="'+i+'" style="cursor:pointer'+(i===riskSel?";background:#EEF4FA":"")+'">'+
+      '<td class="nm"><b style="font-family:var(--mono);font-size:11px;color:#5A6B87">'+r.id+'</b> '+esc(r.n)+
+      '<div style="margin-top:6px"><input type="range" min="1" max="95" step="1" value="'+r.p+'" data-rp="'+i+'" aria-label="Probability for '+r.id+'"></div></td>'+
+      '<td>'+r.p+'%</td>'+
+      '<td><input type="number" value="'+r.i+'" step="5000" min="0" data-ri-imp="'+i+'" aria-label="Impact for '+r.id+'"></td>'+
+      '<td><b>'+money(r.emv)+'</b></td>'+
+      '<td style="color:'+cellColor(sc)+';font-weight:600">'+sc+'</td></tr>';
+  });
+  t+='</tbody><tfoot><tr class="tot"><td class="nm">Contingency indicated by the register</td><td></td><td></td><td colspan="2"><b>'+money(total)+'</b></td></tr></tfoot>';
+  $("#riskTable").innerHTML=t;
+
+  var W=340,H=300,pad=42,cw=(W-pad-10)/5,ch=(H-pad-24)/5,s=[];
+  s.push('<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block" role="img" aria-label="Risk matrix">');
+  for(var pi=1;pi<=5;pi++)for(var ii=1;ii<=5;ii++){
+    var x=pad+(ii-1)*cw,y=24+(5-pi)*ch;
+    s.push('<rect x="'+num(x,1)+'" y="'+num(y,1)+'" width="'+num(cw-2,1)+'" height="'+num(ch-2,1)+'" fill="'+cellColor(pi*ii)+'" opacity=".2"/>');
+  }
+  RISKS.forEach(function(r,i){
+    var bx=iBand(r.i),by=pBand(r.p);
+    var x=pad+(bx-1)*cw+cw/2-1,y=24+(5-by)*ch+ch/2-1;
+    var sel=i===riskSel;
+    s.push('<circle cx="'+num(x,1)+'" cy="'+num(y,1)+'" r="'+(sel?15:12)+'" fill="'+cellColor(bx*by)+'" stroke="'+(sel?"#0A1733":"#fff")+'" stroke-width="'+(sel?2.5:1.5)+'"/>');
+    s.push('<text x="'+num(x,1)+'" y="'+num(y+4,1)+'" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#fff">'+r.id+'</text>');
+  });
+  s.push('<text x="'+(pad+(W-pad-10)/2)+'" y="'+(H-4)+'" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5A6B87" letter-spacing="1.4">IMPACT &#8594;</text>');
+  s.push('<text x="12" y="'+(24+(H-pad-24)/2)+'" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5A6B87" letter-spacing="1.4" transform="rotate(-90 12 '+(24+(H-pad-24)/2)+')">PROBABILITY &#8594;</text>');
+  s.push('</svg>');
+  $("#riskMatrix").innerHTML=s.join("");
+
+  var sel=RISKS[riskSel];
+  $("#riskRead").innerHTML=
+    '<div class="ro"><span class="rk">Total contingency, sum of EMV</span><span class="rv">'+money(total)+'</span><span class="rn">On a 5.5M budget that is '+num(total/5500000*100,1)+'% of cost</span></div>'+
+    '<div class="ro"><span class="rk">Largest exposure by EMV</span><span class="rv" style="font-size:15px">'+top.id+', '+money(top.emv)+'</span><span class="rn">'+esc(top.n)+'</span></div>'+
+    '<div class="ro"><span class="rk">Selected, '+sel.id+' response</span><span class="rv" style="font-size:14px;line-height:1.5">'+esc(sel.r)+'</span><span class="rn">Click any row to change the selection</span></div>';
+}
+$("#riskTable").addEventListener("input",function(e){
+  var t=e.target;
+  if(t.hasAttribute("data-rp")){RISKS[+t.getAttribute("data-rp")].p=+t.value;riskSel=+t.getAttribute("data-rp");riskRender();}
+  if(t.hasAttribute("data-ri-imp")){RISKS[+t.getAttribute("data-ri-imp")].i=Math.max(0,+t.value||0);riskRender();}
+});
+$("#riskTable").addEventListener("click",function(e){
+  var tr=e.target.closest("tr[data-ri]");
+  if(tr&&e.target.tagName!=="INPUT"){riskSel=+tr.getAttribute("data-ri");riskRender();}
+});
+riskRender();
+
+/* ============================================================
+   DEMO 3, ESTIMATE BUILD UP
+   ============================================================ */
+var EST_BASE=[
+ {n:"Concrete, slab and foundations",c:"Materials",q:640,u:"m3",r:185},
+ {n:"Structural steel, supply",c:"Materials",q:92,u:"t",r:3400},
+ {n:"Steel erection crew",c:"Labour",q:480,u:"hr",r:92},
+ {n:"Formwork carpenters",c:"Labour",q:1240,u:"hr",r:78},
+ {n:"Mobile crane and operator",c:"Equipment",q:22,u:"day",r:1850},
+ {n:"Excavator, 20t with operator",c:"Equipment",q:15,u:"day",r:1250},
+ {n:"Facade package, curtain wall",c:"Subcontract",q:1180,u:"m2",r:760},
+ {n:"Mechanical and electrical",c:"Subcontract",q:1,u:"sum",r:1240000}
+];
+var EST=JSON.parse(JSON.stringify(EST_BASE));
+var MK={site:8,ho:5,cont:8,esc:3,profit:7};
+var GFA=4200;
+function estRender(){
+  var t='<thead><tr><th>Item</th><th>Cat</th><th>Qty</th><th>Unit</th><th>Rate</th><th>Amount</th></tr></thead><tbody>';
+  var direct=0,byCat={};
+  EST.forEach(function(it,i){
+    var amt=it.q*it.r;direct+=amt;byCat[it.c]=(byCat[it.c]||0)+amt;
+    t+='<tr><td class="nm">'+esc(it.n)+'</td><td style="text-align:left;font-size:11px;color:#5A6B87">'+it.c+'</td>'+
+      '<td><input type="number" value="'+it.q+'" step="any" data-eq="'+i+'" aria-label="Quantity"></td>'+
+      '<td style="color:#5A6B87">'+it.u+'</td>'+
+      '<td><input type="number" value="'+it.r+'" step="any" data-er="'+i+'" aria-label="Rate"></td>'+
+      '<td><b>'+money(amt)+'</b></td></tr>';
+  });
+  t+='<tr class="tot"><td class="nm">Total direct cost</td><td></td><td></td><td></td><td></td><td>'+money(direct)+'</td></tr></tbody>';
+  $("#estTable").innerHTML=t;
+
+  var site=direct*MK.site/100;
+  var sub1=direct+site;
+  var ho=sub1*MK.ho/100;
+  var sub2=sub1+ho;
+  var esc_=sub2*MK.esc/100;
+  var cont=(sub2+esc_)*MK.cont/100;
+  var sub3=sub2+esc_+cont;
+  var profit=sub3*MK.profit/100;
+  var tender=sub3+profit;
+  var rows=[["Direct cost",direct,"#0A1733"],["Site overhead",site,"#5E9CC4"],["Head office",ho,"#8FC7E8"],["Escalation",esc_,"#A88BE0"],["Contingency",cont,"#F0B429"],["Profit",profit,"#2FA37C"]];
+  var h="";
+  rows.forEach(function(r){
+    var w=Math.max(1,r[1]/tender*100);
+    h+='<div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>'+r[0]+'</span><span style="font-family:var(--mono)">'+money(r[1])+'</span></div>'+
+       '<div style="height:8px;background:#E4E9F1"><div style="height:8px;width:'+num(w,1)+'%;background:'+r[2]+'"></div></div></div>';
+  });
+  h+='<div class="readout" style="grid-template-columns:1fr;margin-top:14px">'+
+     '<div class="ro"><span class="rk">Tender price</span><span class="rv">'+money(tender)+'</span><span class="rn">'+money(tender/GFA)+' per m2 over '+GFA.toLocaleString("en-US")+' m2 GFA</span></div>'+
+     '<div class="ro"><span class="rk">Mark up on direct cost</span><span class="rv">'+num((tender/direct-1)*100,1)+'%</span><span class="rn">Everything above the direct cost line</span></div>'+
+     '</div>';
+  h+='<div style="margin-top:12px;font-family:var(--mono);font-size:11px;color:#5A6B87">Split by category: '+Object.keys(byCat).map(function(k){return k+" "+num(byCat[k]/direct*100,0)+"%";}).join(" &middot; ")+'</div>';
+  $("#estStack").innerHTML=h;
+}
+$("#estTable").addEventListener("input",function(e){
+  var t=e.target;
+  if(t.hasAttribute("data-eq"))EST[+t.getAttribute("data-eq")].q=parseFloat(t.value)||0;
+  if(t.hasAttribute("data-er"))EST[+t.getAttribute("data-er")].r=parseFloat(t.value)||0;
+  estRender();
+});
+["site","ho","cont","esc","profit"].forEach(function(k){
+  var inp=$("#m_"+k);
+  inp.addEventListener("input",function(){MK[k]=parseFloat(this.value);$("#m_"+k+"_v").textContent=MK[k]+"%";estRender();});
+});
+$$("[data-est]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var k=this.getAttribute("data-est");
+    if(k==="reset")EST=JSON.parse(JSON.stringify(EST_BASE));
+    if(k==="steel")EST[1].r=Math.round(EST_BASE[1].r*1.12);
+    if(k==="labour"){EST[2].r=Math.round(EST_BASE[2].r*1.08);EST[3].r=Math.round(EST_BASE[3].r*1.08);}
+    if(k==="value"){EST[6].r=545;EST[6].n="Facade package, insulated panel and punched windows";}
+    estRender();
+  });
+});
+estRender();
+
+/* ============================================================
+   DEMO 4, MONTHLY COST REPORT
+   ============================================================ */
+var CC_BASE=[
+ {c:"01",n:"General requirements",b:364000,cm:352000,s:196000,p:52},
+ {c:"03",n:"Concrete",b:1180000,cm:1195000,s:1010000,p:84},
+ {c:"05",n:"Metals, structural steel",b:940000,cm:928000,s:742000,p:80},
+ {c:"07",n:"Thermal and moisture",b:310000,cm:318000,s:141000,p:44},
+ {c:"08",n:"Openings and glazing",b:896000,cm:934000,s:402000,p:41},
+ {c:"09",n:"Finishes",b:420000,cm:404000,s:96000,p:22},
+ {c:"23",n:"Mechanical",b:780000,cm:786000,s:355000,p:45},
+ {c:"26",n:"Electrical",b:610000,cm:602000,s:268000,p:43}
+];
+var CC=JSON.parse(JSON.stringify(CC_BASE));
+var THRESH=5;
+function ccRender(){
+  var tb=0,tcm=0,ts=0,tf=0,flags=0;
+  var t='<thead><tr><th>Code</th><th>Package</th><th>Budget</th><th>Committed</th><th>Spent</th><th>% cmp</th><th>Forecast final</th><th>Variance</th><th>Var %</th></tr></thead><tbody>';
+  CC.forEach(function(r,i){
+    var f=r.p>0?r.s/(r.p/100):r.b;
+    f=Math.max(f,r.cm);
+    var v=r.b-f, vp=r.b?v/r.b*100:0;
+    var flag=vp<-THRESH; if(flag)flags++;
+    tb+=r.b;tcm+=r.cm;ts+=r.s;tf+=f;
+    t+='<tr'+(flag?' class="flag"':'')+'><td style="color:#5A6B87">'+r.c+'</td><td class="nm">'+esc(r.n)+'</td>'+
+      '<td>'+money(r.b)+'</td><td>'+money(r.cm)+'</td>'+
+      '<td><input type="number" value="'+r.s+'" step="1000" data-cs="'+i+'" aria-label="Spent"></td>'+
+      '<td><input type="number" value="'+r.p+'" step="1" min="0" max="100" style="width:64px" data-cp="'+i+'" aria-label="Percent complete"></td>'+
+      '<td>'+money(f)+'</td>'+
+      '<td class="'+(v<0?"neg":"pos")+'"><b>'+money(v)+'</b></td>'+
+      '<td class="'+(v<0?"neg":"pos")+'">'+num(vp,1)+'%</td></tr>';
+  });
+  var tv=tb-tf;
+  t+='</tbody><tfoot><tr class="tot"><td></td><td class="nm">Project total</td><td>'+money(tb)+'</td><td>'+money(tcm)+'</td><td>'+money(ts)+'</td><td>'+num(ts/tf*100,0)+'%</td><td>'+money(tf)+'</td><td class="'+(tv<0?"neg":"pos")+'">'+money(tv)+'</td><td class="'+(tv<0?"neg":"pos")+'">'+num(tv/tb*100,1)+'%</td></tr></tfoot>';
+  $("#ctrlTable").innerHTML=t;
+  function ro(k,v,n,cls){return '<div class="ro '+(cls||"")+'"><span class="rk">'+k+'</span><span class="rv">'+v+'</span><span class="rn">'+n+'</span></div>';}
+  $("#ctrlRead").innerHTML=
+    ro("Approved budget",moneyK(tb),"Contract value plus approved changes")+
+    ro("Forecast final cost",moneyK(tf),"Extrapolated from spend and progress",tf>tb?"bad":"good")+
+    ro("Variance at completion",moneyK(tv),tv<0?"Forecast overrun":"Forecast saving",tv<0?"bad":"good")+
+    ro("Exception lines",String(flags),"Packages worse than "+num(THRESH,1)+"% adverse",flags>0?"warn":"good");
+  var cls=tv<-tb*0.02?"bad":(tv<0?"warn":"good");
+  var msg=flags===0?"No package breaches the threshold this period. Report it, and still check that percent complete is measured rather than claimed."
+    :flags+" package"+(flags>1?"s are":" is")+" outside the threshold and needs a written explanation with a recovery action and an owner. Do not send this report without them.";
+  $("#ctrlVerdict").innerHTML='<div class="verdict '+cls+'"><b>This month:</b> forecast final cost '+money(tf)+' against '+money(tb)+' approved, a variance of '+money(tv)+'. '+msg+'</div>';
+}
+$("#ctrlTable").addEventListener("input",function(e){
+  var t=e.target;
+  if(t.hasAttribute("data-cs"))CC[+t.getAttribute("data-cs")].s=Math.max(0,parseFloat(t.value)||0);
+  if(t.hasAttribute("data-cp"))CC[+t.getAttribute("data-cp")].p=Math.max(0,Math.min(100,parseFloat(t.value)||0));
+  ccRender();
+});
+$("#c_thresh").addEventListener("input",function(){THRESH=parseFloat(this.value);$("#c_thresh_v").textContent=num(THRESH,1)+"%";ccRender();});
+$$("[data-ctrl]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var k=this.getAttribute("data-ctrl");
+    if(k==="reset")CC=JSON.parse(JSON.stringify(CC_BASE));
+    if(k==="bad"){CC[1].s=1145000;CC[1].p=84;CC[4].s=498000;CC[4].p=41;}
+    if(k==="claim"){CC[4].b+=142000;CC[4].cm+=138000;}
+    ccRender();
+  });
+});
+ccRender();
+
+/* ============================================================
+   MODULE 3, BIM DIMENSIONS
+   ============================================================ */
+var DIMS=[
+ {d:"3D",t:"Geometry",x:"The model itself: objects with type, material and location. Coordination and clash detection live here.",tools:"Revit, Archicad, Tekla Structures, OpenBuildings Designer",pay:"Rework avoided"},
+ {d:"4D",t:"Time",x:"The model linked to the schedule, so you can watch the sequence play and spot a crane that cannot reach or a trade stacked on itself.",tools:"Navisworks TimeLiner, Bentley SYNCHRO, Powerproject BIM",pay:"Programme risk found early"},
+ {d:"5D",t:"Cost",x:"Quantities from the model linked to rates, so a design change reprices itself. This is the dimension this lesson cares about.",tools:"RIB CostX, CostOS, Vico Office, Autodesk Takeoff, Navisworks Quantification",pay:"Faster, firmer estimates"},
+ {d:"6D",t:"Sustainability",x:"Energy performance and embodied carbon attached to the same objects, so environmental and cost decisions get made together.",tools:"Revit energy analysis, One Click LCA, CostX carbon calculator",pay:"Operating cost and carbon"},
+ {d:"7D",t:"Operation",x:"Asset data, warranties and maintenance schedules handed to the owner, usually as COBie. The dimension owners pay for and contractors forget.",tools:"COBie export, IBM Maximo, Archibus, Bentley AssetWise",pay:"Whole life cost"}
+];
+(function(){
+  var host=$("#dims");
+  var wrap=el("div",{});
+  var bar=el("div",{"class":"btnrow",style:"margin:0 0 14px"});
+  var body=el("div",{"class":"card",style:"background:var(--ink3);border-color:var(--line2)"});
+  DIMS.forEach(function(d,i){
+    var b=el("button",{"class":"bbtn ghost",style:"color:var(--sky);border-color:var(--line2)"},d.d+" "+d.t);
+    b.addEventListener("click",function(){
+      $$("button",bar).forEach(function(x){x.style.background="transparent";x.style.color="var(--sky)";});
+      this.style.background="var(--sky)";this.style.color="var(--ink)";
+      body.innerHTML='<div class="k">'+d.d+' &middot; '+esc(d.t)+'</div><p style="color:var(--txt);font-size:15px">'+esc(d.x)+'</p>'+
+        '<div class="chips" style="margin-top:14px">'+d.tools.split(", ").map(function(t){return '<span class="chip">'+esc(t)+'</span>';}).join("")+'</div>'+
+        '<p style="margin-top:14px;font-family:var(--mono);font-size:11.5px;color:var(--amber)">Pays back through: '+esc(d.pay)+'</p>';
+      if(i===2)body.innerHTML+='<p style="margin-top:10px;font-size:13.5px;color:var(--dim)">Most organisations stall between 3D and 4D. Getting to 5D is not a software purchase, it is an agreement that every modelled object carries the properties your cost codes need.</p>';
+    });
+    bar.appendChild(b);
+  });
+  wrap.appendChild(bar);wrap.appendChild(body);host.appendChild(wrap);
+  $$("button",bar)[2].click();
+})();
+
+/* ============================================================
+   DEMO 5, 5D TAKEOFF
+   ============================================================ */
+var OPT="A";
+var ELEMS=[
+ {id:"slab",n:"Ground slab, 200mm",q:1180,u:"m2",r:155},
+ {id:"steel",n:"Structural steel frame",q:62,u:"t",r:3400},
+ {id:"ewall",n:"External wall build up",q:538,u:"m2",r:310},
+ {id:"iwall",n:"Internal partitions",q:186,u:"m2",r:128},
+ {id:"win",n:"Windows, punched openings",q:24,u:"no",r:1150},
+ {id:"door",n:"Doors, internal and external",q:18,u:"no",r:1450},
+ {id:"roof",n:"Roof assembly",q:1180,u:"m2",r:210}
+];
+function elemsFor(opt){
+  var e=JSON.parse(JSON.stringify(ELEMS));
+  if(opt==="B"){
+    e[2].q=328;
+    e[4]={id:"win",n:"Curtain wall, unitised",q:268,u:"m2",r:760};
+  }
+  return e;
+}
+var taken={};
+function planSVG(){
+  var s=[],W=520,H=340;
+  var bx=44,by=42,bw=432,bh=246;
+  s.push('<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block;background:#FBFCFE" role="img" aria-label="Building plan, element classes">');
+  s.push('<defs><pattern id="hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="7" stroke="#8FC7E8" stroke-width="2.5"/></pattern></defs>');
+  // slab
+  s.push('<g id="g-slab" opacity="'+(taken.slab?1:.55)+'"><rect x="'+bx+'" y="'+by+'" width="'+bw+'" height="'+bh+'" fill="'+(taken.slab?"url(#hatch)":"#EDF1F6")+'" stroke="#C3CEDD"/></g>');
+  // roof outline
+  s.push('<g id="g-roof" opacity="'+(taken.roof?1:0)+'"><rect x="'+(bx-7)+'" y="'+(by-7)+'" width="'+(bw+14)+'" height="'+(bh+14)+'" fill="none" stroke="#A88BE0" stroke-width="3" stroke-dasharray="8 5"/><text x="'+(bx+6)+'" y="'+(by-13)+'" font-family="IBM Plex Mono, monospace" font-size="10" fill="#A88BE0">ROOF ASSEMBLY</text></g>');
+  // external walls
+  s.push('<g id="g-ewall" opacity="'+(taken.ewall?1:.5)+'"><rect x="'+bx+'" y="'+by+'" width="'+bw+'" height="'+bh+'" fill="none" stroke="'+(taken.ewall?"#0A1733":"#8494AC")+'" stroke-width="'+(taken.ewall?9:6)+'"/></g>');
+  // internal partitions
+  var parts=[[bx+150,by,bx+150,by+150],[bx+150,by+150,bx+320,by+150],[bx+320,by+150,bx+320,by+bh],[bx,by+96,bx+150,by+96]];
+  s.push('<g id="g-iwall" opacity="'+(taken.iwall?1:.5)+'">');
+  parts.forEach(function(p){s.push('<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+p[2]+'" y2="'+p[3]+'" stroke="'+(taken.iwall?"#2FA37C":"#9FB0C6")+'" stroke-width="'+(taken.iwall?6:4)+'"/>');});
+  s.push('</g>');
+  // openings
+  s.push('<g id="g-win" opacity="'+(taken.win?1:.5)+'">');
+  if(OPT==="A"){
+    for(var i=0;i<12;i++){var wx=bx+22+i*34;s.push('<rect x="'+wx+'" y="'+(by+bh-5)+'" width="24" height="10" fill="'+(taken.win?"#E15C4F":"#C9D3E0")+'"/>');}
+    for(var j=0;j<12;j++){var wy=by+18+j*18;if(wy<by+bh-18)s.push('<rect x="'+(bx-5)+'" y="'+num(wy,0)+'" width="10" height="14" fill="'+(taken.win?"#E15C4F":"#C9D3E0")+'"/>');}
+  }else{
+    s.push('<rect x="'+(bx+8)+'" y="'+(by+bh-6)+'" width="'+(bw-16)+'" height="12" fill="'+(taken.win?"#E15C4F":"#C9D3E0")+'"/>');
+    s.push('<rect x="'+(bx-6)+'" y="'+(by+8)+'" width="12" height="'+(bh-16)+'" fill="'+(taken.win?"#E15C4F":"#C9D3E0")+'"/>');
+    s.push('<text x="'+(bx+bw/2)+'" y="'+(by+bh+26)+'" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#E15C4F">UNITISED CURTAIN WALL</text>');
+  }
+  s.push('</g>');
+  // doors
+  s.push('<g id="g-door" opacity="'+(taken.door?1:.5)+'">');
+  [[bx+150,by+60],[bx+150,by+200],[bx+320,by+210],[bx+70,by+96],[bx+240,by+150],[bx+390,by+bh]].forEach(function(d){
+    s.push('<circle cx="'+d[0]+'" cy="'+d[1]+'" r="'+(taken.door?8:6)+'" fill="none" stroke="'+(taken.door?"#F0B429":"#C9D3E0")+'" stroke-width="3"/>');
+  });
+  s.push('</g>');
+  // steel columns
+  s.push('<g id="g-steel" opacity="'+(taken.steel?1:.5)+'">');
+  for(var cx=0;cx<6;cx++)for(var cy=0;cy<4;cy++){
+    var px=bx+40+cx*70,py=by+34+cy*60;
+    s.push('<rect x="'+px+'" y="'+py+'" width="'+(taken.steel?11:8)+'" height="'+(taken.steel?11:8)+'" fill="'+(taken.steel?"#5E9CC4":"#C9D3E0")+'"/>');
+  }
+  s.push('</g>');
+  s.push('<text x="'+bx+'" y="'+(H-14)+'" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5A6B87">SINGLE STOREY &middot; 1,180 m2 GFA &middot; OPTION '+OPT+'</text>');
+  s.push('</svg>');
+  return s.join("");
+}
+function toRender(){
+  $("#planView").innerHTML=planSVG();
+  var e=elemsFor(OPT),total=0,rows="";
+  var t='<thead><tr><th>Element class</th><th>Qty</th><th>Unit</th><th>Rate</th><th>Amount</th></tr></thead><tbody>';
+  e.forEach(function(x){
+    var on=!!taken[x.id];
+    var amt=x.q*x.r; if(on)total+=amt;
+    t+='<tr data-el="'+x.id+'" style="cursor:pointer;'+(on?"":"opacity:.45")+'">'+
+      '<td class="nm">'+(on?"&#9632; ":"&#9633; ")+esc(x.n)+'</td>'+
+      '<td>'+(on?x.q.toLocaleString("en-US"):"&middot;")+'</td><td style="color:#5A6B87">'+x.u+'</td>'+
+      '<td>'+(on?money(x.r):"&middot;")+'</td><td><b>'+(on?money(amt):"&middot;")+'</b></td></tr>';
+  });
+  var n=Object.keys(taken).filter(function(k){return taken[k];}).length;
+  t+='<tr class="tot"><td class="nm">Measured so far, '+n+' of '+e.length+' classes</td><td></td><td></td><td></td><td>'+money(total)+'</td></tr></tbody>';
+  $("#toTable").innerHTML=t;
+
+  var a=elemsFor("A").reduce(function(s,x){return s+x.q*x.r;},0);
+  var b=elemsFor("B").reduce(function(s,x){return s+x.q*x.r;},0);
+  var d=b-a;
+  $("#optOut").innerHTML='<div class="readout" style="grid-template-columns:repeat(2,1fr)">'+
+    '<div class="ro'+(OPT==="A"?" good":"")+'"><span class="rk">Option A, punched windows</span><span class="rv">'+moneyK(a)+'</span><span class="rn">24 units, 538 m2 opaque wall</span></div>'+
+    '<div class="ro'+(OPT==="B"?" bad":"")+'"><span class="rk">Option B, curtain wall</span><span class="rv">'+moneyK(b)+'</span><span class="rn">268 m2 glazing, 328 m2 opaque wall</span></div>'+
+    '</div><div class="verdict '+(OPT==="B"?"warn":"")+'" style="margin-top:12px"><b>Delta '+money(d)+', '+num(d/a*100,1)+'% on measured works.</b> The model produced that comparison from the same geometry in one click. Note what did not change: slab, frame, roof and doors are identical, so the whole difference sits in the facade line.</div>';
+}
+$("#planView").addEventListener("click",function(e){
+  var g=e.target.closest?e.target.closest('g[id^="g-"]'):null;
+  if(!g)return;
+  var k=g.id.slice(2);
+  taken[k]=!taken[k];
+  toRender();
+});
+$("#toTable").addEventListener("click",function(e){
+  var tr=e.target.closest("tr[data-el]");
+  if(!tr)return;
+  var k=tr.getAttribute("data-el");
+  taken[k]=!taken[k];
+  toRender();
+});
+$("#btnAuto").addEventListener("click",function(){
+  var ids=elemsFor(OPT).map(function(x){return x.id;}),i=0;
+  taken={};toRender();
+  var iv=setInterval(function(){
+    if(i>=ids.length){clearInterval(iv);return;}
+    taken[ids[i]]=true;i++;toRender();
+  },230);
+});
+$("#btnClearTo").addEventListener("click",function(){taken={};toRender();});
+$$("[data-opt]").forEach(function(b){
+  b.addEventListener("click",function(){
+    OPT=this.getAttribute("data-opt");
+    $$("[data-opt]").forEach(function(x){x.className="bbtn ghost";});
+    this.className="bbtn on";
+    toRender();
+  });
+});
+toRender();
+
+/* ============================================================
+   DEMO 6, COST OF CHANGE CURVE
+   ============================================================ */
+var PHASES=[
+ {a:0,b:14,n:"Concept design",cost:1400,note:"A change here is a conversation and a redrawn sketch."},
+ {a:14,b:36,n:"Design development",cost:6200,note:"Coordination between disciplines has started. Changes ripple."},
+ {a:36,b:58,n:"Documentation",cost:19000,note:"Drawings, specifications and schedules all have to be reissued."},
+ {a:58,b:72,n:"Procurement and tender",cost:41000,note:"Packages are priced or awarded. A change is a variation before work starts."},
+ {a:72,b:94,n:"Construction",cost:112000,note:"Materials ordered, work in place. Change means removal, rework and delay."},
+ {a:94,b:100,n:"Handover",cost:186000,note:"Change now is a defect or a retrofit, and it lands in the operating budget."}
+];
+function phaseAt(x){for(var i=0;i<PHASES.length;i++){if(x<=PHASES[i].b)return PHASES[i];}return PHASES[PHASES.length-1];}
+function curveRender(){
+  var x=parseFloat($("#ph").value);
+  var ph=phaseAt(x);
+  $("#ph_v").textContent=ph.n;
+  var W=560,H=300,L=44,R=16,T=16,B=44;
+  var px=function(v){return L+(v/100)*(W-L-R);};
+  var py=function(v){return T+(1-v/100)*(H-T-B);};
+  function mk(fn){var d="";for(var i=0;i<=60;i++){var t=i/60*100;d+=(i?"L":"M")+num(px(t),1)+" "+num(py(fn(t)),1);}return d;}
+  var influence=function(t){return 100*Math.pow(1-t/100,1.5);};
+  var costChange=function(t){return 3+97*Math.pow(t/100,2.2);};
+  var trad=function(t){return 96*Math.exp(-Math.pow((t-64)/20,2));};
+  var bim=function(t){return 96*Math.exp(-Math.pow((t-30)/19,2));};
+  var s=[];
+  s.push('<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block" role="img" aria-label="Cost of change curve">');
+  PHASES.forEach(function(p,i){
+    if(i%2===0)s.push('<rect x="'+num(px(p.a),1)+'" y="'+T+'" width="'+num(px(p.b)-px(p.a),1)+'" height="'+(H-T-B)+'" fill="#EEF2F7"/>');
+    s.push('<text x="'+num((px(p.a)+px(p.b))/2,1)+'" y="'+(H-24)+'" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#5A6B87">'+p.n.split(" ")[0].toUpperCase()+'</text>');
+  });
+  s.push('<path d="'+mk(trad)+'" fill="none" stroke="#8FC7E8" stroke-width="2"/>');
+  s.push('<path d="'+mk(bim)+'" fill="none" stroke="#A88BE0" stroke-width="2" stroke-dasharray="6 4"/>');
+  s.push('<path d="'+mk(influence)+'" fill="none" stroke="#2FA37C" stroke-width="3"/>');
+  s.push('<path d="'+mk(costChange)+'" fill="none" stroke="#E15C4F" stroke-width="3"/>');
+  s.push('<line x1="'+num(px(x),1)+'" y1="'+T+'" x2="'+num(px(x),1)+'" y2="'+(H-B)+'" stroke="#0A1733" stroke-width="1.5"/>');
+  s.push('<circle cx="'+num(px(x),1)+'" cy="'+num(py(influence(x)),1)+'" r="5" fill="#2FA37C" stroke="#fff" stroke-width="1.5"/>');
+  s.push('<circle cx="'+num(px(x),1)+'" cy="'+num(py(costChange(x)),1)+'" r="5" fill="#E15C4F" stroke="#fff" stroke-width="1.5"/>');
+  s.push('<text x="'+L+'" y="'+(T+10)+'" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5A6B87">HIGH</text>');
+  s.push('<text x="'+L+'" y="'+(H-B-3)+'" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5A6B87">LOW</text>');
+  s.push('<text x="'+(W-R)+'" y="'+(H-6)+'" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5A6B87">PROJECT TIME &#8594;</text>');
+  s.push('</svg>');
+  $("#curveChart").innerHTML=s.join("");
+  $("#curveRead").innerHTML=
+    '<div class="ro"><span class="rk">Same change, relocate one mechanical riser</span><span class="rv">'+money(ph.cost)+'</span><span class="rn">'+esc(ph.note)+'</span></div>'+
+    '<div class="ro '+(influence(x)<40?"bad":"good")+'"><span class="rk">Ability to still influence cost</span><span class="rv">'+num(influence(x),0)+'%</span><span class="rn">Relative to the start of design</span></div>';
+  var h='<table class="dt"><tbody>';
+  PHASES.forEach(function(p){
+    h+='<tr'+(p===ph?' style="background:#EEF4FA"':'')+'><td class="nm" style="font-size:12px">'+esc(p.n)+'</td><td><b>'+money(p.cost)+'</b></td><td style="color:#5A6B87">'+num(p.cost/PHASES[0].cost,0)+'x</td></tr>';
+  });
+  h+='</tbody></table>';
+  $("#curveTable").innerHTML=h;
+}
+$("#ph").addEventListener("input",curveRender);
+curveRender();
+
+/* ============================================================
+   MODULE 4, SOFTWARE STACK
+   ============================================================ */
+var STACK=[
+ {n:"Primavera P6 EPPM",v:"Oracle",c:"Schedule",u:"The contractual schedule of record on large construction and engineering. XER is the exchange format everyone argues over."},
+ {n:"Oracle Primavera Cloud",v:"Oracle",c:"Schedule",u:"Newer collaborative planning, plus a central risk register and quantitative risk analysis that links back to P6."},
+ {n:"Microsoft Project",v:"Microsoft",c:"Schedule",u:"Fit out, small works and internal programmes. Baselines, cost tracking and basic earned value."},
+ {n:"Powerproject",v:"Elecosoft",c:"Schedule",u:"Common in UK contracting. Powerproject BIM adds model linked 4D sequencing."},
+ {n:"Smartsheet",v:"Smartsheet",c:"Schedule",u:"The honest upgrade for a team currently running the programme in a spreadsheet."},
+ {n:"Procore",v:"Procore",c:"Cost",u:"North American general contractor default. Budget, commitments, change orders and the paper trail behind every budget movement."},
+ {n:"Primavera Unifier",v:"Oracle",c:"Cost",u:"Owner side cost control, contracts and capital programme management, tied to P6 cost codes."},
+ {n:"InEight Control",v:"InEight",c:"Cost",u:"Strong on self perform earned value and field progress against budget quantities."},
+ {n:"SAP / Oracle ERP",v:"SAP, Oracle",c:"Cost",u:"The financial book of record. Project systems sit in front of it, not instead of it."},
+ {n:"Kahua",v:"Kahua",c:"Cost",u:"Programme management for owners, heavily used in public infrastructure."},
+ {n:"RIB CostX",v:"RIB Software",c:"Estimating",u:"2D and model based takeoff with live linked workbooks, so quantities and costs re-sync when the model revises."},
+ {n:"CostOS",v:"Nomitech",c:"Estimating",u:"Cost modelling, estimating and budgeting with risk analysis, used in construction and heavy industry."},
+ {n:"Candy",v:"RIB CCS",c:"Estimating",u:"Estimating plus planning and valuations, entrenched in civils and in Africa and the Middle East."},
+ {n:"Sage Estimating",v:"Sage",c:"Estimating",u:"Assembly and unit cost estimating that feeds straight into Sage accounting."},
+ {n:"Autodesk Takeoff",v:"Autodesk",c:"Estimating",u:"2D and 3D quantification inside the Autodesk cloud, so takeoff sits next to the models it came from."},
+ {n:"Bluebeam Revu",v:"Bluebeam",c:"Estimating",u:"PDF measurement and markup. Not a coordination tool, and do not shortlist it as one."},
+ {n:"Revit",v:"Autodesk",c:"BIM authoring",u:"The dominant building authoring tool. Schedules inside Revit are the first quantity source."},
+ {n:"Archicad",v:"Graphisoft",c:"BIM authoring",u:"Authoring where the schedule recalculates quantities and pushes cost assignments from the model."},
+ {n:"Tekla Structures",v:"Trimble",c:"BIM authoring",u:"Steel and concrete detailing precise enough to drive fabrication and cost coding."},
+ {n:"OpenBuildings Designer",v:"Bentley",c:"BIM authoring",u:"Bentley's authoring platform, common where the wider estate is already on ProjectWise."},
+ {n:"Navisworks Manage",v:"Autodesk",c:"Coordination",u:"Federate models from every discipline, run clash detection, and use Quantification and TimeLiner for 5D and 4D."},
+ {n:"Solibri",v:"Nemetschek",c:"Coordination",u:"Rule based model checking. Catches the missing property data that quietly breaks a model based takeoff."},
+ {n:"Revizto",v:"Revizto",c:"Coordination",u:"Issue tracking across disciplines in a shared 3D environment, popular because site teams will actually open it."},
+ {n:"SYNCHRO",v:"Bentley",c:"4D and 5D",u:"4D sequencing with cost loading and resource levelling, strong on infrastructure."},
+ {n:"Vico Office",v:"Trimble",c:"4D and 5D",u:"Integrated 5D with location based scheduling, aimed at contractors who want cost and time in one model."},
+ {n:"Forma Data Management",v:"Autodesk",c:"CDE",u:"Formerly Autodesk Docs. Common data environment with ISO 19650 workflows. Renamed March 2026."},
+ {n:"Forma Design Collaboration",v:"Autodesk",c:"CDE",u:"Formerly BIM Collaborate Pro. Cloud worksharing and clash detection for Revit and Civil 3D."},
+ {n:"ProjectWise",v:"Bentley",c:"CDE",u:"Long established CDE on infrastructure, with strong document control lineage."},
+ {n:"Aconex",v:"Oracle",c:"CDE",u:"Neutral CDE for correspondence and document control across contracting parties, used on very large programmes."},
+ {n:"Deltek Cobra",v:"Deltek",c:"Performance",u:"The reference EVM engine where earned value is contractually mandated under EIA-748."},
+ {n:"Deltek Acumen Risk",v:"Deltek",c:"Performance",u:"Monte Carlo schedule risk analysis over a P6 or MS Project schedule to produce a confidence dated finish."},
+ {n:"Safran Risk",v:"Safran",c:"Performance",u:"Integrated cost and schedule risk analysis, common on oil, gas and heavy industrial."},
+ {n:"Predict!",v:"Risk Decisions",c:"Performance",u:"Enterprise risk register with quantitative analysis, used in defence and infrastructure."},
+ {n:"COBie",v:"buildingSMART",c:"Handover",u:"Not software, a data exchange format. It is how the model becomes an asset register at handover."},
+ {n:"IFC",v:"buildingSMART",c:"Handover",u:"The open exchange standard. Ask for IFC deliverables or you will be locked into whichever vendor authored the model."},
+ {n:"Maximo",v:"IBM",c:"Handover",u:"Enterprise asset management. Where 7D data goes to earn its keep after practical completion."}
+];
+(function(){
+  var cats=[];STACK.forEach(function(s){if(cats.indexOf(s.c)<0)cats.push(s.c);});
+  var host=$("#stackFilters"),grid=$("#stackGrid"),active="All";
+  function draw(){
+    grid.innerHTML=STACK.filter(function(s){return active==="All"||s.c===active;}).map(function(s){
+      return '<div class="card"><div class="k">'+esc(s.c)+'</div><h4>'+esc(s.n)+'</h4>'+
+        '<p style="font-family:var(--mono);font-size:11px;color:var(--skyd);margin:2px 0 8px">'+esc(s.v)+'</p>'+
+        '<p>'+esc(s.u)+'</p></div>';
+    }).join("");
+  }
+  ["All"].concat(cats).forEach(function(c){
+    var b=el("button",{"class":"chip",style:"cursor:pointer;font-family:var(--mono)"},c);
+    if(c==="All")b.style.borderColor="var(--sky)",b.style.color="var(--sky)";
+    b.addEventListener("click",function(){
+      active=c;
+      $$("button",host).forEach(function(x){x.style.borderColor="";x.style.color="";});
+      this.style.borderColor="var(--sky)";this.style.color="var(--sky)";
+      draw();
+    });
+    host.appendChild(b);
+  });
+  draw();
+})();
+
+/* ============================================================
+   MODULE 5, KNOWLEDGE CHECK
+   ============================================================ */
+var QS=[
+ {q:"CPI on your package is 0.86. What does that mean in one sentence?",
+  o:["The job is 14% behind schedule","For every dollar spent, 86 cents of budgeted work has been earned","We have spent 86% of the budget","The forecast is 86% likely to be correct"],a:1,
+  e:"CPI is earned value divided by actual cost. Below 1.0 means each dollar is buying less work than the budget assumed. It says nothing directly about schedule, that is SPI."},
+ {q:"A package shows SPI 0.78 and CPI 1.12. What is the most likely explanation?",
+  o:["The team is performing brilliantly and is ahead of the plan","The budget was set too high","Work is behind, so money has not been spent yet and cost looks artificially healthy","The forecast at completion will be under budget"],a:2,
+  e:"This is the classic trap. Being behind schedule suppresses spend, which flatters CPI. Report both indices together or you will mislead the client and yourself."},
+ {q:"What is the single most important thing to agree before award so estimation and cost control can talk to each other?",
+  o:["Which vendor's software both parties will use","One shared cost breakdown structure","The reporting frequency","The contingency percentage"],a:1,
+  e:"Estimate structured by trade and cost report structured by code cannot be compared without a mapping exercise that nobody maintains. Agree one breakdown, MasterFormat, UniFormat or your own, up front."},
+ {q:"Where should a defensible contingency number come from?",
+  o:["A standard percentage the company always applies","The sum of expected monetary values from the risk register, adjusted for appetite","Whatever is left after the client's budget is met","The estimator's professional judgement alone"],a:1,
+  e:"Probability times impact per risk, summed, gives you a number you can defend line by line. Judgement still matters, but it should adjust the arithmetic rather than replace it."},
+ {q:"A model based takeoff returns a quantity of zero for external doors. What is the most likely cause?",
+  o:["The doors are genuinely not in the design","The objects exist but do not carry the type or material property the takeoff rule looks for","The software licence has expired","The model is too large to process"],a:1,
+  e:"Zero is the most expensive number in cost management because it looks like an answer. Model based quantities depend entirely on property discipline, which is why rule based checking tools exist."},
+ {q:"According to the cost of change curve, why does BIM shift design effort earlier?",
+  o:["Because modelling takes longer than drafting","Because early decisions are cheap to change and late ones are not, so effort is worth more early","Because clients demand faster documentation","Because clash detection can only run at the start"],a:1,
+  e:"Ability to influence cost falls through the job while the cost of a change rises. Moving effort into the phases where influence is still high is the entire economic argument."}
+];
+(function(){
+  var host=$("#quiz"),answered={};
+  QS.forEach(function(Q,i){
+    var d=el("div",{"class":"card",style:"margin-bottom:12px"});
+    var h='<div class="k">Question '+(i+1)+' of '+QS.length+'</div><h4 style="font-size:16px;margin-bottom:12px">'+esc(Q.q)+'</h4><div class="qopts">';
+    Q.o.forEach(function(o,j){
+      h+='<button class="qbtn" data-q="'+i+'" data-o="'+j+'">'+esc(o)+'</button>';
+    });
+    h+='</div><div class="qexp"></div>';
+    d.innerHTML=h;
+    d.addEventListener("click",function(e){
+      var b=e.target.closest("[data-o]");
+      if(!b||answered[i]!==undefined)return;
+      var j=+b.getAttribute("data-o");
+      answered[i]=j;
+      $$("[data-o]",d).forEach(function(x){
+        var xi=+x.getAttribute("data-o");
+        if(xi===Q.a){x.style.background="rgba(47,163,124,.18)";x.style.borderColor="var(--green)";x.style.color="#fff";}
+        else if(xi===j){x.style.background="rgba(225,92,79,.16)";x.style.borderColor="var(--red)";}
+        x.style.cursor="default";x.setAttribute("disabled","");
+      });
+      $(".qexp",d).innerHTML='<div style="margin-top:12px;border-left:3px solid '+(j===Q.a?"var(--green)":"var(--red)")+';padding:10px 14px;background:rgba(143,199,232,.06);font-size:14px;color:var(--txt)">'+
+        '<b style="font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:'+(j===Q.a?"var(--green)":"var(--red)")+';display:block;margin-bottom:5px">'+(j===Q.a?"Correct":"Not quite")+'</b>'+esc(Q.e)+'</div>';
+      var done=Object.keys(answered).length;
+      var right=Object.keys(answered).filter(function(k){return answered[k]===QS[k].a;}).length;
+      $("#quizScore").innerHTML=done===QS.length
+        ? '<div class="card" style="background:var(--ink3);border-color:var(--line2);margin-top:8px"><div class="k" style="color:var(--amber)">Your score</div><h4 style="font-size:22px;font-family:var(--mono)">'+right+' of '+QS.length+'</h4><p style="color:var(--txt)">'+(right>=5?"Good. Go back over the one you missed before you move on.":"Worth a short recap. Wrong answers usually cluster on one module, so return to that bench and re-run the practice.")+'</p></div>'
+        : '<p class="dim" style="font-family:var(--mono);font-size:12px;margin-top:8px">'+done+' of '+QS.length+' answered, '+right+' correct</p>';
+    });
+    host.appendChild(d);
+  });
+})();
+
+})();
+</script>
+<nav class="hub-back" aria-label="Course hub"><a href="index.html">&larr; Back to course hub</a></nav>
+</body>
+</html>

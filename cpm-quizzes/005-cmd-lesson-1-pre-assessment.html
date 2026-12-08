@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Millbrook Library Pre-Assessment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Layout: a site-brief document. Dark title block, project data sheet, then five dated "scenes" of questions down one 760px column; sticky progress rail. */
+  :root{
+    --paper:#f3f5f2; --card:#ffffff; --sunk:#e9ece8;
+    --ink:#17222b; --muted:#56626c; --line:#d3d8d4;
+    --tape:#f2b705; --tape-ink:#1b1b12;
+    --blue:#1d5ca6; --blue-soft:#e3edf8;
+    --ok:#1f7646; --ok-soft:#e1f1e7; --bad:#ad321c; --bad-soft:#f8e5e0;
+    --band:#17222b; --band-ink:#eef2f4; --band-muted:#a9b6c0;
+    --display:'Barlow Condensed','Arial Narrow',Arial,sans-serif;
+    --body:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#10161b; --card:#172028; --sunk:#1d2730;
+      --ink:#e6ebee; --muted:#9ba8b2; --line:#2b3741;
+      --blue:#80b2ee; --blue-soft:#1b2c40;
+      --ok:#62c48d; --ok-soft:#173326; --bad:#f0846d; --bad-soft:#3a1f19;
+      --band:#0b1014; --band-ink:#eef2f4; --band-muted:#94a3ae;
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#10161b; --card:#172028; --sunk:#1d2730;
+    --ink:#e6ebee; --muted:#9ba8b2; --line:#2b3741;
+    --blue:#80b2ee; --blue-soft:#1b2c40;
+    --ok:#62c48d; --ok-soft:#173326; --bad:#f0846d; --bad-soft:#3a1f19;
+    --band:#0b1014; --band-ink:#eef2f4; --band-muted:#94a3ae;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  [hidden]{display:none!important}
+  .wrap{max-width:760px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+  h1,h2,h3{text-wrap:balance}
+  .label{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  a{color:var(--blue)}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+  /* ---- title block ---- */
+  .band{background:var(--band);color:var(--band-ink)}
+  .band .wrap{padding-block:44px 36px}
+  .band .label{color:var(--tape)}
+  .band h1{font-family:var(--display);font-weight:800;font-size:clamp(40px,8vw,68px);line-height:.95;letter-spacing:-.005em;text-transform:uppercase;margin:14px 0 16px}
+  .band p{color:var(--band-muted);max-width:60ch;margin:0;font-size:17px}
+  .tape{height:14px;background:repeating-linear-gradient(-45deg,var(--tape) 0 18px,var(--tape-ink) 18px 36px)}
+
+  /* ---- project data sheet ---- */
+  .sheet{margin-top:28px;background:var(--card);border:1px solid var(--line)}
+  .sheet-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--sunk)}
+  .sheet dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+  .sheet dl div{padding:14px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+  .sheet dl div:nth-child(3n){border-right:0}
+  .sheet dl div:nth-last-child(-n+3){border-bottom:0}
+  .sheet dt{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .sheet dd{margin:2px 0 0;font-weight:600;font-variant-numeric:tabular-nums}
+  @media (max-width:560px){
+    .sheet dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .sheet dl div{border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important}
+    .sheet dl div:nth-child(2n){border-right:0!important}
+    .sheet dl div:nth-last-child(-n+2){border-bottom:0!important}
+  }
+  .howto{margin:22px 0 0;padding:0 0 0 20px;color:var(--muted)}
+  .howto li{margin:4px 0}
+  .howto strong{color:var(--ink)}
+
+  /* ---- progress rail ---- */
+  .rail{position:sticky;top:env(safe-area-inset-top, 0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);margin-top:32px}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--paper)}
+  .rail .wrap{display:flex;align-items:center;gap:14px;padding-block:10px}
+  .rail .count{font-family:var(--mono);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .bar{flex:1;height:8px;background:var(--sunk);border:1px solid var(--line);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--tape);transition:width .25s}
+
+  /* ---- sections ---- */
+  section{padding-block:36px 8px}
+  .scene-tag{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .scene-tag .when{font-family:var(--mono);font-size:12px;background:var(--tape);color:var(--tape-ink);padding:2px 8px;font-weight:600;letter-spacing:.06em}
+  h2{font-family:var(--display);font-weight:700;font-size:34px;line-height:1.05;text-transform:uppercase;margin:10px 0 12px}
+  .narrative{margin:0 0 22px;max-width:65ch}
+  .narrative p{margin:0 0 10px}
+
+  .panel{background:var(--card);border:1px solid var(--line);padding:22px}
+  .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .fields .full{grid-column:1/-1}
+  @media (max-width:560px){.fields{grid-template-columns:1fr}}
+  .field label,.field .lab{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+  .field .opt{font-weight:400;color:var(--muted)}
+  input[type=text],input[type=email],textarea{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:10px 12px;border-radius:2px}
+  textarea{min-height:68px;resize:vertical}
+  input:focus,textarea:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px var(--blue-soft)}
+  .scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .scale label{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:1px solid var(--line);background:var(--paper);cursor:pointer;text-align:center;font-weight:400;font-size:12px;color:var(--muted);margin:0}
+  .scale label b{font-family:var(--mono);font-size:17px;color:var(--ink)}
+  .scale input{position:absolute;opacity:0;pointer-events:none}
+  .scale label:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
+  .scale label:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+  .hint{font-size:13px;color:var(--muted);margin-top:6px}
+  .err{font-size:13px;color:var(--bad);margin-top:6px;font-weight:600}
+
+  /* ---- question ---- */
+  .q{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:0 0 18px;min-width:0}
+  .q.missing{border-color:var(--bad);box-shadow:0 0 0 2px var(--bad-soft)}
+  .q-head{display:flex;gap:12px;align-items:baseline}
+  .q-num{font-family:var(--mono);font-weight:600;font-size:13px;color:var(--muted);white-space:nowrap}
+  .q-text{font-weight:600;font-size:17px;line-height:1.45;margin:0}
+  .opts{display:grid;gap:8px;margin:16px 0 14px;padding:0;border:0}
+  .opts legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .opt-row{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);background:var(--paper);cursor:pointer}
+  .opt-row:hover{border-color:var(--blue)}
+  .opt-row input{position:absolute;opacity:0;pointer-events:none}
+  .opt-row .ltr{flex:none;width:26px;height:26px;display:grid;place-items:center;border:1.5px solid var(--muted);border-radius:50%;font-family:var(--mono);font-size:13px;font-weight:600;color:var(--muted)}
+  .opt-row .txt{min-width:0;padding-top:1px}
+  .opt-row:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
+  .opt-row:has(input:checked) .ltr{background:var(--blue);border-color:var(--blue);color:var(--card)}
+  .opt-row:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+  .locked .opt-row{cursor:default}
+  .locked .opt-row:hover{border-color:var(--line)}
+  .opt-row.is-correct{border-color:var(--ok);background:var(--ok-soft)}
+  .opt-row.is-correct .ltr{background:var(--ok);border-color:var(--ok);color:var(--card)}
+  .opt-row.is-wrong{border-color:var(--bad);background:var(--bad-soft)}
+  .opt-row.is-wrong .ltr{background:var(--bad);border-color:var(--bad);color:var(--card)}
+  .why label{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
+  .why label span{font-weight:400;color:var(--muted)}
+  .fb{margin-top:14px;padding:12px 14px;border-left:4px solid var(--ok);background:var(--ok-soft)}
+  .fb.wrong{border-left-color:var(--bad);background:var(--bad-soft)}
+  .fb .verdict{font-weight:700}
+  .fb p{margin:4px 0 0}
+  .fb .ref{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:6px}
+
+  /* ---- submit + results ---- */
+  .submit-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding-block:10px 60px}
+  .btn{font:inherit;font-weight:700;font-size:16px;letter-spacing:.02em;padding:13px 26px;border:0;background:var(--ink);color:var(--paper);cursor:pointer;border-radius:2px}
+  .btn:hover{background:var(--blue)}
+  .btn:disabled{opacity:.55;cursor:wait}
+  .btn.ghost{background:transparent;color:var(--blue);border:1px solid var(--line);padding:9px 14px;font-size:14px;font-weight:600}
+  .status{font-size:14px;color:var(--muted)}
+  .status.bad{color:var(--bad);font-weight:600}
+  .result{background:var(--card);border:1px solid var(--line);margin-top:36px}
+  .result-top{display:flex;gap:24px;align-items:center;flex-wrap:wrap;padding:22px;border-bottom:1px solid var(--line)}
+  .score{font-family:var(--display);font-weight:800;font-size:64px;line-height:1;font-variant-numeric:tabular-nums}
+  .score small{font-size:28px;color:var(--muted)}
+  .result-top h2{margin:0 0 4px;font-size:28px}
+  .result-top p{margin:0;color:var(--muted);max-width:52ch}
+  .breakdown{padding:16px 22px 20px}
+  .breakdown table{width:100%;border-collapse:collapse;font-size:14px}
+  .breakdown td{padding:7px 0;border-bottom:1px solid var(--line)}
+  .breakdown td:last-child{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .note{padding:14px 22px;border-top:1px solid var(--line);font-size:14px}
+  .note.warn{background:var(--bad-soft)}
+  footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<style>.hub-back{max-width:1100px;margin:0 auto;padding:12px 16px;box-sizing:border-box;width:100%;font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;z-index:5}.hub-back a{color:inherit;opacity:.85;text-decoration:none;border-bottom:1px solid currentColor}.hub-back a:hover,.hub-back a:focus-visible{opacity:1}@media print{.hub-back{display:none}}</style>
+<nav class="hub-back" aria-label="Course hub"><a href="index.html">&larr; Back to course hub</a></nav>
+
+
+<header class="band">
+  <div class="wrap">
+    <div class="label">005-CMD · Lesson 1 · Pre-assessment</div>
+    <h1>Millbrook Riverside Library</h1>
+    <p>A case study that walks you through one project from first idea to handover. Answer what you can with what you already know. This is a starting-point check, not a test.</p>
+  </div>
+</header>
+<div class="tape" aria-hidden="true"></div>
+
+<main>
+  <div class="wrap">
+    <div class="sheet">
+      <div class="sheet-head"><span class="label">Project data sheet</span><span class="label">Ref. MRL-2026-01</span></div>
+      <dl>
+        <div><dt>Owner</dt><dd>Town of Millbrook, ON</dd></div>
+        <div><dt>Client / end user</dt><dd>Millbrook Public Library Board</dd></div>
+        <div><dt>Approved budget</dt><dd>$14.2 M CAD</dd></div>
+        <div><dt>Gross floor area</dt><dd>2,800 m² · 2 storeys</dd></div>
+        <div><dt>Site</dt><dd>Pine River frontage, partly in floodplain</dd></div>
+        <div><dt>Target completion</dt><dd>30 June 2028</dd></div>
+      </dl>
+    </div>
+    <ol class="howto">
+      <li><strong>Enter your details</strong> so your instructor can match your response to you.</li>
+      <li><strong>Pick one answer</strong> for each of the 15 questions, then write a sentence on <strong>why</strong>. "I guessed" is an honest and useful answer.</li>
+      <li><strong>Submit once.</strong> You'll see your score and the correct answers straight away.</li>
+    </ol>
+  </div>
+
+  <div class="rail" id="rail">
+    <div class="wrap">
+      <span class="count" id="count">0 / 15 answered</span>
+      <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+    </div>
+  </div>
+
+  <form id="form" novalidate>
+    <div class="wrap">
+      <section id="you">
+        <div class="scene-tag"><span class="label">Before you start</span></div>
+        <h2>Your details</h2>
+        <div class="panel">
+          <div class="fields">
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+              <div class="err" id="emailErr" hidden>Enter a valid email address, like name@college.ca.</div>
+            </div>
+            <div class="field">
+              <label for="fullname">Full name</label>
+              <input type="text" id="fullname" name="fullname" autocomplete="name" required>
+              <div class="err" id="nameErr" hidden>Enter your name.</div>
+            </div>
+            <div class="field">
+              <label for="sid">Student ID <span class="opt">(optional)</span></label>
+              <input type="text" id="sid" name="sid" autocomplete="off">
+            </div>
+            <div class="field full">
+              <span class="lab" id="famLab">How familiar are you with construction project management right now?</span>
+              <div class="scale" role="radiogroup" aria-labelledby="famLab" id="fam">
+                <label><input type="radio" name="fam" id="fam1" value="1"><b>1</b>Brand new</label>
+                <label><input type="radio" name="fam" id="fam2" value="2"><b>2</b>Heard terms</label>
+                <label><input type="radio" name="fam" id="fam3" value="3"><b>3</b>Some study</label>
+                <label><input type="radio" name="fam" id="fam4" value="4"><b>4</b>Worked on one</label>
+                <label><input type="radio" name="fam" id="fam5" value="5"><b>5</b>Managed one</label>
+              </div>
+              <div class="err" id="famErr" hidden>Choose a number from 1 to 5.</div>
+            </div>
+            <div class="field full">
+              <label for="exp">Any construction or project experience you'd like your instructor to know about? <span class="opt">(optional)</span></label>
+              <textarea id="exp" name="exp" placeholder="e.g. Two summers as a site labourer; managed events at my last job"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="scenes"></div>
+
+      <div class="result" id="result" hidden></div>
+
+      <div class="submit-row" id="submitRow">
+        <button type="submit" class="btn" id="submitBtn">Submit my answers</button>
+        <span class="status" id="status">Answer all 15 questions to submit.</span>
+      </div>
+    </div>
+  </form>
+</main>
+
+<footer>
+  <div class="wrap">
+    Based on 005-CMD Construction Project Management, Lesson 1: Foundations of Project Management. Millbrook, its library, and everyone named in this case are fictional.
+    <div style="margin-top:10px"><button type="button" class="btn ghost" id="resetBtn" hidden>Clear this browser's attempt</button></div>
+  </div>
+</footer>
+
+<script>
+/* ===== Instructor setup =====
+   Paste the Google Apps Script web app URL (ends in /exec) between the quotes.
+   While it's empty, the page still scores answers but sends nothing. */
+const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz8R2eTzrdUJPJuZ2sdRhwqby0k3Fvyq5Eqim0kjUoCSTbAq82tv28kgSGf2XESGo6z/exec';
+const FORM_ID = '005-CMD L1 Pre-assessment';
+const STORE_KEY = 'cmd005-l1-pre-v1';
+
+const scenes = [
+  {
+    id: 'S1', when: 'Week 1', title: 'Should we build it?',
+    topic: 'Initiation & feasibility',
+    story: [
+      "Millbrook's 1970s library is too small and isn't accessible. Town staff have proposed a new two-storey library and community hub on a riverside lot the town already owns.",
+      "You've just joined Halden Construction Management as an assistant project coordinator. Your project manager, Priya Nair, hands you the file. Nothing has been designed yet."
+    ],
+    qs: [
+      { q: "Town staff are still working out why the project is needed, what it should achieve, and who has a stake in it. Which phase of the project is this?",
+        opts: ["Planning", "Initiation", "Execution", "Monitoring & Control"], correct: 1,
+        expl: "Initiation is where feasibility is assessed, objectives and scope are first defined, stakeholders are identified, and the business case is prepared. Detailed schedules and budgets come later, in Planning.",
+        ref: "Lesson 1, slides 8 and 13" },
+      { q: "Before any design fees are spent, the Library Board wants one high-level document that formally authorizes the project. It should list the business case, objectives, key deliverables, roles, and a rough timeline and budget. What is this document?",
+        opts: ["Project charter", "Scope statement", "Stakeholder register", "Gantt chart"], correct: 0,
+        expl: "The project charter is the official authorization of the project. It holds the title, business case, objectives and success criteria, key deliverables, roles, and high-level timeline and budget. A scope statement comes later and sets detailed boundaries.",
+        ref: "Lesson 1, slides 14 and 15" },
+      { q: "Part of the lot is in the Pine River floodplain. The team must check Conservation Authority permits, the effect on a nearby wetland, and erosion control during construction. Which feasibility dimension does this belong to?",
+        opts: ["Technical feasibility", "Financial feasibility", "Operational feasibility", "Environmental feasibility"], correct: 3,
+        expl: "Environmental feasibility covers compliance with environmental regulations, the project's impact on resources and the surroundings, and the reputational risk of getting it wrong.",
+        ref: "Lesson 1, slide 17" },
+      { q: "The study finds the project affordable with a provincial grant, and the floodplain issue can be handled by moving the building 30 m back from the river. Council votes to move on to detailed planning. What is this decision called?",
+        opts: ["A scope freeze", "A baseline approval", "A “Go” decision", "Project closure"], correct: 2,
+        expl: "Feasibility analysis ends in a Go/No-Go decision. “Go” means the project is feasible and aligned with objectives, so it moves on to planning. “No-Go” sends the resources elsewhere.",
+        ref: "Lesson 1, slide 18" },
+      { q: "Which of these project objectives is written in SMART form?",
+        opts: ["Build a modern library the whole community will love.",
+               "Reach substantial completion of the 2,800 m² library by 30 June 2028 within the $14.2 M approved budget.",
+               "Finish the library as quickly and cheaply as possible.",
+               "Use the best materials available on the market."], correct: 1,
+        expl: "SMART means Specific, Measurable, Achievable, Relevant and Time-bound. Only option B names a measurable result (2,800 m², $14.2 M) and a deadline (30 June 2028).",
+        ref: "Lesson 1, slide 14" }
+    ]
+  },
+  {
+    id: 'S2', when: 'Week 3', title: 'Who has a stake?',
+    topic: 'Stakeholders & roles',
+    story: [
+      "Priya asks you to start a stakeholder register. Town Council controls the funding and can stop the project. The Library Board is the client. Residents of Elm Street, beside the site, have already written to the local paper about construction traffic and noise."
+    ],
+    qs: [
+      { q: "The Elm Street residents care a lot about the project but have little formal power over it. On a power/interest grid, where do they sit, and how should the team engage them?",
+        opts: ["Low power, high interest: keep them informed with regular updates",
+               "High power, high interest: manage them closely and involve them in key decisions",
+               "High power, low interest: keep them satisfied with occasional summaries",
+               "Low power, low interest: monitor them with minimal effort"], correct: 0,
+        expl: "A power/interest grid sorts stakeholders by high or low power and interest so you can prioritize engagement. Groups with high interest and low power need regular, clear communication (“keep informed”) so their concerns are heard before they turn into conflict.",
+        ref: "Lesson 1, slides 22 and 23" },
+      { q: "In the RACI chart for “Approve the final floor plan”, the architect prepares the plan, the Library Board signs it off and answers for the result, the structural engineer gives input, and the Town's communications office is kept updated. Who is Accountable?",
+        opts: ["The architect", "The structural engineer", "The Library Board", "The communications office"], correct: 2,
+        expl: "In RACI, the Responsible party does the task (the architect). The Accountable party makes sure it's done and owns the result (the Library Board). Consulted parties give input (the engineer), and Informed parties are kept updated (communications).",
+        ref: "Lesson 1, slide 25" },
+      { q: "Once construction starts, who supervises the crews on site, enforces safety protocols, and handles day-to-day resource allocation?",
+        opts: ["The project manager", "The architect", "The structural engineer", "The construction manager"], correct: 3,
+        expl: "The construction manager focuses on on-site activity: supervising the team, safety, resources and daily operations. The project manager owns the whole project (decisions, schedule, budget, risk, and stakeholders) across all phases.",
+        ref: "Lesson 1, slides 6 and 7" }
+    ]
+  },
+  {
+    id: 'S3', when: 'Month 2', title: 'Drawing the boundaries',
+    topic: 'Scope & WBS',
+    story: [
+      "The scope statement has been approved. It lists the deliverables, what is excluded, the constraints ($14.2 M, June 2028), and the acceptance criteria. Then a councillor stops Priya after a meeting with an idea."
+    ],
+    qs: [
+      { q: "The councillor asks the team to “just add” a rooftop garden, with no change to the budget or schedule. What is the best first response?",
+        opts: ["Check it against the approved scope statement and handle it as a formal change request, showing its cost and schedule impact before anyone decides",
+               "Add it quietly to keep Council on side",
+               "Turn it down on the spot because the scope is frozen",
+               "Ask the contractor to absorb the cost"], correct: 0,
+        expl: "Defining the scope says what is in the project and what is out, and that is how it prevents scope creep. The scope statement is the reference point for decisions like this one. A change goes through a visible process so stakeholders understand the trade-offs, which is the transparency principle.",
+        ref: "Lesson 1, slides 24, 27 and 28" },
+      { q: "Part of the Work Breakdown Structure reads: Millbrook Riverside Library → Execution → Building envelope → “Install curtain-wall glazing on the north elevation”. At which WBS level is the glazing item?",
+        opts: ["Level 1: Project title", "Level 2: Major phase", "Level 3: Deliverable / work package", "Level 4: Activity / task"], correct: 3,
+        expl: "Level 1 is the whole project, Level 2 the major phases, Level 3 the deliverables or work packages (Building envelope), and Level 4 the detailed tasks needed to produce them. Installing the north glazing is one of those tasks.",
+        ref: "Lesson 1, slide 30" }
+    ]
+  },
+  {
+    id: 'S4', when: 'Month 4', title: 'Building the schedule',
+    topic: 'Planning techniques',
+    story: [
+      "Priya builds the schedule with a network diagram and the Critical Path Method. The Library Board also wants something it can read at a glance."
+    ],
+    qs: [
+      { q: "“Exterior landscaping” has 10 working days of float. Wet weather delays it by 6 days. What happens to the project completion date?",
+        opts: ["It slips by 6 days",
+               "Nothing. The delay is absorbed by the float",
+               "It slips by 4 days",
+               "The whole schedule must be crashed to recover"], correct: 1,
+        expl: "Float (slack) is how long a task can be delayed without affecting the overall project duration. A 6-day delay against 10 days of float leaves 4 days to spare, so completion doesn't move. The task now has less room, though.",
+        ref: "Lesson 1, slide 36" },
+      { q: "Rock is possible under the site, so the excavation estimate is uncertain. Optimistic = 4 days, most likely = 6 days, pessimistic = 14 days. Using PERT, (O + 4M + P) ÷ 6, what is the expected duration?",
+        opts: ["6 days", "8 days", "7 days", "24 days"], correct: 2,
+        expl: "(4 + 4×6 + 14) ÷ 6 = (4 + 24 + 14) ÷ 6 = 42 ÷ 6 = 7 days. PERT gives a weighted average that leans toward the most likely value but still accounts for the risk of a bad case.",
+        ref: "Lesson 1, slide 37" },
+      { q: "The Board wants a one-page picture of when each major task starts and ends, which tasks overlap, and milestones like “Roof weathertight”. Which tool fits best?",
+        opts: ["RACI chart", "Gantt chart", "Stakeholder register", "Feasibility study"], correct: 1,
+        expl: "A Gantt chart is a bar chart of tasks over time. It shows start and end dates, durations, overlaps, dependencies and milestones, and it's easy for non-specialists to read.",
+        ref: "Lesson 1, slide 34" }
+    ]
+  },
+  {
+    id: 'S5', when: 'Year 2', title: 'Building and handing over',
+    topic: 'Control & closure',
+    story: [
+      "The building is going up. Each month Priya compares actual cost and progress against the baseline plan and reports the differences to the Library Board. In June 2028 the library is ready to open."
+    ],
+    qs: [
+      { q: "Priya's monthly comparison of actual cost and progress against the plan, along with her variance reports, belongs to which phase?",
+        opts: ["Initiation", "Planning", "Monitoring & Control", "Closure"], correct: 2,
+        expl: "Monitoring & Control tracks progress against KPIs such as time, cost and quality, catches deviations and risks, and keeps stakeholders informed through regular reporting.",
+        ref: "Lesson 1, slide 9" },
+      { q: "Final inspections have passed and the keys have been handed to the Library Board. What else belongs in project closure?",
+        opts: ["Restart the feasibility analysis for phase two",
+               "Mobilize the site crews for snag work",
+               "Write the project charter",
+               "Review the documentation, record lessons learned, and close out the contracts"], correct: 3,
+        expl: "Closure covers final inspections, testing and handover, plus reviewing documentation, recording lessons learned, closing contracts, and a post-project evaluation to improve future projects.",
+        ref: "Lesson 1, slide 9" }
+    ]
+  }
+];
+
+const LETTERS = ['A','B','C','D'];
+const allQs = [];
+scenes.forEach(s => s.qs.forEach(q => { q.scene = s; q.n = allQs.length + 1; allQs.push(q); }));
+const TOTAL = allQs.length;
+
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v; else e.setAttribute(k, v);
+  }
+  kids.forEach(k => k != null && e.append(k));
+  return e;
+}
+
+/* ---- render scenes ---- */
+const scenesEl = document.getElementById('scenes');
+scenes.forEach((s, si) => {
+  const sec = el('section', { id: s.id });
+  sec.append(el('div', { class: 'scene-tag' },
+    el('span', { class: 'when', text: s.when }),
+    el('span', { class: 'label', text: 'Scene ' + (si + 1) + ' of ' + scenes.length + ' · ' + s.topic })));
+  sec.append(el('h2', { text: s.title }));
+  const nar = el('div', { class: 'narrative' });
+  s.story.forEach(p => nar.append(el('p', { text: p })));
+  sec.append(nar);
+  s.qs.forEach(q => {
+    const box = el('div', { class: 'q', id: 'q' + q.n });
+    box.append(el('div', { class: 'q-head' },
+      el('span', { class: 'q-num', text: 'Q' + q.n }),
+      el('p', { class: 'q-text', id: 'q' + q.n + 't', text: q.q })));
+    const fs = el('fieldset', { class: 'opts', 'aria-labelledby': 'q' + q.n + 't' });
+    fs.append(el('legend', { text: 'Question ' + q.n }));
+    q.opts.forEach((o, i) => {
+      const id = 'q' + q.n + LETTERS[i];
+      fs.append(el('label', { class: 'opt-row', for: id, id: id + 'row' },
+        el('input', { type: 'radio', name: 'q' + q.n, id, value: String(i) }),
+        el('span', { class: 'ltr', text: LETTERS[i] }),
+        el('span', { class: 'txt', text: o })));
+    });
+    box.append(fs);
+    const whyId = 'q' + q.n + 'why';
+    box.append(el('div', { class: 'why' },
+      el('label', { for: whyId }, 'Why did you choose this? ', el('span', { text: '(one sentence is enough)' })),
+      el('textarea', { id: whyId, name: whyId, rows: '2' })));
+    box.append(el('div', { class: 'err', id: 'q' + q.n + 'err', hidden: '' }));
+    box.append(el('div', { id: 'q' + q.n + 'fb' }));
+    sec.append(box);
+  });
+  scenesEl.append(sec);
+});
+
+/* ---- state helpers ---- */
+const form = document.getElementById('form');
+const $ = id => document.getElementById(id);
+
+function readState() {
+  const fam = form.querySelector('input[name=fam]:checked');
+  return {
+    email: $('email').value.trim(),
+    name: $('fullname').value.trim(),
+    sid: $('sid').value.trim(),
+    fam: fam ? fam.value : '',
+    exp: $('exp').value.trim(),
+    answers: allQs.map(q => { const c = form.querySelector('input[name=q' + q.n + ']:checked'); return c ? Number(c.value) : null; }),
+    whys: allQs.map(q => $('q' + q.n + 'why').value.trim())
+  };
+}
+
+function applyState(st) {
+  if (!st) return;
+  $('email').value = st.email || '';
+  $('fullname').value = st.name || '';
+  $('sid').value = st.sid || '';
+  $('exp').value = st.exp || '';
+  if (st.fam) { const f = $('fam' + st.fam); if (f) f.checked = true; }
+  (st.answers || []).forEach((a, i) => { if (a != null) { const r = $('q' + (i + 1) + LETTERS[a]); if (r) r.checked = true; } });
+  (st.whys || []).forEach((w, i) => { const t = $('q' + (i + 1) + 'why'); if (t) t.value = w || ''; });
+}
+
+function save(extra) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(Object.assign(readState(), extra || {}))); } catch (e) {}
+}
+function load() {
+  try { return JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e) { return null; }
+}
+
+function complete(st, i) { return st.answers[i] != null && st.whys[i].length > 0; }
+
+function updateProgress() {
+  const st = readState();
+  const done = allQs.filter((q, i) => complete(st, i)).length;
+  $('count').textContent = done + ' / ' + TOTAL + ' answered';
+  $('barFill').style.width = (done / TOTAL * 100) + '%';
+  return st;
+}
+
+let saveTimer;
+form.addEventListener('input', e => {
+  updateProgress();
+  const box = e.target.closest('.q');
+  if (box && box.classList.contains('missing')) {
+    const i = Number(box.id.slice(1)) - 1;
+    if (complete(readState(), i)) { box.classList.remove('missing'); $('q' + (i + 1) + 'err').hidden = true; }
+  }
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => { const s = load(); if (!s || !s.submitted) save(); }, 400);
+});
+
+/* ---- validation ---- */
+function validate(st) {
+  let first = null;
+  const mark = (ok, errId, focusEl) => { $(errId).hidden = ok; if (!ok && !first) first = focusEl; };
+  mark(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(st.email), 'emailErr', $('email'));
+  mark(st.name.length > 1, 'nameErr', $('fullname'));
+  mark(!!st.fam, 'famErr', $('fam1'));
+  allQs.forEach((q, i) => {
+    const box = $('q' + q.n), err = $('q' + q.n + 'err');
+    if (complete(st, i)) { box.classList.remove('missing'); err.hidden = true; return; }
+    box.classList.add('missing');
+    err.textContent = st.answers[i] == null ? 'Choose an answer and say why.' : 'Add a sentence on why you chose this. “I guessed” is fine.';
+    err.hidden = false;
+    if (!first) first = st.answers[i] == null ? $('q' + q.n + 'A') : $('q' + q.n + 'why');
+  });
+  return first;
+}
+
+/* ---- scoring + results ---- */
+function score(st) { return allQs.reduce((n, q, i) => n + (st.answers[i] === q.correct ? 1 : 0), 0); }
+
+function showResults(st, sendNote) {
+  form.classList.add('locked');
+  form.querySelectorAll('input, textarea').forEach(x => x.disabled = true);
+  allQs.forEach((q, i) => {
+    const picked = st.answers[i], right = picked === q.correct;
+    $('q' + q.n + LETTERS[q.correct] + 'row').classList.add('is-correct');
+    if (!right && picked != null) $('q' + q.n + LETTERS[picked] + 'row').classList.add('is-wrong');
+    const fb = $('q' + q.n + 'fb');
+    fb.replaceChildren(el('div', { class: 'fb' + (right ? '' : ' wrong') },
+      el('div', { class: 'verdict', text: right ? 'Correct' : 'Not quite. The answer is ' + LETTERS[q.correct] + '.' }),
+      el('p', { text: q.expl }),
+      el('div', { class: 'ref', text: q.ref })));
+  });
+
+  const sc = score(st);
+  const msg = sc >= 12 ? 'You already know a lot of Lesson 1. Use the lesson to sharpen the details.'
+            : sc >= 7 ? 'A solid starting point. The explanations below show which ideas Lesson 1 will fill in.'
+            : 'You’re at the start, which is exactly what this check is for. Lesson 1 covers every one of these ideas.';
+  const rows = el('tbody');
+  scenes.forEach(s => {
+    const got = s.qs.filter(q => st.answers[q.n - 1] === q.correct).length;
+    rows.append(el('tr', null, el('td', { text: s.topic }), el('td', { text: got + ' / ' + s.qs.length })));
+  });
+  const res = $('result');
+  res.replaceChildren(
+    el('div', { class: 'result-top' },
+      el('div', { class: 'score' }, String(sc), el('small', { text: ' / ' + TOTAL })),
+      el('div', { style: 'min-width:0;flex:1 1 260px' },
+        el('h2', { text: 'Your starting point' }),
+        el('p', { text: msg }))),
+    el('div', { class: 'breakdown' },
+      el('div', { class: 'label', style: 'margin-bottom:6px', text: 'By topic' }),
+      el('table', null, rows)),
+    sendNote);
+  res.hidden = false;
+  $('submitRow').hidden = true;
+  $('resetBtn').hidden = false;
+  res.scrollIntoView({ block: 'start' });
+}
+
+function buildRow(st) {
+  const row = {
+    'Email': st.email, 'Name': st.name, 'Student ID': st.sid,
+    'Familiarity (1-5)': st.fam, 'Experience': st.exp,
+    'Score': score(st), 'Out of': TOTAL
+  };
+  allQs.forEach((q, i) => {
+    const a = st.answers[i];
+    row['Q' + q.n] = LETTERS[a] + (a === q.correct ? ' ✓' : ' ✗');
+    row['Q' + q.n + ' why'] = st.whys[i];
+  });
+  row['Form'] = FORM_ID;
+  row['Submitted (device time)'] = new Date().toLocaleString();
+  return row;
+}
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const st = readState();
+  const first = validate(st);
+  if (first) {
+    $('status').textContent = 'Some answers are missing. They’re outlined in red.';
+    $('status').className = 'status bad';
+    first.scrollIntoView({ block: 'center' });
+    first.focus({ preventScroll: true });
+    return;
+  }
+  const btn = $('submitBtn');
+  btn.disabled = true;
+  $('status').className = 'status';
+  $('status').textContent = 'Sending…';
+
+  let note;
+  if (!SHEET_ENDPOINT) {
+    note = el('div', { class: 'note warn', text: 'This worksheet isn’t connected to your instructor’s sheet yet, so your answers were not sent. Tell your instructor.' });
+  } else {
+    try {
+      await fetch(SHEET_ENDPOINT, {
+        method: 'POST', mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ row: buildRow(st) })
+      });
+      note = el('div', { class: 'note', text: 'Sent to your instructor as ' + st.email + '.' });
+    } catch (err) {
+      btn.disabled = false;
+      $('status').className = 'status bad';
+      $('status').textContent = 'Your answers couldn’t be sent. Check your internet connection and press Submit again. Your work is still here.';
+      return;
+    }
+  }
+  save({ submitted: true, sent: !!SHEET_ENDPOINT });
+  showResults(st, note);
+});
+
+$('resetBtn').addEventListener('click', () => {
+  try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+  location.reload();
+});
+
+/* ---- restore ---- */
+const saved = load();
+applyState(saved);
+updateProgress();
+if (saved && saved.submitted) {
+  showResults(saved, el('div', { class: 'note', text: saved.sent
+    ? 'You already submitted from this browser as ' + saved.email + '.'
+    : 'This attempt was scored here, but the worksheet wasn’t connected, so nothing was sent.' }));
+  window.scrollTo(0, 0);
+}
+</script>
+<nav class="hub-back" aria-label="Course hub"><a href="index.html">&larr; Back to course hub</a></nav>
+</body>
+</html>

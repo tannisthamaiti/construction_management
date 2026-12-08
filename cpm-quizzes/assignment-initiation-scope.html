@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assignment Skills — Project Initiation &amp; Defining Scope (Construction)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0d1b3e; --navy-mid: #152347; --navy-light: #1e3060;
+    --accent: #5b9cf6; --accent-glow: rgba(91,156,246,0.18);
+    --gold: #f0c040; --green: #3ecf8e; --red: #f06565;
+    --white: #ffffff; --off-white: #e8eef8; --muted: #8fa3c8;
+    --card-bg: rgba(255,255,255,0.04); --border: rgba(91,156,246,0.2);
+  }
+  body { font-family: 'Inter', sans-serif; background: var(--navy); color: var(--off-white); min-height: 100vh; }
+  .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #1a2f6e 100%); padding: 56px 24px 40px; text-align: center; position: relative; overflow: hidden; border-bottom: 1px solid var(--border); }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(91,156,246,0.12) 0%, transparent 70%); pointer-events: none; }
+  .hero-eyebrow { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(28px, 5vw, 44px); font-weight: 800; line-height: 1.06; color: var(--white); margin-bottom: 14px; }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub { font-size: 15px; color: var(--muted); max-width: 640px; margin: 0 auto 24px; line-height: 1.6; }
+  .pill-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 22px; }
+  .pill { font-size: 12px; font-weight: 600; color: var(--off-white); border: 1px solid var(--border); border-radius: 20px; padding: 6px 14px; background: rgba(255,255,255,0.03); }
+  .pill b { color: var(--gold); }
+  .home-link { display: inline-block; font-size: 13px; color: var(--muted); text-decoration: none; border: 1px solid var(--border); padding: 6px 16px; border-radius: 20px; transition: color .2s, border-color .2s; }
+  .home-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  .stepper { position: sticky; top: 0; z-index: 50; background: rgba(13,27,62,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 14px 24px; }
+  .stepper-inner { max-width: 940px; margin: 0 auto; display: flex; gap: 9px; justify-content: center; flex-wrap: wrap; }
+  .step-chip { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--muted); border: 1px solid var(--border); border-radius: 20px; padding: 6px 13px; background: rgba(255,255,255,0.03); cursor: pointer; transition: color .2s, border-color .2s; text-decoration: none; }
+  .step-chip:hover { color: var(--accent); border-color: var(--accent); }
+  .step-chip .n { font-family: 'Syne', sans-serif; font-weight: 800; width: 20px; height: 20px; border-radius: 50%; background: var(--accent-glow); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 11px; }
+
+  .wrap { max-width: 940px; margin: 0 auto; padding: 0 24px; }
+  .section { padding: 44px 0 8px; }
+  .sec-head { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+  .sec-badge { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 14px; width: 34px; height: 34px; border-radius: 10px; background: var(--accent-glow); border: 1px solid var(--border); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .sec-head h2 { font-family: 'Syne', sans-serif; font-size: clamp(21px, 3.4vw, 28px); font-weight: 800; color: var(--white); line-height: 1.1; }
+  .sec-intro { font-size: 14px; color: var(--muted); line-height: 1.65; margin: 6px 0 20px; }
+  .sec-intro strong { color: var(--off-white); }
+
+  .panel { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 24px 26px; margin-bottom: 18px; }
+  .panel h3 { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; color: var(--white); margin-bottom: 12px; display: flex; align-items: center; gap: 9px; }
+  .panel p { font-size: 14px; color: var(--off-white); line-height: 1.65; margin-bottom: 10px; }
+  .panel p:last-child { margin-bottom: 0; }
+  .panel p.muted { color: var(--muted); }
+  ul.lst { list-style: none; display: flex; flex-direction: column; gap: 9px; margin: 6px 0 4px; }
+  ul.lst li { font-size: 14px; line-height: 1.55; color: var(--off-white); padding-left: 26px; position: relative; }
+  ul.lst li::before { content: '▸'; position: absolute; left: 6px; color: var(--accent); }
+  ul.lst li b { color: var(--accent); }
+
+  /* anchor project */
+  .anchor-box { background: linear-gradient(135deg, rgba(240,192,64,0.08), rgba(91,156,246,0.06)); border: 1px solid rgba(240,192,64,0.3); border-radius: 16px; padding: 22px 24px; margin-bottom: 18px; }
+  .anchor-box .ab-tag { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .anchor-box h3 { font-family: 'Syne', sans-serif; font-size: 19px; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+  .anchor-box p { font-size: 13.5px; color: var(--off-white); line-height: 1.6; margin-bottom: 8px; }
+  .anchor-box .facts { display: grid; grid-template-columns: repeat(2,1fr); gap: 8px 18px; margin-top: 8px; }
+  @media (max-width:620px){ .anchor-box .facts { grid-template-columns: 1fr; } }
+  .anchor-box .facts div { font-size: 12.5px; color: var(--muted); }
+  .anchor-box .facts b { color: var(--accent); }
+
+  /* generic vs strong compare */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 6px 0 4px; }
+  @media (max-width: 760px) { .compare { grid-template-columns: 1fr; } }
+  .cmp { border-radius: 12px; padding: 16px 18px; border: 1px solid var(--border); }
+  .cmp.bad { background: rgba(240,101,101,0.06); border-color: rgba(240,101,101,0.3); }
+  .cmp.good { background: rgba(62,207,142,0.06); border-color: rgba(62,207,142,0.3); }
+  .cmp .cmp-label { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; margin-bottom: 9px; display: flex; align-items: center; gap: 6px; }
+  .cmp.bad .cmp-label { color: var(--red); }
+  .cmp.good .cmp-label { color: var(--green); }
+  .cmp p { font-size: 13px; line-height: 1.55; color: var(--off-white); font-style: italic; }
+  .cmp .why { font-size: 12px; color: var(--muted); font-style: normal; margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--border); }
+  .cmp .why b { color: var(--off-white); }
+
+  /* include checklist */
+  .inc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 4px; }
+  @media (max-width: 700px){ .inc-grid { grid-template-columns: 1fr; } }
+  .inc { display: flex; gap: 10px; align-items: flex-start; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px; font-size: 13px; line-height: 1.45; }
+  .inc .dot { color: var(--accent); font-weight: 700; }
+  .inc b { color: var(--off-white); }
+
+  .starters { background: rgba(91,156,246,0.06); border: 1px dashed var(--border); border-radius: 10px; padding: 12px 14px; margin: 12px 0; }
+  .starters .st-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .starters ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .starters li { font-size: 13px; color: var(--off-white); line-height: 1.5; font-style: italic; padding-left: 18px; position: relative; }
+  .starters li::before { content: '“'; position: absolute; left: 2px; color: var(--accent); font-size: 16px; font-family: Georgia, serif; }
+
+  .maplist { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-top: 6px; }
+  .maplist li { font-size: 13.5px; line-height: 1.55; color: var(--off-white); border-left: 2px solid var(--accent); padding: 2px 0 2px 13px; }
+  .maplist li b { color: var(--accent); display: block; margin-bottom: 3px; font-size: 12px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
+  .maplist li span { font-style: italic; }
+
+  /* scenario + table */
+  .scenario-box { background: rgba(91,156,246,0.06); border: 1px solid rgba(91,156,246,0.28); border-radius: 12px; padding: 16px 18px; margin: 4px 0 16px; }
+  .scenario-box .sb-tag { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  .scenario-box p { font-size: 13.5px; color: var(--off-white); line-height: 1.6; margin: 0; }
+  .scenario-box p b { color: var(--gold); }
+  .tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; -webkit-overflow-scrolling: touch; }
+  table.itbl { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 12.5px; }
+  table.itbl th { background: var(--navy-mid); color: var(--white); font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; text-align: left; padding: 11px 13px; border-bottom: 2px solid var(--accent); }
+  table.itbl td { padding: 11px 13px; border-bottom: 1px solid var(--border); color: var(--off-white); line-height: 1.45; vertical-align: top; }
+  table.itbl tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+  table.itbl td.comp { font-weight: 600; color: var(--accent); }
+  table.itbl td.deliv { color: var(--gold); font-weight: 500; }
+  .tbl-hint { font-size: 12px; color: var(--muted); font-style: italic; margin-top: 8px; }
+
+  .field-label { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; margin: 12px 0 6px; display: block; }
+  .field { width: 100%; background: rgba(255,255,255,0.03); border: 1px solid rgba(91,156,246,0.15); border-radius: 10px; padding: 12px 14px; color: var(--off-white); font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.55; transition: border-color .18s; }
+  .field:focus { outline: none; border-color: var(--accent); }
+  textarea.field { min-height: 104px; resize: vertical; }
+  .wc { font-size: 12px; color: var(--muted); margin-top: 6px; text-align: right; }
+  .wc b { color: var(--green); }
+
+  .rubric { display: flex; flex-direction: column; gap: 9px; }
+  .rub-item { display: flex; align-items: flex-start; gap: 11px; background: rgba(255,255,255,0.03); border: 1px solid rgba(91,156,246,0.15); border-radius: 9px; padding: 11px 13px; cursor: pointer; transition: border-color .18s, background .18s; }
+  .rub-item:hover { border-color: var(--accent); }
+  .rub-item.checked { border-color: var(--green); background: rgba(62,207,142,0.07); }
+  .rub-item input { width: 17px; height: 17px; margin-top: 1px; accent-color: var(--green); cursor: pointer; flex-shrink: 0; }
+  .rub-item label { font-size: 13.5px; line-height: 1.5; cursor: pointer; }
+  .rub-item label b { color: var(--gold); }
+
+  .btn { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; border: none; border-radius: 11px; padding: 14px 30px; cursor: pointer; transition: opacity .2s, transform .15s; }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), #3b7de8); color: var(--white); }
+  .btn-primary:hover { opacity: .92; transform: translateY(-2px); }
+  .btn-ghost { background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--off-white); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
+  .save-note { font-size: 12px; color: var(--green); margin-left: 4px; opacity: 0; transition: opacity .3s; }
+  .save-note.show { opacity: 1; }
+
+  .wrapup { background: linear-gradient(135deg, var(--navy-mid), var(--navy-light)); border: 1px solid var(--accent); border-radius: 18px; padding: 32px 30px; margin: 24px 0 64px; }
+  .wrapup h2 { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 800; color: var(--white); margin-bottom: 14px; }
+  footer { padding: 24px; text-align: center; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">Assignment Skills · Construction Planning &amp; Scheduling</div>
+  <h1>From Generic PM to<br><span>Construction-Specific Answers</span></h1>
+  <p class="hero-sub">Too many answers read like a generic textbook. This guide shows you how to write like a <em>construction</em> project manager on a real Canadian project — with what to include, worked examples, and a mark-by-mark check. Focus: <strong>Project Initiation</strong> and <strong>Defining Scope &amp; Objectives</strong>.</p>
+  <div class="pill-row">
+    <span class="pill">Q1: Project Initiation</span>
+    <span class="pill">Q2: Scope &amp; Objectives</span>
+    <span class="pill">Canadian construction context</span>
+  </div>
+  <a class="home-link" href="index.html">← Back to course hub</a>
+</div>
+
+<div class="stepper">
+  <div class="stepper-inner">
+    <a class="step-chip" href="#why"><span class="n">!</span> The Problem</a>
+    <a class="step-chip" href="#project"><span class="n">★</span> Your Project</a>
+    <a class="step-chip" href="#q1"><span class="n">1</span> Project Initiation</a>
+    <a class="step-chip" href="#q2"><span class="n">2</span> Scope &amp; Objectives</a>
+    <a class="step-chip" href="#plan"><span class="n">✎</span> Draft &amp; Export</a>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- WHY -->
+  <div class="section" id="why">
+    <div class="sec-head"><div class="sec-badge">!</div><h2>Why generic answers lose marks</h2></div>
+    <p class="sec-intro">The assignment says: <em>"Imagine you are a project manager assigned to a large-scale construction project in Canada."</em> That instruction is the whole game. A generic answer ignores it; a strong answer <strong>lives inside a specific construction project</strong> on every line.</p>
+
+    <div class="panel">
+      <h3>⚖️ The same question, two ways</h3>
+      <div class="compare">
+        <div class="cmp bad">
+          <div class="cmp-label">✗ Generic (low marks)</div>
+          <p>"Project initiation is the first phase of a project. It is important because it starts the project and sets goals. Without initiation a project cannot begin properly."</p>
+          <div class="why"><b>Why it fails:</b> could describe any project — an app, a wedding, a report. No construction, no Canada, no specifics. Says the phase exists but not what actually happens in it.</div>
+        </div>
+        <div class="cmp good">
+          <div class="cmp-label">✓ Construction-specific (high marks)</div>
+          <p>"On the Maple Ridge Hospital Tower, initiation began with a business case and feasibility study — confirming the site, a preliminary $180M budget, and a geotechnical review — before securing municipal zoning approval and the Ontario building permit and issuing the project charter."</p>
+          <div class="why"><b>Why it scores:</b> names real construction deliverables (business case, feasibility, geotechnical, permits, charter), uses a Canadian context, and shows what initiation <em>produces</em>.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>✅ Three habits that turn a generic answer into a strong one</h3>
+      <ul class="lst">
+        <li><b>Anchor every point in a project.</b> Don't say "resources are allocated" — say "the 40-person concrete crew and tower crane are allocated to the structure phase."</li>
+        <li><b>Use construction &amp; Canadian specifics.</b> Building permits, zoning, environmental assessment, geotechnical reports, Ontario Building Code, procurement method, subcontractors — these words prove you mean <em>construction</em>.</li>
+        <li><b>Answer both halves and show cause → effect.</b> Each question has two parts. Define the concept <em>and</em> explain what it enables (fewer delays, accurate budget, no scope creep).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- YOUR PROJECT -->
+  <div class="section" id="project">
+    <div class="sec-head"><div class="sec-badge">★</div><h2>Pick a project to write about — use this one or your own</h2></div>
+    <p class="sec-intro">Every strong answer threads a single project through all its points. Borrow this worked example, or swap in your own large-scale Canadian project (an LRT extension, a condo tower, a water-treatment plant, a school board expansion).</p>
+    <div class="anchor-box">
+      <div class="ab-tag">Worked anchor project</div>
+      <h3>🏗️ Maple Ridge Hospital Tower — Ontario, Canada</h3>
+      <p>A large-scale, 12-storey hospital expansion adding a new patient-care tower to an existing campus. Delivered for a regional health authority (the owner), on a live, occupied hospital site.</p>
+      <div class="facts">
+        <div><b>Type:</b> Institutional (Group B) — Part 3 building</div>
+        <div><b>Scale:</b> ~$180M, 12 storeys, ~3-year build</div>
+        <div><b>Owner:</b> Regional health authority</div>
+        <div><b>Key constraints:</b> occupied site, strict codes, public funding</div>
+      </div>
+    </div>
+    <p class="sec-intro" style="margin-top:2px;">Whatever project you choose, keep it consistent — reuse the <em>same</em> project in Q1 and Q2 so your answer reads like one coherent case, not two disconnected essays.</p>
+  </div>
+
+  <!-- Q1 INITIATION -->
+  <div class="section" id="q1">
+    <div class="sec-head"><div class="sec-badge">1</div><h2>Project Initiation Process</h2></div>
+    <p class="sec-intro">The question has <strong>two parts</strong>: (a) define the initiation process and its importance in construction PM, and (b) explain how initiation sets the foundation for successful execution. Answer both.</p>
+
+    <div class="panel">
+      <h3>📦 What to actually include (the building blocks of construction initiation)</h3>
+      <p class="muted">Initiation is where a project is defined and formally authorised — <em>before</em> design and construction ramp up. Name these concrete deliverables to prove you know construction, not just theory:</p>
+      <div class="inc-grid">
+        <div class="inc"><span class="dot">■</span><span><b>Business case</b> — why build it; the need &amp; expected benefit.</span></div>
+        <div class="inc"><span class="dot">■</span><span><b>Feasibility study</b> — is it viable technically, financially, legally?</span></div>
+        <div class="inc"><span class="dot">■</span><span><b>Preliminary scope, goals &amp; purpose</b> — high-level definition of the build.</span></div>
+        <div class="inc"><span class="dot">■</span><span><b>High-level budget &amp; schedule</b> — order-of-magnitude cost and timeline.</span></div>
+        <div class="inc"><span class="dot">■</span><span><b>Site &amp; geotechnical review</b> — soil, survey, existing conditions.</span></div>
+        <div class="inc"><span class="dot">■</span><span><b>Approvals &amp; permits</b> — zoning, environmental assessment, building permit.</span></div>
+        <div class="inc"><span class="dot">■</span><span><b>Stakeholder identification</b> — owner, authorities, community, funders.</span></div>
+        <div class="inc"><span class="dot">■</span><span><b>Early risk assessment</b> — the big threats to feasibility.</span></div>
+        <div class="inc"><span class="dot">■</span><span><b>Project charter</b> — the document that formally authorises the project &amp; the PM.</span></div>
+        <div class="inc"><span class="dot">■</span><span><b>Procurement / delivery method</b> — how it'll be built &amp; contracted.</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>✍️ A model sentence for every building block (Maple Ridge)</h3>
+      <p class="muted">Here is how each element above becomes one concrete, construction-specific sentence. String a few together and you have a strong Part (a). Swap in your own project's details.</p>
+      <ul class="maplist">
+        <li><b>Business case</b><span>"The business case for the Maple Ridge Hospital Tower set out the need — the region's inpatient and emergency capacity was running over 100% — and the expected benefit of roughly 200 new beds, justifying the ~$180M investment to the health authority's board."</span></li>
+        <li><b>Feasibility study</b><span>"A feasibility study confirmed the project was viable technically (the campus could support a new tower), financially (provincial capital funding was available), and legally (site zoning permitted institutional expansion)."</span></li>
+        <li><b>Preliminary scope, goals &amp; purpose</b><span>"The preliminary scope defined a 12-storey, ~200-bed patient-care tower with new operating rooms and a link to the existing hospital, with the goal of opening within three years without disrupting live operations."</span></li>
+        <li><b>High-level budget &amp; schedule</b><span>"An order-of-magnitude budget of about $180M and a three-year schedule were established at initiation, giving the board and funders a realistic envelope before detailed design began."</span></li>
+        <li><b>Site &amp; geotechnical review</b><span>"A site and geotechnical review assessed soil bearing capacity, existing underground services, and the constraints of building beside an operating hospital — directly informing the foundation approach."</span></li>
+        <li><b>Approvals &amp; permits</b><span>"Early engagement with the municipality confirmed the approvals path — site-plan approval and the Ontario building permit — and identified any environmental screening needed before design was finalised."</span></li>
+        <li><b>Stakeholder identification</b><span>"Key stakeholders were identified up front: the regional health authority (owner), the Ministry of Health (funder), the municipality and building inspectors, clinical staff, and the surrounding community."</span></li>
+        <li><b>Early risk assessment</b><span>"An early risk assessment flagged the main threats to feasibility — maintaining infection control and continuous hospital operations during construction, provincial funding timing, and a tight skilled-labour market."</span></li>
+        <li><b>Project charter</b><span>"The project charter formally authorised the tower and appointed the project manager, recording the objectives, the ~$180M budget, the three-year schedule, and the key success criteria."</span></li>
+        <li><b>Procurement / delivery method</b><span>"Because it was a large, publicly funded build, the delivery method was chosen at initiation — for example a construction-manager-at-risk or P3/AFP model — shaping how the design and trades would be contracted."</span></li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h3>🏙️ Worked example — a full initiation breakdown</h3>
+      <div class="scenario-box">
+        <div class="sb-tag">Real project scenario · Riverwalk Commons</div>
+        <p>A private developer wants to build a <b>14-storey mixed-use development in downtown Hamilton, Ontario</b> — ground-floor retail with 220 residential condo units above — on a former industrial brownfield site adjacent to the waterfront. The site was previously a metal fabrication yard, so <b>contamination and old foundations are a known concern</b>. The developer has a target opening date tied to a planned <b>LRT transit stop</b> nearby.</p>
+      </div>
+      <p class="muted">Here is how the project initiation process breaks down for this project — each of the ten components applied to a real, messy site, with its key deliverable:</p>
+      <div class="tbl-wrap">
+        <table class="itbl">
+          <thead>
+            <tr><th>Initiation component</th><th>What it covers</th><th>Applied to Riverwalk Commons</th><th>Key deliverable</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="comp">Business case</td><td>Why build it, expected benefit</td><td>Rising downtown Hamilton housing demand, proximity to the future LRT stop, and city incentives for brownfield redevelopment</td><td class="deliv">Business case memo with ROI projection</td></tr>
+            <tr><td class="comp">Feasibility study</td><td>Technical, financial, legal viability</td><td>Market study confirms condo demand, the pro forma shows an acceptable IRR, and zoning currently allows mixed-use with a minor variance needed</td><td class="deliv">Feasibility report</td></tr>
+            <tr><td class="comp">Preliminary scope, goals &amp; purpose</td><td>High-level build definition</td><td>14 storeys, ~220 units, 15,000 sq ft ground-floor retail, target LEED Silver</td><td class="deliv">Scope statement</td></tr>
+            <tr><td class="comp">High-level budget &amp; schedule</td><td>Order-of-magnitude cost / time</td><td>Class 5 estimate at $95M, 30-month construction window targeted around the LRT opening</td><td class="deliv">ROM budget &amp; milestone schedule</td></tr>
+            <tr><td class="comp">Site &amp; geotechnical review</td><td>Soil, survey, existing conditions</td><td>Phase I/II Environmental Site Assessment flags soil contamination from prior fabrication use; geotech borings check for old footings</td><td class="deliv">Geotechnical &amp; environmental report</td></tr>
+            <tr><td class="comp">Approvals &amp; permits</td><td>Zoning, environmental, building permit</td><td>Minor variance application to the City of Hamilton; a Record of Site Condition (RSC) is required before permit issuance due to brownfield status</td><td class="deliv">Approvals tracking log</td></tr>
+            <tr><td class="comp">Stakeholder identification</td><td>Owner, authorities, community, funders</td><td>Developer, City of Hamilton planning dept, Metrolinx (LRT coordination), lender, and the neighbourhood association</td><td class="deliv">Stakeholder register</td></tr>
+            <tr><td class="comp">Early risk assessment</td><td>Big threats to feasibility</td><td>Soil remediation cost overrun, LRT timeline slippage, and community opposition to the height variance</td><td class="deliv">Preliminary risk register</td></tr>
+            <tr><td class="comp">Project charter</td><td>Formal authorisation of project &amp; PM</td><td>Signed by the developer principal; names the PM and authorises $2M in pre-construction spend</td><td class="deliv">Project charter document</td></tr>
+            <tr><td class="comp">Procurement / delivery method</td><td>How it'll be built &amp; contracted</td><td>Construction Management (CM) at Risk selected, given the site's uncertainty around remediation scope</td><td class="deliv">Delivery method decision memo</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-hint">Notice how the brownfield site drives the answer — the ESA, Record of Site Condition, and CM-at-Risk choice all flow from one real site condition. That is what "construction-specific" looks like.</p>
+    </div>
+
+    <div class="panel">
+      <h3>⚖️ Generic vs strong — Part (b): "sets the foundation"</h3>
+      <div class="compare">
+        <div class="cmp bad">
+          <div class="cmp-label">✗ Generic</div>
+          <p>"Initiation sets the foundation because it is done first and everything else depends on it. If you don't initiate the project it will fail later."</p>
+          <div class="why"><b>Why it fails:</b> circular ("it's first, so it's the foundation") with no mechanism and no construction detail.</div>
+        </div>
+        <div class="cmp good">
+          <div class="cmp-label">✓ Strong</div>
+          <p>"Because the Maple Ridge charter fixed the $180M budget, the occupied-site constraint, and the scope before design, the planning team could build a realistic schedule and procurement strategy around them — so execution started with permits in hand and no surprise rework."</p>
+          <div class="why"><b>Why it scores:</b> shows the <em>mechanism</em> — decisions made at initiation flow into planning &amp; execution — with concrete construction stakes.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>🍁 Canada-specific elements that make your answer stand out</h3>
+      <p class="muted">On a <em>large-scale Canadian</em> project, initiation involves approvals a generic answer never mentions. Name a couple of these and you immediately read as a real construction PM:</p>
+      <div class="inc-grid">
+        <div class="inc"><span class="dot">■</span><span><b>Indigenous consultation (duty to consult)</b> — the Crown's constitutional duty to consult (and accommodate) affected Indigenous communities on projects touching their rights or traditional territory.</span></div>
+        <div class="inc"><span class="dot">■</span><span><b>Environmental assessment</b> — a federal and/or provincial EA (e.g. the federal Impact Assessment Act, or a provincial EA such as Ontario's Environmental Assessment Act) for large projects.</span></div>
+        <div class="inc"><span class="dot">■</span><span><b>Municipal planning approvals</b> — Official Plan conformity, zoning by-law compliance, and site-plan approval before a building permit is issued.</span></div>
+        <div class="inc"><span class="dot">■</span><span><b>Funding &amp; delivery model</b> — securing public funding and choosing a delivery model (e.g. Design-Bid-Build, CM-at-risk, or a P3 / AFP for major public builds).</span></div>
+      </div>
+      <p class="muted" style="margin-top:12px;font-size:12.5px;">Only claim what fits your project — a hospital on an existing campus may need EA and municipal approvals but not a duty-to-consult; a transit line through new land likely triggers all four.</p>
+    </div>
+
+    <div class="panel">
+      <h3>🚦 Initiation ends with a decision — say so</h3>
+      <p>Most students describe initiation as "starting" — but it actually <strong>ends with a formal Go / No-Go gate</strong>: the owner decides, based on the business case and feasibility study, whether to authorise the project and fund the next phase, or to stop. Naming this decision point shows real understanding.</p>
+      <p class="muted">The output that carries that decision forward is the <strong style="color:var(--off-white)">project charter</strong>, which typically records:</p>
+      <div class="inc-grid">
+        <div class="inc"><span class="dot">■</span><span><b>Objectives &amp; high-level scope</b> — what the project will deliver.</span></div>
+        <div class="inc"><span class="dot">■</span><span><b>Budget &amp; schedule at a high level</b> — the order-of-magnitude baseline.</span></div>
+        <div class="inc"><span class="dot">■</span><span><b>Key stakeholders &amp; the PM's authority</b> — who's involved and who can decide.</span></div>
+        <div class="inc"><span class="dot">■</span><span><b>Success criteria, assumptions &amp; constraints</b> — how "success" is judged.</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>✍️ Sentence starters</h3>
+      <div class="starters">
+        <div class="st-label">Part (a) — define &amp; importance</div>
+        <ul>
+          <li>The project initiation process is the first phase of construction project management, in which the project is defined, its feasibility confirmed, and its execution formally authorised…</li>
+          <li>In construction, initiation is critical because major, irreversible commitments — land, funding, permits — are made here; for example, on the Maple Ridge Hospital Tower…</li>
+          <li>Initiation concludes with a Go/No-Go decision: the owner weighs the business case, feasibility study, and any environmental-assessment or municipal-approval requirements before authorising the project charter…</li>
+        </ul>
+        <div class="st-label" style="margin-top:10px;">Part (b) — sets the foundation</div>
+        <ul>
+          <li>Initiation sets the foundation for successful execution because the decisions made here — scope, budget, delivery method — become the baseline the entire project is planned and controlled against…</li>
+          <li>For instance, because the feasibility study flagged the occupied-site constraint early, the project could plan phased shutdowns rather than discovering the conflict mid-build…</li>
+        </ul>
+      </div>
+      <label class="field-label" for="d1a">Your answer — Part (a): define initiation &amp; its importance (~110 words)</label>
+      <textarea class="field draft" id="d1a" data-target="110" placeholder="Define the initiation process in a construction context and explain why it matters…"></textarea>
+      <div class="wc" id="wc-d1a">0 words</div>
+      <label class="field-label" for="d1b">Your answer — Part (b): how it sets the foundation (~110 words)</label>
+      <textarea class="field draft" id="d1b" data-target="110" placeholder="Explain the mechanism — how initiation decisions flow into execution — with your project…"></textarea>
+      <div class="wc" id="wc-d1b">0 words</div>
+    </div>
+
+    <div class="panel">
+      <h3>🏅 Mark-by-mark self-check</h3>
+      <div class="rubric" id="rub1">
+        <div class="rub-item"><input type="checkbox" id="q1r1"><label for="q1r1"><b>1</b> — Clearly <b>defines</b> the initiation process (first phase; define, validate, authorise).</label></div>
+        <div class="rub-item"><input type="checkbox" id="q1r2"><label for="q1r2"><b>2</b> — Names concrete construction deliverables (charter, business case, feasibility, permits…).</label></div>
+        <div class="rub-item"><input type="checkbox" id="q1r3"><label for="q1r3"><b>3</b> — Explains its <b>importance</b> in construction PM (irreversible commitments, approvals, funding).</label></div>
+        <div class="rub-item"><input type="checkbox" id="q1r4"><label for="q1r4"><b>4</b> — Shows the <b>mechanism</b> by which it sets the foundation for execution (cause → effect).</label></div>
+        <div class="rub-item"><input type="checkbox" id="q1r5"><label for="q1r5"><b>5</b> — Grounded in a specific Canadian construction example throughout.</label></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q2 SCOPE -->
+  <div class="section" id="q2">
+    <div class="sec-head"><div class="sec-badge">2</div><h2>Defining Project Scope &amp; Objectives</h2></div>
+    <p class="sec-intro">Two parts again: (a) discuss the significance of a clearly defined scope and objectives, and (b) describe how a well-defined scope contributes to effective <strong>resource allocation</strong> and <strong>project planning</strong>.</p>
+
+    <div class="panel">
+      <h3>📦 What to actually include</h3>
+      <p class="muted">Scope = exactly what the project will (and will not) deliver. Objectives = the measurable targets. Use these building blocks:</p>
+      <div class="inc-grid">
+        <div class="inc"><span class="dot">■</span><span><b>Scope statement</b> — the deliverables and the work required to produce them.</span></div>
+        <div class="inc"><span class="dot">■</span><span><b>In-scope vs out-of-scope</b> — explicit boundaries &amp; exclusions.</span></div>
+        <div class="inc"><span class="dot">■</span><span><b>SMART objectives</b> — specific, measurable, achievable, relevant, time-bound.</span></div>
+        <div class="inc"><span class="dot">■</span><span><b>Acceptance criteria</b> — how "done" and "quality" are judged.</span></div>
+        <div class="inc"><span class="dot">■</span><span><b>Work Breakdown Structure (WBS)</b> — scope decomposed into work packages.</span></div>
+        <div class="inc"><span class="dot">■</span><span><b>Scope baseline &amp; change control</b> — the defence against scope creep.</span></div>
+      </div>
+      <p class="muted" style="margin-top:12px;font-size:12.5px;">Tip: link scope straight to the <b style="color:var(--off-white)">WBS</b> and <b style="color:var(--off-white)">resource allocation</b> — that's what Part (b) is really testing.</p>
+    </div>
+
+    <div class="panel">
+      <h3>✍️ A model sentence for every building block (Maple Ridge)</h3>
+      <p class="muted">Each element above as one concrete, construction-specific sentence. Combine a few for Part (a), then feed the WBS ones into Part (b). Swap in your own project's details.</p>
+      <ul class="maplist">
+        <li><b>Scope statement</b><span>"The scope statement for the Maple Ridge Hospital Tower listed the deliverables — a 12-storey, ~200-bed tower, four new operating rooms, and an enclosed link to the existing hospital — together with all the work required to produce them, from foundations to commissioning."</span></li>
+        <li><b>In-scope vs out-of-scope</b><span>"The scope was bounded explicitly: the new tower, its connecting link, and site servicing were in scope, while renovation of the existing wing and a future parking structure were declared out of scope — heading off later disputes."</span></li>
+        <li><b>SMART objectives</b><span>"Objectives were written to be SMART, for example: 'achieve substantial completion of the 200-bed tower within 36 months and within the $180M budget, meeting Ontario Building Code Part 3 and infection-control requirements.'"</span></li>
+        <li><b>Acceptance criteria</b><span>"Acceptance criteria defined 'done': passing the final occupancy inspection, full commissioning of mechanical and electrical systems, and the health authority's formal sign-off before patients could be moved in."</span></li>
+        <li><b>Work Breakdown Structure (WBS)</b><span>"The scope was decomposed into a WBS — sitework, structure, envelope, mechanical/electrical, and interior fit-out — so each work package could be costed, scheduled, and assigned to an owner."</span></li>
+        <li><b>Scope baseline &amp; change control</b><span>"The approved scope became the baseline, and a change-control process ensured any addition — such as an extra imaging suite — was formally priced and re-scheduled rather than quietly absorbed into the work."</span></li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h3>⚖️ Generic vs strong — Part (b): scope → resource allocation</h3>
+      <div class="compare">
+        <div class="cmp bad">
+          <div class="cmp-label">✗ Generic</div>
+          <p>"A good scope helps allocate resources because you know what to do. It also helps planning because the plan follows the scope."</p>
+          <div class="why"><b>Why it fails:</b> restates the question. No WBS, no quantities, no crews, no mechanism.</div>
+        </div>
+        <div class="cmp good">
+          <div class="cmp-label">✓ Strong</div>
+          <p>"Because the Maple Ridge scope was decomposed into a WBS, the team could quantify each package — e.g. 3,000 m³ of concrete and a 40-person crew for the structure — and schedule the tower crane only when the structure package was active, avoiding paying for idle equipment."</p>
+          <div class="why"><b>Why it scores:</b> shows scope → WBS → quantified resources → schedule. Concrete numbers, real construction resources.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>✍️ Sentence starters</h3>
+      <div class="starters">
+        <div class="st-label">Part (a) — significance of clear scope &amp; objectives</div>
+        <ul>
+          <li>A clearly defined scope and set of objectives are significant because they establish a shared, measurable definition of success that every stakeholder agrees to before work begins…</li>
+          <li>On the Maple Ridge Hospital Tower, a clear scope prevents scope creep — for example, by explicitly excluding the renovation of the existing wing from this contract…</li>
+        </ul>
+        <div class="st-label" style="margin-top:10px;">Part (b) — scope → resource allocation &amp; planning</div>
+        <ul>
+          <li>A well-defined scope contributes to effective resource allocation because, once decomposed into a Work Breakdown Structure, each work package can be quantified and staffed…</li>
+          <li>It strengthens planning because the scope baseline becomes the reference for the schedule, the budget, and change control, so any addition is priced and re-planned rather than absorbed silently…</li>
+        </ul>
+      </div>
+      <label class="field-label" for="d2a">Your answer — Part (a): significance of clear scope &amp; objectives (~110 words)</label>
+      <textarea class="field draft" id="d2a" data-target="110" placeholder="Discuss why a clearly defined scope and objectives matter, with your project…"></textarea>
+      <div class="wc" id="wc-d2a">0 words</div>
+      <label class="field-label" for="d2b">Your answer — Part (b): scope → resource allocation &amp; planning (~110 words)</label>
+      <textarea class="field draft" id="d2b" data-target="110" placeholder="Describe the mechanism: scope → WBS → quantified resources → schedule/budget…"></textarea>
+      <div class="wc" id="wc-d2b">0 words</div>
+    </div>
+
+    <div class="panel">
+      <h3>🏅 Mark-by-mark self-check</h3>
+      <div class="rubric" id="rub2">
+        <div class="rub-item"><input type="checkbox" id="q2r1"><label for="q2r1"><b>1</b> — Defines scope and objectives clearly (incl. in-scope vs out-of-scope; SMART).</label></div>
+        <div class="rub-item"><input type="checkbox" id="q2r2"><label for="q2r2"><b>2</b> — Discusses the <b>significance</b> (shared success definition; prevents scope creep &amp; disputes).</label></div>
+        <div class="rub-item"><input type="checkbox" id="q2r3"><label for="q2r3"><b>3</b> — Links scope to the <b>WBS</b> and quantified resources (labour, materials, equipment).</label></div>
+        <div class="rub-item"><input type="checkbox" id="q2r4"><label for="q2r4"><b>4</b> — Shows how scope drives <b>planning</b> (schedule, budget, baseline &amp; change control).</label></div>
+        <div class="rub-item"><input type="checkbox" id="q2r5"><label for="q2r5"><b>5</b> — Grounded in a specific construction example with concrete detail.</label></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLAN / EXPORT -->
+  <div class="section" id="plan">
+    <div class="sec-head"><div class="sec-badge">✎</div><h2>Export your draft</h2></div>
+    <p class="sec-intro">Everything you typed above saves in this browser. Export it as a starting draft, then refine in your assignment document — keeping the same project throughout.</p>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="exportDraft()">⬇ Export my draft answers</button>
+      <button class="btn btn-ghost" onclick="clearAll()">Reset everything</button>
+      <span class="save-note" id="save-note">Saved ✓</span>
+    </div>
+  </div>
+
+  <div class="wrapup">
+    <h2>🎯 Before you submit — the anti-generic checklist</h2>
+    <ul class="lst">
+      <li>Could this answer describe a <b>wedding or an app</b>? If yes, it's too generic — add construction specifics.</li>
+      <li>Did you name your <b>project</b> and reuse it in both questions?</li>
+      <li>Did you use real construction / Canadian terms (permit, zoning, WBS, geotechnical, crew, crane, code)?</li>
+      <li>Did you answer <b>both parts</b> of each question and show <b>cause → effect</b>, not just definitions?</li>
+    </ul>
+    <p style="margin-top:14px;color:var(--muted);font-size:13.5px;line-height:1.6;">Writing the Ontario Building Code section too? See the <a href="assignment-section1-obc.html" style="color:var(--accent);">Section 1 workshop</a>. Need real cases? See the <a href="assignment-section3-casestudies.html" style="color:var(--accent);">Case Study guide</a>.</p>
+  </div>
+</div>
+
+<footer>Construction Project Management · Assignment Skills · Project Initiation &amp; Defining Scope</footer>
+
+<script>
+const KEY = 'cps-initiation-scope-v1';
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { store = {}; }
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e) {}
+  const n = document.getElementById('save-note');
+  if (n) { n.classList.add('show'); clearTimeout(window._st); window._st = setTimeout(() => n.classList.remove('show'), 1200); }
+}
+function countWords(s){ s=(s||'').trim(); return s ? s.split(/\s+/).length : 0; }
+
+/* drafts + word counts */
+store.drafts = store.drafts || {};
+document.querySelectorAll('.draft').forEach(el => {
+  const id = el.id, target = el.dataset.target ? parseInt(el.dataset.target,10) : null;
+  const wcEl = document.getElementById('wc-'+id);
+  el.value = store.drafts[id] || '';
+  function refresh(){
+    const w = countWords(el.value);
+    if (target){ const col = w>target*1.5 ? 'var(--red)' : (w>=target*0.6 ? 'var(--green)' : 'var(--muted)');
+      wcEl.innerHTML = '<b style="color:'+col+'">'+w+'</b> / ~'+target+' words'; }
+    else wcEl.innerHTML = '<b>'+w+'</b> words';
+  }
+  refresh();
+  el.addEventListener('input', () => { store.drafts[id]=el.value; save(); refresh(); });
+});
+
+/* rubric checkboxes */
+const rubIds = ['q1r1','q1r2','q1r3','q1r4','q1r5','q2r1','q2r2','q2r3','q2r4','q2r5'];
+store.rubric = store.rubric || {};
+rubIds.forEach(id => {
+  const box = document.getElementById(id);
+  box.checked = !!store.rubric[id];
+  box.closest('.rub-item').classList.toggle('checked', box.checked);
+  box.addEventListener('change', () => {
+    store.rubric[id] = box.checked;
+    box.closest('.rub-item').classList.toggle('checked', box.checked);
+    save();
+  });
+});
+
+function exportDraft() {
+  const d = store.drafts || {};
+  const score1 = ['q1r1','q1r2','q1r3','q1r4','q1r5'].filter(i=>store.rubric&&store.rubric[i]).length;
+  const score2 = ['q2r1','q2r2','q2r3','q2r4','q2r5'].filter(i=>store.rubric&&store.rubric[i]).length;
+  const L = [];
+  L.push('CONSTRUCTION PM ASSIGNMENT — DRAFT ANSWERS');
+  L.push('===========================================');
+  L.push('(Keep the SAME construction project across both questions.)');
+  L.push('');
+  L.push('Q1. PROJECT INITIATION PROCESS');
+  L.push('-----------------------------------------');
+  L.push('(a) Definition & importance:');
+  L.push(d.d1a || '(not written yet)');
+  L.push('');
+  L.push('(b) How it sets the foundation for execution:');
+  L.push(d.d1b || '(not written yet)');
+  L.push('');
+  L.push('Self-check: ' + score1 + ' / 5 criteria met');
+  L.push('');
+  L.push('Q2. DEFINING PROJECT SCOPE & OBJECTIVES');
+  L.push('-------------------------------------------------');
+  L.push('(a) Significance of clear scope & objectives:');
+  L.push(d.d2a || '(not written yet)');
+  L.push('');
+  L.push('(b) How scope drives resource allocation & planning:');
+  L.push(d.d2b || '(not written yet)');
+  L.push('');
+  L.push('Self-check: ' + score2 + ' / 5 criteria met');
+  L.push('');
+  L.push('ANTI-GENERIC CHECK: name your project, use construction/Canadian terms,');
+  L.push('answer both parts, and show cause -> effect (not just definitions).');
+  const blob = new Blob([L.join('\n')], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Construction-PM-Initiation-Scope-draft.txt';
+  a.click();
+}
+function clearAll() {
+  if (!confirm('Clear all your drafts and self-checks?')) return;
+  store = {}; try { localStorage.removeItem(KEY); } catch(e) {}
+  location.reload();
+}
+</script>
+</body>
+</html>

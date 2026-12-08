@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>006-CMD Theory Exam, Construction Planning &amp; Scheduling</title>
+<style>
+:root{
+  --ink:#14181f;
+  --ink-soft:#4a5461;
+  --paper:#ffffff;
+  --wash:#f3f6f9;
+  --rule:#d3dae2;
+  --rule-strong:#9aa7b5;
+  --stamp:#17406b;
+  --stamp-soft:#e7eef6;
+  --right:#1c6b45;
+  --right-wash:#e8f3ed;
+  --wrong:#a1301f;
+  --wrong-wash:#f9ebe8;
+  --model:#f7f4ec;
+  --model-rule:#ddd2b6;
+  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wash);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6}
+a{color:var(--stamp)}
+.sheet{max-width:920px;margin:0 auto;background:var(--paper);border-left:1px solid var(--rule);border-right:1px solid var(--rule);padding:0 clamp(18px,5vw,64px) 80px}
+.backlink{max-width:920px;margin:0 auto;padding:14px clamp(18px,5vw,64px);font-size:13px}
+
+.masthead{padding:44px 0 22px;border-bottom:3px double var(--rule-strong)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--stamp);margin:0 0 14px}
+.masthead h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,5vw,44px);line-height:1.12;margin:0 0 6px;letter-spacing:-.01em}
+.masthead .sub{font-family:var(--serif);font-style:italic;font-size:clamp(17px,2.6vw,21px);color:var(--ink-soft);margin:0}
+
+.candidate{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0 34px;padding:22px 0 6px}
+.field{padding:9px 0;border-bottom:1px solid var(--rule)}
+.field .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:3px}
+.field .val{font-family:var(--serif);font-size:16px}
+.field input{border:0;background:transparent;font:inherit;font-family:var(--serif);width:100%;padding:0;color:var(--ink)}
+.field input:focus{outline:2px solid var(--stamp);outline-offset:3px}
+
+.marksheet{margin:28px 0 0;border:1px solid var(--rule-strong)}
+.marksheet caption{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;text-align:left;padding:9px 14px;background:var(--stamp);color:#fff}
+.marksheet table{width:100%;border-collapse:collapse}
+.marksheet th,.marksheet td{padding:10px 14px;border-top:1px solid var(--rule);text-align:left;font-size:14px}
+.marksheet th{font-family:var(--mono);font-weight:500;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);border-top:0}
+.marksheet td.num,.marksheet th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.marksheet tr.total td{border-top:2px solid var(--rule-strong);font-weight:600}
+.marksheet tr.pct td{background:var(--stamp-soft)}
+.marksheet .achieved{color:var(--stamp);font-weight:600}
+
+.section{margin:56px 0 0;scroll-margin-top:16px}
+.section-head{border-top:3px double var(--rule-strong);padding-top:18px;margin-bottom:6px}
+.section-head .tag{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--stamp)}
+.section-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(24px,3.6vw,32px);margin:6px 0 4px}
+.section-head .rubric{color:var(--ink-soft);font-size:15px;margin:0}
+
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px;padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+button{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:#fff;color:var(--stamp);border:1px solid var(--rule-strong);border-radius:2px;padding:8px 13px;cursor:pointer}
+button:hover{background:var(--stamp-soft)}
+button:focus-visible{outline:2px solid var(--stamp);outline-offset:2px}
+
+.q{padding:26px 0;border-bottom:1px solid var(--rule)}
+.q-head{display:flex;gap:14px;align-items:baseline}
+.q-num{font-family:var(--mono);font-size:13px;color:var(--stamp);min-width:30px;font-variant-numeric:tabular-nums}
+.q-text{margin:0;font-size:16.5px;flex:1}
+.opts{list-style:none;margin:14px 0 0;padding:0 0 0 44px}
+.opts li{margin:0 0 7px}
+.opt{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;font-family:var(--sans);font-size:15.5px;line-height:1.5;letter-spacing:0;text-transform:none;background:#fff;border:1px solid var(--rule);border-radius:3px;padding:9px 12px;color:var(--ink)}
+.opt:hover{background:var(--wash)}
+.opt .letter{font-family:var(--mono);font-size:13px;color:var(--ink-soft);padding-top:1px}
+.opt.correct{background:var(--right-wash);border-color:var(--right)}
+.opt.correct .letter{color:var(--right)}
+.opt.incorrect{background:var(--wrong-wash);border-color:var(--wrong)}
+.opt.incorrect .letter{color:var(--wrong)}
+.opt[disabled]{cursor:default;opacity:1}
+
+.verdict{margin:12px 0 0 44px;padding:11px 14px;border-left:3px solid var(--stamp);background:var(--wash);font-size:14.5px}
+.verdict b{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.verdict.ok b{color:var(--right)}
+.verdict.no b{color:var(--wrong)}
+
+.answerbox{width:100%;margin:16px 0 0 0;border:1px solid var(--rule);border-radius:3px;padding:12px;font:inherit;font-size:15px;min-height:110px;resize:vertical;background:#fff}
+.answerbox:focus{outline:2px solid var(--stamp);outline-offset:1px}
+.b-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.b-actions .selfmark{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);display:flex;align-items:center;gap:7px;margin-left:auto}
+.b-actions .selfmark input{width:52px;text-align:right;font-family:var(--mono);font-size:13px;border:1px solid var(--rule);border-radius:2px;padding:4px 5px}
+.reveal{margin-top:14px;padding:14px 16px;border-radius:3px;display:none}
+.reveal.show{display:block}
+.reveal.hint{background:var(--stamp-soft);border-left:3px solid var(--stamp)}
+.reveal.model{background:var(--model);border-left:3px solid var(--model-rule)}
+.reveal h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px;color:var(--ink-soft)}
+.reveal ul{margin:0;padding-left:20px}
+.reveal li{margin:0 0 8px;font-size:15px}
+.reveal li:last-child{margin-bottom:0}
+.reveal p{margin:0 0 8px;font-size:15px}
+.reveal p:last-child{margin-bottom:0}
+
+.endpaper{text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);padding:44px 0 0}
+.footnote{max-width:920px;margin:0 auto;padding:22px clamp(18px,5vw,64px) 60px;font-size:12.5px;color:var(--ink-soft)}
+
+@media (prefers-reduced-motion:no-preference){
+  .reveal.show{animation:fade .18s ease-out}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+}
+@media print{
+  body{background:#fff}
+  .sheet{border:0;max-width:none;padding:0}
+  .backlink,.controls,.b-actions,button{display:none !important}
+  .reveal{display:block !important;break-inside:avoid}
+  .q{break-inside:avoid}
+  .answerbox{min-height:70px}
+}
+</style>
+</head>
+<body>
+
+<div class="backlink"><a href="index.html">&larr; Back to quiz home</a></div>
+
+<main class="sheet">
+
+  <header class="masthead">
+    <p class="eyebrow">Construction Management &middot; Test Memorandum</p>
+    <h1>006-CMD, Theory Exam</h1>
+    <p class="sub">Construction Planning &amp; Scheduling</p>
+  </header>
+
+  <section class="candidate">
+    <div class="field"><span class="lab">Time allowed</span><span class="val">120 minutes</span></div>
+    <div class="field"><span class="lab">Student number</span><input class="val" type="text" aria-label="Student number"></div>
+  </section>
+
+  <div class="marksheet">
+    <table>
+      <caption>Mark sheet</caption>
+      <thead>
+        <tr>
+          <th scope="col">Question</th>
+          <th scope="col" class="num">Possible mark</th>
+          <th scope="col" class="num">Mark achieved</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Section A, multiple choice</td><td class="num">25</td><td class="num achieved" id="ms-a">0</td></tr>
+        <tr><td>Section B, short questions</td><td class="num">55</td><td class="num achieved" id="ms-b">0</td></tr>
+        <tr class="total"><td>Total</td><td class="num">80</td><td class="num achieved" id="ms-total">0</td></tr>
+        <tr class="pct"><td>Percentage</td><td class="num">100</td><td class="num achieved" id="ms-pct">0</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <section class="section" id="section-a">
+    <div class="section-head">
+      <span class="tag">Section A</span>
+      <h2>Multiple choice questions</h2>
+      <p class="rubric">Read the following questions carefully and select the best answer. One mark each, 25 marks.</p>
+    </div>
+    <div class="controls">
+      <button type="button" id="a-reset">Clear section A</button>
+      <button type="button" id="a-showall">Show all answers</button>
+    </div>
+    <div id="a-list"></div>
+  </section>
+
+  <section class="section" id="section-b">
+    <div class="section-head">
+      <span class="tag">Section B</span>
+      <h2>Short questions</h2>
+      <p class="rubric">Answer ALL of the following questions. Draft your answer first, then reveal the hint or the model answer and mark yourself. 55 marks.</p>
+    </div>
+    <div class="controls">
+      <button type="button" id="b-hints-on">Show all hints</button>
+      <button type="button" id="b-hints-off">Hide all hints</button>
+      <button type="button" id="b-models-on">Show all model answers</button>
+      <button type="button" id="b-models-off">Hide all model answers</button>
+      <button type="button" id="b-reset">Clear section B</button>
+    </div>
+    <div id="b-list"></div>
+  </section>
+
+  <p class="endpaper">End of paper</p>
+
+</main>
+
+<p class="footnote">
+  006-CMD Theory Exam, adapted for practice from the test memorandum. Questions, options, keyed answers and model answers
+  are reproduced as they appear in the memorandum. Attempt each answer before revealing hints or model answers.
+</p>
+
+<script>
+/* Section A, 25 questions, 1 mark each. Keys as per the memorandum. */
+const sectionA = [
+ {q:"What is the primary objective of construction planning and scheduling?",
+  o:["Cost optimization","Time management","Quality assurance","Risk elimination"],a:1},
+
+ {q:"What is the purpose of a Work Breakdown Structure (WBS) in construction projects?",
+  o:["To allocate financial resources","To define project scope and tasks","To manage human resources","To track project milestones"],a:1},
+
+ {q:"Which scheduling technique is commonly used to identify the longest path in a project's timeline?",
+  o:["Critical Path Method (CPM)","Precedence Diagram Method (PDM)","Gantt chart","Resource leveling"],a:0},
+
+ {q:"Which software is widely used for construction project scheduling?",
+  o:["Microsoft Excel","Primavera P6","AutoCAD","Adobe Illustrator"],a:1},
+
+ {q:"What is the purpose of resource leveling in construction scheduling?",
+  o:["To reduce project costs","To optimize resource allocation","To accelerate project completion","To monitor project progress"],a:1},
+
+ {q:"What is Earned Value Management (EVM) used for in construction project management?",
+  o:["To calculate project profitability","To measure schedule performance","To estimate resource availability","To track material costs"],a:1},
+
+ {q:"What is a common risk mitigation strategy in construction scheduling?",
+  o:["Adding buffer time to tasks","Ignoring potential risks","Fast-tracking all project activities","Decreasing communication with stakeholders"],a:0},
+
+ {q:"What does a baseline schedule represent in construction project management?",
+  o:["Initial project budget","Approved project plan","Current project status","Future project milestones"],a:1},
+
+ {q:"Which stage of the project management process involves establishing project objectives and goals?",
+  o:["Execution","Planning","Monitoring","Closing"],a:1},
+
+ {q:"What is the key benefit of using scheduling software in construction projects?",
+  o:["Increased manual effort","Improved accuracy and efficiency","Decreased project complexity","Limited communication options"],a:1},
+
+ {q:"What is the purpose of scope verification in construction project management?",
+  o:["To change project objectives","To ensure all project work is included","To allocate financial resources","To monitor project risks"],a:1},
+
+ {q:"Which term refers to the process of adjusting project schedules based on resource availability?",
+  o:["Resource leveling","Critical Path Method (CPM)","Work Breakdown Structure (WBS)","Scope verification"],a:0},
+
+ {q:"What is the primary focus of risk management in construction scheduling?",
+  o:["Maximizing project profits","Minimizing project duration","Identifying and mitigating potential issues","Avoiding stakeholder communication"],a:2},
+
+ {q:"Which technique is used to identify dependencies between project tasks?",
+  o:["Resource leveling","Critical Path Method (CPM)","Gantt chart","Earned Value Management (EVM)"],a:1},
+
+ {q:"What role does effective communication play in construction project management?",
+  o:["Increases project costs","Delays project completion","Enhances collaboration and reduces risks","Limits stakeholder involvement"],a:2},
+
+ {q:"What is the primary purpose of progress tracking in construction project management?",
+  o:["To create additional work","To monitor project performance","To reduce project scope","To increase resource allocation"],a:1},
+
+ {q:"How does resource smoothing differ from resource leveling in construction scheduling?",
+  o:["Smoothing focuses on cost reduction, while leveling focuses on time management.",
+     "Smoothing focuses on time management, while leveling focuses on cost reduction.",
+     "Smoothing reduces resource conflicts, while leveling increases conflicts.",
+     "Smoothing increases project duration, while leveling decreases duration."],a:0},
+
+ {q:"Which stage of project management involves finalizing all project activities and delivering the completed project?",
+  o:["Planning","Execution","Monitoring","Closing"],a:3},
+
+ {q:"What is the primary benefit of using scheduling software for construction projects?",
+  o:["Reduced need for project documentation","Improved resource allocation","Limited project visibility","Decreased stakeholder engagement"],a:1},
+
+ {q:"What does Risk Mitigation involve in construction project management?",
+  o:["Accepting all identified risks","Ignoring potential risks","Reducing the impact of risks","Increasing project complexity"],a:2},
+
+ {q:"Which scheduling technique focuses on determining the earliest and latest start and finish times for project tasks?",
+  o:["Precedence Diagram Method (PDM)","Critical Path Method (CPM)","Gantt chart","Resource leveling"],a:0},
+
+ {q:"How does earned value management (EVM) help in measuring schedule performance?",
+  o:["By tracking project milestones","By comparing planned and actual progress","By adjusting resource allocation","By increasing project costs"],a:1},
+
+ {q:"What is the purpose of establishing a change control procedure in construction project management?",
+  o:["To avoid project completion","To accommodate scope changes","To limit stakeholder involvement","To increase project risks"],a:1},
+
+ {q:"Which term refers to adjusting project schedules to balance resource demand?",
+  o:["Resource leveling","Critical Path Method (CPM)","Work Breakdown Structure (WBS)","Scope verification"],a:0},
+
+ {q:"What role does risk management play in construction project scheduling?",
+  o:["To ignore potential risks","To increase project complexity","To identify and mitigate potential issues","To limit project visibility"],a:2}
+];
+
+/* Section B, 11 questions, 55 marks. Model answers as per the memorandum. */
+const sectionB = [
+ {m:3,
+  q:"Describe the purpose of creating a Work Breakdown Structure (WBS) in construction project management.",
+  hint:"Think about breaking the project down, and what that then lets you organise and track.",
+  model:["The purpose of creating a WBS is to break down the project into smaller, manageable components or work packages, allowing for better organization, resource allocation, and tracking of project progress."]},
+
+ {m:6,
+  q:"Compare and contrast the Critical Path Method (CPM) and the Precedence Diagram Method (PDM) in construction scheduling.",
+  hint:"One deals with the longest path and critical activities, the other with relationships and dependencies.",
+  model:["CPM focuses on determining the longest path of activities in a project, identifying critical activities that cannot be delayed without delaying the project. PDM, on the other hand, emphasizes the relationships and dependencies between activities using nodes and arrows to represent activities and their sequences. Both methods are used for scheduling and identifying critical paths, but they differ in their approach and visualization techniques."]},
+
+ {m:4,
+  q:"Explain the concept of resource leveling in construction project scheduling and its significance.",
+  hint:"Think peaks and troughs in resource demand, and what a balanced workload does for the project.",
+  model:["Resource leveling is the process of optimizing resource utilization by smoothing out resource peaks and troughs in a project schedule. It ensures a more balanced workload for resources over time, reducing overallocation and improving project efficiency and resource management."]},
+
+ {m:5,
+  q:"Discuss the role of Earned Value Management (EVM) in measuring schedule performance in construction projects.",
+  hint:"Name what EVM integrates, and the variances it produces.",
+  model:["EVM integrates cost, schedule, and scope aspects to assess project performance. It measures the value of work completed against the planned value, providing insights into schedule variance, cost variance, and project progress. EVM helps project managers track schedule performance objectively and make data-driven decisions to keep projects on track."]},
+
+ {m:7,
+  q:"Outline three risk mitigation strategies commonly used in construction project management.",
+  hint:"Three named strategies. One moves the risk to someone else, one removes it, one plans for it.",
+  model:["<b>Risk transfer:</b> Transferring risks to third parties such as insurance companies or subcontractors through contracts and agreements.",
+         "<b>Risk avoidance:</b> Avoiding potential risks by altering project plans, methodologies, or locations to minimize exposure to identified risks.",
+         "<b>Risk mitigation plans:</b> Developing contingency plans and strategies to reduce the impact of identified risks if they occur, such as backup resources or alternative scheduling options."]},
+
+ {m:6,
+  q:"Identify three key benefits of using scheduling software, for example Primavera P6 or Microsoft Project, in construction project management.",
+  hint:"Two marks each. Think about time saved, information shared, and resources allocated.",
+  model:["<b>Enhanced efficiency:</b> Scheduling software automates scheduling tasks, saving time and reducing errors compared to manual methods.",
+         "<b>Improved communication:</b> Software allows for real-time collaboration and sharing of project schedules with stakeholders, fostering better communication and transparency.",
+         "<b>Resource optimization:</b> Software tools help optimize resource allocation, identify critical paths, and manage dependencies, leading to better resource utilization and project planning."]},
+
+ {m:5,
+  q:"Describe the process of scope verification and control in construction project management.",
+  hint:"These are two separate processes. One confirms completed work, the other manages changes.",
+  model:["Scope verification involves confirming that all deliverables and work completed align with the project scope and requirements, often through inspections or client reviews.",
+         "Scope control focuses on managing changes to the project scope, ensuring that any modifications are approved, documented, and integrated into the project plan to prevent scope creep and maintain project alignment."]},
+
+ {m:4,
+  q:"Explain the difference between resource leveling and resource smoothing techniques in construction project scheduling.",
+  hint:"Ask what happens to the project duration under each technique.",
+  model:["Resource leveling aims to eliminate resource overallocation by adjusting the project schedule, often resulting in a longer project duration but with balanced resource utilization.",
+         "Resource smoothing aims to minimize fluctuations in resource demand by adjusting non-critical activities within their float, maintaining the project duration but with smoother resource utilization patterns."]},
+
+ {m:4,
+  q:"Discuss the significance of establishing baseline schedules in construction project management.",
+  hint:"A baseline is something you measure against. Say what it lets you detect.",
+  model:["Baseline schedules serve as a reference point for measuring project performance and progress.",
+         "They provide a standard against which actual progress can be compared, helping to identify deviations, delays, or variances from the original plan."]},
+
+ {m:6,
+  q:"Outline two risk assessment techniques used in construction project scheduling.",
+  hint:"Three marks each. One uses numbers and models, the other uses judgement and matrices.",
+  model:["<b>Quantitative risk analysis:</b> Using statistical models and data to quantify and prioritize risks based on their potential impact and likelihood of occurrence.",
+         "<b>Qualitative risk analysis:</b> Assessing risks qualitatively based on expert judgment, historical data, and risk matrices to categorize risks and determine their significance to the project."]},
+
+ {m:5,
+  q:"Describe the role of critical thinking skills in optimizing construction schedules. Provide two examples of how critical thinking can be applied in scheduling decisions.",
+  hint:"Define it first, then give worked examples of scheduling decisions it improves.",
+  model:["Critical thinking in scheduling involves analyzing data, identifying patterns, and making informed decisions to improve schedule efficiency and effectiveness.",
+         "Examples of critical thinking in scheduling include identifying alternative scheduling options to minimize project duration, evaluating resource constraints to allocate resources effectively, and prioritizing tasks based on their impact on project milestones and goals."]}
+];
+
+/* Render and behaviour */
+const LETTERS = ["a","b","c","d","e"];
+const answered = new Array(sectionA.length).fill(null);
+const bMarks   = new Array(sectionB.length).fill(0);
+
+function el(tag, cls, html){
+  const n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(html !== undefined) n.innerHTML = html;
+  return n;
+}
+
+const aList = document.getElementById("a-list");
+sectionA.forEach((item, i) => {
+  const wrap = el("div","q");
+  const head = el("div","q-head");
+  head.appendChild(el("span","q-num", String(i+1) + "."));
+  head.appendChild(el("p","q-text", item.q));
+  wrap.appendChild(head);
+
+  const ul = el("ul","opts");
+  item.o.forEach((opt, j) => {
+    const li = document.createElement("li");
+    const btn = el("button","opt");
+    btn.type = "button";
+    btn.appendChild(el("span","letter", LETTERS[j] + ")"));
+    btn.appendChild(el("span","opt-text", opt));
+    btn.addEventListener("click", () => choose(i, j));
+    li.appendChild(btn);
+    ul.appendChild(li);
+  });
+  wrap.appendChild(ul);
+  const v = el("div","verdict");
+  v.style.display = "none";
+  wrap.appendChild(v);
+  aList.appendChild(wrap);
+});
+
+function choose(i, j){
+  if(answered[i] !== null) return;
+  answered[i] = j;
+  paintA(i);
+  updateMarks();
+}
+
+function paintA(i, forceReveal){
+  const item = sectionA[i];
+  const wrap = aList.children[i];
+  const btns = wrap.querySelectorAll(".opt");
+  const picked = answered[i];
+  if(!(forceReveal || picked !== null)) return;
+
+  btns.forEach((b, j) => {
+    b.disabled = true;
+    b.classList.remove("correct","incorrect");
+    if(j === item.a) b.classList.add("correct");
+    if(picked !== null && j === picked && j !== item.a) b.classList.add("incorrect");
+  });
+
+  const v = wrap.querySelector(".verdict");
+  v.style.display = "block";
+  const ok = picked === item.a;
+  v.className = "verdict " + (picked === null ? "" : (ok ? "ok" : "no"));
+  const verdictText = picked === null
+      ? "<b>Answer</b> "
+      : (ok ? "<b>Correct.</b> " : "<b>Not quite.</b> ");
+  v.innerHTML = verdictText + LETTERS[item.a] + ") " + item.o[item.a];
+}
+
+document.getElementById("a-showall").addEventListener("click", () => {
+  sectionA.forEach((_, i) => paintA(i, true));
+});
+document.getElementById("a-reset").addEventListener("click", () => {
+  sectionA.forEach((item, i) => {
+    answered[i] = null;
+    const wrap = aList.children[i];
+    wrap.querySelectorAll(".opt").forEach(b => {
+      b.disabled = false;
+      b.classList.remove("correct","incorrect");
+    });
+    const v = wrap.querySelector(".verdict");
+    v.style.display = "none";
+    v.innerHTML = "";
+  });
+  updateMarks();
+});
+
+const bList = document.getElementById("b-list");
+sectionB.forEach((item, i) => {
+  const wrap = el("div","q");
+
+  const head = el("div","q-head");
+  head.appendChild(el("span","q-num", String(i+1) + "."));
+  head.appendChild(el("p","q-text", item.q));
+  wrap.appendChild(head);
+
+  const ta = el("textarea","answerbox");
+  ta.placeholder = "Write your answer here before revealing the hint or the model answer.";
+  ta.setAttribute("aria-label","Answer to short question " + (i+1));
+  wrap.appendChild(ta);
+
+  const acts = el("div","b-actions");
+  const hb = el("button",null,"Show hint");  hb.type = "button";
+  const mb = el("button",null,"Show model answer"); mb.type = "button";
+  acts.appendChild(hb); acts.appendChild(mb);
+
+  const sm = el("label","selfmark");
+  sm.innerHTML = "Mark achieved";
+  const mi = document.createElement("input");
+  mi.type = "number"; mi.min = "0"; mi.max = String(item.m); mi.step = "1"; mi.value = "";
+  mi.addEventListener("input", () => {
+    let v = parseFloat(mi.value);
+    if(isNaN(v) || v < 0) v = 0;
+    if(v > item.m){ v = item.m; mi.value = String(item.m); }
+    bMarks[i] = v;
+    updateMarks();
+  });
+  sm.appendChild(mi);
+  sm.appendChild(el("span",null,"/ " + item.m));
+  acts.appendChild(sm);
+  wrap.appendChild(acts);
+
+  const hint = el("div","reveal hint","<h4>Hint</h4><p>" + item.hint + "</p>");
+  const model = el("div","reveal model",
+      "<h4>Model answer, " + item.m + " marks</h4><ul>" +
+      item.model.map(p => "<li>" + p + "</li>").join("") + "</ul>");
+  wrap.appendChild(hint);
+  wrap.appendChild(model);
+
+  hb.addEventListener("click", () => {
+    hint.classList.toggle("show");
+    hb.textContent = hint.classList.contains("show") ? "Hide hint" : "Show hint";
+  });
+  mb.addEventListener("click", () => {
+    model.classList.toggle("show");
+    mb.textContent = model.classList.contains("show") ? "Hide model answer" : "Show model answer";
+  });
+
+  bList.appendChild(wrap);
+});
+
+function bulkReveal(sel, on, labelOn, labelOff){
+  document.querySelectorAll("#b-list .reveal." + sel).forEach(r => r.classList.toggle("show", on));
+  document.querySelectorAll("#b-list .b-actions").forEach(a => {
+    const btn = sel === "hint" ? a.children[0] : a.children[1];
+    btn.textContent = on ? labelOn : labelOff;
+  });
+}
+document.getElementById("b-hints-on").addEventListener("click",  () => bulkReveal("hint",  true,  "Hide hint", "Show hint"));
+document.getElementById("b-hints-off").addEventListener("click", () => bulkReveal("hint",  false, "Hide hint", "Show hint"));
+document.getElementById("b-models-on").addEventListener("click", () => bulkReveal("model", true,  "Hide model answer", "Show model answer"));
+document.getElementById("b-models-off").addEventListener("click",() => bulkReveal("model", false, "Hide model answer", "Show model answer"));
+document.getElementById("b-reset").addEventListener("click", () => {
+  document.querySelectorAll("#b-list .answerbox").forEach(t => t.value = "");
+  document.querySelectorAll("#b-list .selfmark input").forEach(inp => inp.value = "");
+  bMarks.fill(0);
+  bulkReveal("hint", false, "Hide hint", "Show hint");
+  bulkReveal("model", false, "Hide model answer", "Show model answer");
+  updateMarks();
+});
+
+function updateMarks(){
+  const a = answered.reduce((s, pick, i) => s + (pick === sectionA[i].a ? 1 : 0), 0);
+  const b = bMarks.reduce((s, v) => s + (v || 0), 0);
+  const total = a + b;
+  document.getElementById("ms-a").textContent = a;
+  document.getElementById("ms-b").textContent = Math.round(b * 10) / 10;
+  document.getElementById("ms-total").textContent = Math.round(total * 10) / 10;
+  document.getElementById("ms-pct").textContent = Math.round(total / 80 * 100);
+}
+updateMarks();
+</script>
+</body>
+</html>

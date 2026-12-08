@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to use a Google Doc — CPM Course</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0d1b3e; --navy-light: #1e3060;
+    --accent: #5b9cf6; --accent-glow: rgba(91,156,246,0.18);
+    --gold: #f0c040; --green: #3ecf8e;
+    --white: #ffffff; --off-white: #e8eef8; --muted: #8fa3c8;
+    --card-bg: rgba(255,255,255,0.04); --border: rgba(91,156,246,0.2);
+  }
+  body { font-family: 'Inter', sans-serif; background: var(--navy); color: var(--off-white); min-height: 100vh; display: flex; flex-direction: column; }
+  .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #1a2f6e 100%); padding: 48px 24px 44px; text-align: center; position: relative; overflow: hidden; border-bottom: 1px solid var(--border); }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(91,156,246,0.14) 0%, transparent 70%); pointer-events: none; }
+  .home-link { display: inline-block; margin-bottom: 26px; font-size: 13px; color: var(--muted); text-decoration: none; border: 1px solid var(--border); padding: 6px 16px; border-radius: 20px; transition: color .2s, border-color .2s; position: relative; z-index: 2; }
+  .home-link:hover { color: var(--accent); border-color: var(--accent); }
+  .hero-eyebrow { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(28px, 5vw, 44px); font-weight: 800; line-height: 1.08; color: var(--white); margin-bottom: 12px; }
+  .hero h1 span { color: var(--accent); }
+  .hero p { font-size: 15px; color: var(--muted); max-width: 540px; margin: 0 auto; line-height: 1.6; }
+  .guide { max-width: 920px; margin: 0 auto; padding: 40px 24px 72px; }
+  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .step { background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+  .step .shot { position: relative; aspect-ratio: 16 / 10; background: rgba(255,255,255,0.02); border-bottom: 1px solid var(--border); overflow: hidden; }
+  .step .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .step-body { padding: 20px 22px 24px; }
+  .step-num { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-glow); border: 1px solid var(--border); border-radius: 8px; padding: 4px 11px; display: inline-block; margin-bottom: 12px; }
+  .step-body h3 { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+  .step-body p { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+  .step-body p b { color: var(--off-white); font-weight: 600; }
+  .bottom-nav { text-align: center; padding: 0 24px 64px; }
+  .bottom-nav a { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--off-white); text-decoration: none; border: 1px solid var(--border); border-radius: 12px; padding: 13px 30px; transition: color .2s, border-color .2s, transform .15s; display: inline-block; }
+  .bottom-nav a:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+  footer { margin-top: auto; padding: 24px; text-align: center; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); }
+  @media (max-width: 640px) { .steps { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <a class="home-link" href="index.html">← Back to home</a>
+  <div class="hero-eyebrow">Quick Guide</div>
+  <h1>How to use a <span>Google Doc</span></h1>
+  <p>New to Google Docs? Follow these six steps to open, edit, and share a document. Screenshots illustrate each step.</p>
+</div>
+
+<div class="guide">
+  <div class="steps">
+
+    <figure class="step">
+      <div class="shot">
+        <img src="screenshots/step-1.png" alt="Opening the Google apps grid from the Google homepage" loading="lazy">
+      </div>
+      <div class="step-body">
+        <span class="step-num">Step 1</span>
+        <h3>Open the Google apps menu</h3>
+        <p>From the <b>Google homepage</b>, make sure you are signed in with your Google account (your profile circle shows in the top-right). Then click the <b>apps grid</b> — the “waffle” icon made of nine dots — just to the left of your profile picture.</p>
+      </div>
+    </figure>
+
+    <figure class="step">
+      <div class="shot">
+        <img src="screenshots/step-2.png" alt="Selecting Docs from the Your favorites panel in the Google apps menu" loading="lazy">
+      </div>
+      <div class="step-body">
+        <span class="step-num">Step 2</span>
+        <h3>Choose Docs</h3>
+        <p>The apps panel opens with <b>“Your favorites.”</b> Click <b>Docs</b> — the blue document icon — to launch Google Docs. (If you don’t see it, scroll the panel or click <b>More from Google</b> to find it.)</p>
+      </div>
+    </figure>
+
+    <figure class="step">
+      <div class="step-body">
+        <span class="step-num">Step 3</span>
+        <h3>Type and format</h3>
+        <p>Click anywhere on the page and start typing. Use the <b>toolbar</b> to make text bold, add headings and lists, insert links, or add images.</p>
+      </div>
+    </figure>
+
+    <figure class="step">
+      <div class="step-body">
+        <span class="step-num">Step 4</span>
+        <h3>It saves automatically</h3>
+        <p>There’s no Save button — Google Docs saves to your Drive as you type. Look for <b>“Saved to Drive”</b> next to the menus at the top.</p>
+      </div>
+    </figure>
+
+    <figure class="step">
+      <div class="step-body">
+        <span class="step-num">Step 5</span>
+        <h3>Share it</h3>
+        <p>Click the <b>Share</b> button (top-right). Add people by email, or set <b>“Anyone with the link”</b> and choose <b>Viewer, Commenter, or Editor</b>, then <b>Copy link</b>.</p>
+      </div>
+    </figure>
+
+    <figure class="step">
+      <div class="step-body">
+        <span class="step-num">Step 6</span>
+        <h3>Download or print</h3>
+        <p>Use <b>File → Download</b> to save as PDF or Word (.docx), or <b>File → Print</b> for a paper copy.</p>
+      </div>
+    </figure>
+
+  </div>
+</div>
+
+<div class="bottom-nav"><a href="index.html">← Back to home</a></div>
+
+<footer>Construction Project Management · Course Hub · Lessons 1–5</footer>
+
+</body>
+</html>

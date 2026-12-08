@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>007-CMD 90-Minute Review Session</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#071633;
+  --field:#0D2350;
+  --sky:#9FCCE8;
+  --sky-deep:#4E8FBF;
+  --sky-soft:#E7F0F8;
+  --paper:#F5F7FA;
+  --card:#FFFFFF;
+  --rule:#D6DEE8;
+  --muted:#5B6B84;
+  --bad:#C2453A;
+  --good:#1F7A5C;
+  --warn:#C8871A;
+  --warn-soft:#FBF2E0;
+  --shadow:0 1px 2px rgba(7,22,51,.06),0 8px 24px rgba(7,22,51,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:'Oswald',system-ui,sans-serif;font-weight:700;letter-spacing:.01em;margin:0;line-height:1.1}
+.mono{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+a{color:var(--sky-deep)}
+
+/* ---------- hero ---------- */
+.hero{background:var(--ink);color:#fff;padding:44px 0 38px;border-bottom:6px solid var(--sky)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+.home-link{display:inline-block;font-family:'Oswald',system-ui,sans-serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);text-decoration:none;border:1px solid rgba(159,204,232,.45);border-radius:2px;padding:6px 13px;margin-bottom:22px;transition:background .15s,color .15s}
+.home-link:hover{background:var(--sky);color:var(--ink)}
+.home-link.on-paper{color:var(--sky-deep);border-color:var(--rule);margin-bottom:0}
+.home-link.on-paper:hover{background:var(--field);border-color:var(--field);color:#fff}
+.eyebrow{font-family:'Oswald',sans-serif;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--sky);font-weight:600}
+.hero h1{font-size:clamp(30px,5vw,50px);text-transform:uppercase;margin:12px 0 0}
+.hero h1 span{display:block;color:var(--sky)}
+.hero p{max-width:66ch;color:#C8D7E6;margin:16px 0 0;font-size:16px}
+
+/* ---------- timer ---------- */
+.timerbar{position:sticky;top:0;z-index:50;background:var(--field);color:#fff;box-shadow:0 6px 18px rgba(7,22,51,.18)}
+.timerbar-inner{max-width:1000px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.clock{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;font-size:26px;font-weight:600;color:var(--sky);min-width:92px}
+.now{flex:1;min-width:210px;font-size:13px;line-height:1.35}
+.now b{display:block;font-size:14px;font-weight:600}
+.now span{color:#A9BDD4;font-size:12px}
+.timerbar button{
+  font-family:'Oswald',sans-serif;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--sky);background:var(--sky);color:var(--ink);
+  padding:7px 15px;border-radius:2px;cursor:pointer;transition:background .15s,color .15s;
+}
+.timerbar button.secondary{background:transparent;color:var(--sky)}
+.timerbar button.secondary:hover{background:rgba(159,204,232,.18)}
+.progress{height:5px;background:rgba(255,255,255,.16)}
+.progress span{display:block;height:100%;width:0;background:var(--sky);transition:width .5s linear}
+
+/* ---------- agenda ---------- */
+.shell{max-width:1000px;margin:0 auto;padding:26px 24px 40px}
+.agenda{background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:22px 24px;margin-bottom:24px;box-shadow:var(--shadow)}
+.agenda h2{font-size:20px;text-transform:uppercase;letter-spacing:.04em}
+.agenda .lede{font-size:14.5px;color:var(--muted);margin:8px 0 16px;max-width:74ch}
+.agenda ol{margin:0;padding:0;list-style:none}
+.agenda li{display:flex;gap:14px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14.5px}
+.agenda li:last-child{border-bottom:none}
+.agenda .t{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;font-weight:600;color:var(--sky-deep);min-width:104px;flex-shrink:0;font-size:13px}
+.agenda .d{color:var(--muted);font-size:12.5px;margin-left:auto;flex-shrink:0}
+.agenda a{color:inherit;text-decoration:none}
+.agenda a:hover{color:var(--sky-deep);text-decoration:underline}
+
+/* ---------- segments ---------- */
+.seg{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--sky-deep);border-radius:3px;padding:22px 26px;margin-bottom:20px;scroll-margin-top:104px;box-shadow:var(--shadow)}
+.seg.active{border-left-color:var(--ink);box-shadow:0 0 0 3px var(--sky-soft),var(--shadow)}
+.seg.break{border-left-color:var(--warn);background:var(--warn-soft)}
+.seg-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.seg-time{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;font-weight:600;font-size:12px;background:var(--sky-soft);color:var(--sky-deep);padding:3px 10px;border-radius:2px}
+.seg.break .seg-time{background:#F3E4C6;color:var(--warn)}
+.seg-dur{font-size:12.5px;color:var(--muted)}
+.seg h2{font-size:23px;text-transform:uppercase;letter-spacing:.02em}
+.seg .source{font-size:12.5px;color:var(--muted);margin:5px 0 4px;font-style:italic}
+
+.block{margin:20px 0 0}
+.block-label{font-family:'Oswald',sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sky-deep);padding-bottom:5px;border-bottom:1px solid var(--rule);margin-bottom:10px}
+.block ul{margin:0;padding-left:20px;font-size:15px}
+.block li{margin-bottom:7px}
+.block p{font-size:15px;margin:0 0 10px}
+.keyterm{background:var(--sky-soft);border-radius:2px;padding:1px 5px;font-weight:600;color:var(--field)}
+
+table.grid{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
+table.grid th,table.grid td{border:1px solid var(--rule);padding:8px 11px;text-align:left;vertical-align:top}
+table.grid th{background:var(--field);color:#fff;font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+table.grid tr:nth-child(even) td{background:#FAFCFD}
+.tbl-wrap{overflow-x:auto}
+
+/* ---------- formula card ---------- */
+.formulas{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:4px}
+.fx{background:var(--card);padding:11px 13px}
+.fx .k{font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fx .v{font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600;color:var(--field);margin-top:2px}
+.fx .n{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+
+/* ---------- calculators ---------- */
+.calc{background:var(--field);color:#fff;border-radius:3px;padding:18px 20px;margin-top:4px}
+.calc h3{font-size:15px;text-transform:uppercase;letter-spacing:.1em;color:var(--sky);font-weight:500}
+.calc .hint{font-size:12.5px;color:#A9BDD4;margin:5px 0 14px}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+.inputs label{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#A9BDD4;margin-bottom:4px;font-family:'Oswald',sans-serif}
+.inputs input{
+  width:100%;font-family:'IBM Plex Mono',monospace;font-size:14px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(159,204,232,.4);color:#fff;
+  padding:7px 9px;border-radius:2px;
+}
+.inputs input:focus{outline:2px solid var(--sky);outline-offset:-1px}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(159,204,232,.3)}
+.out{border-left:2px solid rgba(159,204,232,.45);padding-left:9px}
+.out .k{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#A9BDD4}
+.out .v{font-family:'IBM Plex Mono',monospace;font-size:17px;font-weight:600;margin-top:1px}
+.out .v.bad{color:#FF9E95}.out .v.good{color:#7FE0BC}
+.verdict{margin-top:14px;font-size:13.5px;color:#DCE7F2;border-left:3px solid var(--sky);padding-left:11px;min-height:1.4em}
+
+/* ---------- check yourself ---------- */
+.ask{margin-top:22px}
+.qa{border:1px solid var(--rule);border-radius:3px;padding:12px 15px;margin-bottom:9px;background:#FBFCFD}
+.qa .q{font-weight:600;font-size:14.5px}
+.qa .a{display:none;margin-top:9px;padding-top:9px;border-top:1px dashed var(--rule);font-size:14px;color:var(--good)}
+.qa.open .a{display:block}
+.qa button{
+  margin-top:9px;font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--sky-deep);background:#fff;color:var(--sky-deep);
+  padding:5px 12px;border-radius:2px;cursor:pointer;
+}
+.qa button:hover{background:var(--sky-soft)}
+.revealall{margin-bottom:12px}
+.revealall button{
+  font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--rule);background:#fff;color:var(--muted);padding:5px 12px;border-radius:2px;cursor:pointer;
+}
+.revealall button:hover{border-color:var(--sky-deep);color:var(--sky-deep)}
+
+.linkrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.linkrow a{font-size:13px;text-decoration:none;border:1px solid var(--sky-deep);color:var(--sky-deep);padding:6px 13px;border-radius:2px}
+.linkrow a:hover{background:var(--sky-soft)}
+
+.bottom-nav{max-width:1000px;margin:0 auto;padding:6px 24px 30px}
+footer{background:var(--ink);color:#A9BDD4;padding:30px 0;font-size:13px;border-top:6px solid var(--sky)}
+footer b{color:#fff}
+
+@media print{
+  .timerbar,.progress,.qa button,.revealall,.linkrow,.home-link,.calc{display:none}
+  .qa .a{display:block}
+  .seg{page-break-inside:avoid;box-shadow:none}
+  body{background:#fff}
+}
+@media (max-width:640px){
+  .seg{padding:18px 16px}
+  .clock{font-size:22px;min-width:76px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="home-link" href="index.html">&larr; Back to course hub</a>
+    <div class="eyebrow">007-CMD &nbsp;/&nbsp; Lessons 1&ndash;6</div>
+    <h1>Construction Cost<span>&amp; Cost Control</span></h1>
+    <p><b>90-minute review session.</b> One timed pass across all six lesson documents &mdash; cost management,
+    estimation techniques, budgeting and resource allocation, cost control, project control tools and software,
+    and project evaluation with continuous improvement. Start the timer, work down the page, and answer the
+    check questions before you move on.</p>
+  </div>
+</header>
+
+<div class="timerbar">
+  <div class="timerbar-inner">
+    <div class="clock mono" id="clock">00:00</div>
+    <div class="now">
+      <b id="now-title">Not started &mdash; press Start when you begin</b>
+      <span id="now-sub">90 minutes total &middot; 10 segments</span>
+    </div>
+    <button id="btn-start" onclick="toggleTimer()">Start</button>
+    <button class="secondary" onclick="resetTimer()">Reset</button>
+    <button class="secondary" onclick="jumpToActive()">Jump to now</button>
+  </div>
+  <div class="progress"><span id="bar"></span></div>
+</div>
+
+<div class="shell">
+
+  <div class="agenda">
+    <h2>Session plan &mdash; 90 minutes</h2>
+    <p class="lede">Every segment reviews material that appears in the 007-CMD lesson documents, then asks you to
+    answer for yourself before revealing the model answer. Timings are a guide &mdash; the bar above tracks where
+    you should be, and <b>Jump to now</b> scrolls you to the segment you are meant to be in.</p>
+    <ol id="agenda-list"></ol>
+    <div class="linkrow">
+      <a href="007-cmd-lessons-1-6-quiz.html">127-question quiz</a>
+      <a href="007-cmd-lesson-6-interactive.html">Lesson 6 interactive</a>
+      <a href="007-cmd-northline-case-study.html">Northline case study</a>
+      <a href="index.html">&larr; Course hub</a>
+    </div>
+  </div>
+
+  <!-- ============ 0. OPENING ============ -->
+  <section class="seg" id="seg-0">
+    <div class="seg-head"><span class="seg-time">0:00 &ndash; 0:04</span><span class="seg-dur">4 min</span></div>
+    <h2>Opening &mdash; the arc of the course</h2>
+    <p class="source">Framing for Lessons 1&ndash;6</p>
+
+    <div class="block">
+      <div class="block-label">Six lessons, one money question</div>
+      <ul>
+        <li>Every lesson answers a different part of one question: <b>will this project finish inside the approved
+            budget, at the required quality and scope?</b></li>
+        <li><b>Lesson 1</b> defines the discipline and names who is responsible. <b>Lesson 2</b> prices the work before
+            it starts. <b>Lesson 3</b> turns that price into a budget, allocates resources against it, and introduces
+            EVM. <b>Lesson 4</b> holds the job to the budget once it is running. <b>Lesson 5</b> is the toolkit.
+            <b>Lesson 6</b> looks back and asks what the next project should do differently.</li>
+        <li>Three things recur in every lesson and are the safest things to memorise:
+            the <span class="keyterm">EVM number set</span> (PV, EV, AC and everything derived from them),
+            the <span class="keyterm">estimate &rarr; budget &rarr; control &rarr; forecast</span> loop, and the
+            <span class="keyterm">stakeholder chain</span> that owns each step.</li>
+        <li>Watch the direction of travel: estimation is <i>predictive</i> and happens before the job; cost control is
+            <i>reactive and continuous</i> and happens during it; post-project evaluation is <i>retrospective</i> and
+            feeds the next estimate. Questions often turn on which phase a technique belongs to.</li>
+      </ul>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself</div>
+      <div class="revealall"><button onclick="revealAll(this)">Reveal all answers in this segment</button></div>
+      <div class="qa">
+        <div class="q">In one sentence, what is the stated primary goal of construction cost management?</div>
+        <div class="a">To ensure the project is completed <b>within the approved budget while maintaining the desired
+        quality and scope</b> &mdash; through systematic financial planning, monitoring and control of costs across the
+        whole project lifecycle.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Cost management stops at handover &mdash; true or false?</div>
+        <div class="a"><b>False.</b> Lesson 1 lists <b>lifecycle cost management</b> as a key component: cost management
+        extends past construction into operations, maintenance and eventual decommissioning, which is what ensures
+        long-term value.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 1. LESSON 1 ============ -->
+  <section class="seg" id="seg-1">
+    <div class="seg-head"><span class="seg-time">0:04 &ndash; 0:16</span><span class="seg-dur">12 min</span></div>
+    <h2>Lesson 1 &mdash; Construction cost management</h2>
+    <p class="source">Overview of cost management &middot; why estimation and control matter &middot; role of stakeholders</p>
+
+    <div class="block">
+      <div class="block-label">The six key components &mdash; know them in order</div>
+      <ul>
+        <li><b>Cost estimation</b> &mdash; materials, labour, equipment and other resources; feasibility studies,
+            conceptual estimates, detailed cost breakdowns. Sets the <b>financial baseline</b>.</li>
+        <li><b>Budgeting</b> &mdash; allocating money to phases and activities; the budget is the roadmap for
+            expenditure and the thing performance is tracked against.</li>
+        <li><b>Financing and funding</b> &mdash; securing loans, grants or investment so cash flow is not disrupted.</li>
+        <li><b>Expenditure tracking</b> &mdash; actual against budget, with regular updates, variance analysis and
+            reporting to stakeholders.</li>
+        <li><b>Cost control</b> &mdash; avoiding overruns via value engineering, change order management and schedule
+            adjustment.</li>
+        <li><b>Lifecycle cost management</b> &mdash; operations, maintenance and decommissioning, not just construction.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Why it matters &mdash; and what goes wrong</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:50%">Importance (5)</th><th>Challenges (4)</th></tr>
+          <tr>
+            <td><b>Financial efficiency</b> &mdash; resources used optimally, waste minimised</td>
+            <td><b>Unforeseen circumstances</b> &mdash; delays, weather, market fluctuations</td>
+          </tr>
+          <tr>
+            <td><b>Profitability</b> &mdash; balance of cost and revenue keeps the project viable</td>
+            <td><b>Scope creep</b> &mdash; scope changes without matching budget or timeline changes</td>
+          </tr>
+          <tr>
+            <td><b>Risk mitigation</b> &mdash; overruns and financial risks caught early</td>
+            <td><b>Inaccurate estimates</b> &mdash; a poor initial estimate poisons everything downstream</td>
+          </tr>
+          <tr>
+            <td><b>Stakeholder confidence</b> &mdash; transparency builds trust with investors and clients</td>
+            <td><b>Coordination issues</b> &mdash; miscommunication between teams creates inefficiency and cost</td>
+          </tr>
+          <tr>
+            <td><b>Project success</b> &mdash; on time, within budget, to the desired quality</td>
+            <td></td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Tools and techniques named in Lesson 1</div>
+      <ul>
+        <li><b>Software solutions</b> &mdash; BIM, cost estimation software, project management platforms.</li>
+        <li><b>Earned Value Management</b> &mdash; integrates <b>scope, schedule and cost</b> for performance measurement.
+            (Lesson 3 opens it up in full.)</li>
+        <li><b>Historical data analysis</b> &mdash; past project data informing estimates and budget decisions.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Ten reasons estimation and control matter</div>
+      <ul>
+        <li>Accurate budgeting &middot; resource allocation &middot; risk mitigation &middot; client satisfaction &middot;
+            project viability</li>
+        <li>Compliance &middot; project monitoring and control &middot; competitive advantage &middot; improved
+            decision-making &middot; long-term benefits</li>
+        <li>Two worth quoting in full: <b>project viability</b> &mdash; feasibility studies hinge on accurate estimates,
+            so a project should only proceed if it can deliver value within budget constraints; and
+            <b>competitive advantage</b> &mdash; contractors with reliable estimating win more bids because their
+            budgets are realistic <i>and</i> competitive.</li>
+        <li><b>Compliance</b> is the one people forget: estimation ensures adherence to contracts and regulatory
+            requirements such as zoning laws, environmental standards and safety regulations, reducing the risk of
+            penalties, fines or shutdowns.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Stakeholders &mdash; six roles, four duties each</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:22%">Stakeholder</th><th>Their four cost responsibilities</th></tr>
+          <tr><td><b>Project owners / client</b></td>
+              <td>Budget approval &middot; funding allocation &middot; oversight of expenditure &middot; decision-making on
+              overruns and scope changes</td></tr>
+          <tr><td><b>Contractors</b></td>
+              <td>Resource management day to day &middot; budget adherence &middot; cost optimisation (value engineering,
+              alternative methods) &middot; reporting cost performance</td></tr>
+          <tr><td><b>Project managers</b></td>
+              <td>Coordination between all parties &middot; cost tracking (cost breakdown structures, earned value
+              analysis, variance reports) &middot; cost control &middot; forecasting</td></tr>
+          <tr><td><b>Quantity surveyors / estimators</b></td>
+              <td>Cost estimation from plans and specifications &middot; tender preparation including bills of
+              quantities &middot; financial monitoring &middot; change management &mdash; assessing the cost impact of
+              scope changes</td></tr>
+          <tr><td><b>Suppliers</b></td>
+              <td>Budget compliance at agreed prices &middot; timely delivery &middot; cost forecasting (flagging price
+              fluctuations) &middot; quality assurance to avoid rework</td></tr>
+          <tr><td><b>Financial advisors / accountants</b></td>
+              <td>Funding management &middot; cost reporting &middot; audits to verify expenditure &middot; risk
+              assessment of market volatility and unforeseen costs</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself</div>
+      <div class="revealall"><button onclick="revealAll(this)">Reveal all answers in this segment</button></div>
+      <div class="qa">
+        <div class="q">Who prepares the bill of quantities, and at which point in the project?</div>
+        <div class="a">The <b>quantity surveyor / estimator</b>, during <b>tender preparation</b> &mdash; compiling tender
+        documents including bills of quantities so that contractor selection happens on competitive pricing.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">A supplier warns the project of a coming steel price rise. Which of their four responsibilities is that?</div>
+        <div class="a"><b>Cost forecasting</b> &mdash; notifying stakeholders of potential price fluctuations due to market
+        changes, so budgets can be adjusted pre-emptively rather than after the fact.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Name the three tools and techniques Lesson 1 lists for cost management.</div>
+        <div class="a">Software solutions (BIM, cost estimation software, project management platforms);
+        <b>Earned Value Management</b>; and <b>historical data analysis</b>.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Which stakeholder conducts cost audits, and why do they matter?</div>
+        <div class="a">The <b>financial advisor / accountant</b>. Regular audits verify expenditures, identify
+        discrepancies, and ensure compliance with financial regulations &mdash; underpinning the transparency and
+        accountability that keeps stakeholder confidence.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. LESSON 2 ============ -->
+  <section class="seg" id="seg-2">
+    <div class="seg-head"><span class="seg-time">0:16 &ndash; 0:30</span><span class="seg-dur">14 min</span></div>
+    <h2>Lesson 2 &mdash; Cost estimation techniques</h2>
+    <p class="source">Types of construction cost &middot; factors influencing cost &middot; four estimation methods</p>
+
+    <div class="block">
+      <div class="block-label">Five cost types &mdash; the classification that underpins everything</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:16%">Type</th><th style="width:34%">Sub-categories</th><th>Examples given</th></tr>
+          <tr><td><b>Direct</b></td><td>Labour, material, equipment</td>
+              <td>Wages for workers, foremen and trades, overtime, benefits and payroll taxes; concrete, steel, wood,
+              brick, glass plus transport, storage and handling; cranes, bulldozers, excavators, maintenance, tools and
+              consumables</td></tr>
+          <tr><td><b>Indirect</b></td><td>Administrative expenses, site supervision, temporary facilities</td>
+              <td>PM and admin salaries, office supplies, phones and software; supervisors, safety officers, QC
+              personnel; site offices, restrooms, storage, site utilities, fencing, signage and security</td></tr>
+          <tr><td><b>Fixed</b></td><td>Site rent, equipment depreciation</td>
+              <td>Leasing site, storage or office space, permits and licences for land use; wear and tear on owned
+              machinery, pro-rated over long projects</td></tr>
+          <tr><td><b>Variable</b></td><td>Material consumption, labour hours</td>
+              <td>Material variability from design changes, weather or wastage; extra hours from scope change or delay,
+              seasonal wage adjustments in peak periods</td></tr>
+          <tr><td><b>Overhead</b></td><td>Office salaries, insurance and legal fees</td>
+              <td>Executives, HR and office staff serving several projects, staff training; cover for equipment,
+              workers and liability, legal services for contracts, disputes and compliance</td></tr>
+        </table>
+      </div>
+      <ul style="margin-top:10px">
+        <li><b>Why categorise at all?</b> So managers can build more accurate budgets and forecasts, identify areas for
+        cost savings, allocate resources efficiently and ensure profitability, and enhance accountability and
+        transparency for stakeholders.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Eight factors that move the price</div>
+      <ul>
+        <li><b>Project size and scope</b> &mdash; more material, labour and time; intricate designs need specialised
+            skills.</li>
+        <li><b>Location</b> &mdash; land prices, site accessibility (remote sites add transport), and local labour and
+            material rates.</li>
+        <li><b>Market conditions</b> &mdash; inflation, material shortages, demand fluctuations when construction
+            activity is high.</li>
+        <li><b>Design and specifications</b> &mdash; custom features and premium material quality (marble, hardwood,
+            specialised steel).</li>
+        <li><b>Labour availability</b> &mdash; skilled trade shortages push wages up; niche expertise adds hiring and
+            training cost.</li>
+        <li><b>Environmental and regulatory factors</b> &mdash; permits and approvals, sustainability requirements
+            (which raise cost but return long-term savings), and environmental challenges such as flooding or
+            contaminated soil.</li>
+        <li><b>Project schedule</b> &mdash; tight deadlines mean overtime and expedited procurement at a premium;
+            delays raise labour and overhead.</li>
+        <li><b>Technology and equipment used</b> &mdash; BIM, drones and prefabrication need upfront investment but
+            improve efficiency; specialised machinery and its maintenance add cost.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Four estimation methods &mdash; the highest-yield table in the course</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:15%">Method</th><th style="width:27%">Definition</th><th style="width:19%">Advantage</th>
+              <th style="width:19%">Disadvantage</th><th>Example</th></tr>
+          <tr><td><b>Analogous</b></td><td>Uses costs from similar past projects as the basis</td>
+              <td>Quick, needs less detail</td><td>Less accurate, leans on expert judgement</td>
+              <td>Costing a new 20-storey building from data on a 15-storey one</td></tr>
+          <tr><td><b>Parametric</b></td><td>Statistical models driven by project parameters</td>
+              <td>Scalable, more accurate than analogous</td><td>Needs reliable historical data and accurate parameters</td>
+              <td>Cost-per-square-foot data applied to a similar build</td></tr>
+          <tr><td><b>Bottom-up</b></td><td>Break the project into small tasks, cost each, aggregate</td>
+              <td>Highly accurate and detailed</td><td>Time-consuming and resource-intensive</td>
+              <td>Costing material, labour and equipment floor by floor, then summing</td></tr>
+          <tr><td><b>Three-point</b></td><td>Weighted average of optimistic, most likely and pessimistic</td>
+              <td>Accounts for uncertainty</td><td>Needs accurate input for all three scenarios</td>
+              <td>O = $10,000, M = $15,000, P = $25,000 &rarr; $15,833</td></tr>
+        </table>
+      </div>
+      <div class="formulas" style="margin-top:12px">
+        <div class="fx"><div class="k">Three-point estimate</div><div class="v">E = (O + 4M + P) / 6</div>
+          <div class="n">The most likely case carries four times the weight of either extreme.</div></div>
+        <div class="fx"><div class="k">Worked example from the lesson</div><div class="v">(10,000 + 60,000 + 25,000) / 6</div>
+          <div class="n">= 95,000 / 6 = <b>$15,833</b> &mdash; note it sits above M, because P is further from M than O is.</div></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Try it &mdash; three-point estimator</div>
+      <div class="calc">
+        <h3>Three-point (PERT) estimate</h3>
+        <p class="hint">Change any figure and the expected cost updates. Watch what happens when you push the
+        pessimistic case out: the weighted mean rises even though the most likely case has not moved.</p>
+        <div class="inputs">
+          <div><label for="tpO">Optimistic (O)</label><input id="tpO" type="number" value="10000" step="500"></div>
+          <div><label for="tpM">Most likely (M)</label><input id="tpM" type="number" value="15000" step="500"></div>
+          <div><label for="tpP">Pessimistic (P)</label><input id="tpP" type="number" value="25000" step="500"></div>
+        </div>
+        <div class="outs">
+          <div class="out"><div class="k">Expected cost</div><div class="v" id="tpE">&mdash;</div></div>
+          <div class="out"><div class="k">Simple average</div><div class="v" id="tpA">&mdash;</div></div>
+          <div class="out"><div class="k">Skew vs M</div><div class="v" id="tpS">&mdash;</div></div>
+        </div>
+        <div class="verdict" id="tpV"></div>
+      </div>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself</div>
+      <div class="revealall"><button onclick="revealAll(this)">Reveal all answers in this segment</button></div>
+      <div class="qa">
+        <div class="q">Site fencing and the site office &mdash; direct or indirect cost?</div>
+        <div class="a"><b>Indirect</b>, under <b>temporary facilities</b>. Direct costs are only labour, materials and
+        equipment consumed by the work itself.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">The site lease is a fixed cost and extra labour hours are variable. What separates the two?</div>
+        <div class="a">A <b>fixed</b> cost does not change with the level of activity &mdash; the rent and the machinery
+        depreciation accrue whether or not work advances. A <b>variable</b> cost moves with output: material consumption
+        rises with wastage or design change, and labour hours rise with scope change or delay.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">You have three weeks and no detailed drawings, but you did a near-identical school last year.
+        Which estimating method, and what is the risk you are accepting?</div>
+        <div class="a"><b>Analogous estimating.</b> It is quick and needs less detailed information &mdash; the trade-off
+        is that it is less accurate and relies heavily on expert judgement.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Compute the three-point estimate for O = $40,000, M = $52,000, P = $90,000.</div>
+        <div class="a">(40,000 + 4&times;52,000 + 90,000) / 6 = (40,000 + 208,000 + 90,000) / 6 = 338,000 / 6 =
+        <b>$56,333</b>. It lands above the most likely case because the pessimistic tail is long.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Give the three ways location alone changes a project's cost.</div>
+        <div class="a"><b>Land prices</b> (urban demand raises acquisition cost), <b>site accessibility</b> (remote or
+        awkward sites add transport of materials and workers), and <b>local labour and material costs</b>, which vary by
+        region with economic conditions, availability and infrastructure.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. LESSON 3 ============ -->
+  <section class="seg" id="seg-3">
+    <div class="seg-head"><span class="seg-time">0:30 &ndash; 0:46</span><span class="seg-dur">16 min</span></div>
+    <h2>Lesson 3 &mdash; Budgeting, resources &amp; EVM</h2>
+    <p class="source">Budget development &middot; resource allocation &middot; budgetary control &middot; forecasting and risk &middot; EVM principles</p>
+
+    <div class="block">
+      <div class="block-label">Building the budget &mdash; four steps</div>
+      <ul>
+        <li><b>Establish a detailed estimate</b> of labour (wage rates, overtime, benefits, taxes, subcontractors),
+            materials (quantities, unit costs, price fluctuation), equipment (purchase, lease or rent plus maintenance,
+            fuel, depreciation) and overhead (admin, utilities, insurance, permits).</li>
+        <li><b>Involve stakeholders</b> &mdash; owners, architects, engineers and contractors &mdash; to capture all
+            requirements, discuss risks such as weather, site conditions and regulatory change, and set a
+            <b>contingency as a percentage of total budget</b>.</li>
+        <li><b>Use historical data and industry standards</b> &mdash; benchmark against previous similar projects,
+            validate with cost databases and software, then adjust for location, complexity and timeframe.</li>
+        <li><b>Break costs down by phase or milestone</b> &mdash; design, site preparation, construction, finishing
+            &mdash; so cost allocation aligns with the schedule and expenditure can actually be tracked.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Allocating resources &mdash; four moves</div>
+      <ul>
+        <li><b>Identify all necessary resources</b>: personnel (skills, specialists, leadership), materials, equipment
+            (tools, machinery, technology, software) and financial assets (budget adequacy, constraints, contingency
+            reserves).</li>
+        <li><b>Prioritise by schedule and critical activities</b> &mdash; use Gantt charts and the <b>Critical Path
+            Method</b> to find the tasks that drive the end date and resource those first; watch dependencies that
+            bottleneck later work; protect high-priority milestones.</li>
+        <li><b>Balance availability</b> &mdash; distribute workload to avoid burnout, plan sharing across projects to
+            minimise downtime and conflict, and keep a <b>buffer</b> on critical resources.</li>
+        <li><b>Use project management tools</b> &mdash; Microsoft Project, Asana or Trello for task assignment;
+            resource-levelling features for conflict avoidance; dashboards for real-time monitoring of usage and
+            bottlenecks.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Budgetary control techniques</div>
+      <ul>
+        <li><b>Variance analysis</b> &mdash; actual against budgeted. A <b>favourable</b> variance is actual below
+            expected; <b>unfavourable</b> is actual above. Regular analysis pinpoints overruns and inefficiencies and
+            improves future forecasting.</li>
+        <li><b>Activity-Based Costing (ABC)</b> &mdash; assigns cost to specific <i>activities</i> rather than general
+            categories, revealing which activities consume the most resource. Especially useful where indirect
+            overheads are hard to allocate.</li>
+        <li><b>Zero-Based Budgeting (ZBB)</b> &mdash; every period starts from zero and <b>every expense must be
+            justified afresh</b>, regardless of last period's budget. Eliminates wasteful or redundant spending that
+            traditional incremental budgeting carries forward.</li>
+        <li><b>Continuous monitoring</b> &mdash; regular financial reports (weekly, monthly, quarterly), dashboard
+            tools for real-time insight, and expense tracking software that alerts managers as costs approach limits.</li>
+        <li><b>Adjusting budgets</b> &mdash; <b>reforecasting</b> after regulation change, price hikes or scope change;
+            <b>contingency planning</b> to absorb shocks; <b>budget reallocation</b> between categories as the project
+            progresses.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Cost forecasting and risk analysis</div>
+      <ul>
+        <li><b>Forecasting inputs</b>: historical data from similar projects, current market trends (inflation, supply
+            chain, demand), and predictive models &mdash; regression analysis, time-series forecasting and machine
+            learning.</li>
+        <li><b>Risk analysis</b>: identify risks (market fluctuation, delays, regulatory change, natural events),
+            assess likelihood and impact using qualitative or quantitative methods, then develop contingency plans
+            &mdash; a contingency fund, or contract clauses for price adjustment.</li>
+        <li><b>Sensitivity analysis</b>: change one variable at a time (labour cost, material price, exchange rate) to
+            see how sensitive the budget is; build best, worst and most-likely <b>scenarios</b>; use the result to
+            decide where to focus &mdash; for example locking prices or negotiating fixed-cost contracts on the most
+            sensitive inputs.</li>
+        <li><b>Feed it back into the plan</b> &mdash; track actual against forecast during execution, and reassess
+            continuously, because the risk landscape is dynamic.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Earned Value Management &mdash; the formula sheet</div>
+      <div class="formulas">
+        <div class="fx"><div class="k">Planned Value (PV)</div><div class="v">BCWS</div>
+          <div class="n">Budgeted cost of the work <b>scheduled</b> by now &mdash; the baseline.</div></div>
+        <div class="fx"><div class="k">Earned Value (EV)</div><div class="v">BCWP</div>
+          <div class="n">Budgeted cost of the work actually <b>performed</b> &mdash; work done, valued at budget rates.</div></div>
+        <div class="fx"><div class="k">Actual Cost (AC)</div><div class="v">ACWP</div>
+          <div class="n">What that work actually cost.</div></div>
+        <div class="fx"><div class="k">Cost Variance</div><div class="v">CV = EV &minus; AC</div>
+          <div class="n">&gt; 0 under budget &middot; &lt; 0 over budget.</div></div>
+        <div class="fx"><div class="k">Schedule Variance</div><div class="v">SV = EV &minus; PV</div>
+          <div class="n">&gt; 0 ahead of schedule &middot; &lt; 0 behind schedule.</div></div>
+        <div class="fx"><div class="k">Cost Performance Index</div><div class="v">CPI = EV / AC</div>
+          <div class="n">&gt; 1 under budget &middot; &lt; 1 over budget.</div></div>
+        <div class="fx"><div class="k">Schedule Performance Index</div><div class="v">SPI = EV / PV</div>
+          <div class="n">&gt; 1 ahead of schedule &middot; &lt; 1 behind schedule.</div></div>
+        <div class="fx"><div class="k">Estimate at Completion &mdash; 1</div><div class="v">EAC = BAC / CPI</div>
+          <div class="n">Use when future performance will resemble current performance.</div></div>
+        <div class="fx"><div class="k">Estimate at Completion &mdash; 2</div><div class="v">EAC = AC + (BAC &minus; EV)</div>
+          <div class="n">Use when remaining work will run <b>as originally planned</b>.</div></div>
+        <div class="fx"><div class="k">Estimate at Completion &mdash; 3</div><div class="v">EAC = AC + (BAC&minus;EV)/(CPI&times;SPI)</div>
+          <div class="n">Use when both cost <b>and</b> schedule performance will keep affecting the remainder.</div></div>
+      </div>
+      <ul style="margin-top:12px">
+        <li>The point of EVM, in the lesson's own terms: it <b>integrates scope, schedule and cost</b> so you can judge
+            performance against plan on both axes at once. PV, EV and AC are the only three measured inputs &mdash;
+            everything else is derived from them.</li>
+        <li>Tracking PV, EV, AC, CPI, SPI and EAC continuously lets managers spot issues quickly, take corrective
+            action, improve decisions with real-time data, and judge whether the project will meet its objectives.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Try it &mdash; EVM cockpit</div>
+      <div class="calc">
+        <h3>Earned Value calculator</h3>
+        <p class="hint">Enter the three measured values plus the budget at completion. Every index and forecast below is
+        derived. The defaults are a job at month 8 of a $8.0M build &mdash; try dropping EV to see both indices fall
+        together.</p>
+        <div class="inputs">
+          <div><label for="evPV">PV</label><input id="evPV" type="number" value="4600000" step="10000"></div>
+          <div><label for="evEV">EV</label><input id="evEV" type="number" value="4250000" step="10000"></div>
+          <div><label for="evAC">AC</label><input id="evAC" type="number" value="4480000" step="10000"></div>
+          <div><label for="evBAC">BAC</label><input id="evBAC" type="number" value="8000000" step="50000"></div>
+        </div>
+        <div class="outs">
+          <div class="out"><div class="k">CV</div><div class="v" id="oCV">&mdash;</div></div>
+          <div class="out"><div class="k">SV</div><div class="v" id="oSV">&mdash;</div></div>
+          <div class="out"><div class="k">CPI</div><div class="v" id="oCPI">&mdash;</div></div>
+          <div class="out"><div class="k">SPI</div><div class="v" id="oSPI">&mdash;</div></div>
+          <div class="out"><div class="k">EAC = BAC/CPI</div><div class="v" id="oEAC">&mdash;</div></div>
+          <div class="out"><div class="k">VAC = BAC&minus;EAC</div><div class="v" id="oVAC">&mdash;</div></div>
+          <div class="out"><div class="k">TCPI</div><div class="v" id="oTCPI">&mdash;</div></div>
+        </div>
+        <div class="verdict" id="evV"></div>
+      </div>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself</div>
+      <div class="revealall"><button onclick="revealAll(this)">Reveal all answers in this segment</button></div>
+      <div class="qa">
+        <div class="q">PV = $500,000, EV = $450,000, AC = $520,000. Give CV, SV, CPI and SPI, and say what is happening.</div>
+        <div class="a">CV = 450,000 &minus; 520,000 = <b>&minus;$70,000</b> (over budget).
+        SV = 450,000 &minus; 500,000 = <b>&minus;$50,000</b> (behind schedule).
+        CPI = 450,000 / 520,000 = <b>0.865</b>. SPI = 450,000 / 500,000 = <b>0.90</b>.
+        The project is over budget <i>and</i> behind schedule &mdash; it is spending more than planned to deliver less
+        work than planned.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Same numbers, BAC = $1,000,000. What is the EAC if current performance continues?</div>
+        <div class="a">EAC = BAC / CPI = 1,000,000 / 0.8654 = <b>$1,155,556</b> &mdash; about $155,600 over the budget at
+        completion. That is the formula to use when future cost performance is expected to resemble current
+        performance. (Carry the unrounded CPI: using 0.865 instead gives $1,156,069, which is $500 out.)</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Which EAC formula applies when you have fixed the problem and expect the remaining work to run
+        exactly as originally planned?</div>
+        <div class="a"><b>EAC = AC + (BAC &minus; EV)</b> &mdash; take what has actually been spent and add the remaining
+        work at its original budgeted value.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">What is the difference between Activity-Based Costing and Zero-Based Budgeting?</div>
+        <div class="a"><b>ABC</b> is a costing method: it assigns costs to specific activities rather than broad
+        categories, so you can see which activities consume resources &mdash; useful where indirect overheads are hard
+        to allocate. <b>ZBB</b> is a budgeting method: each period starts from zero and every expense must be justified
+        anew, rather than rolling forward last period's budget.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">What is sensitivity analysis actually for &mdash; in one sentence?</div>
+        <div class="a">To find out <b>how much the budget moves when one input moves</b>, so that management attention
+        and mitigations (fixed-price contracts, locked-in prices) go to the variables the project is most sensitive
+        to.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Which resource-allocation technique tells you which activities to resource first, and why?</div>
+        <div class="a"><b>Critical path analysis</b> &mdash; using Gantt charts or CPM to identify the tasks that
+        directly drive the project timeline. Those get resources first, because a delay there delays the whole
+        project.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. BREAK ============ -->
+  <section class="seg break" id="seg-4">
+    <div class="seg-head"><span class="seg-time">0:46 &ndash; 0:51</span><span class="seg-dur">5 min</span></div>
+    <h2>Break</h2>
+    <div class="block">
+      <ul>
+        <li>Stand up. You are halfway, and the second half is the applied material.</li>
+        <li>Before you come back, say these out loud without looking: <b>CV = EV &minus; AC</b>,
+            <b>SV = EV &minus; PV</b>, <b>CPI = EV / AC</b>, <b>SPI = EV / PV</b>. If any of the four is shaky, that is
+            what to re-read first &mdash; Lessons 4 and 6 both build directly on them.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 5. LESSON 4 ============ -->
+  <section class="seg" id="seg-5">
+    <div class="seg-head"><span class="seg-time">0:51 &ndash; 1:05</span><span class="seg-dur">14 min</span></div>
+    <h2>Lesson 4 &mdash; Construction cost control</h2>
+    <p class="source">Monitoring and reporting &middot; variance analysis &middot; change management &middot; value engineering &middot; quality-cost</p>
+
+    <div class="block">
+      <div class="block-label">Cost monitoring &mdash; five activities</div>
+      <ul>
+        <li><b>Tracking actual costs</b> &mdash; every expenditure recorded and categorised by phase or task.</li>
+        <li><b>Comparing with budgeted costs</b> &mdash; deviations found early, and the reason identified
+            (unforeseen circumstances, miscalculation, scope change).</li>
+        <li><b>Identifying variances</b> &mdash; the differences themselves, as a read on financial health.</li>
+        <li><b>Forecasting future costs</b> &mdash; so funds are available for the later stages.</li>
+        <li><b>Managing risks and adjustments</b> &mdash; inflation, price movement and delay spotted in time to
+            replan or renegotiate.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Cost reporting &mdash; six requirements of a good report</div>
+      <ul>
+        <li><b>Regular updates</b> at intervals matched to project size and complexity, covering actual and forecast
+            cost and highlighting variances.</li>
+        <li><b>Clear financial summary</b> &mdash; total project cost, cost-to-date, major discrepancies, and trends
+            over time.</li>
+        <li><b>Visual tools</b> &mdash; charts, graphs and dashboards, because trends and overruns read faster than
+            tables.</li>
+        <li><b>Explanation of variances</b> &mdash; not just that costs deviated, but why: scope change, delay,
+            inefficiency.</li>
+        <li><b>Recommendations for action</b> &mdash; cost-cutting, reallocation of funds, or scope change to realign
+            with budget.</li>
+        <li><b>Stakeholder communication</b> &mdash; investors and clients kept informed of financial status.</li>
+      </ul>
+      <p style="margin-top:8px"><b>Why it matters:</b> project control, informed decision-making, transparency and
+      accountability, and avoiding financial issues before they turn critical.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Variance analysis techniques &mdash; the four formulas</div>
+      <div class="formulas">
+        <div class="fx"><div class="k">Cost Variance</div><div class="v">CV = EV &minus; AC</div>
+          <div class="n">Consistent negative CV signals the need for corrective action on cost.</div></div>
+        <div class="fx"><div class="k">Schedule Variance</div><div class="v">SV = EV &minus; PV</div>
+          <div class="n">Consistent negative SV suggests reworking work allocation, resources or timelines.</div></div>
+        <div class="fx"><div class="k">Variance at Completion</div><div class="v">VAC = BAC &minus; EAC</div>
+          <div class="n">Positive &rarr; expected to finish <b>under</b> budget; negative &rarr; expected to exceed it.</div></div>
+        <div class="fx"><div class="k">Estimate at Completion</div><div class="v">EAC = AC + (BAC &minus; EV) / CPI</div>
+          <div class="n">Remaining work re-priced at the efficiency actually being achieved.</div></div>
+        <div class="fx"><div class="k">To-Complete Performance Index</div><div class="v">TCPI</div>
+          <div class="n">The cost efficiency the <b>remaining</b> work must achieve to land on budget.
+          &gt; 1 &rarr; must do better than planned; &lt; 1 &rarr; there is slack.</div></div>
+      </div>
+      <ul style="margin-top:12px">
+        <li><b>Benefits of variance analysis:</b> predicting cost overruns (via CV and EAC), improving project control,
+            early detection of issues, and checking whether resources are being used efficiently or more are needed.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Change management &mdash; four steps, each with a cost consequence</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:26%">Step</th><th>What happens</th><th style="width:34%">Impact on costs if done badly</th></tr>
+          <tr><td><b>1. Identify the change</b></td>
+              <td>Recognise that a change is needed &mdash; new stakeholder demands, market shifts, unexpected site
+              conditions, newly discovered requirements. Gather information on scope, resources, design or schedule.</td>
+              <td>Late identification means extra resources to fix or recover delays &mdash; unplanned expense.</td></tr>
+          <tr><td><b>2. Assess the impact on budget and schedule</b></td>
+              <td>Cost of additional materials or resources, additional labour cost if more time or a different skill
+              set is needed, and time delays that raise overhead and may trigger penalties.</td>
+              <td>Without assessment the project exceeds both budget and timeline; savings opportunities are missed.</td></tr>
+          <tr><td><b>3. Approve before implementation</b></td>
+              <td>Sponsors, team leads and other decision-makers sign off, so everyone understands the added cost and
+              schedule effect.</td>
+              <td>Unapproved change causes confusion, uncoordinated effort and <b>scope creep</b> &mdash; the project
+              grows past its objectives and cost rises with it.</td></tr>
+          <tr><td><b>4. Update the budget and timeline</b></td>
+              <td>Revise estimates for materials, labour and time under the new conditions; communicate the update to
+              stakeholders and the team.</td>
+              <td>Cost tracking drifts from reality; teams underestimate what they need, causing delays or cuts to
+              things the project actually depends on.</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:10px"><b>Overall:</b> well-run change management improves efficiency and mitigates risk by
+      pricing changes before they happen; poorly run change management produces cost overruns, delays and reduced
+      quality.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Value engineering &mdash; seven principles</div>
+      <ul>
+        <li><b>Function analysis</b> &mdash; identify what the element must <i>do</i>, then compare how well each
+            function is delivered against what it costs. The goal is not only cheaper but better-performing.</li>
+        <li><b>Alternative solutions</b> &mdash; substitute materials, modify designs, consider new methods; alternatives
+            must offer <b>the same or better functionality</b>, evaluated for feasibility and effectiveness.</li>
+        <li><b>Cost control and optimisation</b> &mdash; the <b>cost/value ratio</b> exposes functions that are costly
+            but low-value or over-designed; <b>life-cycle costing</b> counts maintenance, operation and disposal, not
+            just first cost.</li>
+        <li><b>Teamwork and cross-disciplinary involvement</b> &mdash; engineers, architects, designers, contractors and
+            financial analysts together, because no single discipline sees the whole trade-off.</li>
+        <li><b>Continuous improvement</b> &mdash; VE is iterative, revisited at different phases, with outcomes
+            monitored and further adjusted if the expected value improvement did not appear.</li>
+        <li><b>Value-based decision making</b> &mdash; objective criteria from functional requirements and cost-benefit
+            analysis, avoiding subjective bias; and <b>prioritisation</b>, because not everything can be optimised at
+            once.</li>
+        <li><b>Quality maintenance or improvement</b> &mdash; VE distinguishes <b>value</b> (what it is worth) from
+            <b>price</b> (what it costs); a higher upfront cost can be justified by long-term savings or performance.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Quality-cost considerations &mdash; seven trade-offs</div>
+      <ul>
+        <li><b>Material selection</b> &mdash; high-quality materials cost more upfront but reduce repairs and
+            maintenance; low-grade fixtures save now and can cost far more in repeat repairs and water damage.</li>
+        <li><b>Construction methods</b> &mdash; advanced techniques and skilled labour cost more but deliver better
+            energy efficiency, structural integrity and longevity.</li>
+        <li><b>Lifecycle cost analysis</b> &mdash; use <b>total cost of ownership</b>: initial cost plus maintenance,
+            repair, energy and operating cost across the building's life. LED lighting and advanced HVAC are the
+            lesson's examples of higher upfront cost paying back in energy.</li>
+        <li><b>Budget constraints vs value engineering</b> &mdash; trade-offs between materials, methods and
+            technologies to hit the quality target within budget, e.g. substituting a cheaper flooring that performs
+            comparably.</li>
+        <li><b>Risk management</b> &mdash; cheaper alternatives can expose the project to premature failure, safety
+            issues and frequent repairs; upfront saving is weighed against future cost.</li>
+        <li><b>Project duration and flexibility</b> &mdash; faster methods save labour and overhead but may compromise
+            quality; flexibility on timeline or features helps find the balance.</li>
+        <li><b>Client expectations and quality standards</b> &mdash; luxury residential justifies top-tier finishes;
+            public infrastructure prioritises functional quality on a budget-conscious standard. The point is
+            <b>alignment</b> &mdash; neither over-delivering nor cutting corners.</li>
+      </ul>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself</div>
+      <div class="revealall"><button onclick="revealAll(this)">Reveal all answers in this segment</button></div>
+      <div class="qa">
+        <div class="q">BAC = $2,000,000 and EAC = $2,180,000. Give VAC and interpret it.</div>
+        <div class="a">VAC = BAC &minus; EAC = 2,000,000 &minus; 2,180,000 = <b>&minus;$180,000</b>. Negative, so the
+        project is forecast to <b>exceed</b> the planned budget by $180,000 at completion.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">A TCPI of 1.14 has just come back. What does it tell the project manager?</div>
+        <div class="a">That the <b>remaining</b> work must be performed at a <b>higher cost efficiency than planned</b>
+        &mdash; roughly 14% better &mdash; if the project is still to finish within the approved budget. TCPI above 1
+        means efficiency has to improve; below 1 means there is room.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">A superintendent implements a client's verbal change on site without sign-off. Which step of
+        change management was skipped, and what is the named consequence?</div>
+        <div class="a">Step 3, <b>approving changes before implementation</b>. The named consequences are confusion,
+        uncoordinated effort, unplanned expenditure, and <b>scope creep</b> &mdash; the project growing beyond its
+        initial objectives with cost rising to match.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Is value engineering the same as cost-cutting? Answer using the lesson's own distinction.</div>
+        <div class="a"><b>No.</b> VE improves the <b>value</b> of a project by analysing functions and finding a better
+        cost-to-function ratio &mdash; alternatives must deliver <b>the same or better functionality</b>, and the focus
+        stays on maintaining or improving quality, safety and user satisfaction. It also separates <b>value</b> from
+        <b>price</b>: a higher upfront cost can be the right answer if it returns long-term savings or performance.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Why do cost reports have to explain variances rather than just report them?</div>
+        <div class="a">Because the corrective action depends on the cause. The report should break down whether the
+        deviation came from scope changes, delays or inefficiencies &mdash; understanding <i>why</i> costs are deviating
+        is what makes the recommended action (cost-cutting, reallocation, scope change) an informed decision.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">What is total cost of ownership, and give the lesson's example.</div>
+        <div class="a">TCO is the full cost of a choice across the building's life &mdash; initial cost <b>plus</b>
+        maintenance, repairs, energy consumption and operational costs. The example: energy-efficient systems such as
+        LED lighting or advanced HVAC carry a higher upfront cost but produce lower energy bills over the building's
+        lifespan.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. LESSON 5 ============ -->
+  <section class="seg" id="seg-6">
+    <div class="seg-head"><span class="seg-time">1:05 &ndash; 1:15</span><span class="seg-dur">10 min</span></div>
+    <h2>Lesson 5 &mdash; Project control tools &amp; software</h2>
+    <p class="source">Project control tools &middot; software for cost estimation and control &middot; BIM in cost management</p>
+
+    <div class="block">
+      <div class="block-label">What project control tools are for</div>
+      <ul>
+        <li>Maintaining control over <b>scope, time, cost and quality</b> by: monitoring progress against milestones;
+            ensuring adherence to budget; maintaining quality standards; identifying risks; and enabling informed
+            decision-making with up-to-date information.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Five tool families &mdash; know one example of each</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:21%">Family</th><th style="width:25%">Examples</th><th>Features and benefit</th></tr>
+          <tr><td><b>Scheduling software</b></td><td>Microsoft Project, Primavera P6, Smartsheet</td>
+              <td>Task dependencies, Gantt charts, critical path analysis, resource allocation &mdash; keeps deadlines
+              by tracking progress against the timeline</td></tr>
+          <tr><td><b>Cost management software</b></td><td>SAP, Oracle Primavera, Procore</td>
+              <td>Budget tracking, cost forecasting, expense recording, financial reporting &mdash; visibility into
+              variances in time to act, plus cash flow management</td></tr>
+          <tr><td><b>Risk management systems</b></td><td>Risk Register, Active Risk Manager, RiskWatch</td>
+              <td>Risk identification, assessment of likelihood and impact, mitigation strategies, response planning</td></tr>
+          <tr><td><b>Collaboration &amp; communication</b></td><td>Slack, Trello, Microsoft Teams</td>
+              <td>Task assignment, file sharing, real-time messaging, collaborative editing &mdash; fewer
+              misunderstandings and delays</td></tr>
+          <tr><td><b>EVM systems</b></td><td>Deltek Cobra, Microsoft Project with EVM</td>
+              <td>Integrated cost and schedule performance, variance analysis, performance forecasting &mdash; ahead or
+              behind, over or under, and whether to correct</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:10px"><b>Six benefits:</b> improved decision-making, increased efficiency, enhanced
+      visibility, risk reduction, better resource management, and accountability and transparency.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Estimation software vs control software &mdash; the distinction to get right</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:26%"></th><th style="width:37%">Cost estimation software</th><th>Cost control software</th></tr>
+          <tr><td><b>When it is used</b></td><td><b>Before</b> the project starts &mdash; predicting expense</td>
+              <td><b>During</b> execution &mdash; tracking and managing actual spend</td></tr>
+          <tr><td><b>What it does</b></td>
+              <td>Forecasts materials, labour, equipment and other resources (subcontractors, overhead, transport,
+              logistics) using historical data, industry standards and project detail</td>
+              <td>Tracks actual costs from invoices, receipts and timesheets; automatic variance analysis; manages
+              changes to the cost baseline; forecasts future expense</td></tr>
+          <tr><td><b>Key benefits</b></td><td>Accuracy, efficiency on large complex jobs, and scenario planning</td>
+              <td>Budget control with alerts as costs approach limits, and improved reporting for stakeholders</td></tr>
+        </table>
+      </div>
+      <ul style="margin-top:10px">
+        <li><b>Integration:</b> advanced platforms combine both, giving one view of financial health from planning
+            through execution to completion.</li>
+        <li><b>Four named packages:</b> <b>Oracle Primavera</b> (large-scale, integrates cost, schedule and resource;
+            favoured in construction and engineering), <b>Microsoft Project</b> (baseline budgets, actual cost tracking,
+            reporting &mdash; more basic, good for smaller projects and Microsoft shops), <b>CostOS</b> (specialised cost
+            modelling, estimating, budgeting, risk analysis) and <b>Procore</b> (construction management platform with
+            cost estimation, budget management and change order tracking, plus real-time collaboration).</li>
+        <li><b>Five benefits of using software at all:</b> data accuracy, transparency, risk mitigation, improved
+            decision-making, and time savings from automating data entry, invoicing and reporting.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">BIM in cost management &mdash; five contributions</div>
+      <ul>
+        <li><b>Enhanced cost estimation</b> &mdash; <b>automatic quantity takeoffs</b> remove manual takeoff error;
+            real-time material and labour pricing keeps estimates current; a detailed cost breakdown allocates cost to
+            individual components (walls, windows, doors, HVAC, electrical).</li>
+        <li><b>Visualisation and cost impact analysis</b> &mdash; virtual walkthroughs surface clashes and design flaws
+            <b>early</b>, when fixing them is cheap; design alternatives can be compared with their costs attached.</li>
+        <li><b>Accurate budgeting and resource allocation</b> &mdash; estimates rest on precise specifications rather
+            than approximations, and resources can be allocated without waste or underuse.</li>
+        <li><b>Project control and real-time monitoring</b> &mdash; the model updates as construction progresses, so
+            discrepancies between projected and actual cost show up continuously; change impact can be priced quickly;
+            all stakeholders work from one shared model.</li>
+        <li><b>Lifecycle cost management</b> &mdash; maintenance schedules and warranties held in the model support
+            budgeting for repairs; energy and environmental data help owners manage long-term operating costs.</li>
+      </ul>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself</div>
+      <div class="revealall"><button onclick="revealAll(this)">Reveal all answers in this segment</button></div>
+      <div class="qa">
+        <div class="q">Name the single biggest estimating advantage BIM gives, in the lesson's terms.</div>
+        <div class="a"><b>Automatic quantity takeoffs</b> &mdash; the model calculates material quantities itself,
+        removing the error risk of manual takeoffs and producing more accurate material, labour and equipment
+        costs.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Primavera appears twice in this lesson. Under which two tool families, and why?</div>
+        <div class="a">Under <b>scheduling software</b> (Primavera P6) and <b>cost management software</b> (Oracle
+        Primavera). It is a comprehensive suite that integrates cost, schedule and resource data on one platform, which
+        is exactly why it is favoured on large construction and engineering projects.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Your invoices, receipts and timesheets need to feed a live picture of spend against plan. Is that
+        estimation software or control software?</div>
+        <div class="a"><b>Cost control software</b> &mdash; it collects data from invoices, receipts and timesheets to
+        show what has been spent versus what was projected, and flags the variances automatically.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Why does catching a clash in the BIM model save money?</div>
+        <div class="a">Because it is caught in the <b>design phase</b>. A virtual walkthrough surfaces clashes,
+        inefficiencies and underestimated quantities before construction, and addressing them there avoids costly
+        changes once work is in place.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7. LESSON 6 ============ -->
+  <section class="seg" id="seg-7">
+    <div class="seg-head"><span class="seg-time">1:15 &ndash; 1:23</span><span class="seg-dur">8 min</span></div>
+    <h2>Lesson 6 &mdash; Evaluation &amp; continuous improvement</h2>
+    <p class="source">Post-project evaluation techniques &middot; continuous improvement strategies &middot; future trends</p>
+
+    <div class="block">
+      <div class="block-label">Six post-project evaluation techniques &mdash; objective, method, outcome</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:20%">Technique</th><th style="width:24%">Objective</th><th style="width:28%">Key components</th><th>Outcome</th></tr>
+          <tr><td><b>Cost analysis</b></td><td>Was it delivered within budget?</td>
+              <td>CV = EV &minus; AC; CPI = EV / AC; direct and indirect cost compared to estimate</td>
+              <td>Identify overruns and underspending, and whether the cause was poor forecasting, scope change or
+              unforeseen risk</td></tr>
+          <tr><td><b>Schedule analysis</b></td><td>Was it completed on time, and why not?</td>
+              <td>SV = EV &minus; PV; SPI = EV / PV; milestones, task completion rates, final delivery date</td>
+              <td>Identify delays and root causes &mdash; resource shortages, scope creep, unforeseen issues</td></tr>
+          <tr><td><b>Quality assessment</b></td><td>Did it meet the predefined standards?</td>
+              <td>Inspection and testing; defects and rework tracked</td>
+              <td>Judge whether quality expectations were met and how effective quality control was</td></tr>
+          <tr><td><b>Stakeholder feedback</b></td><td>How satisfied were the parties involved?</td>
+              <td>Surveys and interviews; analysis of engagement and communication</td>
+              <td>Insight into perceived success, relationship or expectation problems, and future communication
+              strategy</td></tr>
+          <tr><td><b>Risk management review</b></td><td>How well were risks handled?</td>
+              <td>Risk identification quality; effectiveness of mitigation strategies; risks that emerged
+              unanticipated</td>
+              <td>Lessons on risk preparedness for future projects</td></tr>
+          <tr><td><b>Performance metrics</b></td><td>Did it meet measurable success criteria?</td>
+              <td>KPIs including CV and SV, plus quality metrics &mdash; defect rates, satisfaction surveys, test
+              results</td>
+              <td>Determine whether performance goals were met and why any KPI was missed</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Five continuous improvement strategies</div>
+      <ul>
+        <li><b>Regular monitoring and reporting</b> &mdash; fixed weekly or monthly review intervals, dashboards
+            highlighting variances and trends, direct and indirect cost both tracked. Benefit: <b>early warning</b>, so
+            corrective action still has time to work.</li>
+        <li><b>Feedback loops</b> &mdash; structured channels for team, contractors and clients; open discussion of
+            budget challenges; post-project reviews. Benefit: decisions informed by diverse real-world experience.</li>
+        <li><b>Process standardisation</b> &mdash; SOPs for budgeting, monitoring and reporting, teams trained on them,
+            refined from past projects. Benefit: efficiency, fewer mistakes, and practices that replicate across
+            projects.</li>
+        <li><b>Cost control tools</b> &mdash; software integrating scheduling, resource allocation and financial
+            tracking in real time, with <b>predictive analytics</b> to foresee overruns before they occur. Benefit:
+            decisions on current, accurate data.</li>
+        <li><b>Collaborative approach</b> &mdash; regular financial discussions, cross-functional teams evaluating
+            savings (supply chain, waste, resource efficiency), team members empowered to suggest cuts that do not
+            compromise quality. Benefit: a culture of shared responsibility surfaces more savings.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Eight future trends</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:32%">Trend</th><th>What it means</th></tr>
+          <tr><td><b>Technology integration</b></td><td>BIM, artificial intelligence and automation improving cost forecasting and control</td></tr>
+          <tr><td><b>Sustainability considerations</b></td><td>Cost management that incorporates sustainable practice, renewable energy and eco-friendly materials</td></tr>
+          <tr><td><b>Data analytics</b></td><td>Big data and predictive analytics for more accurate cost forecasts and better financial decisions</td></tr>
+          <tr><td><b>Cloud-based tools</b></td><td>Real-time access to project financials and collaborative decision-making</td></tr>
+          <tr><td><b>Risk management advances</b></td><td>More sophisticated methods such as digital twins and advanced simulation</td></tr>
+          <tr><td><b>Modular and prefabricated construction</b></td><td>Prefabrication streamlining the process and reducing cost</td></tr>
+          <tr><td><b>Global supply chain management</b></td><td>Better tracking and control of materials in an increasingly globalised industry</td></tr>
+          <tr><td><b>Collaborative contracting models</b></td><td>A shift toward integrated project delivery and similar forms that emphasise cost efficiency and risk-sharing</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself</div>
+      <div class="revealall"><button onclick="revealAll(this)">Reveal all answers in this segment</button></div>
+      <div class="qa">
+        <div class="q">Which two evaluation techniques use EVM metrics, and which metrics each?</div>
+        <div class="a"><b>Cost analysis</b> uses CV = EV &minus; AC and CPI = EV / AC. <b>Schedule analysis</b> uses
+        SV = EV &minus; PV and SPI = EV / PV. <b>Performance metrics</b> also reuses CV and SV as KPIs alongside quality
+        measures.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Which improvement strategy is the direct answer to "our two divisions cost the same job two
+        different ways"?</div>
+        <div class="a"><b>Process standardisation</b> &mdash; standard operating procedures for budgeting, monitoring and
+        reporting, with all teams trained on them, giving consistency, efficiency, scalability and easier transfer of
+        lessons between projects.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Digital twins appear under which trend?</div>
+        <div class="a"><b>Risk management advances</b> &mdash; more sophisticated methods of managing cost-related risks,
+        such as digital twins and advanced simulation techniques.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">A project finished on budget but the client will not work with you again. Which evaluation
+        technique would have caught that, and how?</div>
+        <div class="a"><b>Stakeholder feedback</b> &mdash; surveys and interviews with clients, team, contractors and
+        other parties, plus analysis of how well the project engaged stakeholders and whether communication met
+        expectations. Cost and schedule analysis alone would have reported success.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8. RAPID FIRE ============ -->
+  <section class="seg" id="seg-8">
+    <div class="seg-head"><span class="seg-time">1:23 &ndash; 1:28</span><span class="seg-dur">5 min</span></div>
+    <h2>Rapid-fire recall &mdash; all six lessons</h2>
+    <p class="source">Answer out loud before revealing. Anything you miss is what to re-read tonight.</p>
+
+    <div class="ask" style="margin-top:14px">
+      <div class="revealall"><button onclick="revealAll(this)">Reveal all answers in this segment</button></div>
+      <div class="qa"><div class="q">1. Name the six key components of construction cost management.</div>
+        <div class="a">Cost estimation, budgeting, financing and funding, expenditure tracking, cost control, lifecycle cost management.</div>
+        <button onclick="toggleQA(this)">Show answer</button></div>
+      <div class="qa"><div class="q">2. Name the five cost types.</div>
+        <div class="a">Direct, indirect, fixed, variable, overhead.</div>
+        <button onclick="toggleQA(this)">Show answer</button></div>
+      <div class="qa"><div class="q">3. Name the four estimation methods, cheapest-and-roughest first.</div>
+        <div class="a">Analogous, parametric, three-point, bottom-up &mdash; bottom-up being the most accurate and the
+        most time-consuming.</div>
+        <button onclick="toggleQA(this)">Show answer</button></div>
+      <div class="qa"><div class="q">4. Write the three-point formula.</div>
+        <div class="a">Expected Cost = (O + 4M + P) / 6.</div>
+        <button onclick="toggleQA(this)">Show answer</button></div>
+      <div class="qa"><div class="q">5. What do BCWS, BCWP and ACWP stand for, and what are their short names?</div>
+        <div class="a">Budgeted Cost of Work Scheduled = <b>PV</b>; Budgeted Cost of Work Performed = <b>EV</b>;
+        Actual Cost of Work Performed = <b>AC</b>.</div>
+        <button onclick="toggleQA(this)">Show answer</button></div>
+      <div class="qa"><div class="q">6. CPI = 0.92. Over or under budget?</div>
+        <div class="a"><b>Over budget.</b> CPI below 1 is poor cost performance &mdash; you are spending more than the
+        work is worth at budget rates.</div>
+        <button onclick="toggleQA(this)">Show answer</button></div>
+      <div class="qa"><div class="q">7. SPI = 1.06. Ahead or behind?</div>
+        <div class="a"><b>Ahead of schedule.</b> SPI above 1 means more work has been earned than was planned by now.</div>
+        <button onclick="toggleQA(this)">Show answer</button></div>
+      <div class="qa"><div class="q">8. Give all three EAC formulas and when each applies.</div>
+        <div class="a">EAC = BAC / CPI when future performance resembles current performance;
+        EAC = AC + (BAC &minus; EV) when the remaining work will run as originally planned;
+        EAC = AC + (BAC &minus; EV) / (CPI &times; SPI) when both cost and schedule performance will keep affecting the
+        remainder.</div>
+        <button onclick="toggleQA(this)">Show answer</button></div>
+      <div class="qa"><div class="q">9. What is VAC, and what does a negative VAC mean?</div>
+        <div class="a">VAC = BAC &minus; EAC, the forecast of how far over or under budget the project will finish.
+        Negative means it is expected to <b>exceed</b> the planned budget.</div>
+        <button onclick="toggleQA(this)">Show answer</button></div>
+      <div class="qa"><div class="q">10. Name the four steps of change management.</div>
+        <div class="a">Identify the change; assess its impact on budget and schedule; approve it before implementation;
+        update the project budget and timeline.</div>
+        <button onclick="toggleQA(this)">Show answer</button></div>
+      <div class="qa"><div class="q">11. ABC or ZBB &mdash; which one justifies every expense from scratch each period?</div>
+        <div class="a"><b>Zero-Based Budgeting.</b> ABC assigns costs to activities rather than general categories.</div>
+        <button onclick="toggleQA(this)">Show answer</button></div>
+      <div class="qa"><div class="q">12. Name the five families of project control tools.</div>
+        <div class="a">Scheduling software, cost management software, risk management systems, collaboration and
+        communication tools, and EVM systems.</div>
+        <button onclick="toggleQA(this)">Show answer</button></div>
+      <div class="qa"><div class="q">13. Name the six post-project evaluation techniques.</div>
+        <div class="a">Cost analysis, schedule analysis, quality assessment, stakeholder feedback, risk management
+        review, performance metrics.</div>
+        <button onclick="toggleQA(this)">Show answer</button></div>
+      <div class="qa"><div class="q">14. Name the five continuous improvement strategies.</div>
+        <div class="a">Regular monitoring and reporting, feedback loops, process standardisation, cost control tools,
+        collaborative approach.</div>
+        <button onclick="toggleQA(this)">Show answer</button></div>
+      <div class="qa"><div class="q">15. Name as many of the eight future trends as you can.</div>
+        <div class="a">Technology integration, sustainability considerations, data analytics, cloud-based tools, risk
+        management advances, modular and prefabricated construction, global supply chain management, collaborative
+        contracting models.</div>
+        <button onclick="toggleQA(this)">Show answer</button></div>
+      <div class="qa"><div class="q">16. In one sentence, what does EVM integrate?</div>
+        <div class="a"><b>Scope, schedule and cost</b> &mdash; combined into one measurement of performance against
+        plan.</div>
+        <button onclick="toggleQA(this)">Show answer</button></div>
+    </div>
+  </section>
+
+  <!-- ============ 9. CLOSE ============ -->
+  <section class="seg" id="seg-9">
+    <div class="seg-head"><span class="seg-time">1:28 &ndash; 1:30</span><span class="seg-dur">2 min</span></div>
+    <h2>Close &mdash; what to do next</h2>
+    <div class="block">
+      <ul>
+        <li><b>Memorise the formula sheet.</b> CV, SV, CPI, SPI, the three EACs, VAC and TCPI carry more marks than
+            anything else in this course, and they reappear in Lessons 3, 4 and 6.</li>
+        <li><b>Memorise the short lists.</b> Six cost management components, five cost types, eight cost influences,
+            four estimation methods, six stakeholder roles, four change management steps, seven VE principles, five
+            tool families, six evaluation techniques, five improvement strategies, eight trends.</li>
+        <li><b>Know which phase a technique belongs to.</b> Estimation is before, control is during, evaluation is
+            after &mdash; questions frequently hinge on that alone.</li>
+        <li><b>Then work the questions</b> &mdash; the 127-question quiz for coverage, then the case study and labs for
+            applied practice.</li>
+      </ul>
+    </div>
+    <div class="linkrow">
+      <a href="007-cmd-lessons-1-6-quiz.html">Take the 127-question quiz &rarr;</a>
+      <a href="007-cmd-northline-case-study.html">Northline case study &rarr;</a>
+      <a href="007-cmd-lesson-6-interactive.html">Lesson 6 interactive &rarr;</a>
+      <a href="Lesson5-Cost-Control-Workshop.html">Lesson 5 workshop &rarr;</a>
+    </div>
+  </section>
+
+</div>
+
+<div class="bottom-nav"><a class="home-link on-paper" href="index.html">&larr; Back to course hub</a></div>
+
+<footer>
+  <div class="wrap">
+    <b>007-CMD Construction Cost &amp; Construction Cost Control.</b> A 90-minute review of Lessons 1&ndash;6, built from
+    the six lesson documents. Content, terminology and formulas follow the lesson sources; the worked figures in the
+    calculators are illustrative teaching data. Press Ctrl+P to print it as study notes with every answer shown.
+  </div>
+</footer>
+
+<script>
+const SEGMENTS = [
+  {id:'seg-0', title:'Opening — the arc of the course',                mins:4},
+  {id:'seg-1', title:'Lesson 1 — Construction cost management',        mins:12},
+  {id:'seg-2', title:'Lesson 2 — Cost estimation techniques',          mins:14},
+  {id:'seg-3', title:'Lesson 3 — Budgeting, resources & EVM',          mins:16},
+  {id:'seg-4', title:'Break',                                          mins:5},
+  {id:'seg-5', title:'Lesson 4 — Construction cost control',           mins:14},
+  {id:'seg-6', title:'Lesson 5 — Project control tools & software',    mins:10},
+  {id:'seg-7', title:'Lesson 6 — Evaluation & continuous improvement', mins:8},
+  {id:'seg-8', title:'Rapid-fire recall — all six lessons',            mins:5},
+  {id:'seg-9', title:'Close — what to do next',                        mins:2}
+];
+
+const TOTAL = SEGMENTS.reduce((s,x)=>s+x.mins,0) * 60;
+
+function fmt(sec){
+  const m = Math.floor(sec/60), s = sec%60;
+  return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+
+/* ---- build the agenda from the same data, so the two can never disagree ---- */
+(function buildAgenda(){
+  const list = document.getElementById('agenda-list');
+  let at = 0;
+  SEGMENTS.forEach(seg=>{
+    const start = at, end = at + seg.mins*60;
+    at = end;
+    const li = document.createElement('li');
+    li.innerHTML = `<span class="t">${fmt(start)} – ${fmt(end)}</span>`
+                 + `<a href="#${seg.id}">${seg.title}</a>`
+                 + `<span class="d">${seg.mins} min</span>`;
+    list.appendChild(li);
+  });
+})();
+
+let elapsed = 0, running = false, ticker = null;
+
+function toggleTimer(){
+  running = !running;
+  document.getElementById('btn-start').textContent = running ? 'Pause' : 'Start';
+  if(running){
+    ticker = setInterval(()=>{ elapsed++; render(); }, 1000);
+  } else {
+    clearInterval(ticker);
+  }
+}
+
+function resetTimer(){
+  clearInterval(ticker);
+  running = false; elapsed = 0;
+  document.getElementById('btn-start').textContent = 'Start';
+  render();
+}
+
+function currentIndex(){
+  let at = 0;
+  for(let i=0;i<SEGMENTS.length;i++){
+    at += SEGMENTS[i].mins*60;
+    if(elapsed < at) return i;
+  }
+  return SEGMENTS.length - 1;
+}
+
+function jumpToActive(){
+  document.getElementById(SEGMENTS[currentIndex()].id)
+          .scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function render(){
+  document.getElementById('clock').textContent = fmt(Math.min(elapsed, TOTAL));
+  document.getElementById('bar').style.width = Math.min(100, elapsed/TOTAL*100) + '%';
+
+  const i = currentIndex();
+  const seg = SEGMENTS[i];
+  let startOf = 0;
+  for(let k=0;k<i;k++) startOf += SEGMENTS[k].mins*60;
+  const left = Math.max(0, startOf + seg.mins*60 - elapsed);
+
+  const title = document.getElementById('now-title');
+  const sub   = document.getElementById('now-sub');
+
+  if(elapsed === 0 && !running){
+    title.textContent = 'Not started — press Start when you begin';
+    sub.textContent = '90 minutes total · ' + SEGMENTS.length + ' segments';
+  } else if(elapsed >= TOTAL){
+    title.textContent = 'Time — 90 minutes complete';
+    sub.textContent = 'Go back to anything you could not answer without looking.';
+  } else {
+    title.textContent = `Now: ${seg.title}`;
+    sub.textContent = `${fmt(left)} left in this segment · segment ${i+1} of ${SEGMENTS.length}`;
+  }
+
+  SEGMENTS.forEach((s,k)=>{
+    document.getElementById(s.id).classList.toggle('active', k === i && elapsed > 0);
+  });
+}
+
+/* ---- check-yourself reveals ---- */
+function toggleQA(btn){
+  const qa = btn.closest('.qa');
+  qa.classList.toggle('open');
+  btn.textContent = qa.classList.contains('open') ? 'Hide answer' : 'Show answer';
+}
+
+function revealAll(btn){
+  const seg = btn.closest('.seg');
+  const cards = seg.querySelectorAll('.qa');
+  const opening = [...cards].some(c => !c.classList.contains('open'));
+  cards.forEach(c=>{
+    c.classList.toggle('open', opening);
+    const b = c.querySelector('button');
+    if(b) b.textContent = opening ? 'Hide answer' : 'Show answer';
+  });
+  btn.textContent = opening ? 'Hide all answers in this segment' : 'Reveal all answers in this segment';
+}
+
+/* ---- three-point estimator ---- */
+const money = n => '$' + Math.round(n).toLocaleString('en-CA');
+
+function calcTP(){
+  const O = +document.getElementById('tpO').value;
+  const M = +document.getElementById('tpM').value;
+  const P = +document.getElementById('tpP').value;
+  const E = (O + 4*M + P) / 6;
+  const A = (O + M + P) / 3;
+  document.getElementById('tpE').textContent = money(E);
+  document.getElementById('tpA').textContent = money(A);
+  const skew = E - M;
+  const s = document.getElementById('tpS');
+  s.textContent = (skew >= 0 ? '+' : '−') + money(Math.abs(skew));
+  s.className = 'v ' + (skew > 0 ? 'bad' : skew < 0 ? 'good' : '');
+
+  let msg;
+  if(P < M || O > M){
+    msg = 'Check the inputs: the optimistic case should be the lowest and the pessimistic the highest.';
+  } else if(Math.abs(skew) < 1){
+    msg = 'O and P are equally far from M, so the weighted estimate lands exactly on the most likely case.';
+  } else if(skew > 0){
+    msg = `The pessimistic tail is the longer one, so the expected cost sits ${money(skew)} above the most likely case — that gap is the risk premium the method makes visible.`;
+  } else {
+    msg = `The optimistic side is the longer one, so the expected cost sits ${money(-skew)} below the most likely case.`;
+  }
+  document.getElementById('tpV').textContent = msg;
+}
+
+/* ---- EVM cockpit ---- */
+function calcEV(){
+  const PV = +document.getElementById('evPV').value;
+  const EV = +document.getElementById('evEV').value;
+  const AC = +document.getElementById('evAC').value;
+  const BAC = +document.getElementById('evBAC').value;
+
+  const CV = EV - AC, SV = EV - PV;
+  const CPI = AC ? EV / AC : 0;
+  const SPI = PV ? EV / PV : 0;
+  const EAC = CPI ? BAC / CPI : 0;
+  const VAC = BAC - EAC;
+  const TCPI = (BAC - AC) ? (BAC - EV) / (BAC - AC) : 0;
+
+  const set = (id, text, good) => {
+    const el = document.getElementById(id);
+    el.textContent = text;
+    el.className = 'v ' + (good === null ? '' : good ? 'good' : 'bad');
+  };
+
+  set('oCV',   (CV >= 0 ? '+' : '−') + money(Math.abs(CV)), CV >= 0);
+  set('oSV',   (SV >= 0 ? '+' : '−') + money(Math.abs(SV)), SV >= 0);
+  set('oCPI',  CPI.toFixed(3), CPI >= 1);
+  set('oSPI',  SPI.toFixed(3), SPI >= 1);
+  set('oEAC',  money(EAC), EAC <= BAC);
+  set('oVAC',  (VAC >= 0 ? '+' : '−') + money(Math.abs(VAC)), VAC >= 0);
+  set('oTCPI', TCPI.toFixed(3), TCPI <= 1);
+
+  const cost = CPI >= 1 ? 'under budget' : 'over budget';
+  const sched = SPI >= 1 ? 'ahead of schedule' : 'behind schedule';
+  const tail = TCPI > 1
+    ? `To still land on the ${money(BAC)} budget, the remaining work has to run at ${TCPI.toFixed(3)} — ${((TCPI-1)*100).toFixed(1)}% better cost efficiency than planned.`
+    : `The remaining work can run at ${TCPI.toFixed(3)} and still land on budget.`;
+  document.getElementById('evV').textContent =
+    `CPI ${CPI.toFixed(3)} and SPI ${SPI.toFixed(3)}: ${cost} and ${sched}. At this rate the job finishes at ${money(EAC)} — a variance at completion of ${VAC >= 0 ? 'plus ' : 'minus '}${money(Math.abs(VAC))}. ${tail}`;
+}
+
+['tpO','tpM','tpP'].forEach(id => document.getElementById(id).addEventListener('input', calcTP));
+['evPV','evEV','evAC','evBAC'].forEach(id => document.getElementById(id).addEventListener('input', calcEV));
+
+calcTP();
+calcEV();
+render();
+</script>
+
+</body>
+</html>

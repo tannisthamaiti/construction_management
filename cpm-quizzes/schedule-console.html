@@ -1,0 +1,1233 @@
+<title>Schedule Control Console — Lesson 5</title>
+<style>
+  :root{
+    --bg:#eef1f7; --panel:#ffffff; --panel-2:#f6f8fc; --edge:#d7deea;
+    --ink:#17233c; --ink-2:#4b5a76; --ink-3:#7d8aa3;
+    --accent:#0f8fc7; --accent-soft:#d9eefb;
+    --grid:#e4e9f2; --track:#eef2f8;
+    --good:#1c9d6b; --good-soft:#d5f0e4;
+    --warn:#c98a12; --warn-soft:#f7ebcf;
+    --bad:#d24a41; --bad-soft:#f7dcd9;
+    --crit:#d24a41;
+    --mono:ui-monospace,"Cascadia Code","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+    --sans:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    --shadow:0 1px 2px rgba(20,35,64,.06),0 8px 24px rgba(20,35,64,.06);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0b1220; --panel:#111a2c; --panel-2:#0e1626; --edge:#243349;
+      --ink:#e9eff8; --ink-2:#a9b7d0; --ink-3:#6f7f9c;
+      --accent:#37b9ec; --accent-soft:#12324a;
+      --grid:#1b273c; --track:#0e1626;
+      --good:#3ec18a; --good-soft:#12352a;
+      --warn:#e0a63a; --warn-soft:#3a2f12;
+      --bad:#e46258; --bad-soft:#3a1f1d;
+      --crit:#e46258;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="light"]{
+    --bg:#eef1f7; --panel:#ffffff; --panel-2:#f6f8fc; --edge:#d7deea;
+    --ink:#17233c; --ink-2:#4b5a76; --ink-3:#7d8aa3;
+    --accent:#0f8fc7; --accent-soft:#d9eefb;
+    --grid:#e4e9f2; --track:#eef2f8;
+    --good:#1c9d6b; --good-soft:#d5f0e4;
+    --warn:#c98a12; --warn-soft:#f7ebcf;
+    --bad:#d24a41; --bad-soft:#f7dcd9; --crit:#d24a41;
+    --shadow:0 1px 2px rgba(20,35,64,.06),0 8px 24px rgba(20,35,64,.06);
+  }
+  :root[data-theme="dark"]{
+    --bg:#0b1220; --panel:#111a2c; --panel-2:#0e1626; --edge:#243349;
+    --ink:#e9eff8; --ink-2:#a9b7d0; --ink-3:#6f7f9c;
+    --accent:#37b9ec; --accent-soft:#12324a;
+    --grid:#1b273c; --track:#0e1626;
+    --good:#3ec18a; --good-soft:#12352a;
+    --warn:#e0a63a; --warn-soft:#3a2f12;
+    --bad:#e46258; --bad-soft:#3a1f1d; --crit:#e46258;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+  }
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1240px;margin:0 auto;padding:22px 20px 60px}
+  h1,h2,h3{margin:0;text-wrap:balance}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--accent);font-weight:600}
+  button{font-family:var(--sans);cursor:pointer}
+  a{color:var(--accent)}
+
+  /* ---- header ---- */
+  header.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 24px;
+    justify-content:space-between;margin-bottom:18px}
+  header.top .title h1{font-size:clamp(22px,3vw,30px);letter-spacing:-.01em}
+  header.top .title p{margin:4px 0 0;color:var(--ink-2);font-size:14px;max-width:60ch}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .seg{display:inline-flex;background:var(--panel);border:1px solid var(--edge);
+    border-radius:10px;padding:3px;box-shadow:var(--shadow)}
+  .seg button{border:0;background:transparent;color:var(--ink-2);font-size:12.5px;
+    font-weight:600;padding:7px 11px;border-radius:7px;transition:background .15s,color .15s}
+  .seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  .ghost{border:1px solid var(--edge);background:var(--panel);color:var(--ink-2);
+    font-size:12.5px;font-weight:600;padding:8px 12px;border-radius:9px;box-shadow:var(--shadow);
+    transition:border-color .15s,color .15s}
+  .ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* ---- data-date bar ---- */
+  .datebar{background:var(--panel);border:1px solid var(--edge);border-radius:14px;
+    padding:16px 18px;box-shadow:var(--shadow);margin-bottom:16px;
+    display:grid;grid-template-columns:1fr auto;gap:14px 26px;align-items:center}
+  .dd-label{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .dd-label .val{font-family:var(--mono);font-size:26px;font-weight:700;color:var(--ink)}
+  .dd-label .unit{color:var(--ink-3);font-size:13px}
+  .kpis{display:flex;flex-wrap:wrap;gap:10px}
+  .kpi{background:var(--panel-2);border:1px solid var(--edge);border-radius:10px;
+    padding:8px 12px;min-width:96px}
+  .kpi .k{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);
+    font-family:var(--mono)}
+  .kpi .v{font-family:var(--mono);font-size:17px;font-weight:700;margin-top:2px}
+
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;
+    background:var(--track);border-radius:6px;outline-offset:4px;margin:8px 0}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
+    width:18px;height:18px;border-radius:50%;background:var(--accent);border:3px solid var(--panel);
+    box-shadow:0 1px 4px rgba(0,0,0,.3);cursor:pointer}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;
+    background:var(--accent);border:3px solid var(--panel);cursor:pointer}
+  input[type=range]:focus-visible{outline:2px solid var(--accent)}
+  input.mini{height:5px;margin:5px 0}
+  input.mini::-webkit-slider-thumb{width:14px;height:14px;border-width:2px}
+  input.crit::-webkit-slider-thumb{background:var(--crit)}
+  input.crit::-moz-range-thumb{background:var(--crit)}
+
+  /* ---- main split ---- */
+  .split{display:grid;grid-template-columns:minmax(340px,420px) 1fr;gap:16px}
+  @media (max-width:920px){.split{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--edge);border-radius:14px;
+    box-shadow:var(--shadow)}
+  .card h2{font-size:13px;letter-spacing:.02em;padding:14px 16px 0;
+    display:flex;align-items:center;gap:8px}
+  .card h2 .tag{font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-left:auto}
+  .card .body{padding:12px 16px 16px}
+
+  /* ---- task grid ---- */
+  .task{border-top:1px solid var(--grid);padding:11px 0}
+  .task:first-child{border-top:0}
+  .task .row1{display:flex;align-items:center;gap:8px}
+  .task .code{font-family:var(--mono);font-weight:700;font-size:12px;color:#fff;
+    background:var(--accent);border-radius:5px;padding:2px 6px;min-width:22px;text-align:center}
+  .task .code.crit{background:var(--crit)}
+  .task .nm{font-size:13px;font-weight:600;flex:1;min-width:0}
+  .task .badge{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--crit);border:1px solid var(--crit);border-radius:20px;padding:1px 7px;font-weight:600}
+  .task .badge.warn{color:var(--warn);border-color:var(--warn)}
+  .ctl{display:grid;grid-template-columns:64px 1fr 44px;gap:8px;align-items:center;margin-top:6px}
+  .ctl label{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--ink-3)}
+  .ctl .out{font-family:var(--mono);font-size:12px;text-align:right;color:var(--ink-2);font-weight:600}
+
+  /* ---- gantt ---- */
+  .gantt-scroll{overflow-x:auto}
+  .gantt{min-width:520px}
+  .gaxis{position:relative;height:20px;margin-left:150px;border-bottom:1px solid var(--edge)}
+  .gaxis span{position:absolute;transform:translateX(-50%);font-family:var(--mono);
+    font-size:10px;color:var(--ink-3);top:3px}
+  .grow{display:grid;grid-template-columns:150px 1fr;align-items:center;height:30px;
+    border-bottom:1px solid var(--grid)}
+  .grow .glabel{font-size:12px;color:var(--ink-2);white-space:nowrap;overflow:hidden;
+    text-overflow:ellipsis;padding-right:8px}
+  .glabel b{color:var(--ink);font-family:var(--mono);font-size:11px}
+  .gtrack{position:relative;height:100%}
+  .gtrack .gl{position:absolute;top:0;bottom:0;width:1px;background:var(--grid)}
+  .gbar{position:absolute;top:6px;height:18px;border-radius:5px;background:var(--accent-soft);
+    border:1px solid var(--accent);overflow:hidden}
+  .gbar.crit{background:var(--bad-soft);border-color:var(--crit)}
+  .gbar.rescrit{background:var(--warn-soft);border-color:var(--warn)}
+  .gbar .fill{position:absolute;left:0;top:0;bottom:0;background:var(--accent);opacity:.85}
+  .gbar.crit .fill{background:var(--crit)}
+  .gbar.rescrit .fill{background:var(--warn)}
+  .gbar .plan{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.55}
+  .dline{position:absolute;top:0;bottom:0;width:2px;background:var(--warn);z-index:5}
+  .dline.head::after{content:"DATA DATE";position:absolute;top:-18px;left:4px;font-family:var(--mono);
+    font-size:8.5px;letter-spacing:.1em;color:var(--warn);white-space:nowrap;font-weight:700}
+  .glegend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:11px;color:var(--ink-2)}
+  .glegend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+
+  /* ---- EVM ---- */
+  .evm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:4px}
+  @media (max-width:760px){.evm-grid{grid-template-columns:repeat(2,1fr)}}
+  .metric{background:var(--panel-2);border:1px solid var(--edge);border-radius:11px;padding:12px 13px}
+  .metric .k{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink-3);display:flex;justify-content:space-between;align-items:center}
+  .metric .k .f{color:var(--ink-3);font-size:9.5px;text-transform:none;letter-spacing:0}
+  .metric .v{font-family:var(--mono);font-size:22px;font-weight:700;margin-top:6px}
+  .metric.state-good{background:var(--good-soft);border-color:var(--good)}
+  .metric.state-warn{background:var(--warn-soft);border-color:var(--warn)}
+  .metric.state-bad{background:var(--bad-soft);border-color:var(--bad)}
+  .metric.state-good .v{color:var(--good)} .metric.state-warn .v{color:var(--warn)}
+  .metric.state-bad .v{color:var(--bad)}
+  .verdict{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px}
+  .pill{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;
+    padding:7px 12px;border-radius:20px;border:1px solid var(--edge);background:var(--panel-2)}
+  .pill .dot{width:9px;height:9px;border-radius:50%}
+  .pill.good{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+  .pill.good .dot{background:var(--good)}
+  .pill.warn{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+  .pill.warn .dot{background:var(--warn)}
+  .pill.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+  .pill.bad .dot{background:var(--bad)}
+  .readout{margin-top:14px;font-size:13.5px;color:var(--ink-2);border-left:3px solid var(--accent);
+    padding:4px 0 4px 14px;background:linear-gradient(90deg,var(--accent-soft),transparent 60%)}
+  .readout b{color:var(--ink)}
+  .costctl{display:grid;grid-template-columns:1fr;gap:4px;margin-top:16px;
+    border-top:1px dashed var(--edge);padding-top:14px}
+  .costctl .lab{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2)}
+  .costctl .lab b{font-family:var(--mono);color:var(--ink)}
+
+  /* ---- change control ---- */
+  .cc-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-top:16px}
+  @media (max-width:760px){.cc-grid{grid-template-columns:1fr}}
+  .cc-actions{display:flex;flex-direction:column;gap:9px}
+  .cr{border:1px solid var(--edge);border-radius:11px;padding:12px 13px;background:var(--panel-2)}
+  .cr h3{font-size:13px;margin-bottom:3px}
+  .cr p{margin:0 0 9px;font-size:12.5px;color:var(--ink-2)}
+  .cr .impact{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-bottom:10px}
+  .btn{border:0;border-radius:9px;font-size:12.5px;font-weight:600;padding:9px 13px;
+    background:var(--accent);color:#fff;transition:filter .15s}
+  .btn:hover{filter:brightness(1.07)}
+  .btn[aria-pressed="true"]{background:var(--bad)}
+  .btn.sec{background:var(--panel);color:var(--ink-2);border:1px solid var(--edge)}
+  .btn.sec:hover{border-color:var(--accent);color:var(--accent);filter:none}
+  .log{border:1px solid var(--edge);border-radius:11px;background:var(--panel-2);
+    padding:6px;min-height:120px;max-height:230px;overflow:auto}
+  .log .li{display:flex;gap:9px;padding:8px 9px;border-bottom:1px solid var(--grid);font-size:12px}
+  .log .li:last-child{border-bottom:0}
+  .log .li .t{font-family:var(--mono);color:var(--ink-3);font-size:10.5px;white-space:nowrap;padding-top:1px}
+  .log .li .m{color:var(--ink-2)}
+  .log .li .m b{color:var(--ink)}
+  .log .empty{color:var(--ink-3);font-size:12px;padding:16px;text-align:center;font-style:italic}
+
+  /* ---- concepts ---- */
+  .concept-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+  .concept-tabs button{border:1px solid var(--edge);background:var(--panel);color:var(--ink-2);
+    border-radius:9px;font-size:12.5px;font-weight:600;padding:8px 12px}
+  .concept-tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .concept{display:none}
+  .concept[data-active="true"]{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:760px){.concept[data-active="true"]{grid-template-columns:1fr}}
+  .concept .def{font-size:13.5px;color:var(--ink-2)}
+  .concept .def h3{font-size:15px;color:var(--ink);margin-bottom:8px}
+  .concept .def p{margin:0 0 10px}
+  .concept .def b{color:var(--ink)}
+  .concept ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink-2)}
+  .concept ul li{margin-bottom:7px}
+  .tie{background:var(--accent-soft);border:1px solid var(--accent);border-radius:11px;
+    padding:12px 14px;font-size:12.5px;color:var(--ink)}
+  .tie h4{margin:0 0 6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--accent)}
+  footer{margin-top:26px;color:var(--ink-3);font-size:12px;text-align:center}
+  .mt{margin-top:16px}
+
+  /* ---- auto-update / simulate ---- */
+  .simbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;background:var(--panel);
+    border:1px solid var(--edge);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);margin-bottom:16px}
+  .play{display:inline-flex;align-items:center;gap:9px;border:0;border-radius:10px;background:var(--accent);
+    color:#fff;font-weight:700;font-size:13px;padding:10px 16px}
+  .play[aria-pressed="true"]{background:var(--bad)}
+  .play .ico{font-size:11px}
+  .simfield{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--ink-2)}
+  .simfield label{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+  .simfield input[type=range]{width:118px;margin:0}
+  .simfield b{min-width:46px;font-family:var(--mono)}
+  .simnote{margin:0;flex:1;min-width:220px;font-size:11.5px;color:var(--ink-3)}
+
+  /* ---- resource leveling ---- */
+  .res-top{display:grid;grid-template-columns:minmax(230px,310px) 1fr;gap:18px}
+  @media (max-width:760px){.res-top{grid-template-columns:1fr}}
+  .capbox .lab{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-2)}
+  .capbox .lab b{font-family:var(--mono);color:var(--ink)}
+  .res-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .res-status{margin-top:14px;font-size:12.5px;color:var(--ink-2);line-height:1.6}
+  .res-status b{color:var(--ink);font-family:var(--mono)}
+  .res-status .ok{color:var(--good);font-weight:600}
+  .res-status .over{color:var(--bad);font-weight:600}
+  .crews{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-content:start}
+  @media (max-width:520px){.crews{grid-template-columns:repeat(2,1fr)}}
+  .crew{background:var(--panel-2);border:1px solid var(--edge);border-radius:9px;padding:8px 9px}
+  .crew .cn{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink-3)}
+  .crew .cn .code{font-family:var(--mono);font-weight:700;color:#fff;background:var(--accent);
+    border-radius:4px;padding:1px 5px;font-size:10px}
+  .crew .cn .code.crit{background:var(--crit)}
+  .crew .step{display:flex;align-items:center;justify-content:space-between;margin-top:7px}
+  .crew .step button{width:26px;height:26px;border:1px solid var(--edge);background:var(--panel);
+    color:var(--ink);border-radius:6px;font-weight:700;font-size:15px;line-height:1;padding:0}
+  .crew .step button:hover{border-color:var(--accent);color:var(--accent)}
+  .crew .step .cv{font-family:var(--mono);font-weight:700;font-size:15px}
+  .hist{min-width:520px;margin-left:150px;position:relative;height:120px;
+    border-bottom:1px solid var(--edge);display:flex;align-items:flex-end}
+  .hbar{flex:1;margin:0 1px;background:var(--accent);opacity:.85;border-radius:3px 3px 0 0;
+    position:relative;min-height:2px}
+  .hbar.over{background:var(--bad);opacity:.9}
+  .hbar .hn{position:absolute;top:-15px;left:0;right:0;text-align:center;font-family:var(--mono);
+    font-size:9px;color:var(--ink-2)}
+  .hbar .hw{position:absolute;bottom:-16px;left:0;right:0;text-align:center;font-family:var(--mono);
+    font-size:9px;color:var(--ink-3)}
+  .capline{position:absolute;left:0;right:0;border-top:2px dashed var(--warn);z-index:3}
+  .capline::after{content:"capacity";position:absolute;right:2px;top:-14px;font-family:var(--mono);
+    font-size:9px;color:var(--warn);letter-spacing:.05em}
+  .gfloat{position:absolute;top:9px;height:12px;border:1px dashed var(--ink-3);border-left:0;
+    border-radius:0 5px 5px 0;opacity:.6}
+
+  /* ---- mystery optimization quiz ---- */
+  .mystery{margin-top:18px;border-top:1px dashed var(--edge);padding-top:14px}
+  .mystery p{margin:6px 0 10px;font-size:12.5px;color:var(--ink-2)}
+  .mys-actions{display:flex;flex-wrap:wrap;gap:8px}
+  .mys-feedback{margin-top:10px;font-size:12.5px;color:var(--ink)}
+  .mys-feedback.show{padding:10px 12px;border:1px solid var(--edge);border-radius:9px;background:var(--panel-2)}
+  .mys-feedback.good{border-color:var(--good);background:var(--good-soft)}
+  .mys-feedback.bad{border-color:var(--bad);background:var(--bad-soft)}
+  .mys-feedback.warn{border-color:var(--warn);background:var(--warn-soft)}
+
+  /* ---- reporting ---- */
+  .rep-actions{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:14px}
+  .report{border:1px solid var(--edge);border-radius:12px;background:var(--panel-2);overflow:auto}
+  .report .empty{color:var(--ink-3);font-size:12.5px;padding:22px;text-align:center;font-style:italic}
+  .rep-doc{padding:18px 20px;font-size:13px;color:var(--ink-2)}
+  .rep-doc h3{font-size:16px;color:var(--ink);margin:0 0 2px}
+  .rep-doc .meta{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-bottom:8px}
+  .rep-doc h4{font-size:11px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;
+    color:var(--accent);margin:16px 0 7px}
+  .rep-doc p{margin:0}
+  .rep-doc ul{margin:0;padding-left:18px}
+  .rep-doc table{border-collapse:collapse;width:100%;font-size:12px;margin-top:4px}
+  .rep-doc th,.rep-doc td{border:1px solid var(--edge);padding:5px 8px;text-align:left}
+  .rep-doc th{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--ink-3);font-weight:600;white-space:nowrap}
+  .rep-doc td.num{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+  .rep-metrics{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .rep-metrics span{font-family:var(--mono);font-size:11.5px;border:1px solid var(--edge);border-radius:7px;
+    padding:5px 9px;background:var(--panel)}
+
+  @media print{
+    body *{visibility:hidden}
+    .reportcard,.reportcard *{visibility:visible}
+    .reportcard{position:absolute;left:0;top:0;width:100%;border:0;box-shadow:none}
+    .reportcard h2 .tag,.rep-actions{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>.hub-back{max-width:1100px;margin:0 auto;padding:12px 16px;box-sizing:border-box;width:100%;font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;z-index:5}.hub-back a{color:inherit;opacity:.85;text-decoration:none;border-bottom:1px solid currentColor}.hub-back a:hover,.hub-back a:focus-visible{opacity:1}@media print{.hub-back{display:none}}</style>
+<nav class="hub-back" aria-label="Course hub"><a href="index.html">&larr; Back to course hub</a></nav>
+
+
+<div class="wrap">
+  <header class="top">
+    <div class="title">
+      <div class="eyebrow">Lesson 5 · Schedule Monitoring &amp; Control</div>
+      <h1>Green Valley — Schedule Control Console</h1>
+      <p>Drag the sliders to run the job. Every control feeds the critical-path Gantt and the
+         Earned Value engine below, so the concepts from the lesson move in real time.</p>
+    </div>
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="Scenario presets">
+        <button data-preset="ontrack" aria-pressed="false">On&nbsp;track</button>
+        <button data-preset="behind" aria-pressed="true">Steel&nbsp;delay</button>
+        <button data-preset="ahead" aria-pressed="false">Ahead</button>
+      </div>
+      <button class="ghost" id="reset">Reset</button>
+      <button class="ghost" id="themeBtn">Theme</button>
+    </div>
+  </header>
+
+  <!-- DATA DATE + KPIs -->
+  <div class="datebar">
+    <div>
+      <div class="dd-label">
+        <span class="eyebrow">Data date · today</span>
+        <span class="val mono" id="ddVal">Week&nbsp;8.0</span>
+        <span class="unit">of <span id="ddMax" class="mono">20</span> planned weeks</span>
+      </div>
+      <input type="range" id="dd" min="0" max="20" step="0.5" value="8"
+             aria-label="Data date in weeks">
+    </div>
+    <div class="kpis" id="kpis"></div>
+  </div>
+
+  <!-- AUTO-UPDATE / SIMULATE -->
+  <div class="simbar">
+    <button class="play" id="play" aria-pressed="false"><span class="ico">▶</span><span id="playLbl">Auto-update</span></button>
+    <div class="simfield">
+      <label for="perf">Field&nbsp;performance</label>
+      <input type="range" id="perf" min="0.5" max="1.3" step="0.05" value="0.9" aria-label="Field performance rate">
+      <b id="perfOut">0.90×</b>
+    </div>
+    <div class="simfield">
+      <label for="speed">Speed</label>
+      <input type="range" id="speed" min="200" max="1200" step="100" value="650" aria-label="Simulation speed">
+    </div>
+    <p class="simnote">Press play and the software advances the data date and rolls up task progress
+      automatically at the chosen field performance — watch SPI and the Gantt update themselves.</p>
+  </div>
+
+  <!-- TASKS + GANTT -->
+  <div class="split">
+    <section class="card">
+      <h2>Baseline &amp; progress <span class="tag">8 work packages</span></h2>
+      <div class="body" id="taskList"></div>
+    </section>
+
+    <section class="card">
+      <h2>Critical-path Gantt <span class="tag" id="cpTag">CPM</span></h2>
+      <div class="body">
+        <div class="gantt-scroll">
+          <div class="gantt" id="gantt"></div>
+        </div>
+        <div class="glegend">
+          <span><i style="background:var(--accent)"></i>Task / actual progress</span>
+          <span><i style="background:var(--crit)"></i>Critical path</span>
+          <span><i style="width:2px;background:var(--ink)"></i>Planned-to-date marker</span>
+          <span><i style="width:2px;background:var(--warn)"></i>Data date</span>
+          <span><i style="background:transparent;border:1px dashed var(--ink-3)"></i>Float — smoothing window</span>
+          <span><i style="background:var(--warn)"></i>0 float — shifted to late dates</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- RESOURCE LEVELING -->
+  <section class="card mt">
+    <h2>Resource optimization <span class="tag">leveling vs. smoothing</span></h2>
+    <div class="body">
+      <div class="res-top">
+        <div class="capbox">
+          <div class="lab"><span>Available crews (capacity)</span><b id="capOut">3</b></div>
+          <input type="range" id="cap" min="1" max="6" step="1" value="3" aria-label="Available crews">
+          <div class="res-actions">
+            <button class="btn" id="level">Level resources</button>
+            <button class="btn" id="smooth">Smooth resources</button>
+            <button class="btn sec" id="clearLevel">Clear</button>
+          </div>
+          <div class="res-status" id="resStatus"></div>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom:8px">Crews per task — adjust to create or resolve conflicts</div>
+          <div class="crews" id="crewCtl"></div>
+        </div>
+      </div>
+      <div style="margin-top:18px">
+        <div class="eyebrow" style="margin:0 0 20px">Crew demand per week</div>
+        <div class="gantt-scroll"><div class="hist" id="hist"></div></div>
+      </div>
+      <div class="mystery">
+        <div class="eyebrow">Spot the technique — mystery optimization</div>
+        <p>The console will secretly apply <b>leveling</b> or <b>smoothing</b> to the current clash.
+           Read the evidence — did the <b>finish week</b> move? did tasks shift only inside their
+           <b>float window</b> (dashed outline on the Gantt)? is the clash actually resolved? — then identify which technique ran.</p>
+        <div class="mys-actions">
+          <button class="btn" id="mysteryRun">Run mystery optimization</button>
+          <button class="btn sec" id="ansLevel" hidden>It was leveling</button>
+          <button class="btn sec" id="ansSmooth" hidden>It was smoothing</button>
+        </div>
+        <div class="mys-feedback" id="mysteryFb"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVM -->
+  <section class="card mt">
+    <h2>Earned Value engine <span class="tag">measured at the data date</span></h2>
+    <div class="body">
+      <div class="evm-grid" id="evm"></div>
+      <div class="verdict" id="verdict"></div>
+      <div class="readout" id="readout"></div>
+      <div class="costctl">
+        <div class="lab"><span>Actual Cost (AC) — money actually spent to date</span>
+          <b id="acOut">$185,000</b></div>
+        <input type="range" id="ac" min="0" max="820000" step="5000" value="185000"
+               aria-label="Actual cost to date in dollars">
+        <div class="lab" style="color:var(--ink-3);font-size:11px">
+          <span>Slide AC above or below Earned Value to see cost performance (CPI, CV) react —
+                schedule and cost are measured independently.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHANGE CONTROL -->
+  <section class="card mt">
+    <h2>Change control <span class="tag">CCB decisions &amp; audit log</span></h2>
+    <div class="body">
+      <div class="cc-grid">
+        <div class="cc-actions">
+          <div class="cr">
+            <h3>CR‑01 · Upgraded glass façade cladding</h3>
+            <p>Client request at Week&nbsp;9. Adds scope to <b>Task&nbsp;E — Masonry &amp; external walls</b>.</p>
+            <div class="impact">Impact: duration +2 wks · budget +$25,000 · re-baselines finish date</div>
+            <button class="btn" id="cr1" aria-pressed="false">Approve change (CCB)</button>
+          </div>
+          <div class="cr">
+            <h3>CR‑02 · Recovery — add second framing crew</h3>
+            <p>Corrective action on <b>Task&nbsp;C — Structural frame</b> to claw back the steel-delay slip.</p>
+            <div class="impact">Impact: duration −1 wk · budget +$15,000 (overtime/crew)</div>
+            <button class="btn" id="cr2" aria-pressed="false">Approve change (CCB)</button>
+          </div>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom:8px">Change log — audit trail</div>
+          <div class="log" id="log"><div class="empty">No changes approved yet. Approve a request to update the baseline and record it here.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPORTING -->
+  <section class="card mt reportcard">
+    <h2>Reporting tools <span class="tag">actual vs. planned</span></h2>
+    <div class="body">
+      <div class="rep-actions">
+        <button class="btn" id="genReport">Generate status report</button>
+        <button class="btn sec" id="copyReport">Copy</button>
+        <button class="btn sec" id="csv">Download CSV</button>
+        <button class="btn sec" id="printRep">Print / Save PDF</button>
+      </div>
+      <div class="report" id="report"><div class="empty">Generate a status report to see milestones, remaining work, EVM metrics and delays — ready to copy, export as CSV, or print to PDF.</div></div>
+    </div>
+  </section>
+
+  <!-- CONCEPTS -->
+  <section class="card mt">
+    <h2>What each control teaches <span class="tag">from the lesson</span></h2>
+    <div class="body">
+      <div class="concept-tabs" role="tablist" id="ctabs">
+        <button role="tab" data-c="0" aria-selected="true">1 · Baseline schedules</button>
+        <button role="tab" data-c="1" aria-selected="false">2 · Tracking &amp; reporting</button>
+        <button role="tab" data-c="2" aria-selected="false">3 · Earned Value (EVM)</button>
+        <button role="tab" data-c="3" aria-selected="false">4 · Change control</button>
+        <button role="tab" data-c="4" aria-selected="false">5 · Resource optimization</button>
+      </div>
+      <div id="cbody"></div>
+    </div>
+  </section>
+
+  <footer>Illustrative model of the Green Valley case (BAC = sum of package budgets, 20-week baseline).
+    Figures are for learning, not an actual project plan.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var money=function(n){return "$"+Math.round(n).toLocaleString("en-US");};
+  var money0=function(n){return "$"+(Math.round(n/1000))+"k";};
+
+  // ---- base model (immutable defaults) ----
+  var BASE=[
+    {id:"A",name:"Site prep & excavation",dur:2,budget:30000,preds:[],crews:1},
+    {id:"B",name:"Foundation & footings",dur:3,budget:70000,preds:["A"],crews:2},
+    {id:"C",name:"Structural frame",dur:4,budget:120000,preds:["B"],crews:3},
+    {id:"D",name:"Roofing",dur:2,budget:50000,preds:["C"],crews:2},
+    {id:"E",name:"Masonry & external walls",dur:3,budget:60000,preds:["C"],crews:2},
+    {id:"F",name:"MEP rough-in",dur:3,budget:70000,preds:["D","E"],crews:2},
+    {id:"G",name:"Interior finishes",dur:3,budget:70000,preds:["F"],crews:2},
+    {id:"H",name:"External works & handover",dur:2,budget:30000,preds:["G"],crews:1}
+  ];
+  var PRESETS={
+    ontrack:{dd:8, ac:150000, pct:{A:100,B:100,C:75,D:0,E:0,F:0,G:0,H:0}},
+    behind: {dd:8, ac:185000, pct:{A:100,B:100,C:50,D:0,E:0,F:0,G:0,H:0}},
+    ahead:  {dd:8, ac:170000, pct:{A:100,B:100,C:100,D:60,E:40,F:0,G:0,H:0}}
+  };
+  // working state
+  var T=[], dd=8, ac=185000, changes={cr1:false,cr2:false}, curPreset="behind", logItems=[];
+  var capacity=3, leveled=false, smoothed=false, mystery=null; // resource optimization
+  var playing=false, simTimer=null, simSpeed=650, performance=0.9, curTotal=20; // auto-update
+
+  function cloneBase(){
+    return BASE.map(function(b){return {id:b.id,name:b.name,dur:b.dur,budget:b.budget,
+      preds:b.preds.slice(),crews:b.crews,pct:0,lag:0};});
+  }
+  function applyChangesToModel(){
+    // start from base, apply approved CRs to durations/budgets
+    var arr=cloneBase();
+    var byId={}; arr.forEach(function(t){byId[t.id]=t;});
+    if(changes.cr1){ byId.E.dur+=2; byId.E.budget+=25000; }
+    if(changes.cr2){ byId.C.dur=Math.max(1,byId.C.dur-1); byId.C.budget+=15000; }
+    // carry over current pct, crews and leveling lag
+    T.forEach(function(old){ if(byId[old.id]){ byId[old.id].pct=old.pct;
+      byId[old.id].crews=old.crews; byId[old.id].lag=old.lag; } });
+    T=arr;
+  }
+
+  // ---- CPM ----
+  function schedule(){
+    var by={}; T.forEach(function(t){by[t.id]=t;});
+    // forward (ES = latest predecessor finish + any resource-leveling lag)
+    T.forEach(function(t){
+      var es=0;
+      t.preds.forEach(function(p){ es=Math.max(es, by[p].ef); });
+      es+=(t.lag||0);
+      t.es=es; t.ef=es+t.dur;
+    });
+    var total=0; T.forEach(function(t){ total=Math.max(total,t.ef); });
+    // successors
+    var succ={}; T.forEach(function(t){succ[t.id]=[];});
+    T.forEach(function(t){ t.preds.forEach(function(p){ succ[p].push(t.id); }); });
+    // backward
+    for(var i=T.length-1;i>=0;i--){
+      var t=T[i], lf=total;
+      if(succ[t.id].length){ lf=Infinity; succ[t.id].forEach(function(s){ lf=Math.min(lf,by[s].ls); }); }
+      t.lf=lf; t.ls=lf-t.dur; t.float=Math.round((t.ls-t.es)*100)/100;
+      t.crit=t.float<=0.001;
+    }
+    return total;
+  }
+  // criticality of the pure logic network (lags ignored) — leveling/smoothing shifts
+  // consume float but must not repaint the red critical path
+  function scheduleWithLogicCrit(){
+    var saved=T.map(function(t){return t.lag||0;});
+    T.forEach(function(t){t.lag=0;});
+    schedule();
+    T.forEach(function(t){t.critLogic=t.crit;});
+    T.forEach(function(t,i){t.lag=saved[i];});
+    return schedule();
+  }
+  function plannedFrac(t){
+    if(dd>=t.ef) return 1;
+    if(dd<=t.es) return 0;
+    return (dd-t.es)/t.dur;
+  }
+
+  // ---- metrics ----
+  function metrics(total){
+    var PV=0,EV=0,BAC=0;
+    T.forEach(function(t){
+      BAC+=t.budget;
+      PV+=t.budget*plannedFrac(t);
+      EV+=t.budget*(t.pct/100);
+    });
+    var SPI=PV>0?EV/PV:1, SV=EV-PV;
+    var CPI=ac>0?EV/ac:0, CV=EV-ac;
+    var ETC=SPI>0?total/SPI:total;
+    return {PV:PV,EV:EV,BAC:BAC,SPI:SPI,SV:SV,CPI:CPI,CV:CV,ETC:ETC,total:total,
+            pctComplete:BAC>0?EV/BAC*100:0};
+  }
+  function stateFor(idx){ // >1 good, ~1 neutral-good, <1 bad
+    if(idx>=1.005) return "good";
+    if(idx>=0.97)  return "warn";
+    return "bad";
+  }
+
+  // ---- render ----
+  var $=function(s){return document.querySelector(s);};
+  function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;
+    if(html!=null)e.innerHTML=html;return e;}
+
+  function renderTasks(){
+    var host=$("#taskList"); host.innerHTML="";
+    T.forEach(function(t){
+      var w=el("div","task");
+      var r1=el("div","row1");
+      r1.appendChild(el("span","code"+(t.critLogic?" crit":""),t.id));
+      r1.appendChild(el("span","nm",t.name));
+      if(t.critLogic) r1.appendChild(el("span","badge","critical"));
+      else if(t.crit){
+        var b0=el("span","badge warn","0 float");
+        b0.title="Shifted to its late dates by leveling/smoothing — float fully consumed, "+
+          "so any further slip delays the finish. Not part of the logical critical path.";
+        r1.appendChild(b0);
+      }
+      w.appendChild(r1);
+
+      // duration
+      var c1=el("div","ctl");
+      c1.appendChild(el("label",null,"Duration"));
+      var dr=document.createElement("input");
+      dr.type="range";dr.className="mini"+(t.critLogic?" crit":"");dr.min=1;dr.max=6;dr.step=1;dr.value=t.dur;
+      dr.setAttribute("aria-label","Duration of "+t.name+" in weeks");
+      dr.addEventListener("input",function(){ t._durOverride=+dr.value;
+        resetOptimization(); endMystery(); recompute(); });
+      c1.appendChild(dr);
+      c1.appendChild(el("div","out",t.dur+" wk"));
+      w.appendChild(c1);
+
+      // progress
+      var c2=el("div","ctl");
+      c2.appendChild(el("label",null,"% done"));
+      var pr=document.createElement("input");
+      pr.type="range";pr.className="mini";pr.min=0;pr.max=100;pr.step=5;pr.value=t.pct;
+      pr.setAttribute("aria-label","Percent complete of "+t.name);
+      pr.addEventListener("input",function(){ t.pct=+pr.value; recompute(); });
+      c2.appendChild(pr);
+      c2.appendChild(el("div","out",t.pct+"%"));
+      w.appendChild(c2);
+      host.appendChild(w);
+    });
+  }
+
+  function renderGantt(total){
+    var g=$("#gantt"); g.innerHTML="";
+    var span=Math.max(total, dd, 1);
+    // axis
+    var ax=el("div","gaxis");
+    var ticks=Math.ceil(span);
+    for(var k=0;k<=ticks;k+=2){
+      var s=el("span",null,k);
+      s.style.left=(k/span*100)+"%"; ax.appendChild(s);
+    }
+    g.appendChild(ax);
+    T.forEach(function(t){
+      var row=el("div","grow");
+      row.appendChild(el("div","glabel","<b>"+t.id+"</b> "+t.name));
+      var tr=el("div","gtrack");
+      // vertical gridlines
+      for(var k=0;k<=span;k+=2){var gl=el("div","gl");gl.style.left=(k/span*100)+"%";tr.appendChild(gl);}
+      // bar
+      var bar=el("div","gbar"+(t.critLogic?" crit":(t.crit?" rescrit":"")));
+      bar.style.left=(t.es/span*100)+"%";
+      bar.style.width=(t.dur/span*100)+"%";
+      bar.title=t.id+" · "+t.name+"\nWeeks "+t.es+"–"+t.ef+"  ·  float "+t.float+" wk"+
+        (t.critLogic?"  ·  CRITICAL":(t.crit?"  ·  0 float (shifted to late dates)":""))+
+        "\n"+t.pct+"% done  ·  EV "+money(t.budget*t.pct/100);
+      var fill=el("div","fill"); fill.style.width=(t.pct)+"%"; bar.appendChild(fill);
+      var pf=plannedFrac(t)*100;
+      if(pf>0&&pf<100){var pm=el("div","plan");pm.style.left=pf+"%";bar.appendChild(pm);}
+      tr.appendChild(bar);
+      // float ghost — the window smoothing is allowed to slide the task within
+      if(!t.crit && t.float>0.01){
+        var fl=el("div","gfloat");
+        fl.style.left=(t.ef/span*100)+"%";
+        fl.style.width=(Math.max(0,Math.min(t.float,span-t.ef))/span*100)+"%";
+        fl.title=t.id+" float: "+t.float+" wk — smoothing may only move the task inside this window";
+        tr.appendChild(fl);
+      }
+      var dl=el("div","dline"+(t===T[0]?" head":""));
+      dl.style.left=(dd/span*100)+"%";
+      tr.appendChild(dl);
+      row.appendChild(tr);
+      g.appendChild(row);
+    });
+  }
+
+  function renderKPIs(m){
+    var host=$("#kpis"); host.innerHTML="";
+    var st=stateFor(m.SPI);
+    var items=[
+      ["Complete", Math.round(m.pctComplete)+"%",""],
+      ["BAC", money0(m.BAC),""],
+      ["PV", money0(m.PV),""],
+      ["EV", money0(m.EV),""],
+      ["SPI", m.SPI.toFixed(2), st],
+      ["Forecast", "wk "+m.ETC.toFixed(1), stateFor(m.SPI)]
+    ];
+    items.forEach(function(it){
+      var k=el("div","kpi");
+      k.appendChild(el("div","k",it[0]));
+      var v=el("div","v",it[1]);
+      if(it[2]==="good")v.style.color="var(--good)";
+      if(it[2]==="warn")v.style.color="var(--warn)";
+      if(it[2]==="bad")v.style.color="var(--bad)";
+      k.appendChild(v); host.appendChild(k);
+    });
+  }
+
+  function renderEVM(m){
+    var host=$("#evm"); host.innerHTML="";
+    var spiState=stateFor(m.SPI), cpiState=stateFor(m.CPI);
+    var cards=[
+      ["Planned Value","PV — work scheduled",money(m.PV),""],
+      ["Earned Value","EV — work performed",money(m.EV),""],
+      ["Schedule Variance","SV = EV − PV",(m.SV>=0?"+":"−")+money(Math.abs(m.SV)),m.SV>=-1?stateFor(1.01):"bad"],
+      ["Schedule Perf. Index","SPI = EV ÷ PV",m.SPI.toFixed(2),spiState],
+      ["Actual Cost","AC — money spent",money(ac),""],
+      ["Cost Variance","CV = EV − AC",(m.CV>=0?"+":"−")+money(Math.abs(m.CV)),m.CV>=-1?"good":"bad"],
+      ["Cost Perf. Index","CPI = EV ÷ AC",m.CPI.toFixed(2),cpiState],
+      ["Estimate to Complete","ETC = Dur ÷ SPI",m.ETC.toFixed(1)+" wk",spiState]
+    ];
+    // fix SV/CV state properly
+    cards[2][3]=m.SV>=0?"good":(m.SV>-1?"warn":"bad");
+    cards[5][3]=m.CV>=0?"good":(m.CV>-1?"warn":"bad");
+    cards.forEach(function(c){
+      var st=c[3]?(" state-"+c[3]):"";
+      var mt=el("div","metric"+st);
+      mt.innerHTML="<div class='k'>"+c[0]+"<span class='f'>"+c[1]+"</span></div><div class='v'>"+c[2]+"</div>";
+      host.appendChild(mt);
+    });
+  }
+
+  function renderVerdict(m){
+    var host=$("#verdict"); host.innerHTML="";
+    function pill(txt,state){var p=el("div","pill "+state);
+      p.innerHTML="<span class='dot'></span>"+txt;return p;}
+    var sState=m.SPI>=1.005?"good":(m.SPI>=0.97?"warn":"bad");
+    var sTxt=m.SPI>=1.005?"Ahead of schedule":(m.SPI>=0.97?"On schedule":"Behind schedule");
+    var cState=m.CPI>=1.005?"good":(m.CPI>=0.97?"warn":"bad");
+    var cTxt=m.CPI>=1.005?"Under budget":(m.CPI>=0.97?"On budget":"Over budget");
+    host.appendChild(pill("Schedule: "+sTxt+" (SPI "+m.SPI.toFixed(2)+")",sState));
+    host.appendChild(pill("Cost: "+cTxt+" (CPI "+m.CPI.toFixed(2)+")",cState));
+
+    var delay=m.ETC-m.total;
+    var forecast=delay>0.05?("about <b>"+delay.toFixed(1)+" week"+(delay>=1.5?"s":"")+" late</b>")
+                 :delay<-0.05?("about <b>"+Math.abs(delay).toFixed(1)+" week"+(Math.abs(delay)>=1.5?"s":"")+" early</b>")
+                 :"<b>on time</b>";
+    var msg;
+    if(m.SPI>=0.995&&m.SPI<=1.005) msg="Earned Value equals Planned Value, so the job is tracking its baseline exactly. ";
+    else if(m.SPI>1) msg="More work has been earned than was planned by the data date, so the team is ahead. ";
+    else msg="Less work has been earned than planned by the data date, so the team is slipping. ";
+    msg+="At the current rate the 20-week baseline forecasts to finish "+forecast+" (ETC = 20 ÷ SPI = "+
+         m.ETC.toFixed(1)+" wk). ";
+    if(m.CPI<0.97) msg+="Cost is running hot too — every $1 spent is earning about $"+m.CPI.toFixed(2)+" of work.";
+    else if(m.CPI>1.03) msg+="Spending is efficient — the budget is buying more than a dollar of work per dollar.";
+    else msg+="Cost is close to plan.";
+    $("#readout").innerHTML=msg;
+  }
+
+  function pushLog(msg){
+    logItems.unshift({t:"wk "+dd.toFixed(1),m:msg});
+    var host=$("#log"); host.innerHTML="";
+    if(!logItems.length){host.innerHTML="<div class='empty'>No changes approved yet.</div>";return;}
+    logItems.forEach(function(li){
+      var d=el("div","li");
+      d.innerHTML="<span class='t'>"+li.t+"</span><span class='m'>"+li.m+"</span>";
+      host.appendChild(d);
+    });
+  }
+
+  // ---- concept content ----
+  var CONCEPTS=[
+    {def:"<h3>Establishing the baseline</h3>"+
+      "<p>The baseline is the <b>approved, fixed schedule</b> you measure everything against. It is built from four things:</p>"+
+      "<ul><li><b>Tasks</b> — the 8 work packages in the left panel (a WBS).</li>"+
+      "<li><b>Durations</b> — the <b>Duration</b> sliders; change one and the whole plan re-flows.</li>"+
+      "<li><b>Dependencies</b> — each task waits for its predecessor (A→B→C, then D &amp; E in parallel).</li>"+
+      "<li><b>Critical path</b> — the longest chain of dependent tasks; any slip on a red bar moves the finish date.</li></ul>",
+     tie:"Move a <b>Duration</b> slider on a red (critical) task and watch the finish week shift. Then push a task's <b>crews</b> above the capacity line and hit <b>Level resources</b> — the software resequences the work to fit the crews you have."},
+    {def:"<h3>Progress tracking &amp; reporting</h3>"+
+      "<p>Tracking compares <b>actual progress against the plan</b> at a moment in time — the <b>data date</b>.</p>"+
+      "<ul><li>The <b>% done</b> sliders are your status updates / daily logs.</li>"+
+      "<li>The <b>Data date</b> slider is 'today'; the yellow line sweeps across the Gantt.</li>"+
+      "<li>The black tick on each bar is where the task <b>should</b> be; the solid fill is where it <b>is</b>.</li>"+
+      "<li>A fill behind the tick is an early warning of a delay.</li></ul>",
+     tie:"Press <b>Auto-update</b> to let the clock run and roll up progress automatically, then hit <b>Generate status report</b> for a milestones / remaining-work / EVM summary you can copy, export or print."},
+    {def:"<h3>Earned Value Management</h3>"+
+      "<p>EVM turns 'are we on track?' into numbers using three values at the data date:</p>"+
+      "<ul><li><b>PV</b> — budgeted cost of work <i>scheduled</i>.</li>"+
+      "<li><b>EV</b> — budgeted cost of work <i>done</i>.</li>"+
+      "<li><b>AC</b> — money actually <i>spent</i> (the AC slider).</li></ul>"+
+      "<p><b>SPI = EV/PV</b> and <b>SV = EV−PV</b> read schedule health; <b>CPI = EV/AC</b> and <b>CV = EV−AC</b> read cost; "+
+      "<b>ETC = Planned Duration/SPI</b> forecasts the finish.</p>",
+     tie:"SPI below 1 = behind, above 1 = ahead. Drag <b>AC</b> above EV and CPI drops below 1 (over budget) — proof that schedule and cost are measured separately."},
+    {def:"<h3>Change control</h3>"+
+      "<p>Changes don't happen quietly — they go through a <b>Change Control Board</b>, get evaluated for impact, and are logged.</p>"+
+      "<ul><li>Each request states its impact on <b>time and cost</b> before approval.</li>"+
+      "<li>Approving <b>re-baselines</b> the schedule — durations, budget (BAC) and the finish date all update.</li>"+
+      "<li>The <b>change log</b> is your audit trail.</li>"+
+      "<li>Absorbing scope without this process is <b>scope creep</b>.</li></ul>",
+     tie:"Approve <b>CR‑01 (façade)</b>: Task E grows by 2 weeks and $25k, BAC rises, and the finish date pushes out — all recorded in the log. Approve <b>CR‑02</b> to buy time back."},
+    {def:"<h3>Resource optimization: leveling vs. smoothing</h3>"+
+      "<p><b>Resource optimization</b> is the umbrella term; <b>leveling</b> and <b>smoothing</b> are its two techniques. "+
+      "They differ in <b>which constraint is allowed to give</b>:</p>"+
+      "<ul><li><b>Leveling</b> — resource capacity is the hard limit. Activities move as far as needed, so the "+
+      "<b>finish date can slip</b> and the critical path can change. It always resolves the over-allocation.</li>"+
+      "<li><b>Smoothing</b> — the finish date is the hard limit. Activities move <b>only within their float</b> "+
+      "(the dashed windows on the Gantt), so the critical path never changes — but the peaks <b>may not be fully resolved</b>.</li>"+
+      "<li>Memory hook: <b>leveling — the crews are fixed, the date gives; smoothing — the date is fixed, the peaks give (within float)</b>.</li></ul>",
+     tie:"With the default clash (peak 4 vs. capacity 3), press <b>Level resources</b> — the finish slips 20 → 22 and the clash clears. "+
+      "Press <b>Clear</b>, then <b>Smooth resources</b> — the finish stays at 20, Task D slides inside its float, and the clash survives. "+
+      "Then test yourself with <b>Run mystery optimization</b>."}
+  ];
+  function renderConcept(i){
+    var c=CONCEPTS[i];
+    $("#cbody").innerHTML=
+      "<div class='concept' data-active='true'><div class='def'>"+c.def+"</div>"+
+      "<div class='tie'><h4>Try it on the console</h4>"+c.tie+"</div></div>";
+  }
+
+  // ---- resource leveling ----
+  function resInfo(total){
+    var weeks=Math.max(1,Math.ceil(total)), usage=[], peak=0, over=0;
+    for(var w=0;w<weeks;w++){
+      var d=0;
+      T.forEach(function(t){ if(w>=t.es && w<t.ef) d+=t.crews; });
+      usage[w]=d; peak=Math.max(peak,d); if(d>capacity) over++;
+    }
+    return {usage:usage,peak:peak,over:over,weeks:weeks};
+  }
+  function renderCrews(){
+    var host=$("#crewCtl"); host.innerHTML="";
+    T.forEach(function(t){
+      var c=el("div","crew");
+      c.innerHTML="<div class='cn'><span class='code"+(t.critLogic?" crit":"")+"'>"+t.id+"</span>crews</div>";
+      var st=el("div","step");
+      var minus=el("button",null,"−"), val=el("span","cv mono",t.crews), plus=el("button",null,"+");
+      minus.setAttribute("aria-label","Fewer crews on task "+t.id);
+      plus.setAttribute("aria-label","More crews on task "+t.id);
+      minus.addEventListener("click",function(){ t.crews=Math.max(1,t.crews-1); onCrewEdit(); });
+      plus.addEventListener("click",function(){ t.crews=Math.min(6,t.crews+1); onCrewEdit(); });
+      st.appendChild(minus); st.appendChild(val); st.appendChild(plus);
+      c.appendChild(st); host.appendChild(c);
+    });
+  }
+  function resetOptimization(){ T.forEach(function(t){t.lag=0;}); leveled=false; smoothed=false; }
+  function onCrewEdit(){ resetOptimization(); endMystery(); recompute(); }
+  function renderHist(total){
+    var info=resInfo(total), host=$("#hist"); host.innerHTML="";
+    var scale=Math.max(info.peak,capacity)+1;
+    for(var w=0;w<info.weeks;w++){
+      var d=info.usage[w]||0, b=el("div","hbar"+(d>capacity?" over":""));
+      b.style.height=Math.max(2,(d/scale*100))+"%";
+      if(d>0) b.innerHTML="<span class='hn'>"+d+"</span>";
+      if(w%2===0) b.innerHTML+="<span class='hw'>"+w+"</span>";
+      b.title="Week "+w+"–"+(w+1)+": "+d+" crew"+(d===1?"":"s")+(d>capacity?" · over capacity":"");
+      host.appendChild(b);
+    }
+    var cl=el("div","capline"); cl.style.bottom=(capacity/scale*100)+"%"; host.appendChild(cl);
+    return info;
+  }
+  function renderResStatus(info){
+    var host=$("#resStatus");
+    if(mystery && !mystery.answered){
+      host.innerHTML="🔍 A mystery technique has been applied. Compare the <b>finish week</b>, the "+
+        "<b>float windows</b> on the Gantt and the histogram with what you saw before, then answer below.";
+      return;
+    }
+    var msg="Peak demand <b>"+info.peak+" crew"+(info.peak===1?"":"s")+"</b> vs. capacity <b>"+capacity+"</b>. ";
+    if(info.over>0) msg+="<span class='over'>"+info.over+" week"+(info.over>1?"s":"")+" over-allocated.</span> "+
+      "Add crews, raise capacity, or press <b>Level</b> / <b>Smooth</b>.";
+    else msg+="<span class='ok'>No over-allocation — the plan fits the crews available.</span>";
+    if(leveled) msg+="<br><b>Levelled:</b> capacity was the hard limit, so the date gave — finish moved to <b>week "+curTotal+"</b>"+
+      (info.over>0?" (a task still exceeds capacity on its own, which no resequencing can fix).":".");
+    if(smoothed) msg+="<br><b>Smoothed:</b> tasks moved only <b>within their float</b>, so the finish is locked at <b>week "+curTotal+"</b>"+
+      (info.over>0?" — but <span class='over'>the clash is not fully resolved</span>. Smoothing accepts that; leveling would not.":".");
+    var floatUsed=T.filter(function(t){return t.crit&&!t.critLogic;});
+    if((leveled||smoothed)&&floatUsed.length)
+      msg+="<br><b>Note:</b> "+floatUsed.map(function(t){return t.id;}).join(", ")+
+        " now shows <b>0 float</b> (amber) — the shift consumed its float, so any further slip hits the finish. "+
+        "The <span style='color:var(--crit);font-weight:600'>red</span> logical critical path is unchanged.";
+    host.innerHTML=msg;
+  }
+  function levelResources(silent){
+    T.forEach(function(t){t.lag=0;});
+    schedule();
+    var order=T.slice().sort(function(a,b){ return a.es-b.es || a.float-b.float; });
+    var usage={}, finish={};
+    order.forEach(function(t){
+      var dep=0;
+      t.preds.forEach(function(p){ dep=Math.max(dep, finish[p]||0); });
+      var start=dep, guard=0;
+      if(t.crews<=capacity){
+        while(guard++<600){
+          var ok=true;
+          for(var w=start; w<start+t.dur; w++){ if((usage[w]||0)+t.crews>capacity){ ok=false; break; } }
+          if(ok) break; start++;
+        }
+      }
+      for(var w2=start; w2<start+t.dur; w2++){ usage[w2]=(usage[w2]||0)+t.crews; }
+      finish[t.id]=start+t.dur; t.lag=start-dep;
+    });
+    leveled=true; smoothed=false; recompute();
+    if(!silent) pushLog("<b>Resource leveling applied:</b> tasks resequenced to fit "+capacity+" crews. Finish now week "+curTotal+".");
+  }
+  function cmpScore(a,b){ for(var i=0;i<a.length;i++){ if(a[i]!==b[i]) return a[i]-b[i]; } return 0; }
+  function smoothResources(silent){
+    T.forEach(function(t){t.lag=0;});
+    var baseTotal=schedule();
+    var moved=[];
+    // consider floating tasks, most float first; never exceed the baseline finish
+    var order=T.slice().sort(function(a,b){ return b.float-a.float || a.es-b.es; });
+    order.forEach(function(t){
+      var f=Math.floor((t.float||0)+1e-6);
+      if(f<=0) return;
+      var best=0, bestScore=null;
+      for(var lag=0; lag<=f; lag++){
+        t.lag=lag;
+        var tot=schedule();
+        if(tot>baseTotal+1e-6) continue;               // finish date is the hard constraint
+        var info=resInfo(tot), ss=0;
+        info.usage.forEach(function(u){ ss+=u*u; });   // flatter histogram = lower sum of squares
+        var score=[info.over, info.peak, ss, -lag];
+        if(bestScore===null || cmpScore(score,bestScore)<0){ bestScore=score; best=lag; }
+      }
+      t.lag=best; schedule();
+      if(best>0) moved.push(t.id+" +"+best+" wk");
+    });
+    smoothed=true; leveled=false; recompute();
+    if(!silent) pushLog("<b>Resource smoothing applied:</b> "+
+      (moved.length?("shifted "+moved.join(", ")+" within float"):"no task had usable float to shift")+
+      " — finish unchanged at week "+curTotal+".");
+  }
+  function clearLeveling(){ resetOptimization(); endMystery(); recompute(); }
+
+  // ---- mystery optimization quiz ----
+  function mysteryFb(cls,html){
+    var fb=$("#mysteryFb"); fb.className="mys-feedback show "+cls; fb.innerHTML=html;
+  }
+  function endMystery(){
+    mystery=null;
+    $("#ansLevel").hidden=true; $("#ansSmooth").hidden=true;
+    var fb=$("#mysteryFb"); fb.className="mys-feedback"; fb.innerHTML="";
+  }
+  function startMystery(){
+    endMystery(); resetOptimization();
+    var total=schedule(), info=resInfo(total);
+    if(info.over===0){
+      recompute();
+      mysteryFb("warn","No over-allocation right now, so there is nothing to optimize. Create a clash first — "+
+        "lower <b>capacity</b> or add <b>crews</b> to a task — then run the mystery again.");
+      return;
+    }
+    var soloOver=T.some(function(t){ return t.crews>capacity; });
+    if(soloOver){
+      recompute();
+      mysteryFb("warn","A single task needs more crews than the whole capacity — no amount of shifting (leveling <i>or</i> "+
+        "smoothing) can fix that. Reduce that task's crews or raise capacity, then run the mystery.");
+      return;
+    }
+    mystery={tech: Math.random()<0.5?"level":"smooth",
+             before:{total:total, over:info.over, peak:info.peak}, answered:false};
+    if(mystery.tech==="level") levelResources(true); else smoothResources(true);
+    $("#ansLevel").hidden=false; $("#ansSmooth").hidden=false;
+    mysteryFb("","Applied. Gather your evidence, then answer.");
+  }
+  function answerMystery(guess){
+    if(!mystery || mystery.answered) return;
+    var info=resInfo(curTotal), was=mystery.tech==="level"?"leveling":"smoothing";
+    var correct=guess===mystery.tech, evid;
+    if(mystery.tech==="level"){
+      evid=(curTotal>mystery.before.total
+          ? "The finish moved from week "+mystery.before.total+" to <b>week "+curTotal+"</b>"
+          : "The finish held at week "+curTotal+" (enough float existed)")+
+        " and the over-allocation "+(info.over>0?"was reduced":"is <b>fully resolved</b>")+
+        ". Capacity was treated as the hard limit — the date was allowed to give. That is <b>leveling</b>.";
+    }else{
+      evid="The finish is still <b>week "+curTotal+"</b>, the red critical path did not change, and tasks moved only inside their dashed float windows"+
+        (info.over>0?" — notice the clash is <b>not fully resolved</b> ("+info.over+" week"+(info.over>1?"s":"")+" still over)":"")+
+        ". The date was the hard limit — only float was spent. That is <b>smoothing</b>.";
+    }
+    mystery.answered=true;
+    mysteryFb(correct?"good":"bad",(correct?"✔ Correct — ":"✘ Not quite — it was <b>"+was+"</b>. ")+evid+
+      "<br><span style='color:var(--ink-2)'>Memory hook: <b>leveling — the crews are fixed, the date gives; "+
+      "smoothing — the date is fixed, the peaks give (within float).</b></span>");
+    $("#ansLevel").hidden=true; $("#ansSmooth").hidden=true;
+    recompute(); // re-show the normal status line now the answer is out
+  }
+
+  // ---- auto-update / simulation ----
+  function setPlay(on){
+    playing=on;
+    var btn=$("#play");
+    btn.setAttribute("aria-pressed",on?"true":"false");
+    $("#playLbl").textContent=on?"Pause":"Auto-update";
+    btn.querySelector(".ico").textContent=on?"❚❚":"▶";
+    if(on){ if(dd>=curTotal) dd=0; tick(); }
+    else if(simTimer){ clearTimeout(simTimer); simTimer=null; }
+  }
+  function stopSim(){
+    if(simTimer){ clearTimeout(simTimer); simTimer=null; }
+    playing=false;
+    var b=$("#play");
+    if(b){ b.setAttribute("aria-pressed","false"); $("#playLbl").textContent="Auto-update";
+      b.querySelector(".ico").textContent="▶"; }
+  }
+  function tick(){
+    if(!playing) return;
+    if(dd>=curTotal){ setPlay(false);
+      pushLog("<b>Auto-update complete:</b> data date reached week "+curTotal.toFixed(0)+"."); return; }
+    var step=0.5, spend=0;
+    dd=Math.min(curTotal, dd+step);
+    T.forEach(function(t){
+      if(t.pct>=100) return;
+      if(dd>t.es){
+        var inc=(step/t.dur)*100*performance, before=t.pct;
+        t.pct=Math.min(100, Math.round((t.pct+inc)/5)*5);
+        spend+=t.budget*Math.max(0,(t.pct-before))/100;
+      }
+    });
+    ac += performance>0 ? spend/performance : spend;   // low performance -> higher unit cost
+    var acMax=+$("#ac").max; if(ac>acMax) ac=acMax;
+    $("#ac").value=ac; $("#dd").value=dd;
+    recompute();
+    simTimer=setTimeout(tick, simSpeed);
+  }
+
+  // ---- reporting tools ----
+  function buildReportModel(){
+    var total=curTotal, m=metrics(total), done=[], prog=[], todo=[];
+    T.forEach(function(t){ if(t.pct>=100) done.push(t); else if(t.pct>0) prog.push(t); else todo.push(t); });
+    var delays=T.filter(function(t){ return (t.pct/100) < plannedFrac(t)-0.001; });
+    return {total:total,m:m,done:done,prog:prog,todo:todo,delays:delays};
+  }
+  function reportHTML(){
+    var r=buildReportModel(), m=r.m;
+    var sState=m.SPI>=1.005?"Ahead of schedule":(m.SPI>=0.97?"On schedule":"Behind schedule");
+    var cState=m.CPI>=1.005?"Under budget":(m.CPI>=0.97?"On budget":"Over budget");
+    var delay=m.ETC-m.total;
+    var fin=delay>0.05?("~"+delay.toFixed(1)+" wk late"):delay<-0.05?("~"+Math.abs(delay).toFixed(1)+" wk early"):"on time";
+    function names(a){ return a.length?a.map(function(t){return t.id+" "+t.name;}).join("; "):"—"; }
+    var rows=T.map(function(t){
+      return "<tr><td>"+t.id+"</td><td>"+t.name+"</td><td class='num'>"+t.es+"–"+t.ef+"</td>"+
+        "<td class='num'>"+Math.round(plannedFrac(t)*100)+"%</td><td class='num'>"+t.pct+"%</td>"+
+        "<td class='num'>"+money(t.budget*t.pct/100)+"</td><td>"+(t.crit?"critical":(t.float+" wk float"))+"</td></tr>";
+    }).join("");
+    return "<div class='rep-doc'><h3>Green Valley — Weekly Status Report</h3>"+
+      "<div class='meta'>Data date: Week "+dd.toFixed(1)+" of "+r.total+"  ·  Overall "+Math.round(m.pctComplete)+"% complete</div>"+
+      "<h4>Executive summary</h4><p>Schedule: <b>"+sState+"</b> (SPI "+m.SPI.toFixed(2)+", SV "+(m.SV>=0?"+":"−")+money(Math.abs(m.SV))+"). "+
+        "Cost: <b>"+cState+"</b> (CPI "+m.CPI.toFixed(2)+", CV "+(m.CV>=0?"+":"−")+money(Math.abs(m.CV))+"). Forecast finish "+fin+" (ETC "+m.ETC.toFixed(1)+" wk).</p>"+
+      "<h4>Key metrics</h4><div class='rep-metrics'><span>BAC "+money(m.BAC)+"</span><span>PV "+money(m.PV)+"</span><span>EV "+money(m.EV)+"</span><span>AC "+money(ac)+"</span><span>SPI "+m.SPI.toFixed(2)+"</span><span>CPI "+m.CPI.toFixed(2)+"</span></div>"+
+      "<h4>Milestones achieved</h4><p>"+names(r.done)+"</p>"+
+      "<h4>In progress</h4><p>"+names(r.prog)+"</p>"+
+      "<h4>Remaining tasks</h4><p>"+names(r.todo)+"</p>"+
+      "<h4>Delays &amp; attention</h4><p>"+(r.delays.length?r.delays.map(function(t){return t.id+" ("+t.pct+"% done vs "+Math.round(plannedFrac(t)*100)+"% planned)";}).join("; "):"None — all tasks at or ahead of plan.")+"</p>"+
+      "<h4>Task detail</h4><table><thead><tr><th>ID</th><th>Task</th><th>Weeks</th><th>Plan</th><th>Actual</th><th>EV</th><th>Status</th></tr></thead><tbody>"+rows+"</tbody></table></div>";
+  }
+  function generateReport(){ $("#report").innerHTML=reportHTML(); }
+  function reportText(){
+    var r=buildReportModel(), m=r.m, L=[];
+    L.push("GREEN VALLEY — WEEKLY STATUS REPORT");
+    L.push("Data date: Week "+dd.toFixed(1)+" of "+r.total+"  |  Overall "+Math.round(m.pctComplete)+"% complete");
+    L.push(""); L.push("KEY METRICS");
+    L.push("  BAC "+money(m.BAC)+" | PV "+money(m.PV)+" | EV "+money(m.EV)+" | AC "+money(ac));
+    L.push("  SPI "+m.SPI.toFixed(2)+" | SV "+money(m.SV)+" | CPI "+m.CPI.toFixed(2)+" | CV "+money(m.CV)+" | ETC "+m.ETC.toFixed(1)+" wk");
+    L.push(""); L.push("MILESTONES ACHIEVED: "+(r.done.map(function(t){return t.id;}).join(", ")||"—"));
+    L.push("IN PROGRESS: "+(r.prog.map(function(t){return t.id;}).join(", ")||"—"));
+    L.push("REMAINING: "+(r.todo.map(function(t){return t.id;}).join(", ")||"—"));
+    L.push(""); L.push("TASK DETAIL (ID | weeks | plan% | act% | EV | status)");
+    T.forEach(function(t){ L.push("  "+t.id+" | "+t.es+"-"+t.ef+" | "+Math.round(plannedFrac(t)*100)+"% | "+t.pct+"% | "+money(t.budget*t.pct/100)+" | "+(t.crit?"critical":t.float+"wk float")); });
+    return L.join("\n");
+  }
+  function flashBtn(id,txt){ var b=$("#"+id), o=b.textContent; b.textContent=txt; setTimeout(function(){b.textContent=o;},1400); }
+  function fallbackCopy(txt){ var ta=document.createElement("textarea"); ta.value=txt;
+    ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); flashBtn("copyReport","Copied!"); }catch(e){} document.body.removeChild(ta); }
+  function copyReport(){
+    var txt=reportText();
+    if(navigator.clipboard&&navigator.clipboard.writeText)
+      navigator.clipboard.writeText(txt).then(function(){flashBtn("copyReport","Copied!");},function(){fallbackCopy(txt);});
+    else fallbackCopy(txt);
+  }
+  function downloadCSV(){
+    var rows=[["ID","Task","ES","EF","Duration","Crews","Budget","Planned%","Actual%","EV","PV","Float","Critical"]];
+    T.forEach(function(t){ rows.push([t.id,'"'+t.name+'"',t.es,t.ef,t.dur,t.crews,t.budget,
+      Math.round(plannedFrac(t)*100),t.pct,Math.round(t.budget*t.pct/100),Math.round(t.budget*plannedFrac(t)),
+      t.float,t.crit?"yes":"no"]); });
+    var csv=rows.map(function(r){return r.join(",");}).join("\n");
+    var blob=new Blob([csv],{type:"text/csv;charset=utf-8"}), url=URL.createObjectURL(blob);
+    var a=document.createElement("a"); a.href=url; a.download="green-valley-status.csv";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+  }
+  function printReport(){
+    if(!$("#report").querySelector(".rep-doc")) generateReport();
+    setTimeout(function(){ window.print(); },60);
+  }
+
+  // ---- recompute pipeline ----
+  function recompute(){
+    // apply duration overrides
+    T.forEach(function(t){ if(t._durOverride) t.dur=t._durOverride; });
+    var total=scheduleWithLogicCrit();
+    // clamp dd slider max to total
+    var ddInput=$("#dd");
+    ddInput.max=total;
+    if(dd>total){dd=total;ddInput.value=total;}
+    $("#ddMax").textContent=total;
+    $("#ddVal").innerHTML="Week&nbsp;"+dd.toFixed(1);
+    $("#cpTag").textContent="finish · wk "+total;
+    curTotal=total;
+    var m=metrics(total);
+    renderTasks();
+    renderGantt(total);
+    renderKPIs(m);
+    renderEVM(m);
+    renderVerdict(m);
+    renderCrews();
+    var info=renderHist(total);
+    renderResStatus(info);
+    $("#acOut").textContent=money(ac);
+  }
+
+  // ---- presets / reset ----
+  function loadPreset(name){
+    curPreset=name;
+    stopSim(); leveled=false; smoothed=false; endMystery();
+    changes={cr1:false,cr2:false};
+    $("#cr1").setAttribute("aria-pressed","false"); $("#cr1").textContent="Approve change (CCB)";
+    $("#cr2").setAttribute("aria-pressed","false"); $("#cr2").textContent="Approve change (CCB)";
+    T=cloneBase();
+    var p=PRESETS[name];
+    T.forEach(function(t){ t.pct=p.pct[t.id]||0; });
+    dd=p.dd; ac=p.ac;
+    $("#dd").value=dd; $("#ac").value=ac;
+    document.querySelectorAll(".seg button").forEach(function(b){
+      b.setAttribute("aria-pressed", b.dataset.preset===name?"true":"false");});
+    recompute();
+  }
+
+  // ---- change requests ----
+  function toggleCR(key,btn,onMsg,offMsg){
+    changes[key]=!changes[key];
+    btn.setAttribute("aria-pressed",changes[key]?"true":"false");
+    btn.textContent=changes[key]?"Revert change":"Approve change (CCB)";
+    applyChangesToModel();
+    recompute();
+    pushLog(changes[key]?onMsg:offMsg);
+  }
+
+  // ---- wire up ----
+  $("#dd").addEventListener("input",function(){ dd=+this.value; recompute(); });
+  $("#ac").addEventListener("input",function(){ ac=+this.value; recompute(); });
+  // resource leveling
+  $("#cap").addEventListener("input",function(){ capacity=+this.value; $("#capOut").textContent=capacity;
+    resetOptimization(); endMystery(); recompute(); });
+  $("#level").addEventListener("click",function(){ endMystery(); levelResources(false); });
+  $("#smooth").addEventListener("click",function(){ endMystery(); smoothResources(false); });
+  $("#clearLevel").addEventListener("click",clearLeveling);
+  $("#mysteryRun").addEventListener("click",startMystery);
+  $("#ansLevel").addEventListener("click",function(){ answerMystery("level"); });
+  $("#ansSmooth").addEventListener("click",function(){ answerMystery("smooth"); });
+  // auto-update
+  $("#play").addEventListener("click",function(){ setPlay(!playing); });
+  $("#perf").addEventListener("input",function(){ performance=+this.value; $("#perfOut").textContent=performance.toFixed(2)+"×"; });
+  $("#speed").addEventListener("input",function(){ simSpeed=1400-(+this.value); });
+  // reporting
+  $("#genReport").addEventListener("click",generateReport);
+  $("#copyReport").addEventListener("click",copyReport);
+  $("#csv").addEventListener("click",downloadCSV);
+  $("#printRep").addEventListener("click",printReport);
+  document.querySelectorAll(".seg button").forEach(function(b){
+    b.addEventListener("click",function(){ loadPreset(b.dataset.preset); });
+  });
+  $("#reset").addEventListener("click",function(){ logItems=[]; loadPreset(curPreset);
+    $("#log").innerHTML="<div class='empty'>No changes approved yet. Approve a request to update the baseline and record it here.</div>"; });
+  $("#cr1").addEventListener("click",function(){
+    toggleCR("cr1",this,
+      "<b>CR‑01 approved:</b> façade upgrade — Task E +2 wk, +$25,000. Baseline re-issued.",
+      "<b>CR‑01 reverted:</b> façade upgrade removed from baseline.");
+  });
+  $("#cr2").addEventListener("click",function(){
+    toggleCR("cr2",this,
+      "<b>CR‑02 approved:</b> recovery crew — Task C −1 wk, +$15,000. Corrective action logged.",
+      "<b>CR‑02 reverted:</b> recovery crew removed.");
+  });
+  document.querySelectorAll("#ctabs button").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll("#ctabs button").forEach(function(x){x.setAttribute("aria-selected","false");});
+      b.setAttribute("aria-selected","true");
+      renderConcept(+b.dataset.c);
+    });
+  });
+  // theme toggle
+  $("#themeBtn").addEventListener("click",function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next=cur==="dark"?"light":cur==="light"?"dark":
+      (window.matchMedia("(prefers-color-scheme: dark)").matches?"light":"dark");
+    document.documentElement.setAttribute("data-theme",next);
+  });
+
+  // ---- init ----
+  $("#capOut").textContent=capacity;
+  $("#perfOut").textContent=performance.toFixed(2)+"×";
+  T=cloneBase();
+  loadPreset("behind");
+  renderConcept(0);
+})();
+</script>
+
+<nav class="hub-back" aria-label="Course hub"><a href="index.html">&larr; Back to course hub</a></nav>

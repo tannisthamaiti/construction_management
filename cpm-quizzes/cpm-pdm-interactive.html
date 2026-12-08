@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPM and PDM Compared , Section 4 Workpage</title>
+<style>
+:root{
+  --ink:#16181d;
+  --ink-soft:#4a4f58;
+  --rule:#c9c4b8;
+  --paper:#f7f5f0;
+  --panel:#ffffff;
+  --critical:#a8281f;
+  --lag:#1f5673;
+  --lead:#2f7d5f;
+  --dim:#9a958a;
+  --grid:#e6e2d8;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  font-size:16px;
+  line-height:1.6;
+}
+.wrap{max-width:1060px;margin:0 auto;padding:48px 24px 96px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+
+/* masthead */
+header.mast{border-bottom:3px double var(--ink);padding-bottom:20px;margin-bottom:40px}
+.home-link{
+  display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;
+  color:var(--ink-soft);border:1px solid var(--rule);padding:6px 12px;margin-bottom:18px;
+  transition:color .2s,border-color .2s
+}
+.home-link:hover{color:var(--critical);border-color:var(--critical)}
+.bottom-nav{margin-top:22px}
+.eyebrow{
+  font-family:ui-monospace,Menlo,Consolas,monospace;
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ink-soft);margin:0 0 10px
+}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.1;margin:0 0 8px;font-weight:600;letter-spacing:-.01em}
+.standfirst{font-size:17px;color:var(--ink-soft);margin:0;max-width:62ch}
+
+/* section framing */
+section{margin:0 0 56px;scroll-margin-top:20px}
+.sec-head{display:flex;gap:14px;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:18px}
+.sec-num{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--critical);letter-spacing:.08em;flex:none}
+h2{font-size:23px;margin:0;font-weight:600;letter-spacing:-.005em}
+.gloss{font-style:italic;color:var(--ink-soft);font-size:14.5px;margin:-6px 0 16px}
+p{max-width:74ch}
+
+/* panels */
+.panel{background:var(--panel);border:1px solid var(--rule);padding:20px}
+.lab{border:2px solid var(--ink);padding:0;margin:22px 0}
+.lab-head{
+  background:var(--ink);color:var(--paper);padding:12px 18px;
+  display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between
+}
+.lab-title{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.lab-body{padding:20px 18px 24px}
+
+/* controls */
+.ctrl-row{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;margin-bottom:20px}
+.ctrl{display:flex;flex-direction:column;gap:6px}
+label.lbl{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+select,button{font-family:inherit;font-size:14px}
+select{padding:7px 10px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);border-radius:0}
+.seg{display:flex;border:1px solid var(--ink)}
+.seg button{
+  border:0;border-right:1px solid var(--rule);background:var(--panel);color:var(--ink-soft);
+  padding:8px 13px;cursor:pointer;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.06em
+}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button:focus-visible,select:focus-visible,.btn:focus-visible,input:focus-visible{outline:2px solid var(--critical);outline-offset:2px}
+.btn{
+  border:1px solid var(--ink);background:var(--panel);color:var(--ink);
+  padding:7px 12px;cursor:pointer;font-size:13px
+}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 22px}
+.presets .btn{font-size:12.5px}
+
+/* slider */
+.slider-block{margin:6px 0 22px}
+.slider-scale{display:flex;justify-content:space-between;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;color:var(--ink-soft);letter-spacing:.1em;margin-bottom:4px}
+input[type=range]{width:100%;accent-color:var(--critical);height:26px}
+.readout{
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;
+  border-left:3px solid var(--critical);padding:8px 0 8px 12px;background:#fbfaf7
+}
+.readout b{font-weight:600}
+.tag-lag{color:var(--lag);font-weight:600}
+.tag-lead{color:var(--lead);font-weight:600}
+
+/* gantt */
+.gantt{margin:8px 0 4px}
+.grow{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;margin-bottom:8px}
+.gname{font-size:13.5px;text-align:right;color:var(--ink-soft)}
+.gtrack{position:relative;height:30px;background:
+  repeating-linear-gradient(to right,var(--grid) 0 1px,transparent 1px var(--tick,40px));
+  border-bottom:1px solid var(--rule)}
+.gbar{
+  position:absolute;top:5px;height:20px;background:var(--ink);color:var(--paper);
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;
+  display:flex;align-items:center;padding-left:7px;white-space:nowrap;overflow:hidden;
+  transition:left .28s cubic-bezier(.4,0,.2,1),width .28s cubic-bezier(.4,0,.2,1)
+}
+.gbar.crit{background:var(--critical)}
+.gbar.second{background:var(--lag)}
+.overlay{
+  position:absolute;top:0;height:30px;transition:left .28s,width .28s;pointer-events:none
+}
+.overlay.lead{background:repeating-linear-gradient(45deg,rgba(47,125,95,.22) 0 5px,transparent 5px 10px);border-left:2px solid var(--lead);border-right:2px solid var(--lead)}
+.overlay.lag{background:repeating-linear-gradient(45deg,rgba(31,86,115,.18) 0 5px,transparent 5px 10px);border-left:2px solid var(--lag);border-right:2px solid var(--lag)}
+.axis{display:grid;grid-template-columns:150px 1fr;gap:10px;margin-top:2px}
+.axis-ticks{position:relative;height:18px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;color:var(--dim)}
+.axis-ticks span{position:absolute;top:0;transform:translateX(-50%)}
+
+/* split compare */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--rule);margin-top:20px}
+.split>div{padding:16px 16px 18px}
+.split>div:first-child{border-right:1px solid var(--rule)}
+.split h4{
+  margin:0 0 10px;font-family:ui-monospace,Menlo,Consolas,monospace;
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)
+}
+.verdict{font-size:13.5px;margin:10px 0 0;color:var(--ink-soft)}
+.verdict.fail{color:var(--critical);font-weight:600}
+svg{max-width:100%;height:auto;display:block}
+
+/* meaning strip */
+.meaning{
+  border:1px solid var(--rule);border-left:4px solid var(--lag);
+  background:var(--panel);padding:14px 16px;margin-top:18px;font-size:14.5px
+}
+.meaning .k{
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:5px
+}
+
+/* cards */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+details.card{border:1px solid var(--rule);background:var(--panel);padding:0}
+details.card summary{
+  cursor:pointer;padding:12px 14px;font-weight:600;font-size:15px;list-style:none;
+  display:flex;justify-content:space-between;gap:10px;align-items:center
+}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::after{content:"+";font-family:ui-monospace,monospace;color:var(--critical);font-size:17px}
+details.card[open] summary::after{content:"\2212"}
+details.card .cbody{padding:0 14px 14px;font-size:14.5px;color:var(--ink-soft)}
+details.card .cbody p{margin:0 0 10px}
+.card-tag{
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.14em;
+  text-transform:uppercase;padding:2px 7px;border:1px solid var(--rule);color:var(--ink-soft)
+}
+.tag-adv{border-color:var(--lead);color:var(--lead)}
+.tag-lim{border-color:var(--critical);color:var(--critical)}
+
+/* resource bar */
+.resbar{margin-top:8px}
+.resbar .row{display:flex;align-items:center;gap:8px;margin-bottom:5px;font-family:ui-monospace,monospace;font-size:11.5px}
+.resbar .fill{height:16px;background:var(--ink)}
+.resbar .fill.over{background:var(--critical)}
+.capline{border-left:2px dashed var(--critical);padding-left:6px;color:var(--critical);font-size:11.5px;font-family:ui-monospace,monospace}
+
+/* stepper 4.1 */
+.step-ctrl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.step-note{font-size:14px;color:var(--ink-soft);min-height:44px;max-width:70ch}
+.node-box{transition:opacity .3s}
+
+/* full network */
+.net-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.dur-badge{font-family:ui-monospace,monospace;font-size:13px;border:1px solid var(--ink);padding:6px 12px}
+.dur-badge b{color:var(--critical);font-size:16px}
+.tip{
+  position:fixed;pointer-events:none;background:var(--ink);color:var(--paper);
+  font-family:ui-monospace,monospace;font-size:11.5px;padding:7px 9px;line-height:1.5;
+  opacity:0;transition:opacity .12s;z-index:50;max-width:230px
+}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--ink-soft);margin-top:12px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:5px;vertical-align:middle}
+
+footer{border-top:1px solid var(--rule);margin-top:60px;padding-top:16px;font-size:13px;color:var(--dim)}
+
+@media (max-width:820px){
+  .cards,.split{grid-template-columns:1fr}
+  .split>div:first-child{border-right:0;border-bottom:1px solid var(--rule)}
+  .grow,.axis{grid-template-columns:96px 1fr}
+  .gname{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+@media print{
+  .lab-head{background:#fff;color:#000;border-bottom:2px solid #000}
+  .btn,.seg,input[type=range]{display:none}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <a class="home-link" href="index.html">&larr; Back to course hub</a>
+  <p class="eyebrow">Module 6 &middot; Lesson 3 &middot; Section 4 , Scheduling Techniques</p>
+  <h1>CPM and PDM compared</h1>
+  <p class="standfirst">The two techniques share the same arithmetic. They differ in what they can draw. This page makes that difference adjustable, so you can move a lag and watch which method keeps up.</p>
+</header>
+
+<!-- ===================== 4.1 ===================== -->
+<section id="s41">
+  <div class="sec-head"><span class="sec-num">4.1</span><h2>Common ground and the critical path</h2></div>
+  <p class="gloss">Shared basis of both techniques before contrasting them.</p>
+  <p>CPM and PDM are the two techniques most widely applied in construction scheduling. Both rely on the same mathematics: a forward pass establishing early start and finish, a backward pass establishing late start and finish, and a critical path defined as the chain of activities carrying zero total float. They differ in how the logic is drawn and the relationships each can represent. The critical path is the longest path through the network: every other path finishes early and waits, but the longest path has no float and therefore is the project duration, so any delay to any activity on it delays the project equally.</p>
+
+  <div class="panel">
+    <div class="step-ctrl">
+      <button class="btn" id="stepBack">Previous</button>
+      <button class="btn" id="stepFwd">Next step</button>
+      <button class="btn" id="stepReset">Reset</button>
+      <span class="mono" id="stepLabel" style="font-size:12px;letter-spacing:.1em;color:var(--ink-soft)"></span>
+    </div>
+    <svg id="passSvg" viewBox="0 0 760 260" role="img" aria-label="Five activity network showing forward pass, backward pass and float"></svg>
+    <p class="step-note" id="stepNote"></p>
+    <div class="legend">
+      <span><i style="background:var(--critical)"></i>Zero float, critical</span>
+      <span><i style="background:var(--ink)"></i>Has float</span>
+      <span class="mono" style="font-size:11px">ES | dur | EF &nbsp;/&nbsp; LS | float | LF</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LAB ===================== -->
+<section id="lab">
+  <div class="sec-head"><span class="sec-num">4.2 / 4.3</span><h2>The lead and lag laboratory</h2></div>
+  <p class="gloss">Set a relationship, move the offset, and compare what each method can draw.</p>
+  <p>A dependency is not just an order, it carries an offset. A negative offset is a <span class="tag-lead">lead</span>, pulling the successor forward so the two activities overlap. A positive offset is a <span class="tag-lag">lag</span>, an enforced wait between them. PDM expresses both directly on the link. CPM, drawn as activity-on-arrow, must invent structure to approximate them, and in one case cannot express them at all.</p>
+
+  <div class="lab">
+    <div class="lab-head">
+      <span class="lab-title">Live comparison</span>
+      <div class="seg" role="group" aria-label="Case study">
+        <button id="csA" aria-pressed="true">Pier 8 podium</button>
+        <button id="csB" aria-pressed="false">Website build</button>
+      </div>
+    </div>
+    <div class="lab-body">
+
+      <div class="ctrl-row">
+        <div class="ctrl">
+          <label class="lbl" for="depType">Dependency type</label>
+          <select id="depType">
+            <option value="FS">Finish to start (FS)</option>
+            <option value="SS">Start to start (SS)</option>
+            <option value="FF">Finish to finish (FF)</option>
+            <option value="SF">Start to finish (SF)</option>
+          </select>
+        </div>
+        <div class="ctrl" style="flex:1;min-width:260px">
+          <label class="lbl" for="lagRange">Offset , drag for lead or lag</label>
+          <div class="slider-block" style="margin:0">
+            <div class="slider-scale">
+              <span class="tag-lead">&minus;5 lead</span><span>0</span><span class="tag-lag">+10 lag</span>
+            </div>
+            <input type="range" id="lagRange" min="-5" max="10" step="1" value="0">
+          </div>
+        </div>
+      </div>
+
+      <div class="presets" id="presets"></div>
+
+      <div class="gantt" id="labGantt"></div>
+
+      <p class="readout" id="labReadout"></p>
+
+      <div class="meaning">
+        <span class="k">What this offset actually means on the job</span>
+        <span id="meaningText"></span>
+      </div>
+
+      <div class="split">
+        <div>
+          <h4>PDM , activity on node</h4>
+          <svg id="pdmSvg" viewBox="0 0 380 150" role="img" aria-label="PDM diagram of the current relationship"></svg>
+          <p class="verdict" id="pdmVerdict"></p>
+        </div>
+        <div>
+          <h4>CPM , activity on arrow</h4>
+          <svg id="cpmSvg" viewBox="0 0 380 150" role="img" aria-label="CPM activity on arrow diagram of the same relationship"></svg>
+          <p class="verdict" id="cpmVerdict"></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 4.2 cards ===================== -->
+<section id="s42">
+  <div class="sec-head"><span class="sec-num">4.2</span><h2>CPM: advantages and limitations</h2></div>
+  <p class="gloss">Critical Path Method, with its advantages and limitations.</p>
+  <p>CPM was originally an activity-on-arrow diagram, with activities as arrows and events as nodes. Its advantage is conceptual simplicity, useful for teaching float and for small, sequential networks. Its limitations are threefold: it represents only finish-to-start logic directly, so any other relationship requires artificial dummy activities that obscure the logic; it depends entirely on the accuracy of its duration estimates; and, most significantly for construction, it ignores resource constraints unless combined with levelling, scheduling fifteen formwork workers onto a site with capacity for ten.</p>
+
+  <div class="cards">
+    <details class="card">
+      <summary>Conceptual simplicity <span class="card-tag tag-adv">Advantage</span></summary>
+      <div class="cbody">
+        <p>Arrows are work, nodes are moments in time. For a small sequential network this reads almost like a sentence, which is why float is still taught on activity-on-arrow before anything else.</p>
+        <p><button class="btn jump" data-dep="FS" data-lag="0">Show strict handover in the lab</button></p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary>Finish-to-start logic only <span class="card-tag tag-lim">Limitation</span></summary>
+      <div class="cbody">
+        <p>An arrow can only say "this finishes, then that starts." Overlap has to be faked by splitting an activity in two and joining the halves with a dummy, so the diagram grows elements that represent no work at all.</p>
+        <p><button class="btn jump" data-dep="SS" data-lag="2">Show the SS+2 workaround</button></p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary>Deterministic durations <span class="card-tag tag-lim">Limitation</span></summary>
+      <div class="cbody">
+        <p>Every duration is entered as a single confident number. The network gives no way to say a pour might take four days or might take seven, so the computed finish date carries a precision the estimate never had.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary>Resource constraints ignored <span class="card-tag tag-lim">Limitation</span></summary>
+      <div class="cbody">
+        <p>The network happily schedules work the site cannot staff. Unless levelling is applied afterwards, the dates are arithmetic rather than a plan.</p>
+        <div class="resbar" aria-label="Formwork labour demand against site capacity">
+          <div class="row"><span style="width:112px">Demand, day 14</span><span class="fill over" style="width:180px"></span><span>15 workers</span></div>
+          <div class="row"><span style="width:112px">Site capacity</span><span class="fill" style="width:120px"></span><span>10 workers</span></div>
+          <p class="capline" style="margin:6px 0 0">Five workers scheduled with nowhere to stand.</p>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ===================== 4.3 cards ===================== -->
+<section id="s43">
+  <div class="sec-head"><span class="sec-num">4.3</span><h2>PDM: advantages and limitations</h2></div>
+  <p class="gloss">Precedence Diagram Method, with its advantages and limitations.</p>
+  <p>PDM represents activities as nodes and logic as arrows. Its advantage is flexibility: it supports all four dependency types, each carrying a lead or lag, so real overlap between trades can be modelled directly. Because activities map one-to-one onto table rows, PDM underlies virtually every modern scheduling application. Its limitations are practical: dense networks with many overlapping lags become hard to audit, and loose links can conceal logic errors. Like CPM, it uses deterministic durations and does not model uncertainty, a gap addressed by the Program Evaluation and Review Technique.</p>
+
+  <div class="cards">
+    <details class="card">
+      <summary>All four dependency types <span class="card-tag tag-adv">Advantage</span></summary>
+      <div class="cbody">
+        <p>FS, SS, FF and SF each carry their own offset, so a link can say "start two days after they start" or "finish together" without adding a single artificial element.</p>
+        <p><button class="btn jump" data-dep="FF" data-lag="0">Show finish together in the lab</button></p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary>Maps onto software <span class="card-tag tag-adv">Advantage</span></summary>
+      <div class="cbody">
+        <p>One activity, one node, one row in a table. That correspondence is why every scheduling package from Primavera to a spreadsheet is built on PDM rather than activity-on-arrow.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary>Dense networks resist audit <span class="card-tag tag-lim">Limitation</span></summary>
+      <div class="cbody">
+        <p>Flexibility invites overuse. A schedule with hundreds of overlapping lags is difficult to check by eye, and a wrong lag is invisible in a way a wrong duration is not.</p>
+        <p><button class="btn jump" data-dep="SF" data-lag="3">Show the type that hides errors</button></p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary>No treatment of uncertainty <span class="card-tag tag-lim">Limitation</span></summary>
+      <div class="cbody">
+        <p>PDM inherits the deterministic durations of CPM. Modelling a range rather than a number requires PERT, with its optimistic, most likely and pessimistic estimates.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ===================== 4.4 ===================== -->
+<section id="s44">
+  <div class="sec-head"><span class="sec-num">4.4</span><h2>Application to the package</h2></div>
+  <p class="gloss">Worked example applying PDM to two networks, one construction, one knowledge work.</p>
+  <p>Put simply, PDM is a box-and-arrow schedule: each activity is a box, and each arrow tells you what has to happen before the next box can start or finish. Because the arrows can carry rules, the diagram can show trades working alongside one another rather than strictly one after the other. Below, the same refinement is applied to two very different packages, and the reason the offset exists differs even where the arithmetic does not.</p>
+
+  <div class="panel">
+    <div class="net-head">
+      <div class="seg" role="group" aria-label="Network case study">
+        <button id="netA" aria-pressed="true">Pier 8 podium</button>
+        <button id="netB" aria-pressed="false">Website build</button>
+      </div>
+      <div class="seg" role="group" aria-label="Logic mode">
+        <button id="modeFS" aria-pressed="true">All finish to start</button>
+        <button id="modeSS" aria-pressed="false">Refined with SS+2</button>
+      </div>
+      <div class="dur-badge">Duration <b id="netDur">70</b> days</div>
+    </div>
+    <div class="gantt" id="netGantt"></div>
+    <div class="legend">
+      <span><i style="background:var(--critical)"></i>Critical, zero float</span>
+      <span><i style="background:var(--ink)"></i>Has float</span>
+      <span>Hover any bar for early start, early finish and float.</span>
+    </div>
+    <p class="verdict" id="netNote" style="margin-top:14px"></p>
+  </div>
+
+  <p style="margin-top:22px">In practice the link between podium slab formwork and rebar would be refined to a start-to-start relationship with a two-day lag, letting rebar crews follow the formwork crews two days behind rather than waiting for all formwork to finish. This is the overlap PDM captures directly and that a CPM network can express only through a dummy activity. The practical difference reduces to whether the diagram can describe what actually happens on site.</p>
+</section>
+
+<footer>Section 4 , interactive companion. All figures recompute from the values shown; no data is stored.
+  <div class="bottom-nav"><a class="home-link" href="index.html">&larr; Back to course hub</a></div>
+</footer>
+</div>
+
+<div class="tip" id="tip" role="status"></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const svgNS="http://www.w3.org/2000/svg";
+function el(n,a){const e=document.createElementNS(svgNS,n);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function txt(x,y,s,o={}){const t=el("text",Object.assign({x,y,"font-family":"ui-monospace,Menlo,monospace","font-size":11,fill:"#4a4f58"},o));t.textContent=s;return t;}
+
+/* ============ 4.1 forward / backward pass ============ */
+const acts=[
+ {id:"A",name:"Mobilize",d:5,x:40,y:110,pred:[]},
+ {id:"B",name:"Excavate",d:12,x:220,y:50,pred:["A"]},
+ {id:"C",name:"Survey",d:4,x:220,y:180,pred:["A"]},
+ {id:"D",name:"Piling",d:15,x:400,y:50,pred:["B","C"]},
+ {id:"E",name:"Pour cap",d:8,x:580,y:110,pred:["D"]}
+];
+function computePass(){
+ const m={};acts.forEach(a=>m[a.id]=Object.assign({},a));
+ acts.forEach(a=>{const n=m[a.id];n.es=a.pred.length?Math.max(...a.pred.map(p=>m[p].ef)):0;n.ef=n.es+a.d;});
+ const end=Math.max(...acts.map(a=>m[a.id].ef));
+ [...acts].reverse().forEach(a=>{
+   const n=m[a.id];const succ=acts.filter(s=>s.pred.includes(a.id));
+   n.lf=succ.length?Math.min(...succ.map(s=>m[s.id].ls)):end;n.ls=n.lf-n.d;n.tf=n.ls-n.es;
+ });
+ return {m,end};
+}
+const PASS=computePass();
+let step=0;
+const stepNotes=[
+ ["Network only","Five activities and their logic. No dates yet, only the order in which work can happen."],
+ ["Forward pass","Working left to right, each activity starts as soon as every predecessor has finished. Piling waits on both excavation and survey, so it takes the later of the two. The last finish, day "+PASS.end+", is the earliest the package can complete."],
+ ["Backward pass","Working right to left from day "+PASS.end+", each activity is given the latest it could start and finish without pushing that date out."],
+ ["Float and the critical path","Total float is late start minus early start. Survey can slip eight days and nobody notices. The chain with zero float is the critical path, and it is also the longest path through the network, which is why it sets the duration."]
+];
+function drawPass(){
+ const s=$("passSvg");s.innerHTML="";
+ acts.forEach(a=>{
+  a.pred.forEach(p=>{
+   const f=PASS.m[p];
+   s.appendChild(el("path",{d:`M${f.x+120} ${f.y+30} C${f.x+150} ${f.y+30} ${a.x-30} ${a.y+30} ${a.x} ${a.y+30}`,
+     fill:"none",stroke:"#9a958a","stroke-width":1.4,"marker-end":"url(#ah)"}));
+  });
+ });
+ const defs=el("defs");
+ const mk=el("marker",{id:"ah",viewBox:"0 0 8 8",refX:7,refY:4,markerWidth:7,markerHeight:7,orient:"auto"});
+ mk.appendChild(el("path",{d:"M0 0 L8 4 L0 8 z",fill:"#9a958a"}));defs.appendChild(mk);s.appendChild(defs);
+
+ acts.forEach(a=>{
+  const n=PASS.m[a.id];const crit=step>=3&&n.tf===0;
+  const g=el("g",{class:"node-box"});
+  g.appendChild(el("rect",{x:a.x,y:a.y,width:120,height:60,fill:"#fff",
+    stroke:crit?"#a8281f":"#16181d","stroke-width":crit?2.2:1.2}));
+  g.appendChild(el("line",{x1:a.x,y1:a.y+18,x2:a.x+120,y2:a.y+18,stroke:"#c9c4b8"}));
+  g.appendChild(el("line",{x1:a.x,y1:a.y+42,x2:a.x+120,y2:a.y+42,stroke:"#c9c4b8"}));
+  const nm=txt(a.x+60,a.y+35,a.name,{"text-anchor":"middle","font-size":13,"font-family":"Georgia,serif",fill:crit?"#a8281f":"#16181d"});
+  g.appendChild(nm);
+  if(step>=1){
+   g.appendChild(txt(a.x+6,a.y+13,String(n.es)));
+   g.appendChild(txt(a.x+60,a.y+13,String(a.d),{"text-anchor":"middle",fill:"#9a958a"}));
+   g.appendChild(txt(a.x+114,a.y+13,String(n.ef),{"text-anchor":"end"}));
+  }else{
+   g.appendChild(txt(a.x+60,a.y+13,"dur "+a.d,{"text-anchor":"middle",fill:"#9a958a"}));
+  }
+  if(step>=2){
+   g.appendChild(txt(a.x+6,a.y+55,String(n.ls)));
+   g.appendChild(txt(a.x+114,a.y+55,String(n.lf),{"text-anchor":"end"}));
+  }
+  if(step>=3){
+   g.appendChild(txt(a.x+60,a.y+55,"fl "+n.tf,{"text-anchor":"middle",fill:n.tf===0?"#a8281f":"#4a4f58","font-weight":600}));
+  }
+  s.appendChild(g);
+ });
+ $("stepLabel").textContent="Step "+(step+1)+" of 4 , "+stepNotes[step][0];
+ $("stepNote").textContent=stepNotes[step][1];
+ $("stepBack").disabled=step===0;$("stepFwd").disabled=step===3;
+}
+$("stepFwd").onclick=()=>{if(step<3){step++;drawPass();}};
+$("stepBack").onclick=()=>{if(step>0){step--;drawPass();}};
+$("stepReset").onclick=()=>{step=0;drawPass();};
+drawPass();
+
+/* ============ LAB ============ */
+const CASES={
+ A:{
+  label:"Pier 8 podium",
+  p:{name:"Podium slab formwork",dur:10},
+  s:{name:"Rebar fixing",dur:8},
+  presets:[
+   {t:"Strict handover",dep:"FS",lag:0},
+   {t:"Crew two days behind",dep:"SS",lag:2},
+   {t:"Concrete cure wait",dep:"FS",lag:7},
+   {t:"Finish together",dep:"FF",lag:0}
+  ],
+  meaning:function(dep,lag){
+   if(lag>0) return "A positive offset here is physical. Concrete cures on its own schedule, a crane is booked, a slab has to gain strength before anything sits on it. This kind of lag cannot be negotiated down, only planned around.";
+   if(lag<0) return "A negative offset means the rebar crew is on the deck before the formwork crew has finished it. That is real practice on a large pour, but it needs the two foremen to agree on access, and the schedule should not claim more overlap than the deck can physically hold.";
+   return "With no offset the trades hand over cleanly. Safe to draw, but it usually overstates the duration, because on a deck this size the second crew can start well before the first has finished the whole area.";
+  }
+ },
+ B:{
+  label:"Website build",
+  p:{name:"Wireframes",dur:10},
+  s:{name:"Visual design",dur:8},
+  presets:[
+   {t:"Full sign-off first",dep:"FS",lag:0},
+   {t:"Design follows two days behind",dep:"SS",lag:2},
+   {t:"Client review window",dep:"FS",lag:3},
+   {t:"Content and build land together",dep:"FF",lag:0}
+  ],
+  meaning:function(dep,lag){
+   if(lag>0) return "A positive offset here is procedural. Nobody is waiting for a material to cure, they are waiting for a client to reply. This lag is a decision about governance, and unlike cure time it can be renegotiated, shortened, or removed by changing who signs off.";
+   if(lag<0) return "A negative offset means designers start on visual direction while wireframes are still being revised. It buys time, and it costs rework whenever an early layout decision is reversed. The overlap is a bet on how stable the wireframes are.";
+   return "With no offset each stage waits for full sign-off of the one before. It is the cleanest audit trail and the slowest calendar, and on most builds it is a habit rather than a requirement.";
+  }
+ }
+};
+let CS="A", dep="FS", lag=0;
+
+const DEPTEXT={
+ FS:{full:"Finish to start",sent:s=>`${s.s} cannot start until ${s.p} finishes`},
+ SS:{full:"Start to start",sent:s=>`${s.s} cannot start until ${s.p} starts`},
+ FF:{full:"Finish to finish",sent:s=>`${s.s} cannot finish until ${s.p} finishes`},
+ SF:{full:"Start to finish",sent:s=>`${s.s} cannot finish until ${s.p} starts`}
+};
+
+function labDates(){
+ const c=CASES[CS], pS=0, pF=c.p.dur, sd=c.s.dur;
+ let sS;
+ if(dep==="FS") sS=pF+lag;
+ else if(dep==="SS") sS=pS+lag;
+ else if(dep==="FF") sS=pF+lag-sd;
+ else sS=pS+lag-sd;
+ return {pS,pF,sS,sF:sS+sd,dur:c.s.dur};
+}
+function renderLab(){
+ const c=CASES[CS], d=labDates();
+ const maxDay=Math.max(d.pF,d.sF,12)+2, minDay=Math.min(0,d.sS);
+ const span=maxDay-minDay, px=v=>((v-minDay)/span*100)+"%", w=v=>(v/span*100)+"%";
+
+ const g=$("labGantt");
+ g.innerHTML=`
+ <div class="grow"><div class="gname">${c.p.name}</div>
+  <div class="gtrack"><div class="gbar crit" style="left:${px(d.pS)};width:${w(c.p.dur)}">${c.p.dur}d</div></div></div>
+ <div class="grow"><div class="gname">${c.s.name}</div>
+  <div class="gtrack"><div id="ov" class="overlay"></div><div class="gbar second" style="left:${px(d.sS)};width:${w(d.dur)}">${d.dur}d</div></div></div>
+ <div class="axis"><div></div><div class="axis-ticks" id="ticks"></div></div>`;
+
+ const ticks=$("ticks");
+ for(let t=Math.ceil(minDay/2)*2;t<=maxDay;t+=2){
+  const sp=document.createElement("span");sp.style.left=px(t);sp.textContent="d"+t;ticks.appendChild(sp);
+ }
+
+ const ov=$("ov"), gap=d.sS-d.pF;
+ if(gap<0){ov.className="overlay lead";ov.style.left=px(d.sS);ov.style.width=w(Math.min(-gap,c.p.dur));}
+ else if(gap>0){ov.className="overlay lag";ov.style.left=px(d.pF);ov.style.width=w(gap);}
+ else{ov.className="overlay";ov.style.width="0";}
+
+ const kind = lag<0 ? `<span class="tag-lead">lead of ${-lag} day${lag===-1?"":"s"}</span>`
+            : lag>0 ? `<span class="tag-lag">lag of ${lag} day${lag===1?"":"s"}</span>`
+            : "no offset";
+ const overlapTxt = gap<0 ? `${-gap} days of overlap` : gap>0 ? `${gap} days of waiting` : "clean handover";
+ $("labReadout").innerHTML =
+  `<b>${DEPTEXT[dep].full} with ${kind}.</b> ${DEPTEXT[dep].sent({p:c.p.name,s:c.s.name})}${lag?`, plus the offset`:""}. `+
+  `${c.s.name} runs day ${d.sS} to day ${d.sF}, giving ${overlapTxt}. Pair finishes day ${Math.max(d.pF,d.sF)}.`;
+
+ $("meaningText").textContent=c.meaning(dep,lag);
+
+ drawPDM(c,d);drawCPM(c,d,gap);
+}
+
+function drawPDM(c,d){
+ const s=$("pdmSvg");s.innerHTML="";
+ const defs=el("defs");
+ const mk=el("marker",{id:"ah2",viewBox:"0 0 8 8",refX:7,refY:4,markerWidth:7,markerHeight:7,orient:"auto"});
+ mk.appendChild(el("path",{d:"M0 0 L8 4 L0 8 z",fill:"#1f5673"}));defs.appendChild(mk);s.appendChild(defs);
+
+ const boxes=[{x:14,y:48,t:c.p.name,d:c.p.dur},{x:236,y:48,t:c.s.name,d:d.dur}];
+ boxes.forEach((b,i)=>{
+  s.appendChild(el("rect",{x:b.x,y:b.y,width:130,height:54,fill:"#fff",stroke:"#16181d","stroke-width":1.4}));
+  const t1=txt(b.x+65,b.y+24,b.t,{"text-anchor":"middle","font-size":11.5,"font-family":"Georgia,serif",fill:"#16181d"});
+  s.appendChild(t1);
+  s.appendChild(txt(b.x+65,b.y+41,b.d+" days",{"text-anchor":"middle","font-size":10,fill:"#9a958a"}));
+ });
+ // anchor points depend on dependency type
+ const from = (dep==="FS"||dep==="FF") ? {x:144,y:75} : {x:14,y:75};
+ const to   = (dep==="FS"||dep==="SS") ? {x:236,y:75} : {x:366,y:75};
+ const up = (from.x>to.x)|| (dep==="SF");
+ const midY = up?18:75;
+ const path = (dep==="FS")
+   ? `M144 75 L236 75`
+   : `M${from.x} ${from.y} C${from.x} ${midY-30} ${to.x} ${midY-30} ${to.x} ${to.y}`;
+ s.appendChild(el("path",{d:path,fill:"none",stroke:"#1f5673","stroke-width":1.8,"marker-end":"url(#ah2)"}));
+ const lbl = dep + (lag>0?"+"+lag:lag<0?String(lag):"");
+ s.appendChild(el("rect",{x:166,y:(dep==="FS"?58:2),width:52,height:17,fill:"#f7f5f0",stroke:"#1f5673","stroke-width":.8}));
+ s.appendChild(txt(192,(dep==="FS"?70:14),lbl,{"text-anchor":"middle","font-size":10.5,fill:"#1f5673","font-weight":600}));
+ s.appendChild(txt(190,130,"One link carries type and offset.",{"text-anchor":"middle","font-size":10,fill:"#9a958a"}));
+
+ $("pdmVerdict").className="verdict";
+ $("pdmVerdict").textContent="Drawn directly. Two nodes, one labelled link, no invented elements.";
+}
+
+function drawCPM(c,d,gap){
+ const s=$("cpmSvg");s.innerHTML="";
+ const defs=el("defs");
+ const m1=el("marker",{id:"ah3",viewBox:"0 0 8 8",refX:7,refY:4,markerWidth:7,markerHeight:7,orient:"auto"});
+ m1.appendChild(el("path",{d:"M0 0 L8 4 L0 8 z",fill:"#16181d"}));defs.appendChild(m1);
+ const m2=el("marker",{id:"ah4",viewBox:"0 0 8 8",refX:7,refY:4,markerWidth:7,markerHeight:7,orient:"auto"});
+ m2.appendChild(el("path",{d:"M0 0 L8 4 L0 8 z",fill:"#a8281f"}));defs.appendChild(m2);
+ s.appendChild(defs);
+
+ function node(x,y,n){
+  s.appendChild(el("circle",{cx:x,cy:y,r:15,fill:"#fff",stroke:"#16181d","stroke-width":1.4}));
+  s.appendChild(txt(x,y+4,n,{"text-anchor":"middle","font-size":11,fill:"#16181d"}));
+ }
+ function arrow(x1,y1,x2,y2,label,dash,col){
+  s.appendChild(el("line",{x1,y1,x2,y2,stroke:col||"#16181d","stroke-width":1.5,
+   "stroke-dasharray":dash?"5 4":"none","marker-end":dash?"url(#ah4)":"url(#ah3)"}));
+  if(label) s.appendChild(txt((x1+x2)/2,(y1+y2)/2-8,label,{"text-anchor":"middle","font-size":10,fill:col||"#4a4f58"}));
+ }
+
+ if(dep==="SF"){
+  s.appendChild(el("rect",{x:40,y:40,width:300,height:70,fill:"none",stroke:"#a8281f","stroke-width":1.4,"stroke-dasharray":"6 4"}));
+  s.appendChild(txt(190,72,"Cannot be represented",{"text-anchor":"middle","font-size":13,fill:"#a8281f","font-family":"Georgia,serif","font-weight":600}));
+  s.appendChild(txt(190,92,"An arrow cannot make a finish depend on a start.",{"text-anchor":"middle","font-size":10,fill:"#a8281f"}));
+  $("cpmVerdict").className="verdict fail";
+  $("cpmVerdict").textContent="Activity-on-arrow has no construction for start-to-finish. The relationship is simply undrawable.";
+  return;
+ }
+
+ if(dep==="FS"&&lag===0){
+  node(50,75,"1");node(190,75,"2");node(330,75,"3");
+  arrow(65,75,175,75,"formwork");arrow(205,75,315,75,"rebar");
+  $("cpmVerdict").className="verdict";
+  $("cpmVerdict").textContent="The one case activity-on-arrow handles natively. Three events, two arrows, nothing artificial.";
+  return;
+ }
+
+ if(dep==="FS"&&lag>0){
+  node(40,75,"1");node(150,75,"2");node(260,75,"3");node(350,75,"4");
+  arrow(55,75,135,75,"formwork");
+  arrow(165,75,245,75,"wait "+lag+"d","",undefined);
+  arrow(275,75,335,75,"rebar");
+  s.appendChild(txt(190,124,"The wait becomes a fake activity holding a duration.",{"text-anchor":"middle","font-size":10,fill:"#a8281f"}));
+  $("cpmVerdict").className="verdict fail";
+  $("cpmVerdict").textContent="The lag is only expressible as an extra arrow that represents no work, one more element to maintain and misread.";
+  return;
+ }
+
+ // SS / FF / negative lag , requires splitting
+ node(40,45,"1");node(160,45,"2");node(280,45,"3");
+ node(160,110,"4");node(280,110,"5");
+ arrow(55,45,145,45,"formwork A");
+ arrow(175,45,265,45,"formwork B");
+ arrow(160,60,160,95,"","dash","#a8281f");
+ arrow(175,110,265,110,"rebar");
+ s.appendChild(txt(120,128,"dummy",{"text-anchor":"middle","font-size":10,fill:"#a8281f"}));
+ s.appendChild(txt(190,142,"Predecessor split in two so the successor can start early.",{"text-anchor":"middle","font-size":10,fill:"#a8281f"}));
+ $("cpmVerdict").className="verdict fail";
+ $("cpmVerdict").textContent="The overlap forces the predecessor to be split and rejoined by a dummy. Five events and a fictional link to say what PDM says on one arrow.";
+}
+
+/* lab controls */
+function renderPresets(){
+ const c=CASES[CS], p=$("presets");p.innerHTML="";
+ c.presets.forEach(pr=>{
+  const b=document.createElement("button");b.className="btn";b.textContent=pr.t;
+  b.onclick=()=>{dep=pr.dep;lag=pr.lag;$("depType").value=dep;$("lagRange").value=lag;renderLab();};
+  p.appendChild(b);
+ });
+}
+$("depType").onchange=e=>{dep=e.target.value;renderLab();};
+$("lagRange").oninput=e=>{lag=+e.target.value;renderLab();};
+$("csA").onclick=()=>{CS="A";$("csA").setAttribute("aria-pressed","true");$("csB").setAttribute("aria-pressed","false");renderPresets();renderLab();};
+$("csB").onclick=()=>{CS="B";$("csB").setAttribute("aria-pressed","true");$("csA").setAttribute("aria-pressed","false");renderPresets();renderLab();};
+document.querySelectorAll(".jump").forEach(b=>{
+ b.onclick=()=>{dep=b.dataset.dep;lag=+b.dataset.lag;$("depType").value=dep;$("lagRange").value=lag;
+  renderLab();$("lab").scrollIntoView({behavior:"smooth",block:"start"});};
+});
+renderPresets();renderLab();
+
+/* ============ 4.4 full networks ============ */
+const NETS={
+ A:{label:"Pier 8 podium",
+  note:{
+   FS:"Every link is a strict handover. Rebar waits for the last panel of formwork to be struck, which is not how the deck is actually worked.",
+   SS:"Rebar now starts two days after formwork starts. Two days come off the package, and the saving is real because it matches how the crews already sequence themselves."
+  },
+  acts:[
+   {id:1,n:"Mobilization",d:5},
+   {id:2,n:"Site clearance",d:6},
+   {id:3,n:"Excavation",d:12},
+   {id:4,n:"Piling",d:14},
+   {id:5,n:"Pile cap",d:7},
+   {id:6,n:"Podium slab formwork",d:10},
+   {id:7,n:"Rebar fixing",d:8},
+   {id:8,n:"MEP cast-ins",d:4},
+   {id:9,n:"Podium concrete pour",d:4}
+  ],link:[6,7]},
+ B:{label:"Website build",
+  note:{
+   FS:"Each stage waits for full sign-off of the one before. Clean to audit, and it puts the launch three weeks later than the work requires.",
+   SS:"Visual design starts two days after wireframing starts. The calendar shortens, and the team accepts some rework if an early layout decision is reversed."
+  },
+  acts:[
+   {id:1,n:"Discovery",d:5},
+   {id:2,n:"Information architecture",d:6},
+   {id:3,n:"Wireframes",d:10},
+   {id:4,n:"Visual design",d:8},
+   {id:5,n:"Content writing",d:7},
+   {id:6,n:"Front-end build",d:12},
+   {id:7,n:"CMS integration",d:6},
+   {id:8,n:"QA and accessibility",d:5},
+   {id:9,n:"Launch",d:2}
+  ],link:[3,4]}
+};
+let NET="A", MODE="FS";
+
+function computeNet(){
+ const cfg=NETS[NET], mode=MODE;
+ let t=0;const rows=[];
+ cfg.acts.forEach((a,i)=>{
+  let es;
+  if(i===0) es=0;
+  else if(mode==="SS" && cfg.acts[i].id===cfg.link[1]) es=rows[i-1].es+2;
+  else es=rows[i-1].ef;
+  rows.push({...a,es,ef:es+a.d});
+ });
+ const dur=Math.max(...rows.map(r=>r.ef));
+ // simple serial chain, everything critical except an activity fully contained in another's span
+ rows.forEach((r,i)=>{r.tf = (i>0 && r.ef < rows[i-1].ef) ? rows[i-1].ef-r.ef : 0;});
+ return {rows,dur};
+}
+function renderNet(){
+ const {rows,dur}=computeNet();
+ $("netDur").textContent=dur;
+ $("netNote").textContent=NETS[NET].note[MODE];
+ const span=dur+1, px=v=>(v/span*100)+"%";
+ const g=$("netGantt");g.innerHTML="";
+ rows.forEach(r=>{
+  const row=document.createElement("div");row.className="grow";
+  row.innerHTML=`<div class="gname">${r.n}</div>
+   <div class="gtrack"><div class="gbar ${r.tf===0?"crit":""}" style="left:${px(r.es)};width:${px(r.d)}"
+     data-t="${r.n} , ${r.d} days&#10;Early start day ${r.es}&#10;Early finish day ${r.ef}&#10;Total float ${r.tf} days">${r.d}d</div></div>`;
+  g.appendChild(row);
+ });
+ const ax=document.createElement("div");ax.className="axis";
+ ax.innerHTML=`<div></div><div class="axis-ticks" id="ntk"></div>`;g.appendChild(ax);
+ const tk=ax.querySelector("#ntk");
+ for(let t=0;t<=dur;t+=10){const sp=document.createElement("span");sp.style.left=px(t);sp.textContent="d"+t;tk.appendChild(sp);}
+ bindTips();
+}
+function bindTips(){
+ const tip=$("tip");
+ document.querySelectorAll("#netGantt .gbar").forEach(b=>{
+  b.onmousemove=e=>{tip.innerHTML=b.dataset.t.replace(/&#10;/g,"<br>").split("\n").join("<br>");
+   tip.style.left=Math.min(e.clientX+14,innerWidth-250)+"px";tip.style.top=(e.clientY+14)+"px";tip.style.opacity=1;};
+  b.onmouseleave=()=>{tip.style.opacity=0;};
+ });
+}
+$("netA").onclick=()=>{NET="A";$("netA").setAttribute("aria-pressed","true");$("netB").setAttribute("aria-pressed","false");renderNet();};
+$("netB").onclick=()=>{NET="B";$("netB").setAttribute("aria-pressed","true");$("netA").setAttribute("aria-pressed","false");renderNet();};
+$("modeFS").onclick=()=>{MODE="FS";$("modeFS").setAttribute("aria-pressed","true");$("modeSS").setAttribute("aria-pressed","false");renderNet();};
+$("modeSS").onclick=()=>{MODE="SS";$("modeSS").setAttribute("aria-pressed","true");$("modeFS").setAttribute("aria-pressed","false");renderNet();};
+renderNet();
+</script>
+</body>
+</html>

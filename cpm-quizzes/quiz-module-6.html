@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Construction Planning &amp; Scheduling Quiz — Module 6 (Lessons 1–3)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0d1b3e; --navy-mid: #152347; --navy-light: #1e3060;
+    --accent: #5b9cf6; --accent-glow: rgba(91,156,246,0.18);
+    --gold: #f0c040; --green: #3ecf8e; --red: #f06565;
+    --white: #ffffff; --off-white: #e8eef8; --muted: #8fa3c8;
+    --card-bg: rgba(255,255,255,0.04); --border: rgba(91,156,246,0.2);
+  }
+  body { font-family: 'Inter', sans-serif; background: var(--navy); color: var(--off-white); min-height: 100vh; }
+  .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #1a2f6e 100%); padding: 60px 24px 48px; text-align: center; position: relative; overflow: hidden; border-bottom: 1px solid var(--border); }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(91,156,246,0.12) 0%, transparent 70%); pointer-events: none; }
+  .hero-eyebrow { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(32px, 5vw, 56px); font-weight: 800; line-height: 1.05; color: var(--white); margin-bottom: 14px; }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub { font-size: 15px; color: var(--muted); max-width: 580px; margin: 0 auto 32px; line-height: 1.6; }
+  .hero-tags { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px; }
+  .tag { font-size: 12px; font-weight: 600; padding: 5px 14px; border-radius: 20px; border: 1px solid var(--border); color: var(--accent); background: var(--accent-glow); }
+  .home-link { display: inline-block; margin-bottom: 28px; font-size: 13px; color: var(--muted); text-decoration: none; border: 1px solid var(--border); padding: 6px 16px; border-radius: 20px; transition: color .2s, border-color .2s; }
+  .home-link:hover { color: var(--accent); border-color: var(--accent); }
+  .scoreboard { display: inline-flex; gap: 32px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 14px; padding: 16px 32px; backdrop-filter: blur(8px); }
+  .score-item { text-align: center; }
+  .score-num { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; color: var(--white); display: block; }
+  .score-num.gold { color: var(--gold); }
+  .score-label { font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+  .progress-wrap { max-width: 820px; margin: 28px auto 0; padding: 0 24px; }
+  .progress-bar-outer { height: 6px; background: rgba(255,255,255,0.08); border-radius: 6px; overflow: hidden; }
+  .progress-bar-inner { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); border-radius: 6px; transition: width 0.5s cubic-bezier(.4,0,.2,1); width: 0%; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .section-header { max-width: 820px; margin: 40px auto 0; padding: 0 24px; display: flex; align-items: center; gap: 12px; }
+  .section-pill { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; background: var(--accent-glow); border: 1px solid var(--border); color: var(--accent); padding: 4px 12px; border-radius: 20px; white-space: nowrap; }
+  .section-line { flex: 1; height: 1px; background: var(--border); }
+  .section-count { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .quiz-area { max-width: 820px; margin: 0 auto; padding: 24px 24px 60px; display: flex; flex-direction: column; gap: 20px; }
+  .q-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: border-color 0.25s, box-shadow 0.25s; }
+  .q-card:hover { border-color: rgba(91,156,246,0.4); }
+  .q-card.answered-correct { border-color: var(--green); box-shadow: 0 0 0 1px rgba(62,207,142,0.2); }
+  .q-card.answered-wrong { border-color: var(--red); box-shadow: 0 0 0 1px rgba(240,101,101,0.2); }
+  .q-header { display: flex; align-items: flex-start; gap: 14px; padding: 22px 24px 18px; border-bottom: 1px solid var(--border); }
+  .q-num { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-glow); border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; white-space: nowrap; flex-shrink: 0; margin-top: 2px; }
+  .q-text { font-size: 15px; font-weight: 500; line-height: 1.55; color: var(--off-white); }
+  .q-options { padding: 16px 24px 20px; display: flex; flex-direction: column; gap: 8px; }
+  .option-btn { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(91,156,246,0.15); border-radius: 10px; padding: 12px 16px; cursor: pointer; text-align: left; transition: background 0.18s, border-color 0.18s, transform 0.12s; width: 100%; color: var(--off-white); font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.45; }
+  .option-btn:hover:not(:disabled) { background: var(--accent-glow); border-color: var(--accent); transform: translateX(3px); }
+  .option-btn:disabled { cursor: default; }
+  .option-btn.correct { background: rgba(62,207,142,0.12); border-color: var(--green); color: var(--green); }
+  .option-btn.wrong { background: rgba(240,101,101,0.1); border-color: var(--red); color: var(--red); }
+  .option-letter { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; width: 26px; height: 26px; border-radius: 6px; background: rgba(91,156,246,0.12); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--accent); transition: background 0.18s, color 0.18s; }
+  .option-btn.correct .option-letter { background: rgba(62,207,142,0.2); color: var(--green); border-color: var(--green); }
+  .option-btn.wrong .option-letter { background: rgba(240,101,101,0.15); color: var(--red); border-color: var(--red); }
+  .feedback { padding: 12px 24px 18px; font-size: 13px; line-height: 1.5; display: none; border-top: 1px solid var(--border); }
+  .feedback.show { display: block; }
+  .feedback.correct-fb { color: var(--green); }
+  .feedback.wrong-fb { color: var(--muted); }
+  .feedback strong { color: var(--off-white); }
+  #results-panel { display: none; max-width: 820px; margin: 0 auto 60px; padding: 0 24px; }
+  #results-panel.show { display: block; }
+  .results-card { background: linear-gradient(135deg, var(--navy-mid), var(--navy-light)); border: 1px solid var(--accent); border-radius: 20px; padding: 48px 40px; text-align: center; box-shadow: 0 0 60px rgba(91,156,246,0.12); }
+  .results-card h2 { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800; color: var(--white); margin-bottom: 8px; }
+  .results-big { font-family: 'Syne', sans-serif; font-size: 72px; font-weight: 800; color: var(--gold); line-height: 1; margin: 20px 0 8px; }
+  .results-pct { font-size: 16px; color: var(--muted); margin-bottom: 28px; }
+  .results-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 28px 0; }
+  .results-stat { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+  .results-stat-num { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; display: block; margin-bottom: 4px; }
+  .results-stat-num.g { color: var(--green); }
+  .results-stat-num.r { color: var(--red); }
+  .results-stat-num.b { color: var(--accent); }
+  .results-stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .restart-btn { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: linear-gradient(135deg, var(--accent), #3b7de8); color: var(--white); border: none; border-radius: 12px; padding: 16px 40px; cursor: pointer; transition: opacity 0.2s, transform 0.15s; margin-top: 8px; }
+  .restart-btn:hover { opacity: 0.9; transform: translateY(-2px); }
+  @media (max-width: 600px) {
+    .scoreboard { gap: 20px; padding: 14px 20px; }
+    .q-header { padding: 16px 16px 14px; }
+    .q-options { padding: 12px 16px 16px; }
+    .results-grid { grid-template-columns: 1fr 1fr; }
+    .results-card { padding: 32px 20px; }
+    .results-big { font-size: 56px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">Construction Planning &amp; Scheduling</div>
+  <h1>Quiz <span>Module 6</span><br>Planning &amp; Scheduling</h1>
+  <p class="hero-sub">A 30-question knowledge check across Lessons 1–3: the overview of construction project management, the importance of planning &amp; scheduling and key terminology; project initiation, scope, objectives and the WBS; and scheduling techniques — CPM, the Precedence Diagram Method and scheduling software.</p>
+  <div class="hero-tags">
+    <span class="tag">30 Questions</span>
+    <span class="tag">Lessons 1–3</span>
+    <span class="tag">Planning &amp; Scheduling</span>
+  </div>
+  <br>
+  <a class="home-link" href="index.html">← Back to quiz home</a>
+  <div class="scoreboard">
+    <div class="score-item"><span class="score-num gold" id="score-display">0</span><span class="score-label">Score</span></div>
+    <div class="score-item"><span class="score-num" id="answered-display">0</span><span class="score-label">Answered</span></div>
+    <div class="score-item"><span class="score-num" id="remaining-display">30</span><span class="score-label">Remaining</span></div>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar-outer"><div class="progress-bar-inner" id="progress-bar"></div></div>
+  <div class="progress-label"><span id="progress-text">0 of 30 completed</span><span id="progress-pct">0%</span></div>
+</div>
+
+<div id="results-panel">
+  <div class="results-card">
+    <h2>Quiz Complete!</h2>
+    <div class="results-big" id="final-score">0</div>
+    <div class="results-pct" id="final-pct">0% correct</div>
+    <div class="results-grid">
+      <div class="results-stat"><span class="results-stat-num g" id="res-correct">0</span><span class="results-stat-label">Correct</span></div>
+      <div class="results-stat"><span class="results-stat-num r" id="res-wrong">0</span><span class="results-stat-label">Incorrect</span></div>
+      <div class="results-stat"><span class="results-stat-num b" id="res-total">30</span><span class="results-stat-label">Total</span></div>
+    </div>
+    <button class="restart-btn" onclick="restartQuiz()">Retake Quiz</button>
+  </div>
+</div>
+
+<div id="quiz-root"></div>
+
+<script>
+const questions = [
+  { section: "Lesson 1 — CPM, Roles & Phases", q: "Construction project management (CPM) is the process of planning, coordinating and managing construction to deliver a project within its agreed:", options: ["design aesthetics only","timeframe, budget and scope while maintaining quality","material supplier list","marketing plan"], answer: 1, feedback: "The core of CPM is delivering the project within the agreed-upon timeframe, budget and scope while maintaining high-quality standards." },
+  { section: "Lesson 1 — CPM, Roles & Phases", q: "Which role focuses on day-to-day operations on the job site — managing the crew, supervising subcontractors and ensuring on-site safety?", options: ["Project Manager","Construction Manager","Architect","Client / Owner"], answer: 1, feedback: "The Construction Manager (CM) handles day-to-day site operations, while the Project Manager (PM) oversees the entire project as the central point of contact." },
+  { section: "Lesson 1 — CPM, Roles & Phases", q: "Who commissions the project, typically provides the funding and approves the designs?", options: ["The subcontractor","The client / owner","The project engineer","The building inspector"], answer: 1, feedback: "The client or owner commissions the project, provides funding, approves designs and makes key decisions throughout the process." },
+  { section: "Lesson 1 — CPM, Roles & Phases", q: "In which phase is the project's scope, purpose, goals and feasibility first defined, and approvals and permits obtained?", options: ["Execution","Initiation","Closing","Monitoring and controlling"], answer: 1, feedback: "The Initiation phase defines scope, purpose, goals and feasibility, assesses risks/resources/budgets, and obtains approvals and permits." },
+  { section: "Lesson 1 — CPM, Roles & Phases", q: "Which phase runs concurrently with execution, tracking progress and using key performance indicators (KPIs) to measure it against the plan?", options: ["Initiation","Planning","Monitoring and controlling","Closing"], answer: 2, feedback: "Monitoring and controlling runs alongside execution — tracking progress, adjusting plans and using KPIs to measure progress against the plan." },
+
+  { section: "Lesson 1 — Planning, Scheduling & Key Terms", q: "Scheduling ensures excavation happens before foundation work, and electrical is installed after plumbing. This benefit of scheduling is best described as:", options: ["Coordination of tasks in the correct sequence","Increasing the project budget","Reducing the number of deliverables","Eliminating the need for inspections"], answer: 0, feedback: "Scheduling coordinates activities that must happen in a specific sequence (or simultaneously), optimizing workflows and avoiding conflicts or overlaps." },
+  { section: "Lesson 1 — Planning, Scheduling & Key Terms", q: "Building buffer times into a construction schedule to absorb weather delays or unexpected site conditions is an example of:", options: ["Scope creep","Contingency planning","Overallocation","Fast-tracking"], answer: 1, feedback: "Contingency planning adds buffer times and backup plans so the project stays on track despite unforeseen events such as adverse weather." },
+  { section: "Lesson 1 — Planning, Scheduling & Key Terms", q: "On a Gantt chart, the length of each horizontal bar represents:", options: ["The cost of the task","The duration of the task","The number of workers","The task's risk level"], answer: 1, feedback: "A Gantt chart is a bar chart where each bar is a task and its length corresponds to the task's duration; it also shows dependencies and start/end dates." },
+  { section: "Lesson 1 — Planning, Scheduling & Key Terms", q: "“Painting a wall cannot begin until the wall is built.” This is an example of which dependency type?", options: ["Start-to-Start (SS)","Finish-to-Start (FS)","Finish-to-Finish (FF)","Start-to-Finish (SF)"], answer: 1, feedback: "Finish-to-Start (FS) means a task cannot start until its predecessor is finished — the most common dependency type in project schedules." },
+  { section: "Lesson 1 — Planning, Scheduling & Key Terms", q: "In scheduling, “float” (or slack) refers to:", options: ["The total project budget","The amount of time a task can be delayed without affecting the project completion date","The number of milestones","The time spent on inspections"], answer: 1, feedback: "Float/slack is how long a task can be delayed without affecting the final delivery date. Tasks with zero float are critical — any delay pushes the end date." },
+
+  { section: "Lesson 2 — Initiation & Scope Definition", q: "The formal document that authorizes a project and provides a high-level overview, typically created by the sponsor, is the:", options: ["Gantt chart","Project charter","Work breakdown structure","Change request form"], answer: 1, feedback: "The Project Charter officially sanctions the project, outlining its scope, objectives and key stakeholders; it is typically created by the project sponsor or senior leadership." },
+  { section: "Lesson 2 — Initiation & Scope Definition", q: "Customers, suppliers and regulatory bodies are examples of:", options: ["Internal stakeholders","External stakeholders","Project sponsors","Work packages"], answer: 1, feedback: "External stakeholders include customers, suppliers and regulatory bodies; internal stakeholders are project team members, department heads and organizational leaders." },
+  { section: "Lesson 2 — Initiation & Scope Definition", q: "Clearly defining what is included and excluded from a project primarily helps to prevent:", options: ["Scope creep","Resource leveling","Milestone tracking","Baseline setting"], answer: 0, feedback: "A clear scope sets boundaries and prevents scope creep — uncontrolled changes or continuous growth in a project's scope." },
+  { section: "Lesson 2 — Initiation & Scope Definition", q: "In the SMART criteria for objectives, the “M” stands for:", options: ["Manageable","Measurable","Motivational","Mandatory"], answer: 1, feedback: "SMART = Specific, Measurable, Achievable, Relevant, Time-bound. Measurable means the objective has clear criteria (e.g., time, cost or quality metrics) to track progress." },
+  { section: "Lesson 2 — Initiation & Scope Definition", q: "Why is it important to list a project's exclusions during scope definition?", options: ["To increase the budget","To define what is NOT part of the project and prevent misunderstandings and scope creep","To assign the critical path","To choose the scheduling software"], answer: 1, feedback: "Identifying exclusions defines limits early, preventing misunderstandings and scope creep by clarifying tasks or deliverables outside the project's focus." },
+
+  { section: "Lesson 2 — WBS & Scope Control", q: "A Work Breakdown Structure (WBS) is best described as:", options: ["A financial forecast","A hierarchical decomposition of the total project scope into smaller, manageable components","A list of stakeholders","A risk register"], answer: 1, feedback: "The WBS is a hierarchical decomposition of the total scope into smaller components (work packages), making planning, tracking and execution easier." },
+  { section: "Lesson 2 — WBS & Scope Control", q: "Within a WBS, the smallest unit of work that can be individually assigned, tracked and completed is called a:", options: ["Milestone","Work package","Baseline","Change request"], answer: 1, feedback: "Work packages are the lowest-level WBS components — discrete tasks with defined scope, resources, timelines and deliverables that can be individually assigned and tracked." },
+  { section: "Lesson 2 — WBS & Scope Control", q: "Scope verification mainly involves:", options: ["Obtaining formal sign-off/acceptance from stakeholders that deliverables meet requirements","Buying the materials","Hiring the subcontractors","Drawing the Gantt chart"], answer: 0, feedback: "Scope verification compares deliverables against requirements and obtains formal acceptance (sign-off) from stakeholders that the scope has been met." },
+  { section: "Lesson 2 — WBS & Scope Control", q: "To prevent scope creep, changes to the project scope should be handled through:", options: ["Informal verbal agreements","A formal change control process (e.g., a change control board)","Ignoring the requests","The marketing department"], answer: 1, feedback: "Scope control manages changes systematically through a formal change control process — evaluating, approving or rejecting requests via the team, stakeholders and a change control board (CCB)." },
+  { section: "Lesson 2 — WBS & Scope Control", q: "Which performance metric is used in scope control to measure work completed versus what was planned and to identify scope variances?", options: ["Earned Value Management (EVM)","Gantt charting","The SMART criteria","Resource leveling"], answer: 0, feedback: "Earned Value Management (EVM) measures completed work against the plan (the scope baseline) to identify variances during scope control." },
+
+  { section: "Lesson 3 — Critical Path & Precedence Diagrams", q: "The Critical Path Method (CPM) identifies the:", options: ["Cheapest sequence of tasks","Longest sequence of dependent tasks, which determines the minimum project duration","Shortest task in the project","Number of stakeholders"], answer: 1, feedback: "CPM identifies the longest sequence of dependent tasks (the critical path), which determines the minimum time needed to complete the project." },
+  { section: "Lesson 3 — Critical Path & Precedence Diagrams", q: "A noted limitation of CPM is that it:", options: ["Cannot show dependencies","Primarily focuses on time and may not account for limited resources unless combined with resource leveling","Only works for software projects","Ignores task durations entirely"], answer: 1, feedback: "CPM focuses on time and doesn't inherently account for limited resources — it must be combined with techniques like resource leveling for that." },
+  { section: "Lesson 3 — Critical Path & Precedence Diagrams", q: "In the Precedence Diagram Method (PDM), tasks are represented as ______ and their relationships as ______.", options: ["arrows; nodes","nodes (rectangles); arrows","bars; dots","circles; lines only"], answer: 1, feedback: "In PDM, each activity is a node (usually a rectangle) and arrows connect nodes to show sequence and dependencies — forming the basis of the critical path method." },
+  { section: "Lesson 3 — Critical Path & Precedence Diagrams", q: "Which dependency type is described as the most common in project schedules?", options: ["Start-to-Finish (SF)","Finish-to-Start (FS)","Finish-to-Finish (FF)","Start-to-Start (SS)"], answer: 1, feedback: "Finish-to-Start (FS) — a task cannot start until its predecessor finishes — is the most common dependency type." },
+  { section: "Lesson 3 — Critical Path & Precedence Diagrams", q: "Pouring concrete and leveling the poured concrete can begin at the same time. This is an example of which dependency?", options: ["Finish-to-Start (FS)","Start-to-Start (SS)","Finish-to-Finish (FF)","Start-to-Finish (SF)"], answer: 1, feedback: "Start-to-Start (SS) means a task cannot start until its predecessor starts; both can then proceed in parallel — like pouring and leveling concrete." },
+
+  { section: "Lesson 3 — Scheduling Software & Schedules", q: "Which scheduling tool is recognized as the industry standard for large-scale, complex projects and was developed by Oracle?", options: ["Microsoft Project","Primavera P6","Slack","Jira"], answer: 1, feedback: "Primavera P6 (Oracle) is the industry standard for large-scale, complex projects, offering resource leveling, risk analysis and multi-project scheduling." },
+  { section: "Lesson 3 — Scheduling Software & Schedules", q: "Which tool is known for its user-friendly interface and seamless integration with Microsoft Office, making it well-suited to smaller and mid-sized projects?", options: ["Primavera P6","Microsoft Project","AutoCAD","Photoshop"], answer: 1, feedback: "Microsoft Project is user-friendly and integrates with the Office suite (Teams, SharePoint), making it a good fit for smaller to mid-sized projects." },
+  { section: "Lesson 3 — Scheduling Software & Schedules", q: "When creating a schedule, setting the initial approved schedule as a “baseline” is done in order to:", options: ["Delete the critical path","Compare future progress against it and assess any deviations","Remove all dependencies","Skip resource allocation"], answer: 1, feedback: "The schedule baseline is the initial schedule saved to compare future progress against, so deviations can be measured and managed." },
+  { section: "Lesson 3 — Scheduling Software & Schedules", q: "Using a scheduling tool to evaluate alternative scenarios and understand the potential impact of changes, risks or resource reallocation is called:", options: ["Baseline comparison","What-if analysis","Gantt charting","Formal acceptance"], answer: 1, feedback: "What-if analysis evaluates alternative scenarios to proactively understand and manage the impact of changes, risks or resource reallocation on the timeline." },
+  { section: "Lesson 3 — Scheduling Software & Schedules", q: "Which feature of scheduling software automatically calculates and highlights the tasks that drive the project's completion date?", options: ["Critical path analysis","Payroll processing","Email marketing","3D rendering"], answer: 0, feedback: "Critical path analysis is a core feature — the software automatically calculates and highlights the critical path (the tasks that determine the finish date)." }
+];
+
+let score = 0, answered = 0;
+const total = questions.length;
+document.getElementById('remaining-display').textContent = total;
+document.getElementById('progress-text').textContent = `0 of ${total} completed`;
+document.getElementById('res-total').textContent = total;
+
+function shuffleOptions() {
+  questions.forEach(q => {
+    const correctText = q.options[q.answer];
+    for (let i = q.options.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [q.options[i], q.options[j]] = [q.options[j], q.options[i]];
+    }
+    q.answer = q.options.indexOf(correctText);
+  });
+}
+
+function buildQuiz() {
+  const root = document.getElementById('quiz-root');
+  root.innerHTML = '';
+  let currentSection = '';
+  let sectionCount = {};
+  questions.forEach(q => { sectionCount[q.section] = (sectionCount[q.section] || 0) + 1; });
+  questions.forEach((q, i) => {
+    if (q.section !== currentSection) {
+      currentSection = q.section;
+      const startNum = i + 1;
+      const endNum = i + sectionCount[currentSection];
+      const sh = document.createElement('div');
+      sh.className = 'section-header';
+      sh.innerHTML = `<span class="section-pill">${q.section}</span><div class="section-line"></div><span class="section-count">Q${startNum}–Q${endNum}</span>`;
+      root.appendChild(sh);
+      const qa = document.createElement('div');
+      qa.className = 'quiz-area';
+      root.appendChild(qa);
+    }
+    const qa = root.querySelector('.quiz-area:last-child');
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = 'card-' + i;
+    const letters = ['A','B','C','D'];
+    const optHtml = q.options.map((opt, oi) => `<button class="option-btn" onclick="selectAnswer(${i}, ${oi})" id="opt-${i}-${oi}"><span class="option-letter">${letters[oi]}</span><span>${opt}</span></button>`).join('');
+    card.innerHTML = `<div class="q-header"><span class="q-num">Q${i+1}</span><span class="q-text">${q.q}</span></div><div class="q-options">${optHtml}</div><div class="feedback" id="feedback-${i}"></div>`;
+    qa.appendChild(card);
+  });
+}
+
+function selectAnswer(qIndex, optIndex) {
+  const q = questions[qIndex];
+  if (document.getElementById(`opt-${qIndex}-0`).disabled) return;
+  const correct = q.answer === optIndex;
+  if (correct) score++;
+  answered++;
+  for (let i = 0; i < q.options.length; i++) {
+    const btn = document.getElementById(`opt-${qIndex}-${i}`);
+    btn.disabled = true;
+    if (i === q.answer) btn.classList.add('correct');
+    else if (i === optIndex && !correct) btn.classList.add('wrong');
+  }
+  const card = document.getElementById('card-' + qIndex);
+  card.classList.add(correct ? 'answered-correct' : 'answered-wrong');
+  const fb = document.getElementById('feedback-' + qIndex);
+  fb.className = 'feedback show ' + (correct ? 'correct-fb' : 'wrong-fb');
+  fb.innerHTML = correct ? `<strong>Correct!</strong> ${q.feedback}` : `<strong>Incorrect.</strong> ${q.feedback}`;
+  updateScore();
+  if (answered === total) setTimeout(showResults, 600);
+}
+
+function updateScore() {
+  document.getElementById('score-display').textContent = score;
+  document.getElementById('answered-display').textContent = answered;
+  document.getElementById('remaining-display').textContent = total - answered;
+  const pct = Math.round((answered / total) * 100);
+  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = `${answered} of ${total} completed`;
+  document.getElementById('progress-pct').textContent = pct + '%';
+}
+
+function showResults() {
+  const panel = document.getElementById('results-panel');
+  panel.classList.add('show');
+  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const pct = Math.round((score / total) * 100);
+  document.getElementById('final-score').textContent = score + '/' + total;
+  document.getElementById('final-pct').textContent = pct + '% correct';
+  document.getElementById('res-correct').textContent = score;
+  document.getElementById('res-wrong').textContent = total - score;
+}
+
+function restartQuiz() {
+  score = 0; answered = 0;
+  updateScore();
+  document.getElementById('results-panel').classList.remove('show');
+  shuffleOptions();
+  buildQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+shuffleOptions();
+buildQuiz();
+</script>
+</body>
+</html>

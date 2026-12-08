@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>008-CMD Lean Construction &mdash; Interactive Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EEF0EC; --surface:#F9FAF7; --ink:#1C2733; --muted:#56616C; --line:#C9CEC8;
+  --va:#2F7D4F; --va-bg:#DCEFE2; --nnva:#A8740A; --nnva-bg:#F6EACB; --waste:#B3412F; --waste-bg:#F5DCD6;
+  --blue:#2B5F8E; --blue-bg:#DCE7F2; --tape:#F2C230;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#161B20; --surface:#1F262D; --ink:#E7EAE6; --muted:#9AA4AD; --line:#34404A;
+    --va:#63BD86; --va-bg:#1E3A29; --nnva:#E3B350; --nnva-bg:#3A301A; --waste:#E57C69; --waste-bg:#40231E;
+    --blue:#86B4E0; --blue-bg:#1E2F40; --tape:#E8BC34;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#161B20; --surface:#1F262D; --ink:#E7EAE6; --muted:#9AA4AD; --line:#34404A;
+  --va:#63BD86; --va-bg:#1E3A29; --nnva:#E3B350; --nnva-bg:#3A301A; --waste:#E57C69; --waste-bg:#40231E;
+  --blue:#86B4E0; --blue-bg:#1E2F40; --tape:#E8BC34;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 "Public Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+h1,h2,h3{font-family:"Archivo","Arial Narrow",Arial,sans-serif;line-height:1.1;margin:0}
+h2{font-size:clamp(1.9rem,4.5vw,2.8rem);font-stretch:75%;font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.25rem;font-weight:700;font-stretch:90%}
+p{margin:.6em 0}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.prose{max-width:68ch}
+
+/* nav */
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+nav.top a{flex:none;text-decoration:none;color:var(--muted);font-weight:600;font-size:.9rem;padding:6px 10px;border-radius:4px}
+nav.top a:hover{color:var(--ink);background:var(--surface)}
+
+/* hero */
+header.hero{padding:56px 0 40px}
+.hero h1{font-size:clamp(3rem,11vw,7.5rem);font-stretch:62%;font-weight:800;letter-spacing:-.02em;line-height:.9}
+.hero h1 span{display:block;font-stretch:125%;font-weight:500;font-size:.34em;letter-spacing:0;color:var(--muted);margin-top:.35em}
+.hero .lede{font-size:1.2rem;max-width:58ch;margin-top:22px}
+.pipe{margin-top:30px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;overflow-x:auto}
+.pipe svg{display:block;min-width:620px;width:100%;height:auto}
+
+section{padding:48px 0;border-top:1px solid var(--line)}
+section > .wrap > h2{margin-bottom:10px}
+
+/* tables */
+.tbl{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.97rem}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font-family:"Archivo",Arial,sans-serif;font-stretch:90%;font-weight:700;background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+.letter{display:inline-grid;place-items:center;width:1.8em;height:1.8em;border-radius:3px;background:var(--tape);color:#1C2733;font-family:Archivo,Arial,sans-serif;font-weight:800;margin-right:8px}
+
+/* chips/buttons */
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--surface)}
+.seg button{font:inherit;font-weight:600;font-size:.95rem;border:0;background:transparent;color:var(--ink);padding:9px 16px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.btn{font:inherit;font-weight:600;font-size:.95rem;border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:6px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;color:var(--muted);margin:12px 0}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+
+/* PDCA */
+.two{display:grid;grid-template-columns:1fr;gap:24px;align-items:start}
+@media (min-width:820px){.two{grid-template-columns:1.1fr .9fr}}
+.cycle{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px}
+.cycle svg{width:100%;height:auto;display:block}
+.cycle g.st{cursor:pointer}
+.cycle .note{min-height:3.2em;font-size:.95rem;margin:8px 4px 2px}
+
+/* VSM */
+.vsm{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;margin-top:18px}
+.vsm-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.flow{display:flex;gap:0;overflow-x:auto;padding:18px 2px 8px}
+.step{flex:none;width:118px;display:flex;flex-direction:column;align-items:stretch;position:relative;transition:opacity .35s, width .35s}
+.step .box{border:2px solid;border-radius:5px;padding:8px;font-size:.82rem;line-height:1.3;min-height:74px;font-weight:600}
+.step .t{font-family:Archivo,Arial,sans-serif;font-weight:700;font-size:.95rem;margin-top:6px;text-align:center}
+.step:not(:last-child)::after{content:"";position:absolute;right:-2px;top:34px;width:10px;height:2px;background:var(--muted)}
+.step{margin-right:12px}
+.step.va .box{border-color:var(--va);background:var(--va-bg)}
+.step.nnva .box{border-color:var(--nnva);background:var(--nnva-bg)}
+.step.waste .box{border-color:var(--waste);background:var(--waste-bg)}
+.step.gone{opacity:.28}
+.step.gone .box{border-style:dashed;text-decoration:line-through}
+.timeline{display:flex;height:22px;border-radius:4px;overflow:hidden;border:1px solid var(--line);margin-top:10px}
+.timeline div{transition:flex-grow .45s}
+.timeline .va{background:var(--va)} .timeline .nnva{background:var(--nnva)} .timeline .waste{background:var(--waste)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.stat{border-left:4px solid var(--line);padding:4px 12px}
+.stat b{display:block;font-family:Archivo,Arial,sans-serif;font-size:1.9rem;font-stretch:75%;line-height:1.1}
+.stat span{font-size:.85rem;color:var(--muted)}
+.stat.good{border-color:var(--va)}
+.vsm .explain{font-size:.95rem;color:var(--muted);margin-top:12px}
+
+/* LPS levels */
+.levels{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.lv{font:inherit;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 14px;border-radius:5px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.lv small{color:var(--muted);font-weight:400;white-space:nowrap}
+.lv[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-bg);box-shadow:inset 4px 0 0 var(--blue)}
+.lv b{font-weight:700}
+.detail{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.detail dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.95rem}
+.detail dt{font-weight:700}
+.detail dd{margin:0}
+
+/* pull board */
+.board{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;margin-top:18px}
+.lane{display:flex;gap:10px;align-items:stretch;overflow-x:auto;padding:14px 2px 6px;min-height:130px}
+.note-card{flex:none;width:130px;padding:10px;border-radius:3px;font-size:.85rem;line-height:1.3;color:#1C2733;box-shadow:0 1px 0 rgba(0,0,0,.15);opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .35s}
+.note-card.show{opacity:1;transform:none}
+.note-card b{display:block;font-size:.78rem;margin-bottom:4px;opacity:.75}
+.milestone{flex:none;width:130px;border:2px solid var(--ink);border-radius:3px;padding:10px;font-weight:700;font-size:.9rem;display:flex;align-items:center}
+.board .ctrl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.board .msg{font-size:.95rem;color:var(--muted);margin-top:8px;min-height:1.6em}
+
+/* PPC */
+.ppc{display:grid;grid-template-columns:1fr;gap:18px;margin-top:18px}
+@media (min-width:820px){.ppc{grid-template-columns:1.4fr .6fr}}
+.ppc ul{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.ppc li{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:9px 14px;border-bottom:1px solid var(--line);font-size:.95rem}
+.ppc li:last-child{border-bottom:0}
+.ppc label{display:flex;gap:10px;align-items:center;flex:1;min-width:200px;cursor:pointer}
+.ppc input{width:18px;height:18px;accent-color:var(--va)}
+.ppc select{font:inherit;font-size:.85rem;padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink)}
+.gauge{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;text-align:center}
+.gauge b{font-family:Archivo,Arial,sans-serif;font-stretch:70%;font-size:4rem;line-height:1;display:block}
+.gauge .bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:12px 0}
+.gauge .bar div{height:100%;background:var(--va);transition:width .3s}
+.gauge p{font-size:.9rem;color:var(--muted);text-align:left}
+.reasons{font-size:.9rem;text-align:left;margin-top:8px}
+
+/* balance */
+.scale{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px;margin-top:18px}
+.scale svg{width:100%;height:auto;display:block;max-width:620px;margin:0 auto}
+
+/* quiz */
+.q{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 18px;margin-top:14px}
+.q .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.q .opts button{font:inherit;font-size:.95rem;padding:8px 12px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--ink);cursor:pointer;text-align:left}
+.q .opts button.right{border-color:var(--va);background:var(--va-bg)}
+.q .opts button.wrong{border-color:var(--waste);background:var(--waste-bg)}
+.q .fb{font-size:.95rem;margin-top:8px;min-height:1.4em}
+
+footer{padding:36px 0 50px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+.hublink{display:inline-block;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;
+  color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:6px 13px;margin:16px 0 0}
+.hublink:hover{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+footer .hublink{margin:0 0 14px}
+@media print{.hublink,nav.top{display:none}}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Sections">
+  <div class="wrap">
+    <a href="#principles">Principles</a>
+    <a href="#waste">Waste</a>
+    <a href="#vsm">Value Stream Mapping</a>
+    <a href="#lps">Last Planner System</a>
+    <a href="#pull">Pull planning</a>
+    <a href="#tvd">Target Value Design</a>
+    <a href="#tradeoffs">Benefits and challenges</a>
+    <a href="#check">Check yourself</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="hublink" href="index.html" style="margin:0 0 20px">&larr; Back to course hub</a>
+    <h1>Lean Construction<span>More value for the owner, less waste on site</span></h1>
+    <p class="lede">Lean Construction is a way of running projects that keeps asking one question: does this activity add something the customer is paying for? If it does, protect it. If it does not, reduce it or remove it.</p>
+    <div class="pipe" role="img" aria-label="Diagram: resources enter a construction process, the finished building comes out as value, and waste such as waiting, rework and extra handling drops out of the process.">
+      <svg viewBox="0 0 760 170" xmlns="http://www.w3.org/2000/svg">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+        <g font-family="Public Sans, Arial, sans-serif" font-size="14" fill="var(--ink)" style="color:var(--muted)">
+          <rect x="10" y="40" width="140" height="60" rx="5" fill="var(--blue-bg)" stroke="var(--blue)" stroke-width="2"/>
+          <text x="80" y="66" text-anchor="middle" font-weight="700">Inputs</text>
+          <text x="80" y="86" text-anchor="middle" font-size="12">labour, materials, time</text>
+          <line x1="152" y1="70" x2="238" y2="70" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/>
+          <rect x="240" y="30" width="260" height="80" rx="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+          <text x="370" y="64" text-anchor="middle" font-weight="700">Construction process</text>
+          <text x="370" y="86" text-anchor="middle" font-size="12">design, procure, build, hand over</text>
+          <line x1="502" y1="70" x2="588" y2="70" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/>
+          <rect x="590" y="40" width="160" height="60" rx="5" fill="var(--va-bg)" stroke="var(--va)" stroke-width="2"/>
+          <text x="670" y="66" text-anchor="middle" font-weight="700">Value</text>
+          <text x="670" y="86" text-anchor="middle" font-size="12">what the owner wanted</text>
+          <line x1="370" y1="112" x2="370" y2="138" stroke="var(--waste)" stroke-width="2" stroke-dasharray="4 3"/>
+          <rect x="250" y="138" width="240" height="28" rx="4" fill="var(--waste-bg)" stroke="var(--waste)"/>
+          <text x="370" y="157" text-anchor="middle" font-size="12.5">Waste: waiting, rework, extra handling</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section id="principles">
+  <div class="wrap">
+    <h2>Three key principles</h2>
+    <p class="prose">Every Lean tool is built on the same three ideas. Think of them as the rules of the game; the techniques later on are ways of playing it.</p>
+    <div class="two">
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Principle</th><th>What it means</th><th>On a real site</th></tr></thead>
+          <tbody>
+            <tr><td>Value creation</td><td>Define value from the owner's point of view and organize the work around delivering it.</td><td>Confirm what the client really needs (for example, a clinic that opens on time) before optimizing anything else.</td></tr>
+            <tr><td>Waste elimination</td><td>Find activities that use time or money but add nothing the customer values, then remove them.</td><td>Deliver drywall straight to the floor instead of storing it in a yard and moving it twice.</td></tr>
+            <tr><td>Continuous improvement</td><td>Make small, regular improvements based on what actually happened, not one big change.</td><td>Each week, review why planned tasks were missed and fix the cause before the next week.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cycle">
+        <h3 style="margin:4px 4px 6px">The improvement cycle</h3>
+        <svg viewBox="0 0 300 250" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Plan, Do, Check, Act cycle. Select a stage to read about it.">
+          <defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
+          <circle cx="150" cy="125" r="78" fill="none" stroke="var(--line)" stroke-width="2"/>
+          <path d="M 205 70 A 78 78 0 0 1 205 180" fill="none" stroke="var(--muted)" stroke-width="2" marker-end="url(#ah2)"/>
+          <path d="M 95 180 A 78 78 0 0 1 95 70" fill="none" stroke="var(--muted)" stroke-width="2" marker-end="url(#ah2)"/>
+          <g font-family="Archivo, Arial, sans-serif" font-weight="700" font-size="15" text-anchor="middle">
+            <g class="st" tabindex="0" data-s="0"><rect x="110" y="18" width="80" height="34" rx="5" fill="var(--blue-bg)" stroke="var(--blue)" stroke-width="2"/><text x="150" y="40" fill="var(--ink)">Plan</text></g>
+            <g class="st" tabindex="0" data-s="1"><rect x="212" y="108" width="80" height="34" rx="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><text x="252" y="130" fill="var(--ink)">Do</text></g>
+            <g class="st" tabindex="0" data-s="2"><rect x="110" y="198" width="80" height="34" rx="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><text x="150" y="220" fill="var(--ink)">Check</text></g>
+            <g class="st" tabindex="0" data-s="3"><rect x="8" y="108" width="80" height="34" rx="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><text x="48" y="130" fill="var(--ink)">Act</text></g>
+          </g>
+        </svg>
+        <p class="note" id="pdcaNote" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="waste">
+  <div class="wrap">
+    <h2>What counts as waste</h2>
+    <p class="prose">Lean sorts every activity into three groups. Only the first one is what the owner is paying for.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Type of activity</th><th>Definition</th><th>Example</th><th>What to do</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--va)">Value-adding</td><td>Physically changes the product in a way the owner wants.</td><td>Pouring a slab, hanging drywall</td><td>Protect and do it right the first time</td></tr>
+          <tr><td style="color:var(--nnva)">Necessary but non-value-adding</td><td>Adds no value directly but is required (safety, law, contract).</td><td>Inspections, permits, safety briefings</td><td>Keep it, but make it as quick as possible</td></tr>
+          <tr><td style="color:var(--waste)">Waste</td><td>Uses time or money and adds nothing.</td><td>Waiting for materials, fixing errors</td><td>Remove it</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="prose">A common memory aid for the types of waste is <b>DOWNTIME</b>:</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Waste</th><th>Construction example</th></tr></thead>
+        <tbody>
+          <tr><td><span class="letter">D</span>Defects</td><td>Tearing out ductwork installed at the wrong height</td></tr>
+          <tr><td><span class="letter">O</span>Overproduction</td><td>Prefabricating rebar cages weeks before the formwork is ready</td></tr>
+          <tr><td><span class="letter">W</span>Waiting</td><td>A crew standing idle until the concrete pump arrives</td></tr>
+          <tr><td><span class="letter">N</span>Non-utilized talent</td><td>Ignoring the foreman's idea for a faster installation sequence</td></tr>
+          <tr><td><span class="letter">T</span>Transportation</td><td>Moving pallets around the site several times before use</td></tr>
+          <tr><td><span class="letter">I</span>Inventory</td><td>Large stockpiles of material that get damaged by weather</td></tr>
+          <tr><td><span class="letter">M</span>Motion</td><td>Workers walking back to the trailer for tools they could keep nearby</td></tr>
+          <tr><td><span class="letter">E</span>Extra processing</td><td>Filling out the same report in three different systems</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="vsm">
+  <div class="wrap">
+    <h2>Value Stream Mapping</h2>
+    <p class="prose">A value stream map draws every step that materials and information go through, from order to finished work, and records how long each step takes. Once the whole flow is visible, the team can see where time is being lost and redesign the process. The first map shows how work is done today (current state). The second shows how it could be done (future state).</p>
+
+    <div class="vsm">
+      <div class="vsm-head">
+        <h3>Example: drywall for one floor</h3>
+        <div class="seg" role="group" aria-label="Map view">
+          <button type="button" aria-pressed="true" data-v="current">Current state</button>
+          <button type="button" aria-pressed="false" data-v="future">Future state</button>
+        </div>
+      </div>
+      <div class="key">
+        <span><i style="background:var(--va)"></i>Value-adding</span>
+        <span><i style="background:var(--nnva)"></i>Necessary, non-value-adding</span>
+        <span><i style="background:var(--waste)"></i>Waste</span>
+      </div>
+      <div class="flow" id="flow"></div>
+      <div class="timeline" id="timeline" aria-hidden="true"></div>
+      <div class="stats">
+        <div class="stat"><b id="sLead">0</b><span>Total lead time (days)</span></div>
+        <div class="stat"><b id="sVA">0</b><span>Value-adding time (days)</span></div>
+        <div class="stat good"><b id="sPct">0%</b><span>Share of time that adds value</span></div>
+      </div>
+      <p class="explain" id="vsmExplain"></p>
+    </div>
+
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Step</th><th>How to do it</th></tr></thead>
+        <tbody>
+          <tr><td>1. Pick one process</td><td>Choose a repeated process with a clear start and end, such as ordering and installing one material.</td></tr>
+          <tr><td>2. Walk the process</td><td>Follow the material and paperwork on site and record each step and its time.</td></tr>
+          <tr><td>3. Classify each step</td><td>Mark it as value-adding, necessary non-value-adding, or waste.</td></tr>
+          <tr><td>4. Draw the future state</td><td>Remove waste steps, shorten necessary ones, and connect the rest into a smooth flow.</td></tr>
+          <tr><td>5. Act and repeat</td><td>Trial the new process, measure it, and map again.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="lps">
+  <div class="wrap">
+    <h2>The Last Planner System</h2>
+    <p class="prose">The "last planner" is the person closest to the work, usually the foreman or crew lead, who decides what will actually get done tomorrow. The Last Planner System brings these people into planning instead of handing them a schedule made in the office. Planning moves from long-range goals down to daily commitments, and each level adds more detail. Select a level to see how it works.</p>
+    <div class="two">
+      <div class="levels" id="levels" role="group" aria-label="Last Planner levels"></div>
+      <div class="detail" id="lvDetail" aria-live="polite"></div>
+    </div>
+
+    <h3 style="margin-top:34px">Measuring reliability: Percent Plan Complete (PPC)</h3>
+    <p class="prose">Each week the team counts how many of its promised tasks were fully completed. PPC = completed tasks ÷ planned tasks × 100. For tasks that were missed, the team records why, so the cause can be fixed. Tick the tasks below to try it.</p>
+    <div class="ppc">
+      <ul id="ppcList"></ul>
+      <div class="gauge">
+        <b id="ppcVal">0%</b>
+        <span>PPC this week</span>
+        <div class="bar"><div id="ppcBar" style="width:0"></div></div>
+        <p id="ppcMsg"></p>
+        <div class="reasons" id="ppcReasons"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pull">
+  <div class="wrap">
+    <h2>Pull planning</h2>
+    <p class="prose">In pull planning, the trades stand at a wall and start from a milestone, then work backward. Each trade asks, "What do I need finished before I can start?" This way work is only released when the next trade is ready for it, and handoffs are agreed face to face. Press the button to build a pull plan step by step.</p>
+    <div class="board">
+      <div class="ctrl">
+        <button class="btn" type="button" id="pullBtn">Add next task</button>
+        <button class="btn ghost" type="button" id="pullReset">Start over</button>
+      </div>
+      <div class="lane" id="lane"><div class="milestone">Milestone: Floor 4 ready for flooring</div></div>
+      <p class="msg" id="pullMsg" aria-live="polite">Start at the milestone on the left. Each new note is the work that must come before the one next to it.</p>
+    </div>
+
+    <div class="tbl">
+      <table>
+        <thead><tr><th></th><th>Push scheduling (traditional)</th><th>Pull planning (Lean)</th></tr></thead>
+        <tbody>
+          <tr><td>Who plans</td><td>Scheduler or project manager</td><td>All trades together</td></tr>
+          <tr><td>Direction</td><td>Forward from the start date</td><td>Backward from a milestone</td></tr>
+          <tr><td>When work starts</td><td>When the schedule says so</td><td>When the previous trade is truly done and the next is ready</td></tr>
+          <tr><td>Handoffs</td><td>Assumed</td><td>Agreed in person between trades</td></tr>
+          <tr><td>Reaction to change</td><td>Schedule revised later, often after delays</td><td>Adjusted in short intervals, so bottlenecks are caught early</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="tvd">
+  <div class="wrap">
+    <h2>Target Value Design</h2>
+    <p class="prose">Target Value Design (TVD) is a fundamental aspect of Lean Construction that focuses on aligning
+    project goals with budget constraints to control costs and enhance project efficiency. In TVD, the project owner
+    sets a strict budget that the design and construction teams must adhere to throughout the project lifecycle. By
+    dividing the budget among different design disciplines and ensuring that design decisions align with cost targets,
+    TVD promotes cost-effective decision-making and fosters collaboration among stakeholders.</p>
+
+    <div class="tbl">
+      <table>
+        <thead><tr><th></th><th>Traditional design</th><th>Target Value Design</th></tr></thead>
+        <tbody>
+          <tr><td>Order of work</td><td>Design first, then price it</td><td>Set the budget first, then design to it</td></tr>
+          <tr><td>What the budget is</td><td>An outcome of the design</td><td>A constraint the design must respect</td></tr>
+          <tr><td>When cost is known</td><td>Late, at each estimate</td><td>Continuously, as design decisions are made</td></tr>
+          <tr><td>Response to an overrun</td><td>Redesign or cut scope after the fact</td><td>Steer the design back before the cost is committed</td></tr>
+          <tr><td>Who is in the room</td><td>Designers, then contractors later</td><td>Owner, design engineers and major subcontractors from the start</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:34px">How it is implemented</h3>
+    <p class="prose">The implementation of TVD involves several steps, including setting a target cost, conducting value
+    engineering studies, and actively managing owner contingency logs. By engaging all project participants in the TVD
+    process, from the project owner to the design engineers and major subcontractors, teams can work together to achieve
+    cost-effective design solutions that meet project objectives within budget constraints.</p>
+
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Step</th><th>What it involves</th><th>Why it matters</th></tr></thead>
+        <tbody>
+          <tr><td>Set a target cost</td><td>The owner fixes the budget the project must be delivered within, and it is divided among the design disciplines.</td><td>Every discipline knows its own ceiling, so cost is managed where the decisions are made.</td></tr>
+          <tr><td>Conduct value engineering studies</td><td>Analyze the functions of the project to find ways of achieving them at lower cost without losing quality or performance.</td><td>Savings come from rethinking how a function is delivered, not from cutting what the owner is paying for.</td></tr>
+          <tr><td>Actively manage owner contingency logs</td><td>Track the owner's reserve as it is drawn down or released, decision by decision.</td><td>The team sees at any moment how much room is left, so contingency is spent deliberately rather than quietly absorbed.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="prose" style="margin-top:22px">TVD encourages early collaboration, proactive cost management, and
+    value-driven decision-making, leading to successful project outcomes and stakeholder satisfaction.</p>
+  </div>
+</section>
+
+<section id="tradeoffs">
+  <div class="wrap">
+    <h2>Benefits and challenges</h2>
+    <p class="prose">Lean is not free. It asks organizations to change how people work together. The case for it is that the benefits keep growing over time while most of the costs come at the start.</p>
+    <div class="scale" role="img" aria-label="Balance diagram: long-term benefits outweigh short-term challenges.">
+      <svg viewBox="0 0 620 230" xmlns="http://www.w3.org/2000/svg">
+        <g font-family="Public Sans, Arial, sans-serif" font-size="13" fill="var(--ink)" text-anchor="middle">
+          <polygon points="310,200 290,226 330,226" fill="var(--ink)"/>
+          <line x1="310" y1="200" x2="310" y2="60" stroke="var(--ink)" stroke-width="3"/>
+          <line x1="120" y1="40" x2="500" y2="88" stroke="var(--ink)" stroke-width="4"/>
+          <line x1="140" y1="42" x2="140" y2="70" stroke="var(--muted)" stroke-width="1.5"/>
+          <line x1="480" y1="86" x2="480" y2="114" stroke="var(--muted)" stroke-width="1.5"/>
+          <rect x="40" y="70" width="200" height="86" rx="5" fill="var(--waste-bg)" stroke="var(--waste)" stroke-width="2"/>
+          <text x="140" y="94" font-weight="700">Challenges (early)</text>
+          <text x="140" y="116">Culture change</text>
+          <text x="140" y="134">Training and expertise</text>
+          <text x="140" y="150">Start-up costs</text>
+          <rect x="380" y="114" width="200" height="104" rx="5" fill="var(--va-bg)" stroke="var(--va)" stroke-width="2"/>
+          <text x="480" y="138" font-weight="700">Benefits (long term)</text>
+          <text x="480" y="160">Fewer delays, lower cost</text>
+          <text x="480" y="178">Better quality</text>
+          <text x="480" y="196">Happier clients</text>
+          <text x="480" y="212">Sustainable growth</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Benefit</th><th>Where it comes from</th></tr></thead>
+        <tbody>
+          <tr><td>Cost savings</td><td>Less rework, less idle time, less material damaged in storage</td></tr>
+          <tr><td>Improved quality</td><td>Problems are caught at the source and trades plan handoffs together</td></tr>
+          <tr><td>Higher efficiency</td><td>Smoother flow of work with fewer stops and starts</td></tr>
+          <tr><td>Fewer project delays</td><td>Constraints are removed in the lookahead before they stop work</td></tr>
+          <tr><td>Customer satisfaction</td><td>The project is organized around what the owner actually values</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Challenge</th><th>Why it happens</th><th>How teams address it</th></tr></thead>
+        <tbody>
+          <tr><td>Cultural shift</td><td>People are used to top-down schedules and blaming others for delays</td><td>Start with a pilot project and share early wins</td></tr>
+          <tr><td>Leadership commitment</td><td>Lean stalls if managers treat it as a side activity</td><td>Leaders attend planning sessions and act on what they hear</td></tr>
+          <tr><td>Resistance to change</td><td>"We have always done it this way"</td><td>Involve crews in designing the new process so they own it</td></tr>
+          <tr><td>Lack of expertise</td><td>Few staff are trained in Lean methods</td><td>Train a small core team and use an experienced coach at first</td></tr>
+          <tr><td>Initial investment</td><td>Training, coaching, and meeting time cost money up front</td><td>Track savings such as reduced rework to show the return</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="check">
+  <div class="wrap">
+    <h2>Check yourself</h2>
+    <p class="prose">Four quick questions. Select an answer to see if you are right.</p>
+    <div id="quiz"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="hublink" href="index.html">&larr; Back to course hub</a>
+    <div>008-CMD Construction Finance &mdash; Lean Construction study guide. Durations in the drywall example are
+    illustrative, not industry data.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* PDCA */
+  var pdca = [
+    "Plan: identify a problem and decide on a change to try. Example: deliveries keep arriving before the floor is ready.",
+    "Do: try the change on a small scale. Example: schedule deliveries only after the pull plan confirms the floor is ready.",
+    "Check: measure what happened. Example: did storage time and damaged materials go down?",
+    "Act: if it worked, make it the standard way of working. If not, adjust and start the cycle again."
+  ];
+  var note = document.getElementById('pdcaNote');
+  var sts = document.querySelectorAll('.cycle g.st');
+  function setStage(i){
+    note.textContent = pdca[i];
+    sts.forEach(function(g, j){
+      var r = g.querySelector('rect');
+      r.setAttribute('fill', j===i ? 'var(--blue-bg)' : 'var(--surface)');
+      r.setAttribute('stroke', j===i ? 'var(--blue)' : 'var(--ink)');
+    });
+  }
+  sts.forEach(function(g){
+    var i = +g.dataset.s;
+    g.addEventListener('click', function(){ setStage(i); });
+    g.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); setStage(i); } });
+  });
+  setStage(0);
+
+  /* VSM */
+  var steps = [
+    {n:"Place material order", k:"nnva", c:0.5, f:0.5},
+    {n:"Wait for delivery", k:"waste", c:5, f:1, why:"Order is placed earlier, triggered by the pull plan"},
+    {n:"Store in laydown yard", k:"waste", c:3, f:0, why:"Delivered straight to the floor"},
+    {n:"Move to floor 4", k:"waste", c:0.5, f:0.25, why:"Crane lift booked with delivery"},
+    {n:"Wait for framers to finish", k:"waste", c:2, f:0, why:"Handoff agreed in pull planning"},
+    {n:"Hang and tape drywall", k:"va", c:3, f:3},
+    {n:"Wait for inspector", k:"waste", c:2, f:0.5, why:"Inspection booked in the lookahead plan"},
+    {n:"Inspection", k:"nnva", c:0.5, f:0.5},
+    {n:"Repair damaged boards", k:"waste", c:1, f:0, why:"No yard storage, so no weather damage"}
+  ];
+  var flow = document.getElementById('flow'), tl = document.getElementById('timeline');
+  steps.forEach(function(s, i){
+    var d = document.createElement('div');
+    d.className = 'step ' + s.k;
+    d.innerHTML = '<div class="box">'+s.n+'</div><div class="t" id="t'+i+'"></div>';
+    flow.appendChild(d); s.el = d;
+    var b = document.createElement('div'); b.className = s.k; s.bar = b; tl.appendChild(b);
+  });
+  function fmt(x){ return (Math.round(x*100)/100).toString(); }
+  function render(view){
+    var lead=0, va=0;
+    steps.forEach(function(s, i){
+      var t = view==='future' ? s.f : s.c;
+      lead += t; if(s.k==='va') va += t;
+      s.el.classList.toggle('gone', t===0);
+      document.getElementById('t'+i).textContent = t===0 ? 'removed' : fmt(t)+' d';
+      s.bar.style.flexGrow = t;
+    });
+    document.getElementById('sLead').textContent = fmt(lead);
+    document.getElementById('sVA').textContent = fmt(va);
+    document.getElementById('sPct').textContent = Math.round(va/lead*100)+'%';
+    var ex = document.getElementById('vsmExplain');
+    if(view==='current'){
+      ex.textContent = 'Today, only 3 of 17.5 days change the product. Most of the time is spent waiting, storing, and fixing damage. The bar above shows each step as a share of the total time.';
+    } else {
+      ex.innerHTML = 'Changes made: ' + steps.filter(function(s){return s.why;}).map(function(s){return s.why.toLowerCase();}).join('; ') + '. The installation itself still takes 3 days, but the total drops sharply.';
+    }
+  }
+  document.querySelectorAll('.seg button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.seg button').forEach(function(x){ x.setAttribute('aria-pressed', x===b); });
+      render(b.dataset.v);
+    });
+  });
+  render('current');
+
+  /* LPS levels */
+  var levels = [
+    {name:"Master schedule", h:"Whole project", who:"Owner, PM, key trades", q:"What should be done, and by when?", d:"Sets the major milestones such as foundation complete, building enclosed, and handover. Kept simple on purpose."},
+    {name:"Phase schedule (pull planning)", h:"One phase, 1 to 3 months", who:"All trades working in that phase", q:"In what order can the work be done?", d:"The trades plan backward from a milestone and agree on handoffs. See the pull planning section below."},
+    {name:"Lookahead plan", h:"Next 3 to 6 weeks", who:"Foremen and project engineers", q:"What can be done, if we clear the way?", d:"Tasks are screened for constraints: missing drawings, materials, permits, equipment. Each constraint gets an owner and a date to remove it. This is called making work ready."},
+    {name:"Weekly work plan", h:"Next week", who:"Last planners (foremen)", q:"What will we do?", d:"Each foreman promises only tasks that are free of constraints. These promises are the commitments that PPC measures."},
+    {name:"Daily huddle", h:"Today", who:"Crews and foremen", q:"Are we on track, and what is in the way?", d:"A short standing meeting to confirm the day's work and raise problems early so they can be solved in real time."},
+    {name:"Learning", h:"Every week", who:"Whole team", q:"What did we do, and what did we learn?", d:"The team calculates PPC and discusses the reasons tasks were missed. The fixes feed back into the next lookahead."}
+  ];
+  var lvBox = document.getElementById('levels'), det = document.getElementById('lvDetail');
+  levels.forEach(function(l, i){
+    var b = document.createElement('button');
+    b.type='button'; b.className='lv';
+    b.style.marginLeft = (i<5 ? i*10 : 0) + 'px';
+    b.innerHTML = '<b>'+l.name+'</b><small>'+l.h+'</small>';
+    b.addEventListener('click', function(){ pick(i); });
+    lvBox.appendChild(b); l.btn = b;
+  });
+  function pick(i){
+    levels.forEach(function(l, j){ l.btn.setAttribute('aria-pressed', i===j); });
+    var l = levels[i];
+    det.innerHTML = '<h3>'+l.name+'</h3><p>'+l.d+'</p><dl><dt>Time span</dt><dd>'+l.h+'</dd><dt>Who</dt><dd>'+l.who+'</dd><dt>Question</dt><dd>'+l.q+'</dd></dl>';
+  }
+  pick(0);
+
+  /* PPC */
+  var tasks = ["Frame partitions, level 4 east","Rough-in electrical, level 4 east","Install fire sprinkler mains, level 4","Pour slab, level 6","Hang drywall, level 3 west","Install windows, north face level 5","Ductwork rough-in, level 4 west","Inspect plumbing, level 3"];
+  var reasons = ["Reason missed?","Materials not on site","Previous trade not finished","Drawings or information missing","Crew shortage","Weather","Inspection not booked"];
+  var list = document.getElementById('ppcList');
+  tasks.forEach(function(t, i){
+    var li = document.createElement('li');
+    li.innerHTML = '<label><input type="checkbox" '+(i%3!==2?'checked':'')+'> '+t+'</label><select aria-label="Reason task was missed">'+reasons.map(function(r,k){return '<option value="'+(k?r:'')+'">'+r+'</option>';}).join('')+'</select>';
+    list.appendChild(li);
+  });
+  function ppc(){
+    var rows = list.querySelectorAll('li'), done=0, why={};
+    rows.forEach(function(li){
+      var c = li.querySelector('input').checked, s = li.querySelector('select');
+      s.style.display = c ? 'none' : '';
+      if(c) done++; else if(s.value) why[s.value]=(why[s.value]||0)+1;
+    });
+    var p = Math.round(done/rows.length*100);
+    document.getElementById('ppcVal').textContent = p+'%';
+    document.getElementById('ppcBar').style.width = p+'%';
+    document.getElementById('ppcMsg').textContent = done+' of '+rows.length+' commitments completed. ' + (p>=80 ? 'A reliable week. Many Lean teams aim for 80% or higher.' : 'Low reliability. Record a reason for each missed task and fix the most common cause first.');
+    var keys = Object.keys(why);
+    document.getElementById('ppcReasons').innerHTML = keys.length ? '<b>Reasons recorded:</b> '+keys.map(function(k){return k+' ('+why[k]+')';}).join(', ') : '';
+  }
+  list.addEventListener('change', ppc); ppc();
+
+  /* Pull board */
+  var pulls = [
+    {trade:"Flooring prep", t:"Clean and level floor", c:"#F7E07A", m:"Flooring needs a clean, level surface. That is the last task before the milestone."},
+    {trade:"Painters", t:"Prime and paint walls", c:"#F6B8A8", m:"Painters must finish first, or flooring gets splashed and damaged."},
+    {trade:"Drywall", t:"Hang, tape and sand drywall", c:"#A9D3F2", m:"Painting cannot start until drywall is taped and sanded."},
+    {trade:"Inspector", t:"Close-in inspection", c:"#C9E7B5", m:"Walls cannot be closed until services behind them pass inspection."},
+    {trade:"Electrical and plumbing", t:"Rough-in inside walls", c:"#D9C4F0", m:"Services go in before inspection. The team now agrees dates for each handoff."},
+    {trade:"Framers", t:"Frame partitions", c:"#F9CF93", m:"Framing is the first task. The plan is complete, built backward from the milestone."}
+  ];
+  var lane = document.getElementById('lane'), pmsg = document.getElementById('pullMsg'), pbtn = document.getElementById('pullBtn'), pi = 0;
+  pbtn.addEventListener('click', function(){
+    if(pi>=pulls.length) return;
+    var p = pulls[pi++], n = document.createElement('div');
+    n.className='note-card'; n.style.background=p.c;
+    n.innerHTML='<b>'+p.trade+'</b>'+p.t;
+    lane.appendChild(n);
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ n.classList.add('show'); }); });
+    pmsg.textContent = p.m;
+    if(pi>=pulls.length){ pbtn.disabled=true; pbtn.style.opacity=.5; }
+  });
+  document.getElementById('pullReset').addEventListener('click', function(){
+    lane.querySelectorAll('.note-card').forEach(function(n){ n.remove(); });
+    pi=0; pbtn.disabled=false; pbtn.style.opacity=1;
+    pmsg.textContent='Start at the milestone on the left. Each new note is the work that must come before the one next to it.';
+  });
+
+  /* Quiz */
+  var qs = [
+    {q:"A crew waits two hours for a concrete pump. What type of activity is this?", o:["Value-adding","Necessary non-value-adding","Waste"], a:2, e:"Waiting uses time and money and changes nothing in the building."},
+    {q:"What is the main purpose of a Value Stream Map?", o:["To assign blame for delays","To make the flow of materials and information visible so waste can be removed","To replace the master schedule"], a:1, e:"Seeing the whole flow shows where time is lost between value-adding steps."},
+    {q:"In pull planning, where does the team start?", o:["At the project start date","At a milestone, working backward","With the cheapest tasks"], a:1, e:"Each trade asks what must be finished before it can start, working back from the milestone."},
+    {q:"A team promised 10 tasks and fully completed 7. What is the PPC?", o:["70%","7%","30%"], a:0, e:"7 ÷ 10 × 100 = 70%. The 3 missed tasks each get a recorded reason."}
+  ];
+  var qz = document.getElementById('quiz');
+  qs.forEach(function(item, i){
+    var d = document.createElement('div'); d.className='q';
+    d.innerHTML = '<h3>'+(i+1)+'. '+item.q+'</h3><div class="opts"></div><p class="fb" aria-live="polite"></p>';
+    var opts = d.querySelector('.opts'), fb = d.querySelector('.fb');
+    item.o.forEach(function(o, k){
+      var b = document.createElement('button'); b.type='button'; b.textContent=o;
+      b.addEventListener('click', function(){
+        opts.querySelectorAll('button').forEach(function(x){ x.classList.remove('right','wrong'); });
+        b.classList.add(k===item.a ? 'right' : 'wrong');
+        fb.textContent = (k===item.a ? 'Correct. ' : 'Not quite. ') + item.e;
+      });
+      opts.appendChild(b);
+    });
+    qz.appendChild(d);
+  });
+})();
+</script>
+</body>
+</html>

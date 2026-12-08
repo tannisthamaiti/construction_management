@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Construction Project Management — Course Hub</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0d1b3e; --navy-mid: #152347; --navy-light: #1e3060;
+    --accent: #5b9cf6; --accent-glow: rgba(91,156,246,0.18);
+    --gold: #f0c040; --green: #3ecf8e;
+    --white: #ffffff; --off-white: #e8eef8; --muted: #8fa3c8;
+    --card-bg: rgba(255,255,255,0.04); --border: rgba(91,156,246,0.2);
+  }
+  body { font-family: 'Inter', sans-serif; background: var(--navy); color: var(--off-white); min-height: 100vh; display: flex; flex-direction: column; }
+  .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #1a2f6e 100%); padding: 72px 24px 56px; text-align: center; position: relative; overflow: hidden; border-bottom: 1px solid var(--border); }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(91,156,246,0.14) 0%, transparent 70%); pointer-events: none; }
+  .hero-eyebrow { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(34px, 6vw, 60px); font-weight: 800; line-height: 1.05; color: var(--white); margin-bottom: 16px; }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub { font-size: 16px; color: var(--muted); max-width: 560px; margin: 0 auto; line-height: 1.6; }
+  .section-label { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+  .section-label .lbl { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 14px; }
+  .section-label .lbl::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .cards { max-width: 880px; margin: 18px auto 0; padding: 0 24px 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; position: relative; z-index: 2; }
+  .cards.first { margin-top: -28px; }
+  .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; padding: 36px 30px; text-align: center; transition: transform .2s, border-color .2s, box-shadow .2s; display: flex; flex-direction: column; align-items: center; }
+  .card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 16px 40px rgba(0,0,0,0.3); }
+  .card-badge { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); background: var(--accent-glow); border: 1px solid var(--border); padding: 6px 16px; border-radius: 20px; margin-bottom: 20px; }
+  .card-icon { font-size: 34px; margin-bottom: 16px; }
+  .card h2 { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; color: var(--white); margin-bottom: 10px; }
+  .card p { font-size: 14px; color: var(--muted); line-height: 1.55; margin-bottom: 24px; }
+  .card-meta { display: flex; gap: 18px; margin-bottom: 26px; }
+  .meta-item { text-align: center; }
+  .meta-num { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--gold); display: block; }
+  .meta-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .start-btn { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: linear-gradient(135deg, var(--accent), #3b7de8); color: var(--white); border: none; border-radius: 12px; padding: 15px 38px; cursor: pointer; text-decoration: none; transition: opacity .2s, transform .15s; margin-top: auto; }
+  .start-btn:hover { opacity: 0.92; transform: translateY(-2px); }
+  .cards.single { grid-template-columns: 1fr; }
+  .hub-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; transition: border-color .2s, box-shadow .2s; }
+  .hub-card:hover { border-color: var(--accent); box-shadow: 0 16px 40px rgba(0,0,0,0.3); }
+  .hub-card[open] { border-color: var(--accent); }
+  .hub-card > summary { list-style: none; cursor: pointer; padding: 36px 30px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .hub-card > summary::-webkit-details-marker { display: none; }
+  .hub-card > summary::marker { content: ''; }
+  .hub-card > summary h2 { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; color: var(--white); margin-bottom: 10px; }
+  .hub-card > summary p { font-size: 14px; color: var(--muted); line-height: 1.55; margin-bottom: 24px; max-width: 620px; }
+  .hub-toggle { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: linear-gradient(135deg, var(--accent), #3b7de8); color: var(--white); border-radius: 12px; padding: 15px 38px; transition: opacity .2s; }
+  .hub-card > summary:hover .hub-toggle { opacity: 0.92; }
+  .hub-card[open] .hub-toggle-open { display: none; }
+  .hub-card:not([open]) .hub-toggle-close { display: none; }
+  .hub-list { padding: 0 30px 30px; display: grid; gap: 12px; text-align: left; }
+  .hub-link { display: flex; align-items: center; gap: 16px; text-decoration: none; padding: 16px 20px; border-radius: 14px; border: 1px solid var(--border); background: rgba(255,255,255,0.03); color: var(--off-white); transition: border-color .2s, background .2s, transform .15s; }
+  .hub-link:hover { border-color: var(--accent); background: var(--accent-glow); transform: translateX(4px); }
+  .hub-link-icon { font-size: 24px; flex-shrink: 0; }
+  .hub-link-body { flex: 1; min-width: 0; }
+  .hub-link-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: var(--white); display: block; margin-bottom: 4px; }
+  .hub-link-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .hub-link-file { font-size: 11px; color: var(--accent); letter-spacing: 0.04em; }
+  .hub-link-arrow { font-size: 18px; color: var(--accent); flex-shrink: 0; }
+  .lessons { max-width: 880px; margin: 0 auto; padding: 8px 24px 70px; text-align: center; }
+  .lessons-title { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
+  .lesson-tags { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .lesson-tag { font-size: 13px; font-weight: 500; padding: 8px 16px; border-radius: 10px; border: 1px solid var(--border); color: var(--off-white); background: rgba(255,255,255,0.03); }
+  footer { margin-top: auto; padding: 24px; text-align: center; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); }
+  @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">Construction Project Management</div>
+  <h1>Course <span>Hub</span></h1>
+  <p class="hero-sub">Everything for Lessons 1–6 in one place — knowledge-check quizzes plus quick guides on Google Docs and APA citation. Pick a topic to begin.</p>
+</div>
+
+<div class="section-label" style="margin-top:36px;"><div class="lbl">Reading materials</div></div>
+<div class="cards">
+  <div class="card">
+    <div class="card-icon">📄</div>
+    <div class="card-badge">Guide</div>
+    <h2>Using Google Docs</h2>
+    <p>A six-step picture guide to opening, editing, sharing, and downloading a Google Doc — perfect if you're new to it.</p>
+    <a class="start-btn" href="google-docs.html">Open guide →</a>
+  </div>
+  <div class="card">
+    <div class="card-icon">📚</div>
+    <div class="card-badge">Tutorial</div>
+    <h2>APA Citation</h2>
+    <p>Learn APA 7th-edition referencing with a tutorial, a worked example, and two self-checking exercises (journal &amp; website).</p>
+    <a class="start-btn" href="apa-citation.html">Start tutorial →</a>
+  </div>
+  <div class="card">
+    <div class="card-icon">🏗️</div>
+    <div class="card-badge">Guided Workbook</div>
+    <h2>OBC 2012 Compendium</h2>
+    <p>Skim the Ontario Building Code Vol. 1 &amp; 2 table of contents, pick a project type as your personal thread, take 3 quizzes, browse example projects, and note two to bring to class.</p>
+    <a class="start-btn" href="obc-class-workbook.html">Open workbook →</a>
+  </div>
+  <div class="card">
+    <div class="card-icon">✍️</div>
+    <div class="card-badge">Assignment · Section 1</div>
+    <h2>Writing Workshop — Understanding the OBC</h2>
+    <p>An in-class, step-by-step scaffold for the major assignment's first component (15 marks): decode the task, gather material, draft each of the three parts with sentence starters, then reference and self-check against the rubric.</p>
+    <a class="start-btn" href="assignment-section1-obc.html">Open workshop →</a>
+  </div>
+  <div class="card">
+    <div class="card-icon">🔎</div>
+    <div class="card-badge">Assignment · Section 3</div>
+    <h2>Case Study Examples &amp; Research Hints</h2>
+    <p>Five real, citable Ontario cases where building-code compliance failed — with what went wrong, where to find primary sources, and how to angle each to the Case Study Analysis rubric (15 marks). Includes a plan-and-export tool.</p>
+    <a class="start-btn" href="assignment-section3-casestudies.html">Open guide →</a>
+  </div>
+  <div class="card">
+    <div class="card-icon">🏗️</div>
+    <div class="card-badge">Assignment Skills</div>
+    <h2>Initiation &amp; Scope — Stop Writing Generic</h2>
+    <p>Turn generic project-management answers into construction-specific ones. Covers Project Initiation and Defining Scope &amp; Objectives with generic-vs-strong examples, a Canadian anchor project, sentence starters, and mark-by-mark checks.</p>
+    <a class="start-btn" href="assignment-initiation-scope.html">Open guide →</a>
+  </div>
+</div>
+
+<div class="section-label"><div class="lbl">Module 1 — Industry Overview, the Ontario Building Code, Building Systems &amp; Compliance</div></div>
+<div class="cards">
+  <div class="card">
+    <div class="card-badge">Module 1</div>
+    <h2>Quiz — Lessons 1–6</h2>
+    <p>105 questions on the Ontario construction sector and code compliance, the 2012 Ontario Building Code, building design &amp; construction (structural design, materials, sustainable building), building systems &amp; services (mechanical, electrical, plumbing, fire protection), Lesson 5 — compliance &amp; inspection: plan review, permit issuance, building officials, inspectors, stakeholders, and enforcing compliance, and Lesson 6 — emerging trends &amp; future directions: OBC updates, technological advancements (BIM, drones, smart buildings, 3D printing), and future regulatory challenges.</p>
+    <div class="card-meta">
+      <div class="meta-item"><span class="meta-num">105</span><span class="meta-label">Questions</span></div>
+      <div class="meta-item"><span class="meta-num">1</span><span class="meta-label">Module</span></div>
+      <div class="meta-item"><span class="meta-num">∞</span><span class="meta-label">Retakes</span></div>
+    </div>
+    <a class="start-btn" href="quiz-lessons-1-2.html">Start Module 1 →</a>
+  </div>
+  <div class="card">
+    <div class="card-badge">Test · With Hints</div>
+    <h2>Test 001-CMD — Industry Overview &amp; Codes</h2>
+    <p>Full exam-style paper with memorandum &amp; hints. Section A auto-grades 25 multiple-choice questions (25 marks); Section B has 10 short questions (55 marks) you draft, then self-check against a model answer. Every question includes a one-line hint.</p>
+    <div class="card-meta">
+      <div class="meta-item"><span class="meta-num">80</span><span class="meta-label">Marks</span></div>
+      <div class="meta-item"><span class="meta-num">35</span><span class="meta-label">Questions</span></div>
+      <div class="meta-item"><span class="meta-num">120</span><span class="meta-label">Minutes</span></div>
+    </div>
+    <a class="start-btn" href="cmd-test-001.html">Start Test →</a>
+  </div>
+</div>
+
+<div class="section-label"><div class="lbl">Case Studies &amp; Applied PM — Scope, Planning &amp; Control</div></div>
+<div class="cards">
+  <div class="card">
+    <div class="card-icon">🚈</div>
+    <div class="card-badge">Case Study</div>
+    <h2>Eglinton Crosstown LRT</h2>
+    <p>Walk one real Toronto megaproject from scope statement and SMART objectives, through the WBS and work package 1.3.1, to the critical path — with the scope-creep story, costed schedule table, and WBS / Gantt / CPM diagrams. Ends with a 6-question knowledge check.</p>
+    <div class="card-meta">
+      <div class="meta-item"><span class="meta-num">11</span><span class="meta-label">Sections</span></div>
+      <div class="meta-item"><span class="meta-num">3</span><span class="meta-label">Diagrams</span></div>
+      <div class="meta-item"><span class="meta-num">6</span><span class="meta-label">Check Qs</span></div>
+    </div>
+    <a class="start-btn" href="lrt-case-study.html">Open case study →</a>
+  </div>
+  <div class="card">
+    <div class="card-icon">🎨</div>
+    <div class="card-badge">Study Material</div>
+    <h2>Planning &amp; Scheduling a Paint Job</h2>
+    <p>A hands-on PM walkthrough of one small job — repainting a room's walls. Break it into 6 tasks, estimate resources, prioritise with MoSCoW, distribute phases, level the 2-painter crew with resource histograms (levelling vs smoothing), then monitor, track KPIs and adapt. Ends with a 9-question knowledge check.</p>
+    <div class="card-meta">
+      <div class="meta-item"><span class="meta-num">6</span><span class="meta-label">Tasks</span></div>
+      <div class="meta-item"><span class="meta-num">11</span><span class="meta-label">Sections</span></div>
+      <div class="meta-item"><span class="meta-num">9</span><span class="meta-label">Check Qs</span></div>
+    </div>
+    <a class="start-btn" href="painting-work-package.html">Open study material →</a>
+  </div>
+</div>
+
+<div class="section-label"><div class="lbl">Module 5 — Construction Project Management</div></div>
+<div class="cards">
+  <div class="card">
+    <div class="card-badge">Set A</div>
+    <h2>Quiz Set A</h2>
+    <p>25 questions from Module 5 — Foundations, Organization &amp; Control, Project Control, Sustainability, and Procurement &amp; Contracts.</p>
+    <div class="card-meta">
+      <div class="meta-item"><span class="meta-num">25</span><span class="meta-label">Questions</span></div>
+      <div class="meta-item"><span class="meta-num">5</span><span class="meta-label">Module</span></div>
+      <div class="meta-item"><span class="meta-num">∞</span><span class="meta-label">Retakes</span></div>
+    </div>
+    <a class="start-btn" href="quiz-set-a.html">Start Set A →</a>
+  </div>
+  <div class="card">
+    <div class="card-badge">Set B</div>
+    <h2>Quiz Set B</h2>
+    <p>A different 25 questions from Module 5 — great for a second attempt or as a follow-up assessment.</p>
+    <div class="card-meta">
+      <div class="meta-item"><span class="meta-num">25</span><span class="meta-label">Questions</span></div>
+      <div class="meta-item"><span class="meta-num">5</span><span class="meta-label">Module</span></div>
+      <div class="meta-item"><span class="meta-num">∞</span><span class="meta-label">Retakes</span></div>
+    </div>
+    <a class="start-btn" href="quiz-set-b.html">Start Set B →</a>
+  </div>
+  <div class="card">
+    <div class="card-badge">Set C</div>
+    <h2>Quiz Set C</h2>
+    <p>25 questions on Module 5 — the CIOB Code of Practice: programme stages, risk &amp; estimating, benefits management, reviews, and contractor selection.</p>
+    <div class="card-meta">
+      <div class="meta-item"><span class="meta-num">25</span><span class="meta-label">Questions</span></div>
+      <div class="meta-item"><span class="meta-num">5</span><span class="meta-label">Module</span></div>
+      <div class="meta-item"><span class="meta-num">∞</span><span class="meta-label">Retakes</span></div>
+    </div>
+    <a class="start-btn" href="quiz-set-c.html">Start Set C →</a>
+  </div>
+  <div class="card">
+    <div class="card-badge">Set D</div>
+    <h2>Quiz Set D</h2>
+    <p>25 written-response &amp; discussion questions from Module 5 — draft your answer, reveal a one-line hint, then self-check against a model answer.</p>
+    <div class="card-meta">
+      <div class="meta-item"><span class="meta-num">25</span><span class="meta-label">Questions</span></div>
+      <div class="meta-item"><span class="meta-num">110</span><span class="meta-label">Marks</span></div>
+      <div class="meta-item"><span class="meta-num">✍️</span><span class="meta-label">Written</span></div>
+    </div>
+    <a class="start-btn" href="quiz-set-d.html">Start Set D →</a>
+  </div>
+</div>
+
+<div class="section-label"><div class="lbl">002-CMD — Computer Applications</div></div>
+<div class="cards single">
+  <details class="hub-card">
+    <summary>
+      <div class="card-icon">💻</div>
+      <div class="card-badge">002-CMD · Lessons 1–6</div>
+      <h2>Computer Applications</h2>
+      <p>Everything for 002-CMD in one place — MS Office, Word, Excel, PowerPoint, Outlook, Publisher &amp; OneNote, built straight from the six lesson documents. Open the card to see every 002-CMD page.</p>
+      <div class="card-meta">
+        <div class="meta-item"><span class="meta-num">3</span><span class="meta-label">Pages</span></div>
+        <div class="meta-item"><span class="meta-num">6</span><span class="meta-label">Lessons</span></div>
+        <div class="meta-item"><span class="meta-num">∞</span><span class="meta-label">Retakes</span></div>
+      </div>
+      <span class="hub-toggle"><span class="hub-toggle-open">Show 002-CMD pages →</span><span class="hub-toggle-close">Hide pages ↑</span></span>
+    </summary>
+    <div class="hub-list">
+      <a class="hub-link" href="002-cmd-90-minute-review.html">
+        <span class="hub-link-icon">⏱️</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">90-Minute Review Session — Lessons 1–6</span>
+          <span class="hub-link-desc">A 1.5-hour revision pass over all six lessons, built from the lesson documents. Ten timed segments with a study timer that tracks where you should be, the key content for each lesson, check-yourself questions with reveal answers, and a twelve-question rapid-fire recall round. Prints as study notes with every answer shown.<br><span class="hub-link-file">002-cmd-90-minute-review.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="002-cmd-lessons-1-6-quiz.html">
+        <span class="hub-link-icon">📝</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Quiz — Lessons 1–6</span>
+          <span class="hub-link-desc">155 auto-graded multiple-choice questions from the six lesson documents — MS Office, MS Word, MS Excel, MS PowerPoint, MS Outlook, and MS Publisher &amp; OneNote. Every question has a plain-language “why” explanation, and nothing is drawn from outside the six lessons.<br><span class="hub-link-file">002-cmd-lessons-1-6-quiz.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="002-cmd-theory-test-cheat-sheet.html">
+        <span class="hub-link-icon">📄</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">002-CMD Theory Test Cheat Sheet</span>
+          <span class="hub-link-desc">Section A of the 002-CA Word Commands Test Memorandum — 20 multiple-choice questions, 20 marks, 120 minutes. Questions, options and answers exactly as they appear in the memorandum, each with a short “why” explanation.<br><span class="hub-link-file">002-cmd-theory-test-cheat-sheet.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+    </div>
+  </details>
+</div>
+
+<div class="section-label"><div class="lbl">003-CMD — Business Communications</div></div>
+<div class="cards single">
+  <details class="hub-card">
+    <summary>
+      <div class="card-icon">💬</div>
+      <div class="card-badge">003-CMD · Lessons 1–6</div>
+      <h2>Business Communications</h2>
+      <p>Workplace communication, business writing, email and memos, proposals and reports, business etiquette and employment communication — built straight from the six lesson documents, plus a timed 60-minute review session and the test cheat sheet. Open the card to see every 003-CMD page.</p>
+      <div class="card-meta">
+        <div class="meta-item"><span class="meta-num">4</span><span class="meta-label">Pages</span></div>
+        <div class="meta-item"><span class="meta-num">6</span><span class="meta-label">Lessons</span></div>
+        <div class="meta-item"><span class="meta-num">60</span><span class="meta-label">Min review</span></div>
+      </div>
+      <span class="hub-toggle"><span class="hub-toggle-open">Show 003-CMD pages →</span><span class="hub-toggle-close">Hide pages ↑</span></span>
+    </summary>
+    <div class="hub-list">
+      <a class="hub-link" href="003-cmd-test-cheat-sheet.html">
+        <span class="hub-link-icon">📝</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Test Cheat Sheet — Questions &amp; Sample Answers</span>
+          <span class="hub-link-desc">The 003-CMD Business Communication test, reproduced exactly as it appears in the paper. Section A is 15 multiple-choice questions worth 15 marks, clickable with the keyed answer revealed on selection (question 6 is substituted with a Lesson 3 question on To, Cc and Bcc, and question 9 with a Lesson 4 question on the qualities of a winning proposal); Section B is 10 short questions worth 65 marks — communication barriers, e-mail style, report purposes, social media, negative reviews, proposals, team development, culture, the communication process and nonverbal communication — each with a writing box and the full sample answer behind a reveal.<br><span class="hub-link-file">003-cmd-test-cheat-sheet.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="003-cmd-60-minute-review.html">
+        <span class="hub-link-icon">⏱️</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">60-Minute Review Session — Lessons 1–6</span>
+          <span class="hub-link-desc">One timed pass across all six lesson documents, split into ten segments with a sticky clock, a progress bar and a <b>Jump to now</b> button that scrolls you to the segment you are meant to be in. Lesson 1 gets 11 minutes for the three types of communication, the sender-receiver model, the seven barriers, the four stages of listening, the 7/38/55 nonverbal split and the whole intercultural section; then Lesson 2 on document types and the effective-writing checklist, Lesson 3 on To/Cc/Bcc, agendas, letters and the three-phase positive-message process, a break, Lesson 4 on the four proposal qualities and primary versus secondary research, Lesson 5 on etiquette from netiquette through the telephone to office conduct and Tuckman's five stages, and Lesson 6 on the job market, résumés, cover letters and all eight interview methods. Three hands-on panels: place the nonverbal split from memory, audit a real e-mail against the eight pre-send questions, and sort résumé items into core, optional and leave-out. Closes with a ten-question rapid-fire round. Thirty-one check-yourself cards in all, and Ctrl+P prints it as notes with every answer shown.<br><span class="hub-link-file">003-cmd-60-minute-review.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="003-cmd-lessons-1-6-quiz.html">
+        <span class="hub-link-icon">✉️</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Lessons 1–6 Quiz &amp; E-mail Clinic</span>
+          <span class="hub-link-desc">194 auto-graded questions in six parts, now covering every section of all six lesson PDFs. Part A is 51 questions from Lessons 1 and 2 — downward, upward and lateral communication, the sender-receiver model, all the communication barriers, speaking and writing skills, communication between departments, the four stages of listening, the 7/38/55 split in nonverbal meaning, the full intercultural workplace skills section (intercultural awareness, the four ways cultures differ, the seven barriers and the responsibility list), and the business writing material on document types, the writing process, the effective-writing checklist, tone and the two kinds of report reader. Part B is 52 questions from Lessons 3 and 4 — To, Cc and Bcc, e-mail grammar rules, meeting agendas, business letters, positive messages and the three-phase writing process, negative news, online complaints and sympathy, the four qualities of a proposal, report writing, the four other business document types, and primary, secondary, qualitative and quantitative research. Part C is 37 questions from Lesson 5 on business etiquette — why etiquette matters, netiquette, first impressions and dress, introductions and the handshake, telephone and voicemail etiquette, business-to-business etiquette, confidential matters, and the full office etiquette section on disposition, ethics, security, personal habits and appearance. Part D is 34 questions from Lesson 6 on employment communication — the Canadian job market, the top three skills employers rank, work preferences and goals, networking, what belongs in a résumé and cover letter, the full interview sequence from screening through selection to final evaluation, all eight interview methods, and interview preparation. Part E is an e-mail clinic: four sample e-mails from the UNC Writing Center, shown in full, audited across 14 questions against the eight things to ask yourself before sending. Part F is six questions on Tuckman's five stages of team development — one on each of forming, storming, norming, performing and adjourning, plus one on the model itself.<br><span class="hub-link-file">003-cmd-lessons-1-6-quiz.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="003-cmd-key-terms.html">
+        <span class="hub-link-icon">🔤</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">20 Key Terms — Lessons 1–6</span>
+          <span class="hub-link-desc">The twenty terms to know before the test, taken from all six lesson documents — lateral communication, encoding and decoding, paralinguistics, co-cultures, skimmers and skeptics, Bcc, positive messages, primary and secondary research, unsolicited proposals, netiquette, and the behavioral, situational and stress interviews. Tap a card to reveal the definition and where you meet the term, filter by lesson, search, mark what you know, then take the 20-question self-test.<br><span class="hub-link-file">003-cmd-key-terms.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+    </div>
+  </details>
+</div>
+
+<div class="section-label"><div class="lbl">004-CMD — International Human Resource Management</div></div>
+<div class="cards single">
+  <details class="hub-card">
+    <summary>
+      <div class="card-icon">🌐</div>
+      <div class="card-badge">004-CMD · Lessons 1–10</div>
+      <h2>International HRM</h2>
+      <p>The test cheat sheet with every question, keyed answer and model answer from the memorandum, a 100-question quiz across all ten lessons, with five per lesson marked for class — international, multinational, global and transnational organizations, what makes IHRM more complex than domestic HRM, Hofstede and the GLOBE study, the structures firms adopt as they grow abroad, cross-border mergers, acquisitions and joint ventures, the four approaches to staffing foreign operations, international performance management, international training and development, international compensation, industrial relations, and IHRM ethics and future challenges — and a timed three-hour class workbook covering every lesson, with hints that point to the lesson, slide topic and page. Open the card to see every 004-CMD page.</p>
+      <div class="card-meta">
+        <div class="meta-item"><span class="meta-num">3</span><span class="meta-label">Pages</span></div>
+        <div class="meta-item"><span class="meta-num">100</span><span class="meta-label">Questions</span></div>
+        <div class="meta-item"><span class="meta-num">10</span><span class="meta-label">Lessons</span></div>
+      </div>
+      <span class="hub-toggle"><span class="hub-toggle-open">Show 004-CMD pages →</span><span class="hub-toggle-close">Hide pages ↑</span></span>
+    </summary>
+    <div class="hub-list">
+      <a class="hub-link" href="004-cmd-test-cheat-sheet.html">
+        <span class="hub-link-icon">📋</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Test Cheat Sheet — Questions &amp; Model Answers</span>
+          <span class="hub-link-desc">The 004-CMD Human Resources test, reproduced as it appears in the memorandum — 120 minutes, 80 marks. Section A is 15 multiple-choice questions worth 1 mark each: what it takes for HRM to add value, what appraisal results feed, SMART objectives, organisational culture, incentive compensation, the worldwide focus of IHRM, exogenous and endogenous factors, convergence, the advantages of third-country nationals, the roles expatriates fill, the three original clusters of IHRM, communication and staffing in ethnocentric and geocentric firms, and the cost of expatriation. Every question is clickable with the keyed answer revealed on selection and a short reason why. Section B is 12 short questions worth 65 marks — domestic versus international HRM (8), global manager versus global mindset (2), the factors in the expatriate selection decision (6), the ethnocentric, polycentric, geocentric and regiocentric approaches (8), the challenges of training expatriate managers (8), why multinationals skip pre-departure training (4), the objectives of a multinational's compensation policy (10), managing the three phases of repatriation (4), a good mentoring system (4), in-group collectivism and uncertainty avoidance (4), why expatriate failure matters (4) and the determinants of standardization versus localization (3) — each with a writing box, a self-mark field and the full model answer behind a reveal. The mark sheet totals Section A automatically and adds whatever you award yourself on Section B, out of 80.<br><span class="hub-link-file">004-cmd-test-cheat-sheet.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="004-cmd-lessons-1-10-quiz.html">
+        <span class="hub-link-icon">📝</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Lessons 1–10 Quiz — 100 questions, 50 for class</span>
+          <span class="hub-link-desc">Ten auto-graded questions from each of the ten lesson documents, five in every lesson marked <b>In class</b> with an <b>In-class only</b> button that hides the other fifty. Lesson 1: the four ways a firm goes abroad — international, multinational, global and transnational — the six HRM activities, the differences that make IHRM more complex (more HR activities, more involvement in employees' personal lives, risk exposure and broader external influences), the variables that moderate those differences, and the top five HR challenges international companies face. Lesson 2: cultural values as an external influence on HR, Hofstede's dimensions and large versus small power distance, emerging MNEs, the national institutional environment and how developed and developing countries differ, the benefits of cross-cultural training, and the GLOBE study. Lesson 3: why structures change as firms grow, the two major issues of structure, why the international matrix is hard to manage, the five dimensions of the multi-centered networked organization, and the most important influence on international HRM. Lesson 4: equity and non-equity modes of foreign operation, typical cross-border M&amp;A problems, HR activities across the four phases of an M&amp;A, post-acquisition HRM trends by country, the reasons for and development stages of an international joint venture, and the barriers, employer image and learning patterns of globalizing SMEs. Lesson 5: the main dimensions of IHRM, the ethnocentric, polycentric, geocentric and regiocentric approaches to staffing, why organizations send people on international assignments and how they select them, the three major attributes and necessary traits of successful expatriates, and the reasons for expatriate failure. Lesson 6: performance management and appraisal, the strategy-based performance management cycle, MNE performance management constraints, the variables affecting expatriate performance, expatriate tasks and assignment types, non-expatriate appraisal challenges, and HCN role conception. Lesson 7: socialization and HR development policies, the international training and development flow, developing international teams through assignments, the cultural awareness training model, orientation, why companies neglect expatriate training, and IHRM trends. Lesson 8: international versus domestic base pay, the objectives and elements of international compensation, allowances, ESOP, RSU and ESPP, and the going rate versus balance-sheet approaches. Lesson 9: why labour relations are managed decentrally, why headquarters still cares, how unions affect MNCs and what concerns them, union responses, and what drives parent involvement. Lesson 10: ethics in HRM, the ethical relativist, absolutist and universalist, the criminalization of bribery, SMEs, family firms and NGOs, and safety, security and terrorism risks. Pick an answer and it locks, marks itself and explains why.<br><span class="hub-link-file">004-cmd-lessons-1-10-quiz.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="004-cmd-workbook.html">
+        <span class="hub-link-icon">🗂️</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Class Workbook — all 10 lessons, 3 hours</span>
+          <span class="hub-link-desc">A timed, interactive three-hour class session covering the whole course in six blocks plus a break. Lessons 1–3: sort descriptions into international, multinational, global and transnational, and sort situations into the differences that make IHRM harder. Lessons 4–5: place HR activities in the four phases of a cross-border M&amp;A and match cases to ethnocentric, polycentric, geocentric and regiocentric staffing. Lessons 6–7: expatriate tasks and assignment types, appraisal and the case against skipping training. Lesson 8: build a balance sheet, match allowances, and weigh the going rate against the balance sheet. Lessons 9–10: what worries unions, and relativist, absolutist or universalist ethics. It ends with a seven-step capstone, Northbridge Construction's hospital joint venture in Santiago. Every exercise has a Hint button that names the lesson, slide topic and page number, plus model answers, a block timer and answers saved in the browser.<br><span class="hub-link-file">004-cmd-workbook.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+    </div>
+  </details>
+</div>
+
+<div class="section-label"><div class="lbl">005-CMD — Construction Project Management</div></div>
+<div class="cards single">
+  <details class="hub-card">
+    <summary>
+      <div class="card-icon">🏗️</div>
+      <div class="card-badge">005-CMD · Lessons 1–6</div>
+      <h2>Construction Project Management</h2>
+      <p>The test memorandum as a worked cheat sheet, a three-hour review workbook covering all six lessons on the Harbourview Aquatic Centre, Lesson 1 as an interactive workbook on the Brookfield Child Care Centre, a 70-question quiz on Lessons 1 to 6, and a pre-assessment to take before Lesson 1 on the Millbrook Riverside Library. Open the card to see every 005-CMD page.</p>
+      <div class="card-meta">
+        <div class="meta-item"><span class="meta-num">5</span><span class="meta-label">Pages</span></div>
+        <div class="meta-item"><span class="meta-num">120+</span><span class="meta-label">Questions</span></div>
+        <div class="meta-item"><span class="meta-num">6</span><span class="meta-label">Lessons</span></div>
+      </div>
+      <span class="hub-toggle"><span class="hub-toggle-open">Show 005-CMD pages →</span><span class="hub-toggle-close">Hide pages ↑</span></span>
+    </summary>
+    <div class="hub-list">
+      <a class="hub-link" href="005-cmd-test-cheat-sheet.html">
+        <span class="hub-link-icon">📋</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Test Cheat Sheet — Questions &amp; Model Answers</span>
+          <span class="hub-link-desc">The 005-CMD Construction Project Management test, reproduced as it appears in the memorandum — 120 minutes, 80 marks. Section A is 25 multiple-choice questions worth 1 mark each: the programme brief and the three viabilities at Stage A Inception, the feasibility study report at Stage B Initiation, focused and simple objectives, benefits maps and profiles, activities, deliverables and resources at Stage C Definition, the governance plan, the three stages of benefit delivery, the programme mandate, quantitative risk assessment, three-point estimating, periodic quality reviews, resource management against a WBS item, the 80% contingency confidence level, black swan events, identifying business changes, stakeholder ownership of benefits, the post-completion review, the CIOB as publisher of the Code of Practice, the provisional contractor list, pre-qualification interviews and questionnaires, the pre-tender process, design warranties and environmental certifications. Every question is clickable with the keyed answer revealed on selection and a short reason why. Section B is 11 short questions worth 55 marks — two stakeholder communication strategies (4), three quality management considerations (6), the attributes of a programme vision statement (5), the components of the programme brief (3), the five stages of programme management (5), two measures of financial benefit (4), the programme mandate and funding (5), cost appraisal in the final tender evaluation (5), evaluating contractor submissions (5), finalising the tender list (6) and the technical appraisal criteria (7) — each with a writing box, a self-mark field and the full model answer behind a reveal. Every answer carries a pointer to the lesson, slide topic and PDF page to revise from; where the paper draws on the CIOB Code of Practice rather than the decks, the nearest slide is marked &ldquo;closest&rdquo;. The mark sheet totals Section A automatically and adds whatever you award yourself on Section B, out of 80.<br><span class="hub-link-file">005-cmd-test-cheat-sheet.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="005-cmd-lessons-1-6-workbook.html">
+        <span class="hub-link-icon">🏊</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Lessons 1–6 Review Workbook — 3 hours</span>
+          <span class="hub-link-desc">A three-hour class review of all six lessons, built around one running case: the $24.6&nbsp;million Harbourview Aquatic Centre on a former rail yard in Oshawa. Seven working blocks with a block timer and a break: Lesson 1 foundations (the five phases, the roles, the four dimensions of feasibility, the initiation sequence, a RACI row, WBS levels), Lesson 1 planning techniques (Gantt, network diagrams, CPM and PERT, with float and the critical path worked on an eight-activity pool shell schedule and a PERT calculation), Lesson 2 execution and control (project organization, resource management, building the schedule in order), Lesson 3 project control (estimating techniques, quality tools, risk responses, health and safety, an earned-value report, closure in order), Lessons 4 and 5 (sustainability principles and benefits, the procurement sequence, contract components), Lesson 6 (stakeholder engagement, conflict techniques, negotiation), and a capstone at month 20 where the delay claim, the spent contingency, the unapproved substitutions and the opening date all come due. Every piece and question cites the lesson, slide topic and PDF page, each has its own hint, and answers save in the browser.<br><span class="hub-link-file">005-cmd-lessons-1-6-workbook.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="005-cmd-foundations-of-project-management.html">
+        <span class="hub-link-icon">📐</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Lesson 1 — Foundations of Project Management</span>
+          <span class="hub-link-desc">One project, the Brookfield Child Care Centre, followed from first idea to a scheduled plan across nine sheets: the brief, foundations and the five phases, initiation and the project charter, feasibility, stakeholders and RACI, scope and the WBS, the critical path, PERT, and a closing quiz. Each sheet ends with an exercise, and a Hide answers switch covers the model answers so students can try first.<br><span class="hub-link-file">005-cmd-foundations-of-project-management.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="005-cmd-lessons-1-6-quiz.html">
+        <span class="hub-link-icon">✅</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Lessons 1–6 Quiz — 70 Questions</span>
+          <span class="hub-link-desc">Seventy auto-graded questions from all six lessons. Lesson 1 (10): foundations of project management (roles, phases, the charter, feasibility, RACI, the WBS, CPM float and a PERT calculation), Lesson 2 (10): execution and control (team organization, resource leveling, dependencies and milestones), Lesson 3 (20): project control (analogous, parametric and bottom-up estimating, contingency, ISO 9001, quality plans and corrective action, risk identification, the 5×5 risk matrix, the risk register, avoidance and transfer, Canadian OHS, permits to work, change management, schedule and cost variance calculations, and closure), Lesson 4 (10): sustainable projects (the definition, key principles, environmental, economic and social benefits, lifecycle assessment, challenges and solutions, and modular construction), Lesson 5 (10): procurement and contracts (the procurement steps from needs assessment to RFP/RFQ and bid evaluation, direct and indirect procurement, the phases of contract management, SLAs and payment terms), Lesson 6 (10): communication management (stakeholder engagement and its identification, analysis and involvement steps, stakeholder maps and power grids, transparency, measuring engagement, the identify-engage-resolve conflict steps, compromise and collaboration, BATNA, and interests not positions). Each answer locks, marks itself and quotes the slide that explains it, with a running score per lesson.<br><span class="hub-link-file">005-cmd-lessons-1-6-quiz.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="005-cmd-lesson-1-pre-assessment.html">
+        <span class="hub-link-icon">🧭</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Lesson 1 Pre-Assessment — Millbrook Riverside Library</span>
+          <span class="hub-link-desc">A case study in five dated scenes. Week 1: which phase the project is in, the project charter, environmental feasibility on a floodplain site, the Go/No-Go decision and SMART objectives. Week 3: placing residents on a power/interest grid, who is Accountable in a RACI chart, and the project manager versus the construction manager. Month 2: handling a councillor's rooftop-garden request against the scope statement, and WBS levels. Month 4: float on a delayed task, a PERT estimate and choosing a Gantt chart. Year 2: monitoring and control, and closing out. Students enter their email and name, rate how familiar they already are with CPM, pick an answer and write why for each question, then submit once. Each submission goes to the instructor's Google Sheet, and the student sees their score by topic with the correct answer, an explanation and the Lesson 1 slide for every question.<br><span class="hub-link-file">005-cmd-lesson-1-pre-assessment.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+    </div>
+  </details>
+</div>
+
+<div class="section-label"><div class="lbl">006-CMD — Construction Planning &amp; Scheduling</div></div>
+<div class="cards single">
+  <details class="hub-card">
+    <summary>
+      <div class="card-icon">📅</div>
+      <div class="card-badge">006-CMD · Lessons 1–6</div>
+      <h2>Construction Planning &amp; Scheduling</h2>
+      <p>Everything for 006-CMD in one place — the two-hour review session built on the test memo, the test paper with hints, a 25-slide revision deck, two quizzes, the CPM/PDM scheduling lab and workpage, the schedule control console for monitoring and earned value, and the Eglinton Crosstown final-project worked example. Open the card to see every 006-CMD page.</p>
+      <div class="card-meta">
+        <div class="meta-item"><span class="meta-num">11</span><span class="meta-label">Pages</span></div>
+        <div class="meta-item"><span class="meta-num">6</span><span class="meta-label">Lessons</span></div>
+        <div class="meta-item"><span class="meta-num">∞</span><span class="meta-label">Retakes</span></div>
+      </div>
+      <span class="hub-toggle"><span class="hub-toggle-open">Show 006-CMD pages →</span><span class="hub-toggle-close">Hide pages ↑</span></span>
+    </summary>
+    <div class="hub-list">
+      <a class="hub-link" href="006-cmd-2-hour-review.html">
+        <span class="hub-link-icon">⏱️</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">2-Hour Review Session — Lessons 1–6 and the test memo</span>
+          <span class="hub-link-desc">A timed two-hour class session in twelve blocks with a running clock, a break and a &ldquo;jump to now&rdquo; control — the same 120 minutes the exam allows. It opens with a chart of where the eighty marks actually sit: Lesson 1 is worth 3 marks, while Lessons 3, 4 and 6 are worth 53 between them, so the blocks are sized to match. A second block draws the six lessons as one chain — authorise, scope, sequence, resource, baseline, control, with risk and communication running underneath every stage — and tabulates what each lesson hands the next. Then a block per lesson: the five phases and seven key terms; the charter, SMART objectives, the WBS and scope verification against scope control; CPM and PDM with a worked activity-on-node network showing the forward and backward pass, a 56-day critical path and three days of float; resource levelling against smoothing shown as three resource histograms of the same 56 crew-weeks, with a click-through drill; baselines, progress tracking, earned value with a planned-value against earned-value chart at SPI 0.78 and a live SV/SPI calculator; and risk identification, the 5&times;5 matrix, the four responses and the five assessment tools. It ends by answering the memo itself — all twenty-five multiple-choice questions mapped to their lesson with the keyed answer and the distractor patterns, then every one of the eleven short questions with its mark split and a full answer skeleton. Three questions where the memorandum’s keyed answer contradicts the lesson text (A14, A17, A21) are flagged with what to write in each section. Every block carries check-yourself questions and discussion prompts for the room. Prints with every answer and skeleton shown.<br><span class="hub-link-file">006-cmd-2-hour-review.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="006-CMD_Theory_Exam.html">
+        <span class="hub-link-icon">📋</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Test 006-CMD — Planning &amp; Scheduling</span>
+          <span class="hub-link-desc">Full exam-style paper with model answers &amp; hints — 120 minutes, 80 marks. Section A auto-grades 25 multiple-choice questions (25 marks); Section B has 11 short questions (55 marks) you draft, then self-check against a model answer. Covers the WBS, CPM &amp; PDM, resource leveling vs smoothing, Earned Value Management, risk mitigation, baselines and scope control.<br><span class="hub-link-file">006-CMD_Theory_Exam.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="006-cmd-lessons-1-6-deck.html">
+        <span class="hub-link-icon">🎞️</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Revision Deck — Lessons 1–6</span>
+          <span class="hub-link-desc">A 25-slide revision pass across all six lessons, built directly from the lesson PDFs and weighted to what the exam asks: the five phases, scope and the WBS, CPM and PDM, resource leveling vs smoothing, earned value, change control, and risk and communication. Every slide carries a Canadian construction example. Read this first, then take the quiz. Press <b>Ctrl+P</b> to save it as a 16:9 PDF.<br><span class="hub-link-file">006-cmd-lessons-1-6-deck.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="quiz-cmd-lessons-1-6.html">
+        <span class="hub-link-icon">📝</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Quiz — Lessons 1–6 (Explained)</span>
+          <span class="hub-link-desc">A full practice quiz built lesson by lesson from all six decks — 39 auto-graded multiple-choice questions, each with a plain-language “why” explanation, plus 12 short-answer questions with model answers. Includes a worked Earned Value example (SPI, SV, CV, CPI). Also bundles the complete <b>80-mark exam practice set</b> from the Test Memorandum — Section A (25 MCQ) and Section B (11 short answer) — as a final section. 87 questions in all.<br><span class="hub-link-file">quiz-cmd-lessons-1-6.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="quiz-module-6.html">
+        <span class="hub-link-icon">✅</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Quiz — Lessons 1–3</span>
+          <span class="hub-link-desc">30 questions on construction planning &amp; scheduling: the overview of project management, roles and phases; the importance of planning &amp; scheduling and key terms; project initiation, scope, objectives (SMART) and the WBS; and scheduling techniques — CPM, the Precedence Diagram Method and scheduling software.<br><span class="hub-link-file">quiz-module-6.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="006-cmd-scheduling-lab.html">
+        <span class="hub-link-icon">🧮</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Scheduling Lab — CPM, PDM &amp; Software</span>
+          <span class="hub-link-desc">A projectable class lab in four parts. Find the critical path of a backyard shed or a house build step by step (durations, forward pass, backward pass, float), edit any duration and watch the network, table and Gantt recalculate. Then animate the four PDM links (FS, SS, FF, SF) with a six-question “which link fits?” check, compare Primavera P6 with Microsoft Project and pick a tool for four scenarios, and put the five schedule-building steps in order.<br><span class="hub-link-file">006-cmd-scheduling-lab.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="cpm-pdm-interactive.html">
+        <span class="hub-link-icon">🔗</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">CPM &amp; PDM Compared — Lesson 3 §4</span>
+          <span class="hub-link-desc">Section 4 made adjustable. Step through the forward pass, backward pass and float on a five-activity network; then set a dependency type (FS, SS, FF, SF), drag the lead/lag slider, and watch a PDM node diagram redraw beside the activity-on-arrow workaround it forces — dummies, splits, and the one relationship CPM cannot draw at all. Ends with two full networks (a podium pour and a website build) you can re-run as all-FS or refined with SS+2.<br><span class="hub-link-file">cpm-pdm-interactive.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="006-cmd-lesson-5-monitoring-control.html">
+        <span class="hub-link-icon">📈</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Lesson 5 — Schedule Monitoring &amp; Control</span>
+          <span class="hub-link-desc">A 3-hour class built on one project, Maple Court: approve its baseline schedule, update it at week 17 with progress tracking and reporting, measure it with earned value for schedule performance, then run change control on six change requests. Live tools show grey baseline bars under current bars that move as progress and decisions change, and the lesson ends with group case studies and a wrap-up with Canadian sources.<br><span class="hub-link-file">006-cmd-lesson-5-monitoring-control.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="schedule-console.html">
+        <span class="hub-link-icon">📊</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Schedule Control Console — Lesson 5</span>
+          <span class="hub-link-desc">Lesson 5 — Monitoring &amp; Control, made hands-on. Drag sliders to drive a live critical-path Gantt and Earned Value dashboard (PV, EV, SPI, SV, CPI, ETC), auto-update progress over time, level crews against capacity, and generate a status report you can export.<br><span class="hub-link-file">schedule-console.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="006-cmd-lesson-6-risk-register.html">
+        <span class="hub-link-icon">⚠️</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Lesson 6 — Build Your Own Risk Register</span>
+          <span class="hub-link-desc">The risk register exercise from Lesson 6, Risk Management and Project Communication. Pick a project you know and log its risks with a category, likelihood and impact (1 to 5); the score and High/Medium/Low priority are calculated for you. Choose a response (avoid, reduce, transfer, accept), write an action, name an owner and set a status. Sort by score, load a worked example for a Stoney Creek townhouse block, and download the register as a CSV to open in Excel. Live feedback checks the task: at least 6 risks across 4 categories, with an action and owner for every risk scored 10 or higher.<br><span class="hub-link-file">006-cmd-lesson-6-risk-register.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="final-project-review.html">
+        <span class="hub-link-icon">🚈</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Final Project Presentation &amp; Review — Lesson 6</span>
+          <span class="hub-link-desc">Lesson 6, Section 4 filled in with a real megaproject — the Eglinton Crosstown LRT, opened February 2026, six years late and ~$13B against a $4.6B estimate. Every required heading side by side: what the lesson asks for, and how a real closeout answers it. Includes a risk register scored at closeout, real stakeholder feedback, and a timed 15-minute presentation structure.<br><span class="hub-link-file">final-project-review.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+    </div>
+  </details>
+</div>
+
+<div class="section-label"><div class="lbl">007-CMD — Construction Cost &amp; Cost Control</div></div>
+<div class="cards single">
+  <details class="hub-card">
+    <summary>
+      <div class="card-icon">💰</div>
+      <div class="card-badge">007-CMD · Lessons 1–6</div>
+      <h2>Construction Cost &amp; Cost Control</h2>
+      <p>Everything for 007-CMD in one place — cost management, estimation, budgeting, cost control, project control tools and project evaluation, built straight from all six lesson documents, plus the hands-on exercises, case study and labs. Open the card to see every 007-CMD page.</p>
+      <div class="card-meta">
+        <div class="meta-item"><span class="meta-num">9</span><span class="meta-label">Pages</span></div>
+        <div class="meta-item"><span class="meta-num">6</span><span class="meta-label">Lessons</span></div>
+        <div class="meta-item"><span class="meta-num">∞</span><span class="meta-label">Retakes</span></div>
+      </div>
+      <span class="hub-toggle"><span class="hub-toggle-open">Show 007-CMD pages →</span><span class="hub-toggle-close">Hide pages ↑</span></span>
+    </summary>
+    <div class="hub-list">
+      <a class="hub-link" href="007-cmd-test-cheat-sheet.html">
+        <span class="hub-link-icon">📋</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Test Cheat Sheet — 120-minute paper</span>
+          <span class="hub-link-desc">The 007-CMD test memorandum, reproduced exactly as it appears in the paper. Section A is 25 multiple-choice questions worth 25 marks, clickable with the keyed answer revealed on selection; Section B is 6 short questions worth 55 marks, with a writing box and the full memorandum answer behind a reveal. The mark sheet totals Section A automatically and adds whatever you award yourself on Section B, out of 80.<br><span class="hub-link-file">007-cmd-test-cheat-sheet.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="007-cmd-90-minute-review.html">
+        <span class="hub-link-icon">⏱️</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">90-Minute Review Session — Lessons 1–6</span>
+          <span class="hub-link-desc">One timed revision pass across all six lesson documents, paced into ten segments with a running clock that tells you which segment you should be in. Covers the six components of cost management and the stakeholder roles, the five cost types and four estimation methods, budgeting, resource allocation and the full EVM formula sheet, cost control, variance analysis, change management and value engineering, the tool families and BIM, then post-project evaluation and the eight future trends. Includes a live three-point estimator, an Earned Value cockpit, 47 check-yourself questions with model answers, and a print layout that shows every answer.<br><span class="hub-link-file">007-cmd-90-minute-review.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="007-cmd-lessons-1-6-quiz.html">
+        <span class="hub-link-icon">📝</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Quiz — Lessons 1–6</span>
+          <span class="hub-link-desc">127 auto-graded multiple-choice questions taken straight from all six lesson documents — Construction Cost Management, Cost Estimation Techniques, Budgeting and Resource Allocation, Construction Cost Control, Introduction to Project Control Tools and Software, and Project Evaluation and Continuous Improvement. Each answer carries a short one or two line “why” explanation.<br><span class="hub-link-file">007-cmd-lessons-1-6-quiz.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="budget_build_exercise.html">
+        <span class="hub-link-icon">🧮</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Budget Build — Meridian Community Rec Centre</span>
+          <span class="hub-link-desc">A two-part hands-on exercise. Sort sixteen costed tickets into the five cost types — direct, indirect, fixed, variable and overhead — then price a package four ways using the analogous, parametric, bottom-up and three-point methods, with the formula and result updating live as you change the inputs.<br><span class="hub-link-file">budget_build_exercise.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="007-cmd-northline-case-study.html">
+        <span class="hub-link-icon">🍁</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">The Northline Community Centre — Lesson 3 Case Study</span>
+          <span class="hub-link-desc">A worked case study following an $18.4M recreation and library facility in Sudbury, Ontario from first budget to closing forecast. Ten interactive sections covering the baseline budget, resource allocation, variance analysis, expense alerts, parametric forecasting, contingency, sensitivity analysis and a full Earned Value dashboard.<br><span class="hub-link-file">007-cmd-northline-case-study.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="change-management-cost-impact.html">
+        <span class="hub-link-icon">🔁</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Change Management &amp; Its Impact on Costs</span>
+          <span class="hub-link-desc">The four steps of a controlled change — identify, assess, approve, update the baseline — then a live simulator: set the extra materials, labour hours and delay to the critical path, and switch between raising the change early or after install, with or without written approval. Closes with six changes across two projects and a four-question check.<br><span class="hub-link-file">change-management-cost-impact.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="value-engineering-lab.html">
+        <span class="hub-link-icon">⚖️</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Value Engineering &amp; the Price of Quality — Lesson 4 Lab</span>
+          <span class="hub-link-desc">Six interactive worksheets: price a school's building elements against what each function is worth to the owner to get a value index, rank three ways of delivering the same function across a five-to-thirty-year study period, find the year a premium option overtakes the cheap one, weigh a certain saving against an uncertain repair bill, and match specifications to the right client. Closes with a six-question check.<br><span class="hub-link-file">value-engineering-lab.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="Lesson5-Cost-Control-Workshop.html">
+        <span class="hub-link-icon">🛠️</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Cost Control Tools &amp; Software — Lesson 5 Workshop</span>
+          <span class="hub-link-desc">Six hands-on benches for practising the tools themselves: drive an Earned Value cockpit on sliders and watch CPI and the forecast overrun move, cost a risk register into a defensible contingency, build a tender price up through overhead, contingency and margin, defend a monthly cost report against an exception threshold, run a 5D quantity takeoff and compare two facade options, and drag through the cost-of-change curve. Closes with a six-question check.<br><span class="hub-link-file">Lesson5-Cost-Control-Workshop.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="007-cmd-lesson-6-interactive.html">
+        <span class="hub-link-icon">📊</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Project Evaluation &amp; Continuous Improvement — Lesson 6 Interactive</span>
+          <span class="hub-link-desc">The whole lesson worked through one job — Harbourview Commons, a $8.0M four-storey mixed-use build in Hamilton — with a live Earned Value ledger you scrub month by month to watch PV, EV, AC, CV, CPI and SPI move. Six post-project evaluation techniques (cost, schedule, quality, stakeholder, risk and performance metrics), five continuous-improvement strategies, eight future trends, then nine practice problems with a full worked answer key.<br><span class="hub-link-file">007-cmd-lesson-6-interactive.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+    </div>
+  </details>
+</div>
+
+<div class="section-label"><div class="lbl">008-CMD — Construction Finance</div></div>
+<div class="cards single">
+  <details class="hub-card">
+    <summary>
+      <div class="card-icon">📉</div>
+      <div class="card-badge">008-CMD · Lessons 1–10</div>
+      <h2>Construction Finance</h2>
+      <p>The test cheat sheet with every question and model answer from the memorandum, a 150-question quiz across all ten lessons, worked pages on cost control techniques and financial statement ratio analysis, and an interactive lean construction guide — variance analysis, earned value management, cost-reduction strategies, budgeting and cash flow management, financing and risk, and the eight construction finance ratios run through real arithmetic. Open the card to see every 008-CMD page.</p>
+      <div class="card-meta">
+        <div class="meta-item"><span class="meta-num">5</span><span class="meta-label">Pages</span></div>
+        <div class="meta-item"><span class="meta-num">181</span><span class="meta-label">Questions</span></div>
+        <div class="meta-item"><span class="meta-num">EVM</span><span class="meta-label">Live</span></div>
+      </div>
+      <span class="hub-toggle"><span class="hub-toggle-open">Show 008-CMD pages →</span><span class="hub-toggle-close">Hide pages ↑</span></span>
+    </summary>
+    <div class="hub-list">
+      <a class="hub-link" href="008-cmd-test-cheat-sheet.html">
+        <span class="hub-link-icon">📋</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Test Cheat Sheet — Questions &amp; Model Answers</span>
+          <span class="hub-link-desc">The 008-CMD Construction Finance test, reproduced exactly as it appears in the memorandum — 120 minutes, 80 marks. Section A is 25 multiple-choice questions worth 25 marks. Most are the memo's own, on lean construction: the goal of maximizing value and minimizing waste, Target Value Design, the Last Planner System, pull planning, value stream mapping, flow, continuous improvement, and the challenges contractors face when adopting lean. The memo's questions 21–25 repeat earlier ones word for word, so those five and its 5S question have been replaced with questions from the lesson documents — the definition of cash flow, hard and soft costs, the CPI formula, job order against process costing, the working capital formula and NPV — each with an explanation. Every question is clickable with the keyed answer revealed on selection. Section B is 6 short questions worth 55 marks — two financial risks and their impact (14), the principles of lean construction with Value Stream Mapping and Last Planner examples (10), life cycle costing for a material choice (12), Target Value Design and its implementation steps (8), contingency budgets and the 5–10% Canadian benchmark (5, substituted from Lesson 6 in place of the memo's pull planning question), and the two key financial management skills specific to construction (6) — each with a writing box, the mark split where the memo gives one, and the full model answer behind a reveal.<br><span class="hub-link-file">008-cmd-test-cheat-sheet.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="008-cmd-lessons-1-10-quiz.html">
+        <span class="hub-link-icon">🏁</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Lessons 1–10 Quiz — 150 questions</span>
+          <span class="hub-link-desc">The full-course quiz: fifteen auto-graded questions from every one of the ten lesson documents, covering the whole 008-CMD syllabus in one pass. Lesson 1: the definition and scope of construction finance, stakeholders, project phases, financing sources and lending products, hard and soft costs. Lesson 2: cost classification, fixed, variable, direct, indirect, sunk and opportunity costs, the terminology set, and estimation techniques. Lesson 3: cost accounting systems, job order costing step by step, and process costing with equivalent units. Lesson 4: variance analysis with worked CV, SV, CPI and SPI figures, earned value management and its BCWS/BCWP/ACWP names, and the cost-reduction techniques. Lesson 5: the three statements, IFRS and ASPE, and all eight ratios. Lesson 6: budget types with the ±20% and 5–10% Canadian benchmarks, and budget preparation and monitoring. Lesson 7: cash flow forecasting, retainage, lines of credit, and working capital. Lesson 8: equity, debt, government, joint venture, mezzanine and crowdfunding sources, NPV, IRR, payback, PI and discounted payback, and lease versus buy. Lesson 9: risk types and identification, qualitative and quantitative assessment, the four mitigation strategies, and insurance and surety bonds. Lesson 10: time value of money, investment appraisal including sensitivity analysis and real options, and capital structure and leverage.<br><span class="hub-link-file">008-cmd-lessons-1-10-quiz.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="008-cmd-lesson-4-cost-control.html">
+        <span class="hub-link-icon">🎛️</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Cost Control Techniques — Lesson 4</span>
+          <span class="hub-link-desc">A project control room you drag through twelve reporting months, watching planned value, earned value and actual cost separate on the chart while cost variance, schedule variance, CPI and SPI update alongside a forecast final cost. Switch between a residential build and a road resurfacing job to compare two very different cost profiles. Then three worked sections — the five steps of variance analysis, earned value management, and cost-reduction strategies — closing with a five-question check.<br><span class="hub-link-file">008-cmd-lesson-4-cost-control.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="008-cmd-lesson-5-ratio-analysis.html">
+        <span class="hub-link-icon">📊</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Statements &amp; Ratio Analysis — Lesson 5</span>
+          <span class="hub-link-desc">All eight ratios from the lesson run against one contractor's books, so every figure traces back to a line on the balance sheet or income statement. Current and quick ratios, gross and net profit margin, receivables and asset turnover, debt-to-equity and interest coverage — each with the formula, the arithmetic shown line by line, and a plain-English reading of what the answer means. Includes a live calculator that recomputes all eight from your own figures, and a three-project comparison showing why gross margin is the one you compare across jobs. Closes with a fully editable walk-through of the three statements themselves — income statement, balance sheet and cash flow over six months, with a tipping Assets = Liabilities + Equity scale and a profit chart that redraw as you change any figure.<br><span class="hub-link-file">008-cmd-lesson-5-ratio-analysis.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="008-cmd-lean-construction-guide.html">
+        <span class="hub-link-icon">🧩</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Lean Construction — Interactive Guide</span>
+          <span class="hub-link-desc">The lean construction material the whole of Section A of the test is drawn from, taught rather than tested. Opens with a diagram of inputs becoming value while waste drops out of the process, then the three key principles — value creation, waste elimination and continuous improvement — each with what it means and what it looks like on a real site, beside a clickable Plan-Do-Check-Act cycle. Then what counts as waste, Value Stream Mapping worked through a drywall example with current and future state, the Last Planner System, pull planning, and Target Value Design — how a budget set by the owner and split across the design disciplines drives the design, and the three implementation steps of setting a target cost, running value engineering studies and managing owner contingency logs. Closes with the benefits and challenges of adoption and a four-question check-yourself round. Read this before the cheat sheet: it explains the ideas that the memo's 25 multiple-choice questions ask about.<br><span class="hub-link-file">008-cmd-lean-construction-guide.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+    </div>
+  </details>
+</div>
+
+<div class="section-label"><div class="lbl">009-CMD — Law &amp; Contracts for Construction</div></div>
+<div class="cards single">
+  <details class="hub-card">
+    <summary>
+      <div class="card-icon">⚖️</div>
+      <div class="card-badge">009-CMD · Lessons 1–7</div>
+      <h2>Law &amp; Contracts</h2>
+      <p>The test cheat sheet with every question, correct answer and (√)-marked model answer from the test, each tied to the lesson section that teaches it, plus a five-hour full-day workbook covering all seven lessons, a three-hour workbook for Lessons 6 to 7, a 90-question quiz covering Lessons 1 to 3, and four printable worksheets on the formation of construction contracts, all run against one fictional case — the Westdale Dental clinic addition in Hamilton, Ontario. The six essential elements and what happens when one is missing, an offer-and-acceptance timeline that pins down the moment a contract is formed, choosing between lump sum, unit price, cost-plus, time and materials and design-build, and reading a letter of intent clause by clause to see which parts bind. The full-day workbook runs a second case, the Credit River Community Centre in Mississauga, with an answer key for every worksheet. Open the card to see every 009-CMD page.</p>
+      <div class="card-meta">
+        <div class="meta-item"><span class="meta-num">5</span><span class="meta-label">Pages</span></div>
+        <div class="meta-item"><span class="meta-num">125</span><span class="meta-label">Questions</span></div>
+        <div class="meta-item"><span class="meta-num">7</span><span class="meta-label">Lessons</span></div>
+      </div>
+      <span class="hub-toggle"><span class="hub-toggle-open">Show 009-CMD pages →</span><span class="hub-toggle-close">Hide pages ↑</span></span>
+    </summary>
+    <div class="hub-list">
+      <a class="hub-link" href="009-cmd-test-cheat-sheet.html">
+        <span class="hub-link-icon">📋</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Test Cheat Sheet — Questions &amp; Model Answers</span>
+          <span class="hub-link-desc">The 009-CMD Law and Contracts for Construction test, reproduced as it appears on the paper: 120 minutes, 80 marks. Section A is 25 multiple-choice questions worth 1 mark each, on the sources of construction law, the elements of a valid contract, lump sum, cost-plus and fixed-price contracts, the parties to a contract, negotiation, arbitration, expert determination and dispute review boards, letters of intent, implied terms, time extensions, remedies and anticipatory breach, variation clauses, performance bonds, permits, good faith, change orders, termination for convenience and construction insurance. Every option is clickable, and the keyed answer is revealed with a short reason and the lesson section it comes from. Section B is 10 short questions worth 55 marks: the principles and sources of construction law, pre-contractual agreements and letters of intent, implied terms, contract interpretation, change orders and variations, arbitration, occupational health and safety in Canada, the elements of a valid contract, and the history of construction law. Each has a writing box, a self-mark field and the model answer with its (√) mark points, a "From the lessons" note and the lesson, section and slide page. A lesson map shows which questions come from each of the 28 lesson sections, and the mark sheet totals both sections out of 80.<br><span class="hub-link-file">009-cmd-test-cheat-sheet.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="009-cmd-lessons-1-7-workbook.html">
+        <span class="hub-link-icon">📗</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Lessons 1–7 Full-Day Workbook — 5 hours</span>
+          <span class="hub-link-desc">A timed, interactive five-hour class session covering all seven lessons in seven blocks with two breaks, run on a new case: the Credit River Community Centre in Mississauga, a $4,620,000 CCDC 2 job for the City with a 10% holdback, $2,500-a-day liquidated damages, bid, performance and payment bonds, and a riverside site, plus a second case, a training centre in Georgetown, Guyana, for the international material. Each lesson block has three or four sort-it or put-in-order worksheets, a five-question auto-graded quick check and three written cases with model answers: Lesson 1, principle areas, the four sources of law, the regulatory framework and the history in order; Lesson 2, the missing essential, contract types and a letter of intent clause by clause; Lesson 3, who does what, rights and obligations, performance standards against warranty matters, and implied terms; Lesson 4, change orders against the four causes of variation, seven payment mechanisms, excusable delays and the time-extension steps; Lesson 5, anticipatory breach, five remedies, eight grounds for termination and four kinds of damages; Lesson 6, negotiation against mediation, the mediation and litigation stages, arbitration against the courtroom, and picking the right mechanism; Lesson 7, which policy or bond responds, environmental permits, health and safety, and eight international clauses. An eight-step capstone follows Credit River from tender through contaminated fill, a scaffold fall, a sediment spill, an insolvent subcontractor and a late finish to the liquidated-damages arithmetic, the dispute path and the Georgetown signing. Every item shows the lesson, slide topic and page to look at, and every block has an Answer key button that fills in the whole worksheet, so it prints as a worksheet or as the answers.<br><span class="hub-link-file">009-cmd-lessons-1-7-workbook.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="009-cmd-lessons-6-7-workbook.html">
+        <span class="hub-link-icon">⚖️</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Lessons 6–7 Class Workbook — 3 hours</span>
+          <span class="hub-link-desc">A timed, interactive three-hour class session on Lessons 6 and 7 in five blocks plus a break, picking up the Westdale Dental dispute where the Lessons 1–5 workbook left it — Brant Street Builders claiming $38,000 and Dr. Rao withholding payment over a cracked terrazzo floor — and adding a second case, a clinic in Cartago, Costa Rica, built through a joint venture with payments in colones and equipment shipped from Ontario. Lesson 6: negotiation versus mediation, the stages of each put in order, arbitration's advantages and disadvantages against the features of litigation, the five stages of a lawsuit, the four discovery tools, the common issues in construction litigation, expert determination against dispute review boards, and a six-way sort that picks the right mechanism for each situation. Lesson 7: which insurance policy or bond responds to each event, environmental rules from waste and noise to zoning permits and impact assessments, the parts of occupational health and safety law, eight clauses from the Cartago draft matched to the international concern each addresses, and FIDIC against the ICC. It ends with a six-step capstone that settles Westdale and signs Cartago. Every exercise shows the lesson, slide topic and page to look at, with Hint buttons, model answers, a block timer and answers saved in the browser.<br><span class="hub-link-file">009-cmd-lessons-6-7-workbook.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="009-cmd-lessons-1-3-quiz.html">
+        <span class="hub-link-icon">📝</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Lessons 1–3 Quiz — 90 questions</span>
+          <span class="hub-link-desc">Thirty auto-graded questions from each of the first three lesson documents. Lesson 1, Introduction to Construction Law: contract types and key clauses, ADR, liability for defects and delays, insurance and bonds, the four sources of construction law, the regulatory framework, and the history from the Code of Hammurabi to the modern era. Lesson 2, Formation of Construction Contracts: the six essentials of a valid contract, offer, acceptance, counteroffers and consideration, lump sum, unit price, cost-plus, time and materials, design-build and hybrid contracts, and pre-contractual agreements and letters of intent. Lesson 3, Contractual Relationships: the parties to a construction contract, the rights and obligations of contractor and owner, performance standards, liquidated damages, warranties, and implied terms. Each answer locks, marks itself and explains why, with a running score per lesson.<br><span class="hub-link-file">009-cmd-lessons-1-3-quiz.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="009-cmd-lesson-2-contract-formation-worksheets.html">
+        <span class="hub-link-icon">📑</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Formation of Construction Contracts — Lesson 2 worksheets</span>
+          <span class="hub-link-desc">Worksheets W1 to W4, all built around the Westdale Dental clinic addition — a $372,000 CCDC 2 job in Hamilton preceded by a letter of intent so steel could be ordered before the permit issued. W1 gives eight situations and asks which essential element is missing: the advertisement that is only an invitation to treat, the reply that changes the price and so becomes a counteroffer, the promise with nothing given in return, the joke with no intention to create legal relations, the minor without capacity, the tower on land zoned for four storeys, and the offer never communicated — plus one where nothing is missing. W2 classifies six steps of the Westdale negotiation as invitation to treat, offer, request for information, counteroffer or acceptance, fixing the exact moment the contract forms, and asks whether a rejected offer can be revived (Hyde v Wrench). W3 matches six projects to lump sum, unit price, cost-plus, time and materials or design-build, naming the Canadian form for each — CCDC 2, 4, 3 and 14. W4 reads a six-clause letter of intent and sorts each clause into binding, non-binding, condition precedent, or depends on wording and conduct, with the agreement-to-agree problem from Bawitko Investments v Kernels Popcorn. Every item explains its answer, entries save in the browser, and the page prints or saves to PDF as a clean worksheet.<br><span class="hub-link-file">009-cmd-lesson-2-contract-formation-worksheets.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+    </div>
+  </details>
+</div>
+
+<div class="section-label"><div class="lbl">010-CMD — Construction Health &amp; Safety</div></div>
+<div class="cards single">
+  <details class="hub-card">
+    <summary>
+      <div class="card-icon">🦺</div>
+      <div class="card-badge">010-CMD · Lessons 1–9</div>
+      <h2>Construction Health &amp; Safety</h2>
+      <p>A timed three-hour review session built from the nine lesson documents and the test paper itself, plus a 90-question auto-graded quiz — ten questions per lesson drawn from all three sections of each: the foundations and history of construction safety, hazard identification and risk assessment, safety planning and compliance, safety management systems, safety leadership and communication, case studies and best practices, legal and regulatory compliance, project management integration, and emergency preparedness and response. Open the card to see every 010-CMD page.</p>
+      <div class="card-meta">
+        <div class="meta-item"><span class="meta-num">3</span><span class="meta-label">Pages</span></div>
+        <div class="meta-item"><span class="meta-num">90</span><span class="meta-label">Questions</span></div>
+        <div class="meta-item"><span class="meta-num">9</span><span class="meta-label">Lessons</span></div>
+      </div>
+      <span class="hub-toggle"><span class="hub-toggle-open">Show 010-CMD pages →</span><span class="hub-toggle-close">Hide pages ↑</span></span>
+    </summary>
+    <div class="hub-list">
+      <a class="hub-link" href="010-cmd-test-cheat-sheet.html">
+        <span class="hub-link-icon">📋</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Test Cheat Sheet — Questions &amp; Model Answers</span>
+          <span class="hub-link-desc">The 010-CMD Construction Health and Safety test, reproduced as it appears in the test paper — 120 minutes, 80 marks. Section A is 25 multiple-choice questions worth 1 mark each: hazard identification and risk assessment, the three common hazards (falls, electrical, hazardous substances), safety documentation and record-keeping, what SMS stands for, safety leadership and culture, case studies and best practices, legal and regulatory compliance, integrating safety into project management, emergency preparedness and response plans, incident investigation, training, and continuous improvement. Every question is clickable with the keyed answer revealed on selection and a short reason why. Section B is 10 short questions worth 55 marks — three hazards and their mitigation (6), the steps of a safety plan (5), two SMS components (4), the legal and regulatory framework (5), common hazards and risks (5), integrating safety into project management (5), communication and leadership for a safety culture (5), evaluating SMS effectiveness (5), a real-world case study analysis (10) and emergency preparedness and the response plan (5) — each with a writing box, a self-mark field and the full model answer behind a reveal. Every answer carries a pointer to the lesson, slide topic and PDF page to revise from. The mark sheet totals Section A automatically and adds whatever you award yourself on Section B, out of 80.<br><span class="hub-link-file">010-cmd-test-cheat-sheet.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="010-cmd-3-hour-review.html">
+        <span class="hub-link-icon">⏱️</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">3-Hour Review Session — Lessons 1–9 and the test paper</span>
+          <span class="hub-link-desc">A timed three-hour class session in fifteen blocks with a running clock, two breaks and a &ldquo;jump to now&rdquo; control. Nine blocks walk the lesson documents in order — the three key objectives and five core elements of construction health and safety, the evolution from reactive 19th-century practice through worker compensation laws and PPE to wearables, drones, AI and BIM, and OSHA, CCOHS, ISO 45001 and CII; the five elements of hazard identification and the five stages of risk assessment, with probability, severity and exposure, an interactive 5&times;5 risk matrix, falls, electrical hazards and hazardous substances set out with their named causes and controls, and a click-through drill on the five tiers of the hierarchy of controls; the eight steps of a safety plan, the five compliance obligations and the six key safety documents with the retention policy; the seven SMS components, the six implementation workstreams and the six mechanisms of continuous improvement; the six leadership behaviours, eight communication strategies and five routes to empowerment including stop-work authority; the scaffold collapse case with its findings and matched outcomes; the duty-of-care chain, the five penalties and the six legislative frameworks from OHSA to WHMIS; safety across the four project phases and the seven aspects of collaboration between safety professionals and project managers; and the six elements of an emergency response plan, the four emergency roles and the six stages of incident investigation, with a working Five Whys tool that tells you whether your root cause is systemic or still person-level. Two closing clinics take the paper itself: Section A maps all twenty-five multiple-choice questions to their lesson and names the five distractor patterns the examiner reuses, and Section B gives every short question with its mark allocation and a full answer skeleton, including a ten-mark plan for the case study. Every block carries check-yourself questions and discussion prompts for the room, plus an exam time budget calculator. Prints with every answer shown.<br><span class="hub-link-file">010-cmd-3-hour-review.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+      <a class="hub-link" href="010-cmd-lessons-1-9-quiz.html">
+        <span class="hub-link-icon">📝</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Lessons 1–9 Quiz — 90 questions</span>
+          <span class="hub-link-desc">Ten auto-graded questions from each of the first nine lesson documents. Lesson 1, Introduction to Construction Health &amp; Safety: key objectives, control measures, the move from reactive early practice through worker compensation laws and formal safety management systems to BIM, and OSHA, CCOHS, ISO 45001 and working-at-heights rules. Lesson 2, Hazard Identification &amp; Risk Assessment: hazard sources, Job Hazard Analysis, probability, severity and exposure, the risk matrix, falls, silica dust, grounding, substitution and administrative controls. Lesson 3, Safety Planning &amp; Compliance: measurable objectives, the hierarchy of controls, emergency response plans, the Safety Officer, provincial OHS law, permits, certifications, enforcement, incident reports and retention policies. Lesson 4, Safety Management Systems: HIRA, safety culture, pre-construction review, FMEA, onboarding, permit-to-work, third-party inspections, behaviour-based observations and safety KPIs. Lesson 5, Safety Leadership &amp; Communication: setting expectations, no-blame reporting, recognition, daily huddles, clear messaging, QR codes and pictograms, refresher training, mentorship and stop-work authority. Lesson 6, Case Studies &amp; Best Practices: the scaffold collapse case, falls, LOTO and GFCIs, spotters, and lessons on safety culture, communication gaps and technology. Lesson 7, Legal &amp; Regulatory Compliance: duty of care, employer, worker and contractor roles, penalties, OHSA rights, trenching, WHMIS, documentation and insurance. Lesson 8, Project Management Integration: safety across the planning, execution, monitoring and closing phases, collaboration between safety professionals and project managers, and balancing safety with deadlines and budgets. Lesson 9, Emergency Preparedness &amp; Response: site-specific plans, assembly points, evacuation roles, drills, emergency roles, the Five Whys and preserving evidence. Each answer locks, marks itself and explains why, with a running score per lesson.<br><span class="hub-link-file">010-cmd-lessons-1-9-quiz.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+    </div>
+  </details>
+</div>
+
+<div class="section-label"><div class="lbl">011-CMD — Construction Industry &amp; Environment</div></div>
+<div class="cards single">
+  <details class="hub-card">
+    <summary>
+      <div class="card-icon">🌱</div>
+      <div class="card-badge">011-CMD · Lessons 1–7</div>
+      <h2>Construction Industry &amp; Environment</h2>
+      <p>Sustainable construction from first principles to emerging technology — environmental impacts, sustainable design, green building practices, case studies, stakeholder engagement and regulation, and emerging trends — built straight from the seven lesson documents. Open the card to see every 011-CMD page.</p>
+      <div class="card-meta">
+        <div class="meta-item"><span class="meta-num">1</span><span class="meta-label">Page</span></div>
+        <div class="meta-item"><span class="meta-num">70</span><span class="meta-label">Questions</span></div>
+        <div class="meta-item"><span class="meta-num">7</span><span class="meta-label">Lessons</span></div>
+      </div>
+      <span class="hub-toggle"><span class="hub-toggle-open">Show 011-CMD pages →</span><span class="hub-toggle-close">Hide pages ↑</span></span>
+    </summary>
+    <div class="hub-list">
+      <a class="hub-link" href="011-cmd-lessons-1-7-quiz.html">
+        <span class="hub-link-icon">📝</span>
+        <span class="hub-link-body">
+          <span class="hub-link-title">Lessons 1–7 Quiz — 70 Questions</span>
+          <span class="hub-link-desc">Ten auto-graded questions from each of the seven lesson documents, spread across the three sections of every lesson. Lesson 1: the definition and five principles of sustainable construction, Silent Spring, the Brundtland Report, BREEAM and LEED, circular economy practices, and the sector's environmental challenges. Lesson 2: emissions from machinery, generators and cement, the urban heat island, mitigation strategies, resource depletion, hazardous waste and landfill overload, habitat fragmentation, runoff and invasive species. Lesson 3: the four stages of life cycle assessment, passive solar orientation, thermal mass, shading, the stack effect, and renewable, low-maintenance materials and green building systems. Lesson 4: LEED levels, BREEAM ratings, the WELL standard, the waste hierarchy, on-site segregation, prefabrication, low-water concrete and on-site water recycling. Lesson 5: The Edge, Bosco Verticale, the Bullitt Center and Masdar City, lessons learned, and the economic and social benefits. Lesson 6: policies versus regulations, incentives and penalties, industry stakeholders, community engagement, ethics and CSR. Lesson 7: BIM for sustainability, geothermal, storage and net-zero, self-healing concrete, carbon fibre, CLT and smart glass. Each answer locks, marks itself and explains why, citing the slide.<br><span class="hub-link-file">011-cmd-lessons-1-7-quiz.html</span></span>
+        </span>
+        <span class="hub-link-arrow">→</span>
+      </a>
+    </div>
+  </details>
+</div>
+
+<div class="lessons">
+  <div class="lessons-title">Module 5 — lessons covered across the quiz sets</div>
+  <div class="lesson-tags">
+    <span class="lesson-tag">Lesson 1 — Foundations of PM</span>
+    <span class="lesson-tag">Lesson 2 — Organization &amp; Control</span>
+    <span class="lesson-tag">Lesson 3 — Project Control</span>
+    <span class="lesson-tag">Lesson 4 — Sustainable Projects</span>
+    <span class="lesson-tag">Lesson 5 — Procurement &amp; Contracts</span>
+    <span class="lesson-tag">Lesson 6 — Programme &amp; Project Management</span>
+  </div>
+</div>
+
+<footer>Construction Project Management · Course Hub · Lessons 1–5</footer>
+
+</body>
+</html>

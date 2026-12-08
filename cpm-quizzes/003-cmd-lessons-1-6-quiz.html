@@ -1,0 +1,1819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>003-CMD Lessons 1&ndash;6 Quiz &amp; E-mail Clinic</title>
+<style>
+  :root{
+    --bg:#f4f6f8;
+    --card:#ffffff;
+    --ink:#1f2933;
+    --muted:#6b7683;
+    --line:#d9e0e6;
+    --accent:#0b6b6b;
+    --accent-soft:#e3f1f1;
+    --model:#1a5e2a;
+    --model-soft:#e9f6ec;
+    --bad:#a8322a;
+    --bad-soft:#fbeceb;
+    --expl:#274b8f;
+    --expl-soft:#eaf0fb;
+    --warm:#8a5a00;
+    --warm-soft:#fdf3e0;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.55;
+  }
+  header.page{background:var(--accent);color:#fff;padding:28px 20px 24px;text-align:center}
+  header.page h1{margin:0 0 6px;font-size:1.5rem}
+  header.page p{margin:3px 0;font-size:.9rem;opacity:.93}
+  .wrap{max-width:960px;margin:0 auto;padding:22px 18px 70px}
+
+  /* ---------- sticky score ---------- */
+  .scorebar{
+    position:sticky;top:0;z-index:20;background:#fff;
+    border-bottom:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,0,.06);padding:10px 18px;
+  }
+  .scorebar-inner{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .tally{font-size:.86rem}
+  .tally b{font-size:1.1rem;color:var(--accent);font-variant-numeric:tabular-nums}
+  .tally .sep{color:var(--line);margin:0 3px}
+  .scorebar .spacer{flex:1;min-width:16px}
+  .scorebar button{
+    border:1px solid var(--accent);background:#fff;color:var(--accent);
+    padding:6px 13px;border-radius:6px;font-size:.8rem;cursor:pointer;font-family:inherit;
+  }
+  .scorebar button:hover{background:var(--accent-soft)}
+  .prog{max-width:960px;margin:8px auto 0;height:6px;background:var(--line);border-radius:4px;overflow:hidden}
+  .prog span{display:block;height:100%;width:0;background:var(--model);transition:width .3s}
+
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:22px;font-size:.92rem}
+  .intro b{color:var(--accent)}
+  .intro a{color:var(--expl)}
+  .linkrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .linkrow a{font-size:.83rem;text-decoration:none;border:1px solid var(--accent);color:var(--accent);padding:6px 13px;border-radius:20px}
+  .linkrow a:hover{background:var(--accent-soft)}
+
+  /* ---------- part headings ---------- */
+  .part{margin:34px 0 16px;padding-bottom:8px;border-bottom:2px solid var(--accent);scroll-margin-top:80px}
+  .part .kicker{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  .part h2{margin:4px 0 0;font-size:1.28rem}
+  .part p{margin:6px 0 0;font-size:.9rem;color:var(--muted)}
+
+  /* ---------- factor checklist ---------- */
+  .factors{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--warm);border-radius:10px;padding:16px 20px;margin-bottom:22px}
+  .factors h3{margin:0 0 4px;font-size:1rem;color:var(--warm)}
+  .factors .note{font-size:.84rem;color:var(--muted);margin:0 0 12px}
+  .factors ol{margin:0;padding-left:0;list-style:none;counter-reset:f}
+  .factors li{counter-increment:f;display:flex;gap:11px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.9rem}
+  .factors li:last-child{border-bottom:none}
+  .factors li::before{
+    content:counter(f);flex-shrink:0;width:22px;height:22px;border-radius:50%;
+    background:var(--warm);color:#fff;font-size:.72rem;font-weight:700;
+    display:flex;align-items:center;justify-content:center;margin-top:2px;
+  }
+
+  /* ---------- e-mail cards ---------- */
+  .email{background:#fff;border:1px solid var(--line);border-radius:10px;margin:0 0 6px;overflow:hidden}
+  .email.good{border-left:5px solid var(--model)}
+  .email.poor{border-left:5px solid var(--bad)}
+  .email-head{
+    display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+    padding:10px 16px;background:#fafbfc;border-bottom:1px solid var(--line);
+  }
+  .email-head .lbl{font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .email.good .email-head .lbl{color:var(--model)}
+  .email.poor .email-head .lbl{color:var(--bad)}
+  .email-head .who{font-size:.86rem;color:var(--muted);margin-left:auto}
+  .email-body{
+    padding:14px 18px;font-family:Consolas,"Courier New",monospace;
+    font-size:.87rem;line-height:1.62;white-space:pre-wrap;
+  }
+  .email-body .subj{display:block;padding-bottom:8px;margin-bottom:8px;border-bottom:1px dashed var(--line);color:var(--muted)}
+  .email-body .subj b{color:var(--ink)}
+
+  /* ---------- questions ---------- */
+  .q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:14px}
+  .q-head{display:flex;gap:11px;align-items:baseline}
+  .q-num{font-weight:700;color:var(--accent);flex-shrink:0;font-variant-numeric:tabular-nums}
+  .q-text{margin:0;font-size:.97rem;font-weight:600}
+  .q-tag{
+    margin-left:auto;flex-shrink:0;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);background:var(--bg);border:1px solid var(--line);padding:2px 9px;border-radius:20px;
+  }
+  .opts{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px}
+  .opt{
+    width:100%;display:flex;gap:10px;align-items:baseline;text-align:left;
+    border:1px solid var(--line);background:#fff;border-radius:7px;padding:9px 13px;
+    font-family:inherit;font-size:.92rem;color:inherit;cursor:pointer;transition:border-color .12s,background .12s;
+  }
+  .opt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+  .opt:disabled{cursor:default}
+  .opt .letter{font-weight:700;color:var(--muted);flex-shrink:0;min-width:1.4em}
+  .opt.correct{border-color:var(--model);background:var(--model-soft)}
+  .opt.correct .letter{color:var(--model)}
+  .opt.incorrect{border-color:var(--bad);background:var(--bad-soft)}
+  .opt.incorrect .letter{color:var(--bad)}
+  .why{display:none;margin-top:11px;padding:10px 14px;border-left:3px solid var(--expl);background:var(--expl-soft);border-radius:0 6px 6px 0;font-size:.9rem}
+  .why.show{display:block}
+  .why b{color:var(--expl)}
+
+  .done{
+    background:var(--model-soft);border:1px solid var(--model);border-radius:10px;
+    padding:18px 22px;margin-top:24px;display:none;
+  }
+  .done.show{display:block}
+  .done h3{margin:0 0 6px;color:var(--model);font-size:1.1rem}
+  .done p{margin:4px 0;font-size:.92rem}
+
+  footer{text-align:center;color:var(--muted);font-size:.82rem;padding:26px 20px}
+  footer a{color:var(--expl)}
+
+  @media print{
+    .scorebar,.prog,.linkrow{display:none}
+    .why{display:block}
+    .q,.email{page-break-inside:avoid}
+    body{background:#fff}
+  }
+  @media (max-width:600px){
+    .q{padding:14px 15px}
+    .q-tag{margin-left:0;order:3}
+  }
+</style>
+</head>
+<body>
+
+<header class="page">
+  <h1>003-CMD Business Communications &mdash; Lessons 1 to 6</h1>
+  <p>174 questions covering every section of all six lesson documents: workplace communication, listening, nonverbal and
+  intercultural skills, business writing, e-mail, agendas, letters and memos, positive and negative messages, proposals,
+  reports and research, business and office etiquette, and employment communication</p>
+  <p>Plus an e-mail clinic: four sample e-mails audited against the eight questions to ask before you hit send</p>
+</header>
+
+<div class="scorebar">
+  <div class="scorebar-inner">
+    <div class="tally">
+      A <b id="t-a">0</b>/51
+      <span class="sep">|</span>
+      B <b id="t-b">0</b>/52
+      <span class="sep">|</span>
+      C <b id="t-c">0</b>/37
+      <span class="sep">|</span>
+      D <b id="t-d">0</b>/34
+      <span class="sep">|</span>
+      E <b id="t-e">0</b>/14
+      <span class="sep">|</span>
+      F <b id="t-f">0</b>/6
+      <span class="sep">|</span>
+      Total <b id="t-all">0</b>/194
+    </div>
+    <div class="spacer"></div>
+    <button type="button" id="btn-show">Show all answers</button>
+    <button type="button" id="btn-reset">Reset</button>
+  </div>
+  <div class="prog"><span id="bar"></span></div>
+</div>
+
+<div class="wrap">
+
+  <div class="intro">
+    <p style="margin-top:0"><b>How this works.</b> Pick an answer and it locks, marks itself right or wrong, and explains
+    why. <b>Part A</b> is 51 questions from the Lesson 1 and Lesson 2 documents. <b>Part B</b> is 52 questions from the
+    Lesson 3 and Lesson 4 documents. <b>Part C</b> is 37 questions from the Lesson 5 document and <b>Part D</b> is 34
+    from the Lesson 6 document. <b>Part E</b> shows four sample e-mails and asks what each one has, or is missing,
+    against the eight questions listed there. <b>Part F</b> is six questions on Tuckman's five stages of team
+    development.</p>
+    <p style="margin-bottom:0">Parts A to D now cover <b>every section of all six lesson documents</b>, including the
+    intercultural workplace skills at the end of Lesson 1, the effective-writing checklist in Lesson 2, and the office
+    etiquette pages at the end of Lesson 5. Parts E and F draw on
+    outside sources: the e-mails and the eight pre-send questions come from the University of North Carolina Writing
+    Center's guide,
+    <a href="https://writingcenter.unc.edu/tips-and-tools/effective-e-mail-communication/" target="_blank" rel="noopener">Effective E-mail Communication</a>,
+    and the team development material comes from
+    <a href="https://projectmanagement.ie/blog/the-5-stages-of-team-development/" target="_blank" rel="noopener">The 5 Stages of Team Development</a>
+    at projectmanagement.ie.</p>
+    <div class="linkrow">
+      <a href="#part-a">Part A &middot; Lessons 1&ndash;2</a>
+      <a href="#part-b">Part B &middot; Lessons 3&ndash;4</a>
+      <a href="#part-c">Part C &middot; Lesson 5</a>
+      <a href="#part-d">Part D &middot; Lesson 6</a>
+      <a href="#part-e">Part E &middot; E-mail clinic</a>
+      <a href="#part-f">Part F &middot; Team development</a>
+      <a href="003-cmd-60-minute-review.html">60-minute review</a>
+      <a href="003-cmd-key-terms.html">003-CMD key terms</a>
+      <a href="index.html">&larr; Course hub</a>
+    </div>
+  </div>
+
+  <!-- ================= PART A ================= -->
+  <div class="part" id="part-a">
+    <div class="kicker">Part A &middot; 51 marks</div>
+    <h2>Lessons 1 &amp; 2 &mdash; Workplace Communication and Business Writing</h2>
+    <p>Questions 1&ndash;33 come from Lesson 1 (types of communication, the sender-receiver model, barriers, speaking,
+    writing and workplace issues, listening, nonverbal communication, and intercultural workplace skills), questions
+    34&ndash;51 from Lesson 2 (business writing, types of workplace document, the writing process, the effective-writing
+    checklist, and report readers).</p>
+  </div>
+  <div id="a-list"></div>
+
+  <!-- ================= PART B ================= -->
+  <div class="part" id="part-b">
+    <div class="kicker">Part B &middot; 52 marks</div>
+    <h2>Lessons 3 &amp; 4 &mdash; Messages, Memos, Proposals and Reports</h2>
+    <p>Questions 52&ndash;79 come from Lesson 3 (e-mail, agendas and business letters; positive messages; negative news
+    strategies), questions 80&ndash;103 from Lesson 4 (proposals, reports, other business documents, and primary and
+    secondary research).</p>
+  </div>
+  <div id="b-list"></div>
+
+  <!-- ================= PART C ================= -->
+  <div class="part" id="part-c">
+    <div class="kicker">Part C &middot; 37 marks</div>
+    <h2>Lesson 5 &mdash; Business Etiquette</h2>
+    <p>Questions 104&ndash;140: professional and business etiquette skills and netiquette, face-to-face communication,
+    professional telephone and voicemail etiquette, professional teamwork, business-to-business etiquette, confidential
+    matters, and office etiquette.</p>
+  </div>
+  <div id="c-list"></div>
+
+  <!-- ================= PART D ================= -->
+  <div class="part" id="part-d">
+    <div class="kicker">Part D &middot; 34 marks</div>
+    <h2>Lesson 6 &mdash; Employment Communication</h2>
+    <p>Questions 141&ndash;174: job search strategies and networking, determining the jobs that fit you, creating a
+    customized r&eacute;sum&eacute; and cover message, the sequence of interviews, all eight interview methods, and
+    interview preparation.</p>
+  </div>
+  <div id="d-list"></div>
+
+  <!-- ================= PART E ================= -->
+  <div class="part" id="part-e">
+    <div class="kicker">Part E &middot; 14 marks</div>
+    <h2>E-mail clinic &mdash; auditing four messages</h2>
+    <p>Read each e-mail, then answer the questions about what it does well and what it leaves out.</p>
+  </div>
+
+  <div class="factors">
+    <h3>The eight questions to ask before sending</h3>
+    <p class="note">Part E refers to these by number. Keep them in view as you work through the e-mails.</p>
+    <ol>
+      <li>Is this message suitable for email, or could I better communicate the information with a letter, phone call,
+      or face-to-face meeting?</li>
+      <li>What is my purpose for sending this email? Will the message seem important to the receiver, or will it be seen
+      as an annoyance and a waste of time?</li>
+      <li>How much email does the reader usually receive, and what will make them read this message (or delete it)?</li>
+      <li>Do the formality and style of my writing fit the expectations of my audience?</li>
+      <li>How will my message look when it reaches the receiver? Is it easy to read? Have I used correct grammar and
+      punctuation? Have I divided my thoughts into discrete paragraphs? Are important items, such as due dates,
+      highlighted in the text?</li>
+      <li>Have I provided enough context for my audience to easily understand or follow the thread of the message?</li>
+      <li>Did I identify myself and make it easy for the reader to respond in an appropriate manner?</li>
+      <li>Will the receiver be able to open and read any attachments?</li>
+    </ol>
+  </div>
+
+  <div id="e-list"></div>
+
+  <!-- ================= PART F ================= -->
+  <div class="part" id="part-f">
+    <div class="kicker">Part F &middot; 6 marks</div>
+    <h2>Tuckman's five stages of team development</h2>
+    <p>One question on each stage, plus one on the model as a whole. Source:
+    <a href="https://projectmanagement.ie/blog/the-5-stages-of-team-development/" target="_blank" rel="noopener">The 5 Stages of Team Development</a>,
+    projectmanagement.ie.</p>
+  </div>
+  <div id="f-list"></div>
+
+  <div class="done" id="done">
+    <h3>All six parts complete</h3>
+    <p id="done-line"></p>
+    <p>Use <b>Show all answers</b> to read every explanation in one pass, or <b>Reset</b> to start again.</p>
+  </div>
+
+</div>
+
+<footer>
+  003-CMD Business Communications &middot; Lessons 1 to 6 &middot; Parts A to D are built from the six lesson documents.
+  Part E uses the four sample e-mails and the eight pre-send questions from the
+  <a href="https://writingcenter.unc.edu/tips-and-tools/effective-e-mail-communication/" target="_blank" rel="noopener">UNC Writing Center</a>.
+  Part F follows <a href="https://projectmanagement.ie/blog/the-5-stages-of-team-development/" target="_blank" rel="noopener">projectmanagement.ie</a>
+  on Tuckman's five stages of team development.
+  Press Ctrl+P to print with every explanation shown.
+</footer>
+
+<script>
+/* =====================================================================
+   PART A — 51 questions from the Lesson 1 and Lesson 2 documents
+   (Lesson 1 · 33, covering every section including intercultural
+    workplace skills; Lesson 2 · 18)
+   ===================================================================== */
+const partA = [
+ {t:"L1 · Types",
+  q:"Which type of business communication moves information from an organization's lower levels to its higher levels?",
+  o:["Downward communication","Upward communication","Lateral communication","External communication"],
+  a:1,
+  why:"Lesson 1 names three types. <b>Downward</b> moves from higher levels to lower levels, <b>upward</b> moves from lower levels to higher levels, and <b>lateral</b> moves between persons at the same level."},
+
+ {t:"L1 · Types",
+  q:"Two site supervisors of equal rank exchange information about a shared schedule. What is this?",
+  o:["Downward communication","Upward communication","Lateral communication","Decoding"],
+  a:2,
+  why:"<b>Lateral communication</b> moves information between persons at the same level in an organization."},
+
+ {t:"L1 · Sender-receiver",
+  q:"In the sender-receiver model, what is the act of putting a thought or feeling into words and/or actions called?",
+  o:["Decoding","Encoding","Transmitting","Feedback"],
+  a:1,
+  why:"The sender has a thought or feeling, <b>puts it into words and/or actions (encodes)</b>, and then sends (transmits) the message. The receiver interprets it, which is decoding."},
+
+ {t:"L1 · Sender-receiver",
+  q:"According to the model, when does feedback occur?",
+  o:["When the sender first encodes the message","When the receiver decodes the message","When the sender receives and decodes the receiver's new message","When the message is transmitted"],
+  a:2,
+  why:"The receiver decodes, develops a response, encodes it and sends a new message, <b>thus providing feedback when the sender receives (decodes) that message</b>."},
+
+ {t:"L1 · Barriers",
+  q:"A supervisor explains a task using terms the new hire has never met, and does not realise the gap exists. Which barrier is this?",
+  o:["Distractions","Differences in assumptions","Closed-mindedness","Timing"],
+  a:1,
+  why:"<b>Differences in assumptions</b> arise when the receiver lacks the knowledge or experience required to understand the message and the sender does not know this. The lesson adds that it is always best to determine what is already known."},
+
+ {t:"L1 · Barriers",
+  q:"Which barrier does Lesson 1 define as preconceived ideas that hamper effective communication?",
+  o:["Personality differences","Differences in backgrounds","Closed-mindedness","Stress"],
+  a:2,
+  why:"<b>Closed-mindedness</b> refers to preconceived ideas that hamper effective communication."},
+
+ {t:"L1 · Barriers",
+  q:"“Both participants must be ready to participate if the message is to be well received.” Which barrier is being described?",
+  o:["Timing","Distractions","Personality differences","Differences in backgrounds"],
+  a:0,
+  why:"The lesson puts it as <b>“timing is everything”</b> — both participants must be ready to participate if the message is to be well received."},
+
+ {t:"L1 · Barriers",
+  q:"Lesson 1 lists too much noise, excessive heat or cold, interruptions and physical discomfort under which barrier?",
+  o:["Distractions","Differences in backgrounds","Personality differences","Stress"],
+  a:0,
+  why:"<b>Distractions include too much noise, excessive heat or cold, interruptions, and physical discomfort.</b> Note that they are environmental — <i>differences in backgrounds</i> is the barrier that may cause the message to be misinterpreted, and <i>personality differences</i> may cause messages to be misinterpreted during the exchange."},
+
+ {t:"L1 · Barriers",
+  q:"How does Lesson 1 characterise stress as a communication barrier?",
+  o:["It is always negative and must be eliminated","It only affects the receiver, never the sender","It can be positive, helping a person concentrate, focus and perform, but becomes negative if not controlled and managed","It is a form of nonverbal communication"],
+  a:2,
+  why:"Stress <b>can be a positive that helps a person to concentrate, focus, and perform</b>, and becomes a negative if it is not controlled and managed. Supervisors should plan ahead, be well organized, have a clear sense of priorities, and think positively about the situation."},
+
+ {t:"L1 · Speaking",
+  q:"What does Lesson 1 say the conclusion of an effective spoken presentation should do?",
+  o:["Introduce the strongest new evidence","Summarize the main ideas and expected results, without providing new information","Repeat the main body word for word","Open a question and answer session"],
+  a:1,
+  why:"The conclusion <b>summarizes the main ideas and expected results. It does not provide new information.</b> The main body carries the key points in a logical sequence."},
+
+ {t:"L1 · Speaking",
+  q:"Which of these is one of Lesson 1's key points to remember for effective speaking?",
+  o:["Speak as quickly as possible to hold attention",
+     "Avoid planning, so the delivery sounds natural",
+     "Add extra background detail in case it is needed",
+     "Gear the message toward listeners and use language that is easy for them to follow"],
+  a:3,
+  why:"The key points are: think about the details, <b>be conscious of your tone and pace</b>, plan and organize what you want to say and stick to the main points without introducing unnecessary information, and <b>gear the message toward listeners and use language that is easy for them to follow</b>."},
+
+ {t:"L1 · Writing",
+  q:"Lesson 1's own checklist for clear writing names five things. Which is on it?",
+  o:["Write the conclusion first","Have a specific reader or audience in mind","Use technical vocabulary to establish authority","Circulate a draft to the whole department"],
+  a:1,
+  why:"The five are: <b>have a specific reader or audience in mind</b>, know the objective, decide what information is essential, decide how to present the information, and use plain English and short sentences. Lesson 2 repeats and expands this list."},
+
+ {t:"L1 · Workplace issues",
+  q:"Which of these does Lesson 1 suggest for successful communication <i>between departments</i>?",
+  o:["Route all requests through a single manager","Restrict meetings to department heads","Use cross-functional teams to address issues","Communicate only in writing, to create a record"],
+  a:2,
+  why:"The suggestions are: identify exact information needed from other departments, hold departmental meetings, hold property-wide events to enhance staff interaction, <b>use cross-functional teams to address issues</b>, and encourage volunteer projects that help the local community, organizations or a civil-service group."},
+
+ {t:"L1 · Workplace issues",
+  q:"According to Lesson 1, what role do supervisors play in workplace communication?",
+  o:["They model positive behaviors between staff and guests, and reinforce desired behaviors through positive coaching","They act as the only channel between departments","They approve all outgoing messages","They set the communication rules but are exempt from them"],
+  a:0,
+  why:"Effective communication procedures help to maintain and improve positive relationships among staff members. <b>Supervisors model positive behaviors between staff and guests. Supervisors reinforce desired behaviors when they engage in positive coaching.</b>"},
+
+ {t:"L1 · Listening",
+  q:"Which stage of listening is described as: decide to listen, create the proper atmosphere, focus on the speaker, show that you are paying attention?",
+  o:["Stage 1 — Focusing","Stage 2 — Interpreting","Stage 3 — Evaluating","Stage 4 — Responding"],
+  a:0,
+  why:"That is <b>Stage 1, Focusing</b>. The four stages in order are Focusing, Interpreting, Evaluating and Responding."},
+
+ {t:"L1 · Listening",
+  q:"“Keep from judging. Determine the speaker's meaning. Show that you understand. Reach a common understanding.” Which stage is this?",
+  o:["Focusing","Interpreting","Evaluating","Responding"],
+  a:1,
+  why:"<b>Stage 2, Interpreting.</b> Judging comes later — deciding whether information is genuine belongs to Stage 3, Evaluating."},
+
+ {t:"L1 · Listening",
+  q:"At which stage do you gather more information and decide whether the information is genuine?",
+  o:["Focusing","Interpreting","Evaluating","Responding"],
+  a:2,
+  why:"<b>Stage 3, Evaluating:</b> gather more information, decide whether the information is genuine, evaluate the information, and communicate your evaluation."},
+
+ {t:"L1 · Listening",
+  q:"How does Lesson 1 define active listening?",
+  o:["Hearing every word that is spoken","Accurately listening to what is being said, and showing we're paying attention to what is being said","Taking detailed notes throughout","Repeating back the speaker's final sentence"],
+  a:1,
+  why:"Active listening is <b>accurately listening to what is being said, and showing we're paying attention to what is being said</b> — both halves matter. The lesson also stresses that listening is not the same as hearing."},
+
+ {t:"L1 · Listening",
+  q:"Which of the following is listed as a cause of inattentive listening?",
+  o:["Taking too many notes","Asking clarifying questions","Maintaining eye contact","Summarising the speaker's point"],
+  a:0,
+  why:"<b>Taking too many notes</b> is on the list, alongside an unsuitable listening environment, letting your mind wander, negative reactions to a speaker's mannerisms or accent, “tuning out”, talking to others in the group, and lack of desire to listen. Obstacles to effective listening are often created by the listener's own bad habits."},
+
+ {t:"L1 · Listening",
+  q:"Lesson 1 insists that listening is not the same as hearing. What does it say listening well requires?",
+  o:["Perfect hearing and a quiet room","Becoming actively involved, deciding we want to listen, and focusing on the sounds","Writing down everything that is said","Waiting until the speaker has finished before forming any reaction"],
+  a:1,
+  why:"<b>To listen well, we must become actively involved, decide we want to listen, and focus on the sounds.</b> The lesson adds that obstacles to effective listening are often created by the listener's own bad habits — which is why the fix is a decision, not better hearing."},
+
+ {t:"L1 · Nonverbal",
+  q:"According to Lesson 1, how is the meaning of a communication distributed?",
+  o:["55% words, 38% paralinguistic, 7% facial expression",
+     "33% words, 33% paralinguistic, 34% facial expression",
+     "38% words, 7% paralinguistic, 55% facial expression",
+     "7% words, 38% paralinguistic, 55% facial expression"],
+  a:3,
+  why:"Only <b>7%</b> of meaning is in the words spoken, <b>38%</b> is paralinguistic (the way the words are said) and <b>55%</b> is in facial expression."},
+
+ {t:"L1 · Nonverbal",
+  q:"Lesson 1 lists what you need to consider when reading a communication nonverbally. Which of these is on that list?",
+  o:["The length of the meeting","Interpersonal distance","The seniority of the speaker","The time of day"],
+  a:1,
+  why:"The list is: facial expressions, eye contact, <b>interpersonal distance</b>, touch, body orientation and posture, hand and other gestures, and your appearance. The lesson's point is that words are only part of the story — to analyse a communication properly you need to see and feel what is being said as well."},
+
+ {t:"L1 · Nonverbal",
+  q:"“Actions speak louder than words.” What does Lesson 1 draw from this about nonverbal behaviour?",
+  o:["It matters less than the words once a relationship is established",
+     "It is only relevant in formal presentations",
+     "It should be suppressed in professional settings",
+     "It can reveal our true attitudes and feelings"],
+  a:3,
+  why:"Nonverbal communication such as body language is important in day-to-day interactions and <b>can reveal our true attitudes and feelings</b> — through facial expressions, posture and body movement, gestures, and body language on the job."},
+
+ {t:"L1 · Intercultural",
+  q:"According to Lesson 1, what does understanding and appreciating intercultural differences ultimately promote?",
+  o:["Faster decision-making in meetings","Lower training costs","Clearer communication — breaking down barriers, building trust, strengthening relationships, opening horizons and yielding tangible results in business success","Uniform workplace behaviour across all offices"],
+  a:2,
+  why:"<b>Understanding and appreciating intercultural differences ultimately promotes clearer communication, breaks down barriers, builds trust, strengthens relationships, opens horizons and yields tangible results in terms of business success.</b>"},
+
+ {t:"L1 · Intercultural",
+  q:"Which of these does Lesson 1 list as an intercultural skill or piece of know-how?",
+  o:["Fluency in at least two languages","Ability to overcome stereotyped relationships","Experience working abroad","Formal training in cultural anthropology"],
+  a:1,
+  why:"The list is: ability to bring culture of origin and foreign culture into relation with each other, cultural sensitivity and the ability for a variety of strategies for contact, the role of cultural intermediary, and the <b>ability to overcome stereotyped relationships</b>."},
+
+ {t:"L1 · Globalization",
+  q:"Lesson 1 names four ways cultures differ that affect communication. Which one covers whether conditions in a culture are steady or changing slowly or rapidly?",
+  o:["Stability","Complexity","Composition","Acceptance"],
+  a:0,
+  why:"<b>Stability:</b> conditions in the culture may be stable, or may be changing either slowly or rapidly. The four dimensions in full are Stability, Complexity, Composition and Acceptance."},
+
+ {t:"L1 · Globalization",
+  q:"Under which of the four dimensions does Lesson 1 say that cultures vary in the accessibility of information?",
+  o:["Stability","Complexity","Composition","Acceptance"],
+  a:1,
+  why:"<b>Complexity: cultures vary in the accessibility of information.</b>"},
+
+ {t:"L1 · Globalization",
+  q:"Lesson 1 says that generally, the fewer the subcultures in a person's background, the easier it is to communicate. Which dimension is this?",
+  o:["Stability","Complexity","Composition","Acceptance"],
+  a:2,
+  why:"<b>Composition:</b> some cultures are made up of many diverse subcultures, and generally, the fewer the subcultures in a person's background, the easier it is to communicate, <b>because you have fewer potential differences to consider</b>."},
+
+ {t:"L1 · Globalization",
+  q:"Which dimension describes the range from openly hostile, through detached aloofness, to friendly and cooperative toward strangers?",
+  o:["Stability","Complexity","Composition","Acceptance"],
+  a:3,
+  why:"<b>Acceptance:</b> cultures carry in their attitudes toward outsiders — some are openly hostile, some maintain a detached aloofness, and others are friendly and cooperative toward strangers."},
+
+ {t:"L1 · Intercultural",
+  q:"Lesson 1 says intercultural communication requires an understanding of your own culture, the cultures of other groups, the parent or dominant culture, and co-cultures. What example does it give of a <i>co-culture</i>?",
+  o:["Race or ethnicity","Gender, religion or age","National citizenship","Language group"],
+  a:1,
+  why:"The lesson gives the parent or dominant culture as one based on <i>race or ethnicity</i>, and <b>co-cultures as ones based on gender, religion or age</b>. It adds that the understanding also has to cover the knowledge system, beliefs, values, customs and behaviors."},
+
+ {t:"L1 · Intercultural",
+  q:"Which of these is one of the seven barriers to intercultural communication listed in Lesson 1?",
+  o:["Technological","Experiential","Hierarchical","Procedural"],
+  a:1,
+  why:"The seven are linguistic, cultural, physical, perceptual, nonverbal, emotional and <b>experiential</b>."},
+
+ {t:"L1 · Intercultural",
+  q:"Lesson 1 closes with a list of ways to take responsibility for communication across cultures. Which of these appears on it?",
+  o:["Tolerate ambiguity","Correct mistaken assumptions immediately","Prefer written communication to spoken","Rely on a single interpreter for consistency"],
+  a:0,
+  why:"The list is: withhold judgments, show respect, empathize, <b>tolerate ambiguity</b>, look beyond the superficial, be patient and persistent, recognize your own cultural biases, be flexible, emphasize common ground, send clear messages, increase your cultural sensitivity, deal with the individual, and learn when to be direct."},
+
+ {t:"L1 · Intercultural",
+  q:"Two items on that same list — “recognize your own cultural biases” and “deal with the individual” — guard against what?",
+  o:["Spending too long on relationship-building","Treating a person as a representative of a group rather than as themselves, and mistaking your own cultural assumptions for neutral ones","Using an interpreter unnecessarily","Over-formalising a casual conversation"],
+  a:1,
+  why:"Both entries push in the same direction. <b>Recognize your own cultural biases</b> stops you from reading your own norms as the default, and <b>deal with the individual</b> stops you from substituting a group generalisation for the person in front of you — which is also what <i>look beyond the superficial</i> and <i>emphasize common ground</i> are for."},
+
+ {t:"L2 · Business writing",
+  q:"Business writing is workplace writing, which Lesson 2 describes as a form of what?",
+  o:["Creative writing","Technical writing","Academic writing","Journalistic writing"],
+  a:1,
+  why:"Business writing is workplace writing, <b>which is a form of technical writing</b>, and workplace writing is generally persuasive writing."},
+
+ {t:"L2 · Business writing",
+  q:"Lesson 2 says workplace writing is generally what kind of writing?",
+  o:["Descriptive","Persuasive","Narrative","Expository"],
+  a:1,
+  why:"Workplace writing is generally <b>“persuasive”</b> writing — a resume persuades an employer to offer an interview, and a findings report persuades employees to follow certain policies or procedures."},
+
+ {t:"L2 · Document types",
+  q:"Which type of workplace writing does Lesson 2 identify as the most common?",
+  o:["E-mail transmissions","Memoranda","Business letters","Reports"],
+  a:2,
+  why:"<b>Business letters</b> are listed as the most common — a formal letter to an external recipient."},
+
+ {t:"L2 · Document types",
+  q:"How does Lesson 2 define a memorandum?",
+  o:["A binding agreement between two or more parties","A more informal style of business letter, usually sent to colleagues employed within the same business unit or company","A formal letter to an external recipient","A written set of instructions, procedures or policies"],
+  a:1,
+  why:"A memorandum is <b>a more informal style of a business letter that is usually sent to one or more business colleagues employed within the same business unit or company</b>. The binding agreement is a contract; the set of instructions is a manual."},
+
+ {t:"L2 · Document types",
+  q:"According to Lesson 2, when can a contract become a legal document?",
+  o:["When it is signed by a manager","When it includes an offer that is accepted","When it is longer than one page","When it is sent by e-mail"],
+  a:1,
+  why:"Contracts are binding agreements or proposals between two or more parties <b>that can become legal documents if they include an offer that is accepted</b>."},
+
+ {t:"L2 · Document types",
+  q:"How does Lesson 2 define an e-mail transmission?",
+  o:["A formal letter to an external recipient","A more informal business message than a business letter, sent electronically to one or more recipients within or external to the business","A message that may only be sent inside the company","A written set of instructions, procedures or policies"],
+  a:1,
+  why:"An e-mail transmission is <b>a more informal business message than a business letter that is sent electronically to one or more recipients, within or external to the business</b>. Note the contrast with a memorandum, which stays <i>within</i> the same business unit or company."},
+
+ {t:"L2 · Document types",
+  q:"Which description matches Lesson 2's definition of a report?",
+  o:["A financial, audit or statistical document that identifies a specific problem and presents collected data, research or recommendations for the change process","A slide show with animation options","A binding agreement between two or more parties","An informal note to a colleague"],
+  a:0,
+  why:"Reports are <b>financial, audit, or statistical documents that identify the specific problem and present collected data, research, or recommendations for the change process (re-engineering process)</b>."},
+
+ {t:"L2 · Document types",
+  q:"Lesson 2 defines a manual and a PowerPoint. Which pairing is correct?",
+  o:["Manual: a slide show hosting bulleted points — PowerPoint: a set of policies",
+     "Manual: a binding agreement — PowerPoint: a statistical report",
+     "Manual: a formal external letter — PowerPoint: an internal memo",
+     "Manual: a written set of instructions, procedures or policies — PowerPoint: a software-generated visual slide show, with animation options, hosting notes, bulleted points, an agenda or other information supporting a discussion"],
+  a:3,
+  why:"A <b>manual</b> is a written set of instructions, procedures or policies. <b>PowerPoint</b> is a software-generated visual slide show, with animation options, that hosts a set of notes or bulleted points, an agenda, or other information that supports a discussion."},
+
+ {t:"L2 · Tone",
+  q:"Lesson 2 says which tone is appropriate when writing for coworkers?",
+  o:["Friendly, informal and casual","Strictly formal","Legalistic","Impersonal and passive"],
+  a:0,
+  why:"Use a <b>friendly, informal, and casual tone when writing for coworkers</b>, and a formal tone when writing an important report or writing to higher-level executives."},
+
+ {t:"L2 · Tone",
+  q:"Which situation calls for a formal tone?",
+  o:["A quick note to a colleague at the next desk","An important report, or writing to higher-level executives","A reminder about the office kitchen","A message to a project team you see daily"],
+  a:1,
+  why:"Lesson 2 reserves the formal tone for <b>an important report or writing to higher-level executives</b>."},
+
+ {t:"L2 · Plain English",
+  q:"Lesson 2 recommends plain English and short sentences. What does it say about document length?",
+  o:["Every business document should be at least two pages","Length does not matter as long as the grammar is correct","The proper length depends on the purpose, but all business documents should be as short as possible","Longer documents are more persuasive"],
+  a:2,
+  why:"<b>The proper length and content depends on its purpose, but all business documents should be as short as possible</b> — plain English and short sentences make the message easier to understand and absorb."},
+
+ {t:"L2 · Writing process",
+  q:"What does Lesson 2 say to do with your main points before drafting?",
+  o:["Rank them by how easy they are to write","List the main points to emphasize, then place those points in a logical sequence","Discard any that need supporting evidence","Put them in the order they occurred to you"],
+  a:1,
+  why:"Develop an outline, draft a concise and well-written formal document, and <b>list the main points to emphasize and then place those points in a logical sequence</b>. The lesson adds that <b>a first draft will serve as the foundation</b> — revise as necessary."},
+
+ {t:"L2 · Writing process",
+  q:"How does Lesson 2 describe the status of a first draft?",
+  o:["It should be sent if the deadline is tight",
+     "It is the only version that matters if the outline was good",
+     "It should be discarded and the document restarted",
+     "It will serve as the foundation, to be revised as necessary"],
+  a:3,
+  why:"<b>A first draft will serve as the foundation. Revise as necessary.</b> The four business writing techniques that frame it are: have a specific reader or audience in mind, know the objective, decide what information is essential, and decide how to present the information."},
+
+ {t:"L2 · Effective writing",
+  q:"Lesson 2's list of how to create effective technical or workplace writings pairs each instruction with a parenthetical. Which pairing is the lesson's own?",
+  o:["Satisfy document requirements (documentation style; visuals; data)","Get to the point (formatting)","Present your material logically (word choice)","Express yourself clearly (deadlines)"],
+  a:0,
+  why:"<b>Satisfy document requirements (documentation style; visuals; data).</b> The lesson's other pairings are: get to the point (concise, uncluttered sentences), provide accurate information (research), express yourself clearly (grammar; proofreading), use efficient wording (word choice), make your ideas accessible (clarity), and manage your time efficiently (meet deadlines)."},
+
+ {t:"L2 · Effective writing",
+  q:"Which two items on that same list are about the look of the page rather than the words?",
+  o:["Focus on the purpose, and focus on your readers",
+     "Use efficient wording, and make your ideas accessible",
+     "Provide accurate information, and present your material logically",
+     "Use lists for some information (organized bullets), and format your pages carefully (be neat and leave white space)"],
+  a:3,
+  why:"<b>Use lists for some information (organized bullets)</b> and <b>format your pages carefully (be neat and leave white space)</b> are the two presentation items. The list also closes with <b>manage your time efficiently (meet deadlines)</b> — an instruction about the writer, not the document."},
+
+ {t:"L2 · Reports",
+  q:"Why does Lesson 2 say businesses create reports?",
+  o:["To satisfy regulatory filing requirements",
+     "To replace face-to-face meetings between departments",
+     "To create a legal record of internal decisions",
+     "Because in a global society, the ability to report findings, develop expansion plans and propose solutions to business problems gives companies a strategic advantage in world markets"],
+  a:3,
+  why:"<b>In a global society, the ability to report findings and develop expansion plans and propose solutions to business-related problems gives company's a strategic advantage in world markets.</b> Business reports, formal or informal, are technical communications that support business by <b>persuading business leaders, employees, clients and other business stakeholders</b> — which ties back to workplace writing being persuasive writing."},
+
+ {t:"L2 · Readers",
+  q:"Lesson 2 names two main types of business report reader. Which describes a <i>skimmer</i>?",
+  o:["Reads every word looking for logic flaws","Reads quickly and looks for key words and bulleted information","Reads only the conclusion","Reads the report aloud to the team"],
+  a:1,
+  why:"<b>Skimmers</b> read quickly and look for key words in reports, and look for bulleted information. That is why lists and formatting matter."},
+
+ {t:"L2 · Readers",
+  q:"How should you write for the <i>skeptic</i> type of report reader?",
+  o:["Keep it short and rely on bullet points alone",
+     "Address them only in the executive summary",
+     "Leave out the data so the argument reads cleanly",
+     "Provide plenty of examples, details and support statements"],
+  a:3,
+  why:"<b>Skeptics</b> read every word and look for logic flaws or reasons to disbelieve or say “No” — so <b>provide them with plenty of examples, details and support statements</b>."}
+];
+
+/* =====================================================================
+   PART B — 52 questions from the Lesson 3 and Lesson 4 documents
+   (Lesson 3 · 28; Lesson 4 · 24)
+   ===================================================================== */
+const partB = [
+ /* ---------- Lesson 3 · 20 questions ---------- */
+ {t:"L3 · Addressing",
+  q:"Which e-mail address field lets you send to many direct recipients without disclosing anyone's e-mail address?",
+  o:["To","Cc","Bcc","Reply-all"],
+  a:2,
+  why:"<b>Bcc</b> is described as: send email to many direct recipients, and not disclose anyone's email address."},
+
+ {t:"L3 · Addressing",
+  q:"In Lesson 3's description, who goes in the Cc field?",
+  o:["The direct recipients of the message","People who are not the direct recipients, but are kept in the loop","People whose addresses must stay hidden","Only your own address, for a copy"],
+  a:1,
+  why:"<b>Cc</b> is for those who are <b>not the direct recipients, but kept on the loop</b>. The direct recipients go in To; hidden addresses go in Bcc."},
+
+ {t:"L3 · Addressing",
+  q:"What does Lesson 3 say about addresses placed in the To field?",
+  o:["All e-mail addresses can be viewed by all recipients","Addresses are hidden from other recipients","Only the first address is visible","The addresses are visible only to the sender"],
+  a:0,
+  why:"For <b>To</b>, the lesson states plainly that <b>all email addresses can be viewed by all recipients</b>. That is exactly the property Bcc exists to avoid."},
+
+ {t:"L3 · E-mail",
+  q:"How does Lesson 3 introduce e-mail as a business tool?",
+  o:["As a replacement for all written correspondence",
+     "As a last resort when a call is not possible",
+     "As a channel best kept for internal messages",
+     "As a convenient and effective medium to conduct business communication"],
+  a:3,
+  why:"<b>Email is a convenient and effective medium to conduct business communication.</b> The lesson then covers etiquette guidelines on how to address a message, plus grammar and acronym rules in the letter body."},
+
+ {t:"L3 · Grammar",
+  q:"Which of the following does Lesson 3 list under its grammar and acronym rules for e-mail?",
+  o:["Use text-speak to keep messages short","Capitalisation is optional in informal e-mail","Punctuation may be dropped for speed","Avoid the use of emoticons and acronyms"],
+  a:3,
+  why:"The four rules are: always follow the rules of good grammar, don't use text-speak, use proper capitalization and punctuation, and <b>avoid the use of emoticons and acronyms</b>. A message like “pls snd me the rprt asap thx” breaks three of the four at once."},
+
+ {t:"L3 · Agendas",
+  q:"According to Lesson 3, why are agendas an integral part of meetings?",
+  o:["They keep meetings focused, organized, and flowing well","They create a legal record of decisions","They allow meetings to run longer","They replace the need for minutes"],
+  a:0,
+  why:"Time is a precious commodity in business and you cannot afford to have discussions go all over the place — which is why agendas are integral in <b>keeping meetings focused, organized, and flowing well</b>."},
+
+ {t:"L3 · Agendas",
+  q:"How does Lesson 3 say agenda topics should be ranked, and why?",
+  o:["Alphabetically, so items are easy to find","In ascending order of difficulty, to warm the group up","In descending order of importance and urgency, so it is the lower priority topics that get sacrificed if time runs out","In the order the requests arrived"],
+  a:2,
+  why:"<b>Rank the topics in descending order of importance and urgency. This way, it's the less priority topics that get sacrificed in case there's no more time.</b> The lesson also says to consult everyone involved on what topics should be included, or at least seek confirmation from your team that the agenda is accurate and complete."},
+
+ {t:"L3 · Agendas",
+  q:"Under “Logical Flow”, where should topics arising from the previous meeting be placed?",
+  o:["At the very end, after all new business","Interleaved randomly with new items","They should be omitted entirely","Before new stuff, unless the new issues are more important"],
+  a:3,
+  why:"<b>Start with topics arising from the previous meeting before new stuff, unless new issues are more important.</b>"},
+
+ {t:"L3 · Agendas",
+  q:"Lesson 3's logical flow guidance says which items should come first?",
+  o:["Items that require critical thinking and decision-making","Informational items, before items that require critical thinking and decision-making","The wrap-up session","Questions from the floor"],
+  a:1,
+  why:"<b>Start with ‘informational items’ first, before items that require critical thinking and decision-making.</b> The lesson also says to allot time for questions, close with a wrap-up session, and combine items that are related or similar."},
+
+ {t:"L3 · Agendas",
+  q:"How long does Lesson 3 recommend planning a meeting for, and why not longer?",
+  o:["15 to 30 minutes, because attention spans are short","30 minutes to 1 hour and 30 minutes, because anything longer tends to be unproductive through attendees' fatigue","2 to 3 hours, to cover every agenda item","A half day, so nothing carries over"],
+  a:1,
+  why:"<b>Plan for only 30 minutes to 1 hour and 30 minutes.</b> Anything longer tends to be unproductive because of <b>attendees' fatigue</b>."},
+
+ {t:"L3 · Agendas",
+  q:"Under “Priority of Items”, what does Lesson 3 say to do before the agenda is finalised?",
+  o:["Have it signed off by the chair","Consult everyone involved in the meeting on what topics should be included, or at least seek confirmation from your team that the agenda is accurate and complete","Circulate it only to those presenting","Lock it, so no late items can be added"],
+  a:1,
+  why:"<b>Consult everyone involved in the meeting what topics should be included in the agenda. At least, seek confirmation from your team if the agenda is accurate and complete.</b>"},
+
+ {t:"L3 · Agendas",
+  q:"Beyond the overall meeting length, what does Lesson 3 say about the time allotted to each topic?",
+  o:["Give every topic an equal share of the meeting","Be reasonable about the time each topic will take; if a discussion has to be really focused, state in the agenda what precisely would be discussed, and advise attendees what to prepare beforehand","Leave times off, so the discussion is not rushed","Allocate the most time to the last item"],
+  a:1,
+  why:"<b>Be reasonable in setting the time that will spent on each topic. If the discussion has to be really focused, state in the agenda what precisely would be discussed. You may also advise attendees what they need to prepare beforehand to get the discussion flowing faster.</b>"},
+
+ {t:"L3 · Letters",
+  q:"Beyond sending a message, what does Lesson 3 say business letters are a way to do?",
+  o:["Establish rapport, clarify work expectations, and affirm and encourage co-workers","Create binding legal obligations","Replace the need for meetings","Record financial transactions"],
+  a:0,
+  why:"Corresponding via letters is a large part of doing business — more than sending a message, business letters are a way to <b>establish rapport, clarify work expectations, and even affirm and encourage co-workers</b>."},
+
+ {t:"L3 · Letters",
+  q:"A business letter has to deliver unwelcome news. What tone does Lesson 3 advise?",
+  o:["Blunt, so there is no misunderstanding","Neutral to the point of impersonal","Positive — remain courteous and tactful, because building and sustaining goodwill is imperative in all business","Apologetic throughout"],
+  a:2,
+  why:"<b>Write with a positive tone. Even if the subject of your letter is unpleasant, it is important to remain courteous and tactful. Building and sustaining goodwill is imperative in all business.</b>"},
+
+ {t:"L3 · Letters",
+  q:"Lesson 3 lists letters of inquiry, application, announcement and congratulations as examples of what point?",
+  o:["That there are many types of business letter, each with suggested content and formats, so you must keep your purpose in mind","That all letters share one fixed format","That letters are being replaced by e-mail","That only formal letters need a template"],
+  a:0,
+  why:"<b>Keep your purpose in mind when writing a business letter.</b> There are many types — inquiry, application, announcement, congratulations — and each type has suggested content and formats."},
+
+ {t:"L3 · Letters",
+  q:"What does Lesson 3 say about spelling and grammar in an <i>informal</i> business letter?",
+  o:["Informal letters are exempt from the standard rules","Only the opening and closing need to be correct","Spell-check alone is sufficient","Follow standard spelling and grammar rules anyway — you are still writing for business"],
+  a:3,
+  why:"<b>Follow standard spelling and grammar rules, even if your letter is informal.</b> At the end of the day you are still writing for business and should never leave your professional persona behind. The lesson also says to personalize the letter to its recipient."},
+
+ {t:"L3 · Letters",
+  q:"Lesson 3 says there is a generic template for almost every situation. What does it advise anyway?",
+  o:["Use the template unchanged, so the format stays consistent","Personalize your business letter — it still speaks well of you if you can make your letters targeted to your recipient","Avoid templates entirely","Have a colleague rewrite the template each time"],
+  a:1,
+  why:"<b>Personalize your business letter. While there is a generic template for almost every situation, it still speaks well of you if you can make your letters targeted to your recipient.</b>"},
+
+ {t:"L3 · Positive messages",
+  q:"Which is a characteristic of positive messages according to Lesson 3?",
+  o:["They are rare and reserved for major announcements","They are always sent by senior management","They require no particular writing skill","They make up the bulk of workplace communication"],
+  a:3,
+  why:"Positive messages are routine and straightforward, help workers conduct everyday business, <b>make up the bulk of workplace communication</b>, and require solid writing skills."},
+
+ {t:"L3 · Positive messages",
+  q:"Which of these is listed by Lesson 3 as a type of positive message?",
+  o:["Direct claims and complaints","Termination notices","Legal summonses","Sympathy letters"],
+  a:0,
+  why:"The types listed are simple requests for information or action, replies to customers, explanations to coworkers, instructions, and <b>direct claims and complaints</b>. Sympathy messages belong to the negative news section of the lesson."},
+
+ {t:"L3 · Writing process",
+  q:"Phase 1 of the positive-message writing process is Analysis, Anticipation and Adaptation. Which question belongs to it?",
+  o:["Is the message correct?","Did I group similar information together?","Do I really need to write this memo or letter?","Have I composed the first draft?"],
+  a:2,
+  why:"Phase 1 asks: <b>Do I really need to write this, memo, or letter? Why am I writing? How will the reader react? What channel should I use? How can I save my reader's time?</b>"},
+
+ {t:"L3 · Writing process",
+  q:"Which activities belong to Phase 2, Research, Organization and Drafting?",
+  o:["Proofreading and evaluating whether the message achieved its purpose","Collecting information, choosing the best organizational strategy, composing the first draft, grouping similar information together and keeping paragraphs short","Deciding whether you need to write at all","Planning the reader's reaction"],
+  a:1,
+  why:"Phase 2 is where you <b>collect information, choose the best organizational strategy, compose the first draft, group similar information together, and keep your paragraphs short</b>."},
+
+ {t:"L3 · Writing process",
+  q:"“Is the message clear? Is the message correct? Did you plan for feedback? Will this message achieve its purpose?” Which phase is this?",
+  o:["Phase 1 — Analysis, Anticipation, and Adaptation","Phase 2 — Research, Organization, and Drafting","Phase 3 — Revision, Proofreading, and Evaluation","It is not part of the writing process"],
+  a:2,
+  why:"Those four questions are <b>Phase 3, Revision, Proofreading, and Evaluation</b>."},
+
+ {t:"L3 · Negative news",
+  q:"Which legal warning does Lesson 3 give about posting negative reviews online?",
+  o:["Businesses can sue individuals for negative online posts","Reviews must be filed with a regulator","Online posts cannot be deleted by law","Employers must approve posts in advance"],
+  a:0,
+  why:"<b>Understand that businesses can sue individuals for negative online posts.</b> The lesson also says to exhaust all other options for claims with the company before venting online, not to express dissatisfaction just to let off steam, and to consider whether people you respect and prospective employers would approve."},
+
+ {t:"L3 · Negative news",
+  q:"What does Lesson 3 tell you to do <i>before</i> posting a complaint about a company online?",
+  o:["Exhaust all other options for claims with the company first","Notify the company that a post is coming","Consult a lawyer","Post anonymously"],
+  a:0,
+  why:"<b>Exhaust all other options for claims with the company before venting online.</b> The lesson also warns: <b>don't express dissatisfaction just to let off steam</b>."},
+
+ {t:"L3 · Negative news",
+  q:"Lesson 3 gives a personal test to apply before posting a negative review. What is it?",
+  o:["Whether the post would still read well in a year",
+     "Whether the company has a public complaints policy",
+     "Whether people you respect and prospective employers would approve",
+     "Whether other customers have posted the same thing"],
+  a:2,
+  why:"<b>Think whether people you respect and prospective employers would approve.</b> A public post is permanent and searchable, which is why the lesson puts prospective employers in the test alongside people you respect."},
+
+ {t:"L3 · Sympathy",
+  q:"How does Lesson 3 say a message of sympathy should end?",
+  o:["With a detailed offer of specific practical help","On a reassuring, forward-looking note","With a reminder of work obligations","With an apology for intruding"],
+  a:1,
+  why:"The guidance is: refer to the death or misfortune sensitively, praise the deceased in a personal way, offer assistance <i>without going into excessive detail</i>, and <b>end on a reassuring, forward-looking note</b>."},
+
+ {t:"L3 · Sympathy",
+  q:"How does Lesson 3 say the deceased should be referred to in a message of sympathy?",
+  o:["In general terms, to avoid causing further distress","Praise the deceased in a personal way","By listing their professional achievements","Only if the writer knew them well"],
+  a:1,
+  why:"The four-step guidance is: refer to the death or misfortune <i>sensitively</i>, <b>praise the deceased in a personal way</b>, offer assistance without going into excessive detail, and end on a reassuring, forward-looking note."},
+
+ {t:"L3 · Sympathy",
+  q:"Lesson 3 says to offer assistance in a sympathy message — with what limit?",
+  o:["Offer only what you are certain you can deliver",
+     "Offer assistance in a separate message afterwards",
+     "Offer assistance only if the recipient asks first",
+     "Offer assistance without going into excessive detail"],
+  a:3,
+  why:"<b>Offer assistance without going into excessive detail.</b> The restraint is deliberate: the message is about the recipient's loss, not about the logistics of your help."},
+
+ /* ---------- Lesson 4 · 23 questions ---------- */
+ {t:"L4 · Proposals",
+  q:"Lesson 4 says a proposal should be targeted. What does “on target” mean?",
+  o:["That you have carefully studied what the other party's need is, and can show you are their best option in addressing that concern","That the proposal is under the page limit","That the price is the lowest offered","That the proposal is sent before the deadline"],
+  a:0,
+  why:"<b>On target means that you have carefully studied what the other party's need is, and you can show that you are their best option in addressing that concern.</b>"},
+
+ {t:"L4 · Proposals",
+  q:"What does Lesson 4 mean by a well-substantiated proposal?",
+  o:["One that is long enough to look thorough","One reviewed by a lawyer","One filled with evidence to back your claims — the facts or statistics that best support the project, and possibly a carefully thought out project plan","One with a detailed cover page"],
+  a:2,
+  why:"<b>Substantiated means filled with evidence to back your claims.</b> Decide which facts or statistics best support the project. Substantiation may also come in the form of a carefully thought out project plan."},
+
+ {t:"L4 · Proposals",
+  q:"According to Lesson 4, how does an unsolicited proposal differ from a solicited one?",
+  o:["It requires a harder ‘sell’","It can be shorter","It does not need evidence","It is always rejected"],
+  a:0,
+  why:"Under <b>Persuasive</b>: <b>unsolicited proposal requires a harder ‘sell’ than solicited ones</b>."},
+
+ {t:"L4 · Proposals",
+  q:"What tone does Lesson 4 recommend for a persuasive proposal?",
+  o:["Cautious and hedged","Neutral and detached","Formal to the point of legalistic","Proactive and optimistic, keeping your prime selling point in mind"],
+  a:3,
+  why:"<b>Always keep your prime selling point in mind and make sure your writing emphasize it. Keep your tone proactive and optimistic.</b> The lesson also warns against generic content — demonstrate how your proposal is better than others they would receive."},
+
+ {t:"L4 · Proposals",
+  q:"Lesson 4 warns against generic content in a proposal. What does it tell you to do instead?",
+  o:["Demonstrate how your proposal is better than others they would receive","Include more supporting appendices than your competitors","Quote a lower price than the market rate","Submit earlier than the deadline requires"],
+  a:0,
+  why:"Under <b>Persuasive</b>: <b>Don't give generic content; demonstrate how your proposal is better than others they would receive.</b> The evaluator is comparing submissions, so a proposal that could have been sent to anyone answers nobody."},
+
+ {t:"L4 · Proposals",
+  q:"Lesson 4 asks you to picture the evaluator with a checklist in hand, going through your proposal. Which of the four proposal qualities is this illustrating?",
+  o:["Targeted","Well-substantiated","Persuasive","Organized"],
+  a:3,
+  why:"<b>Organized.</b> A winning proposal is easy to evaluate — give the other party the information that they want, in the order that they want it, and get rid of all unnecessary detail. The four qualities are Targeted, Well-substantiated, Persuasive and Organized."},
+
+ {t:"L4 · Reports",
+  q:"Why does Lesson 4 say documentation matters in business?",
+  o:["Because it is required by law in every jurisdiction","Because sometimes it is the only way supervisors can monitor the company's quality of work, and it is the key to spotting best and worst practices","Because it replaces the need for meetings","Because it protects against tax audits"],
+  a:1,
+  why:"<b>Sometimes documentation is the only way supervisors can monitor the company's quality of work. At other times, documentation is the key to spotting best and worst practices.</b>"},
+
+ {t:"L4 · Reports",
+  q:"What is the first of Lesson 4's tips on writing the report?",
+  o:["Choose the format before anything else","Keep the purpose of the report in mind when writing your report","Draft the executive summary first","Agree the page length with the requester"],
+  a:1,
+  why:"<b>Keep the purpose of the report in mind when writing your report.</b> The tips that follow — ask the requester what they expect to see and how they will use it, stick to objective data, and write to your audience — all serve that first one."},
+
+ {t:"L4 · Reports",
+  q:"Lesson 4 says to ask the person who requested a report two things. What are they?",
+  o:["What budget is available and who signs it off","How long it should be and what font to use","What they are expecting to see in the report and how they plan to use your documentation","Who else will read it and when it is due"],
+  a:2,
+  why:"<b>Ask the person who requested the reports what they are expecting to see in the report and how they plan to use your documentation.</b> This guides you in discerning what data to include."},
+
+ {t:"L4 · Reports",
+  q:"What does Lesson 4 say about opinion in a report?",
+  o:["Personal opinion should fill the analysis","Opinions should replace data where data is weak","Only the manager's opinion may appear","Stick to objective data, unless there is a section for personal opinions"],
+  a:3,
+  why:"<b>Stick to objective data, unless there is a section for personal opinions.</b> Reports are meant to be fact-based and impartial."},
+
+ {t:"L4 · Reports",
+  q:"According to Lesson 4, a report is <i>not</i> written in order to do what?",
+  o:["Present the company's performance in the best possible light","Record what happened","Support decision-making","Document quality of work"],
+  a:0,
+  why:"Reports are meant to be fact-based and impartial; <b>it's not written so that you can present the company's performance in the best possible light</b>. It is only when a report is accurate that it can be truly useful."},
+
+ {t:"L4 · Reports",
+  q:"Lesson 4 says “it is only when a report is accurate can the report be truly useful.” What does it tell you to do as a result?",
+  o:["Have the report signed by two managers","Keep the report as short as possible","Double-check your content and watch whether your biases are coming through on paper","Publish the report unedited"],
+  a:2,
+  why:"<b>Make sure that you double-check your content. Watch if you have biases coming through on paper.</b>"},
+
+ {t:"L4 · Reports",
+  q:"If your opinions are solicited in a report, what does Lesson 4 say to do?",
+  o:["Decline to give them, to stay impartial","Give professional opinions substantiated by facts","Give personal impressions, since they were asked for","Attribute them to the team rather than yourself"],
+  a:1,
+  why:"<b>If your opinions are solicited, stick to give professional opinions substantiated by facts.</b>"},
+
+ {t:"L4 · Reports",
+  q:"“Write to your audience” in Lesson 4 means what, specifically?",
+  o:["Address the report to a named individual","Write at the reading level of a general audience","Send drafts to every reader for comment","Know who you are writing to and for, and define the tone, attitude and emphasis geared towards your readers"],
+  a:3,
+  why:"<b>Know who you are writing to and for, and determine how best to address this audience. Define the tone, attitude and emphasis that are geared towards your readers.</b>"},
+
+ {t:"L4 · Document types",
+  q:"Besides agendas, business reports and proposals, which four other document types does Lesson 4 cover?",
+  o:["Memos, letters, e-mails and minutes","Contracts, manuals, invoices and receipts","Requests for Proposals, Projections, Executive Summaries and Business Cases","Resumes, cover letters, references and portfolios"],
+  a:2,
+  why:"Lesson 4 gives an overview of four other types: <b>the Request for Proposals, Projections, Executive Summaries and Business Cases</b>."},
+
+ {t:"L4 · Research",
+  q:"How does Lesson 4 define primary research?",
+  o:["The original research that is carried out by you","The most important research in a project","Research published in primary journals","The first search you run on a topic"],
+  a:0,
+  why:"Primary research is <b>the original research that is carried out by you</b> — audience surveys, questionnaires, textual analysis of media texts and so on."},
+
+ {t:"L4 · Research",
+  q:"Which of these does Lesson 4 give as an example of primary research?",
+  o:["Audience figures produced by BARB","Information found on IMDB","Running your own audience survey or questionnaire","A press archive search"],
+  a:2,
+  why:"Primary research examples are <b>audience surveys, questionnaires, textual analysis of media texts</b> — research you carry out yourself. BARB figures and IMDB are the lesson's secondary research examples."},
+
+ {t:"L4 · Research",
+  q:"How does Lesson 4 define secondary research?",
+  o:["Research of lesser importance to the project","Research done after the report is drafted","A second round of your own surveys","The use of information that someone else has already collected"],
+  a:3,
+  why:"Secondary research is <b>the use of information that someone else has already collected</b> — for example existing research or theory, audience figures produced by BARB, or information found on IMDB."},
+
+ {t:"L4 · Research",
+  q:"You cite audience figures produced by BARB and information found on IMDB. What kind of research is this?",
+  o:["Primary research","Secondary research","Qualitative research by definition","Quantitative research by definition"],
+  a:1,
+  why:"Both are the lesson's own examples of <b>secondary research</b> — information someone else has already collected."},
+
+ {t:"L4 · Research",
+  q:"Lesson 4 describes one approach as “finding out about other's opinions, attitudes and ideas as well as developing your own”. Which is it?",
+  o:["Qualitative research","Quantitative research","Primary research","Secondary research"],
+  a:0,
+  why:"That is the lesson's description of <b>qualitative</b> research. Quantitative research is described as looking at numbers, figures, statistics and percentages."},
+
+ {t:"L4 · Research",
+  q:"Which approach does Lesson 4 describe as “looking at numbers, figures, statistics and percentages in order to find numerical information”?",
+  o:["Qualitative research","Quantitative research","Textual analysis","Content analysis"],
+  a:1,
+  why:"That is <b>quantitative</b> research. Qualitative research deals with opinions, attitudes and ideas."},
+
+ {t:"L4 · Research",
+  q:"Which of the following is listed by Lesson 4 as a source of information for secondary research?",
+  o:["Public archives","Your own questionnaire results","A focus group you ran","Your own textual analysis"],
+  a:0,
+  why:"The sources listed are <b>audience analysis organizations, public archives, media databases, press archives, content libraries and social media libraries</b>. The other three options are things you would carry out yourself, which makes them primary research."},
+
+ {t:"L4 · Research",
+  q:"Lesson 4 lists six sources of information for secondary research. Which set is the lesson's own?",
+  o:["Surveys, questionnaires, interviews, focus groups, observation and textual analysis",
+     "Libraries, bookshops, newspapers, television, radio and the internet",
+     "Audience analysis organizations, public archives, media databases, press archives, content libraries and social media libraries",
+     "Annual reports, tax filings, patents, court records, trade journals and conference papers"],
+  a:2,
+  why:"The six are <b>audience analysis organizations, public archives, media databases, press archives, content libraries and social media libraries</b>. Surveys, questionnaires, interviews, focus groups and textual analysis are methods you would run yourself — that is primary research, not a source for secondary research."},
+
+ {t:"L4 · Document types",
+  q:"How does Lesson 4 frame Requests for Proposals, Projections, Executive Summaries and Business Cases?",
+  o:["As the four sections every business report must contain",
+     "As an overview of four other types of document used in business, aside from the agenda, business reports and proposals",
+     "As four formats a proposal may take",
+     "As the four stages of a procurement process"],
+  a:1,
+  why:"<b>There are many types of documents used in business aside from agenda, business reports and proposals.</b> Lesson 4 gives an overview of four other types: <b>the Request for Proposals, Projections, Executive Summaries and Business Cases</b>."}
+];
+
+/* =====================================================================
+   PART C — 37 questions from the Lesson 5 document (Business Etiquette),
+   covering every section including office etiquette
+   ===================================================================== */
+const partC = [
+ {t:"L5 · Etiquette",
+  q:"How does Lesson 5 define the word “etiquette”?",
+  o:["Conventional rules of social behavior, or professional conduct","A written company code of conduct","The legal obligations of an employee","The dress code of an organisation"],
+  a:0,
+  why:"<b>The word etiquette means conventional rules of social behavior, or professional conduct.</b> The lesson stresses that these are <i>unwritten</i> rules, which is why a written company code is not the answer."},
+
+ {t:"L5 · Etiquette",
+  q:"Lesson 5 calls the rules of etiquette unwritten norms to be observed by all professionals. What does it say they help you do?",
+  o:["Avoid disciplinary action","Realize when your behavior is appropriate or inappropriate","Negotiate a higher salary","Memorise the organisation chart"],
+  a:1,
+  why:"These are unwritten rules, which act as norms to be observed by all professionals. <b>They help you realize when your behavior is appropriate or inappropriate.</b>"},
+
+ {t:"L5 · Etiquette",
+  q:"How does Lesson 5 describe the rules of business etiquette in relation to simply being nice?",
+  o:["They are the same thing expressed differently","They matter less than technical competence","They mean more than the rules of just being nice — they are the fundamental rules that get business done","They apply only to client-facing staff"],
+  a:2,
+  why:"<b>The rules of business etiquette mean more than the rules of just being nice. They are the fundamental rules that get business done.</b>"},
+
+ {t:"L5 · Importance",
+  q:"Under “Importance”, what does Lesson 5 say good manners breed?",
+  o:["Good understanding and mutual respect, necessary for good business relations","Faster negotiations","Higher staff retention","A reputation for formality"],
+  a:0,
+  why:"<b>Good manners breed good understanding and mutual respect necessary for good business relations.</b>"},
+
+ {t:"L5 · Importance",
+  q:"Lesson 5 argues that if the purpose of business communication is the fulfillment of a certain business objective, then what follows?",
+  o:["Etiquette can be set aside when the objective is urgent",
+     "Written communication should always be preferred",
+     "Only senior staff need etiquette training",
+     "Knowledge of business etiquette for expressing and manipulating individual personality is of paramount importance"],
+  a:3,
+  why:"<b>If the purpose of business communication is the fulfillment of a certain business objective, knowledge of business etiquette for expressing and manipulating individual personality is of paramount importance.</b> This is the same argument as the page before: etiquette is not decoration, it is what gets business done."},
+
+ {t:"L5 · Netiquette",
+  q:"According to Lesson 5, what is the problem with e-mail?",
+  o:["Your tone can easily be misunderstood","It is slower than a telephone call","It cannot carry attachments securely","It is never legally binding"],
+  a:0,
+  why:"<b>Problem with e-mail is that your tone can easily be misunderstood.</b> That is why the netiquette rules that follow are mostly about making the message read the way you intend."},
+
+ {t:"L5 · Netiquette",
+  q:"Which of these is one of Lesson 5's netiquette rules?",
+  o:["Keep messages under five lines","Never use ALL CAPITALS","Always copy your manager","Send e-mail only during office hours"],
+  a:1,
+  why:"The netiquette rules are: always read your email before it goes out, do not forget the rules of spelling and grammar, never omit a greeting and/or closing, and <b>never use ALL CAPITALS</b>."},
+
+ {t:"L5 · Netiquette",
+  q:"What does Lesson 5 say about greetings and closings in e-mail?",
+  o:["They may be dropped once a thread is under way","They are needed only for external recipients","Never omit a greeting and/or closing","They should be replaced by a signature block"],
+  a:2,
+  why:"<b>Never omit a greeting and/or closing.</b> The lesson also says to always read your email before it goes out and not to forget the rules of spelling and grammar."},
+
+ {t:"L5 · Netiquette",
+  q:"Given that tone in e-mail is easily misunderstood, what is the first netiquette rule Lesson 5 gives?",
+  o:["Keep the message to a single topic","Always read your email before it goes out","Copy a colleague on anything sensitive","Wait an hour before sending"],
+  a:1,
+  why:"<b>Always read your email before it goes out.</b> It is the direct answer to the stated problem — you cannot hear your own tone until you read the message as the recipient will. The rest of the list: do not forget spelling and grammar, never omit a greeting and/or closing, and never use ALL CAPITALS."},
+
+ {t:"L5 · First impression",
+  q:"Lesson 5 identifies one thing as the single biggest nonverbal communication you make about yourself. What is it?",
+  o:["Your handshake","Your posture","Your tone of voice","The way you dress"],
+  a:3,
+  why:"<b>The way you dress is the single biggest nonverbal communication you make about yourself.</b> Your dress conveys success, trustworthiness, intelligence and suitability."},
+
+ {t:"L5 · First impression",
+  q:"What does Lesson 5 advise about style of dress?",
+  o:["Follow the latest fashion to appear current","Lean towards the conservative side of style, and avoid loud colors and printed fabrics","Match your dress to the client's industry colours","Dress casually to appear approachable"],
+  a:1,
+  why:"<b>Lean towards the conservative side of style. Avoid loud colors and printed fabrics.</b> The lesson also says to make sure clothes are nicely pressed and to bring an extra tie, shirt or pantyhose just in case."},
+
+ {t:"L5 · First impression",
+  q:"What four things does Lesson 5 say your dress conveys?",
+  o:["Success, trustworthiness, intelligence and suitability","Rank, tenure, department and role","Wealth, taste, ambition and confidence","Formality, discipline, loyalty and care"],
+  a:0,
+  why:"<b>Your dress conveys success, trustworthiness, intelligence and suitability.</b> The practical advice that follows — pressed clothes, and an extra tie, shirt or pantyhose just in case — exists because those four readings are made before you have said anything."},
+
+ {t:"L5 · Introductions",
+  q:"You are an expected visitor at a prior fixed business meeting. What order does Lesson 5 give for the introduction?",
+  o:["Ask for their name first, then give yours","Wait for the host to introduce you","Introduce yourself with your name and purpose, and only then ask for the name and position of the other party","Exchange business cards before speaking"],
+  a:2,
+  why:"You should first introduce yourself by telling your name and purpose — “I am … and I have come here to meet … in the Finance Dept.” <b>Only after introducing yourself, you should ask for the name and position of the other party.</b>"},
+
+ {t:"L5 · Introductions",
+  q:"What does Lesson 5 say about honorific words such as Mr., Mrs. or Ms. when you introduce yourself?",
+  o:["Use them to establish your seniority","Use them only in writing","Use them when meeting someone for the first time","Do not use honorific words or any other titles before your name"],
+  a:3,
+  why:"<b>Do not use honorific words, like Mr., Mrs., Ms., or any other titles before your name.</b> The lesson also says to speak your name slowly and clearly, and repeat it if necessary."},
+
+ {t:"L5 · Introductions",
+  q:"When introducing others, what rule does Lesson 5 give?",
+  o:["Introduce people in order of age","Introduce the visitors before the host team","We do not introduce a senior to a junior — the lowest ranked person is always introduced to the highest ranked person","Introduce people alphabetically by surname"],
+  a:2,
+  why:"<b>The rule is that we do not introduce a senior to a junior. Instead, the lowest ranked person is always introduced to the highest ranked person.</b> Normally the senior most person among the visitors, or the host team, introduces the other members of the group."},
+
+ {t:"L5 · Introductions",
+  q:"You are meeting the same person for the second time after a gap of some months. What does Lesson 5 advise?",
+  o:["Simply reintroduce yourself","Assume they remember you and continue","Ask whether they recall your last meeting","Send a note in advance instead"],
+  a:0,
+  why:"<b>If you are meeting the same person the second or third time after a gap of some weeks or months, simply reintroduce yourself.</b>"},
+
+ {t:"L5 · Introductions",
+  q:"You cannot recall the name of the person in front of you. What does Lesson 5 tell you to do?",
+  o:["Admit it immediately and apologise","Before the other person detects your failure, ask for their latest business card — for their telephone number or address — or say you have their initials but would like their full name","Avoid using any name until someone else says it","Ask a colleague quietly"],
+  a:1,
+  why:"<b>Before the other person detects your failure, you should ask for his/her card.</b> The lesson gives the wording: “Could I have your latest business card for your telephone number/address?” or “Could I know your full name? I have your initials.”"},
+
+ {t:"L5 · Handshake",
+  q:"What does Lesson 5 say about the handshake in business meetings?",
+  o:["Most business meetings begin and end with a handshake, and as a visitor you can first offer your hand to your host","Only the host may initiate a handshake","The handshake is reserved for closing a deal","A handshake should be offered only at the end of a meeting"],
+  a:0,
+  why:"<b>Nowadays most business meetings begin and end with a handshake. As a visitor, you can first offer your hand for a handshake with your host.</b> The lesson adds that in business societies there is now no gender distinction."},
+
+ {t:"L5 · Telephone",
+  q:"Lesson 5 says the way we receive, respond, speak or hang up is how important, compared with the content of the call?",
+  o:["Less important than the content","As important as what is communicated","Important only for external calls","Important only for the first call to a new contact"],
+  a:1,
+  why:"<b>The way we receive, respond, speak or hang up is as important as what is communicated.</b> Handling business calls requires awareness of our unconscious actions, which often amount to bad manners."},
+
+ {t:"L5 · Telephone",
+  q:"Before making a business call, what two things does Lesson 5 say to be clear about?",
+  o:["The cost and the duration","The recipient's job title and department","The why — the purpose — and the what — the exact content","The time zone and the best hour to call"],
+  a:2,
+  why:"<b>Before making a call, be clear about the why (purpose) and what (exact content) of your call.</b> To be brief and concise, jot down the points you want to discuss, and keep a writing pad and pen ready."},
+
+ {t:"L5 · Telephone",
+  q:"Which of these is part of Lesson 5's preparation for making a business call?",
+  o:["Jot down the points you want to discuss, and keep a writing pad and pen ready","Send an e-mail first announcing the call","Rehearse the opening sentence aloud","Book the call in the recipient's calendar"],
+  a:0,
+  why:"To be brief and concise, <b>jot down the points you want to discuss</b> and <b>keep a writing pad and pen ready</b>. The lesson also asks you to consider whether the call is important from your point of view or the receiver's, and to keep the duration of the conversation short."},
+
+ {t:"L5 · Telephone",
+  q:"Lesson 5 asks you to consider one thing about the call's importance before dialling. What is it?",
+  o:["Whether it is important enough to interrupt a meeting","Whether the call is important from your point of view or the receiver's","Whether it justifies a long-distance charge","Whether it should be recorded"],
+  a:1,
+  why:"<b>Consider whether the call is important from your point of view or the receiver's.</b> A call that matters only to you is an imposition on the other person's time — the same test the lesson applies to keeping the conversation short."},
+
+ {t:"L5 · Telephone",
+  q:"How does Lesson 5 say to open a business call, and what does it add about calls routed through a receptionist?",
+  o:["State the reason for calling; the receptionist will pass on your details",
+     "Give your name only once, to the first person who answers",
+     "Ask for the person by name only, to save time",
+     "Begin with self-introduction — your name, company and purpose — and, because the call is generally routed through a receptionist, greet everyone and introduce yourself all over again"],
+  a:3,
+  why:"<b>Begin with self-introduction: your name, company, purpose.</b> In organizations your call will generally be routed through a receptionist, <b>so greet everyone and introduce yourself all over again</b>."},
+
+ {t:"L5 · Telephone",
+  q:"A business call is cut off part-way through. According to Lesson 5, who should redial?",
+  o:["Whoever has the better connection","The more senior of the two parties","The person who received the call","The person who initiated the call should redial immediately"],
+  a:3,
+  why:"<b>If call is cut off, courtesy demands that the person who initiated the call should redial immediately.</b>"},
+
+ {t:"L5 · Telephone",
+  q:"Why does Lesson 5 say confidential matters should never be discussed over the phone?",
+  o:["As a caller you do not know whether the person receiving your call is alone","Because calls are always recorded","Because the line may be cut off mid-sentence","Because tone is easily misunderstood on a call"],
+  a:0,
+  why:"<b>As a caller you do not know whether the person receiving your call is alone. Therefore, confidential matters should never be discussed over phone.</b>"},
+
+ {t:"L5 · Telephone",
+  q:"What form does Lesson 5 say to use when making a request on the telephone?",
+  o:["The imperative form, to be clear","Always use the interrogative form","The passive voice, to stay neutral","A written follow-up instead"],
+  a:1,
+  why:"<b>Always use interrogative form for making a request.</b> The lesson also asks for a pleasant tone, sweet voice, proper intonation and clear articulation of words."},
+
+ {t:"L5 · Telephone",
+  q:"Lesson 5 calls the telephone a form of “invisible interpersonal communication”. What does it ask of your voice?",
+  o:["Speak louder than in person, to carry over the line",
+     "A flat, neutral delivery, so nothing is misread",
+     "A pleasant tone, sweet voice, proper intonation and clear articulation of words",
+     "Match the speed of the person you are speaking to"],
+  a:2,
+  why:"<b>Have a pleasant tone, sweet voice, proper intonation and clear articulation of words.</b> Handling business calls requires awareness of our unconscious actions, which often amount to bad manners or a lack of appropriate skills of effective invisible interpersonal communication — with no facial expression available, the voice carries the whole nonverbal load."},
+
+ {t:"L5 · Teamwork",
+  q:"Under business-to-business etiquette, what does Lesson 5 say about loyalty to your organization?",
+  o:["Raise concerns with peers at other firms to get perspective","Loyalty matters only in public settings","Discuss problems openly so they get solved faster","Do not criticize your organization before colleagues from other companies, and always speak well of your company"],
+  a:3,
+  why:"Individuals represent companies, and each individual is the company's image builder. Be loyal to your organization: <b>do not criticize your organization before your colleagues from other companies, and always speak well of your company.</b> Keep yourself informed of new developments and better prospects."},
+
+ {t:"L5 · Teamwork",
+  q:"Which of these does Lesson 5 list under handling confidential matters?",
+  o:["Keep confidential material in as few hands as possible, secure records and use code names","Share material widely so nothing is lost","Store all records with a single administrator","Destroy records after every meeting"],
+  a:0,
+  why:"<b>Keep confidential material in as few hands as possible. Secure records and use code names.</b> The lesson adds: help others develop trust in you, and do not leak other's secrets to protect your own secrets from getting leaked."},
+
+ {t:"L5 · Teamwork",
+  q:"Why does Lesson 5 say business-to-business etiquette matters to every employee, not just senior staff?",
+  o:["Because reputation is measured in customer surveys",
+     "Because contracts can be formed informally",
+     "Because junior staff meet clients most often",
+     "Because individuals represent companies — each individual is the company's image builder"],
+  a:3,
+  why:"<b>Individuals represent companies. Each individual is the company's image builder.</b> That is why the loyalty rules follow: do not criticize your organization before colleagues from other companies, always speak well of your company, and <b>keep yourself informed of the new developments and better prospects of the company</b>."},
+
+ {t:"L5 · Teamwork",
+  q:"Alongside securing records, what does Lesson 5 say about trust and colleagues?",
+  o:["Trust should be extended only after a probation period",
+     "Confidential matters should be discussed only in writing",
+     "Help others develop trust in you, do not leak others' secrets to protect your own from getting leaked, and treat all colleagues with respect and respect hierarchies",
+     "Trust matters less than following procedure"],
+  a:2,
+  why:"<b>Help others develop trust in you. Do not leak other's secrets to protect your own secrets from getting leaked. Treat all colleagues with respect and respect hierarchies.</b>"},
+
+ {t:"L5 · Office etiquette",
+  q:"Lesson 5's office etiquette list opens with “a sunny disposition”. What does it mean by that?",
+  o:["Be cheerful, thoughtful and cooperative","Keep personal problems out of the workplace","Volunteer for social committees","Greet everyone by name each morning"],
+  a:0,
+  why:"<b>A sunny disposition: be cheerful, thoughtful and cooperative.</b> It is the first of the office etiquette items, ahead of being ethical, security, personal habits and appearance."},
+
+ {t:"L5 · Office etiquette",
+  q:"Under “Be ethical”, what line does Lesson 5 draw around office gossip?",
+  o:["Gossip should be reported to a supervisor",
+     "All informal conversation about colleagues should be avoided",
+     "Gossip is acceptable outside working hours",
+     "Learn to respect people's confidences and secrets especially at the workplace — office gossip is well, but not at others' expense"],
+  a:3,
+  why:"<b>Be ethical: learn to respect peoples' confidences and secrets especially at work place. Office gossip is well, but not at others expense.</b>"},
+
+ {t:"L5 · Office etiquette",
+  q:"What does Lesson 5 list under “Security” in office etiquette?",
+  o:["Lock your screen whenever you leave your desk","Keep important files and documents locked away, and take care of how you dispose of material","Use a different password for each system","Escort all visitors from reception"],
+  a:1,
+  why:"<b>Security: keep important files and documents locked away. Take care of how you dispose material.</b> Disposal is the half people forget — a document in an open bin is no longer secured."},
+
+ {t:"L5 · Office etiquette",
+  q:"Which of these does Lesson 5 name as an annoying personal habit that is a “definite no-no”?",
+  o:["Pencil tapping","Taking notes during conversations","Keeping your door closed","Eating at your desk"],
+  a:0,
+  why:"<b>Personal habits: annoying habits such as pencil tapping, or rocking up down in chair, continuously wagging foot are definite no-no.</b> The lesson adds: smoking in a non-smoking zone, interrupting someone before they have completed their sentence, drumming your knuckles when you are bored, or staring at your feet when talking to someone."},
+
+ {t:"L5 · Office etiquette",
+  q:"Which behaviour on Lesson 5's list interferes with someone else's speaking turn?",
+  o:["Drumming your knuckles when you are bored","Staring at your feet when you are talking to someone","Interrupting someone before he or she has completed his/her sentence","Rocking up and down in your chair"],
+  a:2,
+  why:"<b>Interrupting someone before he or she has completed his/her sentence</b> is the one that takes the floor from the speaker. The others — drumming your knuckles when bored, staring at your feet while talking, rocking in your chair, wagging your foot — signal disengagement rather than cutting anyone off, but the lesson lists all of them as things that should not be done."},
+
+ {t:"L5 · Office etiquette",
+  q:"What does Lesson 5 say about appearance at work?",
+  o:["Match the formality of whoever you are meeting that day",
+     "Follow the written dress code and nothing more",
+     "Look clean and tidy, try not to wear clothes that sag and wrinkle, and keep good posture, clean hair and nails and a respectable hairstyle",
+     "Appearance matters only for client-facing roles"],
+  a:2,
+  why:"<b>Appearance: look clean and tidy. Try not to wear clothes that sag and wrinkle. Good posture, clean hair and nails, and respectable hairstyle.</b> The lesson adds that grooming — painting or filing nails, or putting on lipstick — should not be done in public."}
+];
+
+/* =====================================================================
+   PART D — 34 questions from the Lesson 6 document
+   (Employment Communication)
+   ===================================================================== */
+const partD = [
+ {t:"L6 · Job market",
+  q:"Lesson 6 asks whether it is fact or myth that 98% of Canadian employers have 100 employees or fewer. What does it answer?",
+  o:["Fact — 98.2% of all businesses have fewer than 100 employees, rising to 99.8% once medium-sized businesses of 100 to 499 are included",
+     "Myth — the true figure is closer to 60%",
+     "Myth — it applies only to the service sector",
+     "Fact — but only in Ontario and Quebec"],
+  a:0,
+  why:"<b>Fact: Small business is big in Canada: 98.2% of all businesses have fewer than 100 employees. With the addition of medium-sized businesses (100 to 499 employees), the percentage rises to 99.8%.</b> The lesson adds that they are the engine of the economy and their success is vital to Canada's prosperity. Source given: Innovation, Science and Economic Development Canada."},
+
+ {t:"L6 · Job market",
+  q:"Which three skills does the lesson say Canadian employers ranked highest when recruiting new graduates?",
+  o:["A good sense of humour, risk-taking and creativity",
+     "Leadership, negotiation and public speaking",
+     "Technical certification, software fluency and speed",
+     "Communication skills (verbal), teamwork (working well with others) and analytical skills"],
+  a:3,
+  why:"<b>Communication skills (verbal), teamwork (working well with others) and analytical skills have been ranked the top three skills by Canadian employers recruiting new graduates.</b> The sense of humour and risk-taking option is the myth the lesson sets up to correct. Source given: CACEE Campus Recruitment and Benchmark Survey Report (2013)."},
+
+ {t:"L6 · Suitability",
+  q:"When demonstrating your suitability for a role, what does Lesson 6 tell you to focus on?",
+  o:["The prestige of the institution you attended",
+     "Your grade point average above all else",
+     "The skills you have developed throughout your degree, rather than just the content or knowledge",
+     "The length of time you spent studying"],
+  a:2,
+  why:"<b>Focus on the skills (rather than just the content/knowledge) you have developed throughout your degree.</b> The lesson also says to think of your education and extracurricular involvements as valuable professional experience, and to consider the unique strengths you contributed to part-time or summer jobs, volunteer work, class projects and hobbies."},
+
+ {t:"L6 · Suitability",
+  q:"A candidate's only paid work has been a summer job, but they have run a class project and volunteered. What does Lesson 6 say about that?",
+  o:["Leave it off unless the posting asks for it","Think of your education and extracurricular involvements as valuable professional experience, and consider the unique strengths you contributed to part-time or summer jobs, volunteer work, class projects and hobbies","List it only under a hobbies heading","Mention it in the interview but not the r&eacute;sum&eacute;"],
+  a:1,
+  why:"<b>Think of your education & extracurricular involvements as valuable professional experience. Consider the unique strengths you contributed to part-time/summer jobs, volunteer work, class projects, hobbies and other involvements.</b>"},
+
+ {t:"L6 · Job fit",
+  q:"Which of these does Lesson 6 list under <i>work preferences</i> when determining the types of jobs that fit you?",
+  o:["Industry, sector, company size and growth rate",
+     "Salary band, benefits, pension and bonus structure",
+     "Job title, reporting line, team size and budget",
+     "Commuting, geography, weather, work environment, time requirements and characteristics of co-workers"],
+  a:3,
+  why:"The work preferences listed are <b>commuting, geography, weather, work environment, time requirements, characteristics of co-workers, etc.</b> — the conditions of the job rather than its terms."},
+
+ {t:"L6 · Job fit",
+  q:"How does Lesson 6 split the goals you should weigh when choosing a direction?",
+  o:["Financial goals and personal goals","Career goals and educational goals","Long-term versus short-term: what you can achieve in a day, a week or a few months, against what you will achieve over a semester, a year, five years or twenty","Employer goals and your own goals"],
+  a:2,
+  why:"Under other factors to consider, the lesson asks: <b>what goals can you achieve in the near future (e.g., in a day, within a week, or possibly within a few months)?</b> and <b>what goals will you achieve over a longer period of time (e.g., one semester, one year, five years, or twenty years)?</b>"},
+
+ {t:"L6 · Networking",
+  q:"How does Lesson 6 describe expanding your network?",
+  o:["Applying to as many postings as possible each week",
+     "Attending large job fairs only",
+     "Asking recruiters to forward your r&eacute;sum&eacute; internally",
+     "Connecting with experienced professionals working in your field of interest to share insights and advice, typically over a cup of coffee"],
+  a:3,
+  why:"<b>Connect with experienced professionals working in your field of interest to share insights and advice, typically over a cup of coffee.</b>"},
+
+ {t:"L6 · Application",
+  q:"Lesson 6 treats cover letters and r&eacute;sum&eacute;s as an exercise in what?",
+  o:["Formatting","Persuasion","Record keeping","Negotiation"],
+  a:1,
+  why:"<b>Job application materials like cover letters and resumes are a great way to learn about persuasion.</b> You have a very short space to convince an audience that they should invite you for an interview."},
+
+ {t:"L6 · Application",
+  q:"Which of these is listed as one of the things a cover letter and r&eacute;sum&eacute; are persuading an audience of?",
+  o:["That you will accept the lowest offered salary",
+     "That you have no other applications outstanding",
+     "That you would be a good coworker",
+     "That you can start immediately"],
+  a:2,
+  why:"The lesson lists persuading an audience that you have the qualifications to do well at the job, <b>that you would be a good coworker</b>, and why you'd do a good job even if you're not a perfect fit — while demonstrating your ability to write clearly and concisely and to organize information."},
+
+ {t:"L6 · Application",
+  q:"Besides persuading, what two abilities does Lesson 6 say a cover letter and r&eacute;sum&eacute; <i>demonstrate</i> in themselves?",
+  o:["Your design sense and your software skills",
+     "Your attention to detail and your typing speed",
+     "Your familiarity with the industry and its jargon",
+     "Your ability to write clearly and concisely, and your ability to organize information"],
+  a:3,
+  why:"The list ends with <b>demonstrating your ability to write clearly and concisely</b> and <b>demonstrating your ability to organize information</b>. The documents are themselves a work sample — which is why sloppiness in them is read as sloppiness at work."},
+
+ {t:"L6 · Customization",
+  q:"What does Lesson 6 identify as one of the major mistakes people make with a cover letter and r&eacute;sum&eacute;?",
+  o:["Making them too short","Including a profile section",
+     "Listing volunteer work","Sending out the same one to everyone"],
+  a:3,
+  why:"<b>One of the major mistakes that people make with their cover letter and resume is sending out the same one to everyone</b>, when every company will have different criteria and a different company culture."},
+
+ {t:"L6 · Customization",
+  q:"How does the lesson sum up the value of customising an application?",
+  o:["It's better to customize five job applications than to send out 100 of the same application",
+     "Send 100 applications and customise the ones that reply",
+     "Customise only for companies you have worked with before",
+     "Customise the r&eacute;sum&eacute; but keep one standard cover letter"],
+  a:0,
+  why:"<b>It's better to customize five job applications than to send out 100 of the same application.</b>"},
+
+ {t:"L6 · Résumé",
+  q:"What does Lesson 6 say to use a Profile or Highlights section instead of?",
+  o:["A contact information block","An “objectives” section","An education section","A skills section"],
+  a:1,
+  why:"<b>Profile/Highlights. This is just a few quick highlights of your strengths and accomplishments. Use this instead of an “objectives” section.</b>"},
+
+ {t:"L6 · Résumé",
+  q:"How should the experience section of a r&eacute;sum&eacute; be written, according to the lesson?",
+  o:["Oldest job first, with a paragraph describing each role",
+     "Only the job titles, with no dates",
+     "Each job from most recent to least recent, focusing on accomplishments rather than job duties, in bullet points",
+     "Grouped by industry rather than by date"],
+  a:2,
+  why:"<b>List each job from most recent to least recent, your title and the years you worked there. Focus on accomplishments, not job duties. Put these accomplishments in bullet points.</b>"},
+
+ {t:"L6 · Résumé",
+  q:"Which two things does Lesson 6 say <i>not</i> to include in a r&eacute;sum&eacute;?",
+  o:["Volunteer work and publications","Contact information and education",
+     "Awards and honours","Subjective skills, and mentions of high school"],
+  a:3,
+  why:"<b>Things not to include: subjective skills, mentions of high school.</b> Volunteer work, skills, publications and recognition for awards and honours are all listed as <i>optional</i> sections."},
+
+ {t:"L6 · Résumé",
+  q:"Which of these does the lesson list as an optional r&eacute;sum&eacute; section?",
+  o:["Publications","Contact information","Experience","Profile / Highlights"],
+  a:0,
+  why:"<b>Optional Sections: Volunteer Work, Skills, Publications, Recognition (for awards, honors).</b> Contact information, profile/highlights, experience and education are the core sections."},
+
+ {t:"L6 · Cover letter",
+  q:"How long does Lesson 6 say a cover letter should be, and what is its relationship to the r&eacute;sum&eacute;?",
+  o:["Around a page long, and it should supplement the r&eacute;sum&eacute; rather than repeat it",
+     "Two to three pages, restating the r&eacute;sum&eacute; in full",
+     "A single paragraph, with the r&eacute;sum&eacute; attached",
+     "As long as needed, since detail is persuasive"],
+  a:0,
+  why:"The cover letter <b>should be around a page long</b>, and <b>your cover letter should supplement your resume. There's no point in just repeating your resume.</b>"},
+
+ {t:"L6 · Cover letter",
+  q:"Which of these is listed among the tasks a cover letter must accomplish?",
+  o:["State your expected salary","List every course you have taken",
+     "Show why you'd be a good match for this particular company","Provide three written references"],
+  a:2,
+  why:"The cover letter should present evidence about why you'd be a good candidate, show why you'd do well at this particular job, show why you want this particular job, show <b>why you'd be a good match for this particular company</b>, and — if you're not a perfect match — show why you'd do a good job anyhow."},
+
+ {t:"L6 · Interviews",
+  q:"How does Lesson 6 define an employment interview?",
+  o:["A test of technical knowledge set by the employer",
+     "A formal meeting during which both employer and applicant ask questions and exchange information",
+     "A presentation given by the applicant to a hiring panel",
+     "An informal conversation with a recruiter"],
+  a:1,
+  why:"<b>An employment interview is a formal meeting during which both employer and applicant ask questions and exchange information.</b> Note that both parties ask questions — the lesson stresses the meeting has a dual purpose."},
+
+ {t:"L6 · Interviews",
+  q:"What does the lesson give as the applicant's main objective in an employment interview?",
+  o:["To find the job best suited to his or her goals and capabilities",
+     "To secure the highest possible salary",
+     "To determine whether the applicant and the organization are a good match",
+     "To make a strong first impression"],
+  a:0,
+  why:"The meeting has a dual purpose: the organization's main objective is to find the best person available for the job by determining whether the applicant and the organization are a good match, and <b>the applicant's main objective is to find the job best suited to his or her goals and capabilities</b>."},
+
+ {t:"L6 · Sequence",
+  q:"What is the purpose of the screening stage, and what approach does the lesson recommend?",
+  o:["To negotiate compensation; push for your target figure",
+     "To observe how candidates interact; stand out from the group",
+     "To sell you on joining the organization; ask about benefits",
+     "To screen out unqualified applicants; because these interviews are fairly structured, your best approach is to follow the interviewer's lead"],
+  a:3,
+  why:"<b>First is the screening stage, which helps employers screen out unqualified applicants.</b> Screening can take place on campus, at company offices, or via telephone or computer. <b>Interviews at the screening stage are fairly structured, so applicants are often asked roughly the same questions. Your best approach to an interview at this stage is to follow the interviewer's lead.</b>"},
+
+ {t:"L6 · Sequence",
+  q:"How many interviews does Lesson 6 say applicants can expect, and over what period?",
+  o:["A single interview, decided on the day","Two interviews, always within one week","Most employers interview an applicant multiple times before making a job offer, and depending on the company and position the process may stretch over many weeks or be completed in days","Three interviews, one per management level"],
+  a:2,
+  why:"<b>Most employers interview an applicant multiple times before making a job offer. Applicants often face a sequence of interviews. Depending on the company and the position, the process may stretch out over many weeks or it may be completed in a matter of days.</b>"},
+
+ {t:"L6 · Sequence",
+  q:"At the selection stage — the one between screening and final evaluation — who does Lesson 6 say you typically talk with, and what approach does it recommend?",
+  o:["Only the hiring manager; wait to be asked before speaking","A member of human resources, one or two potential colleagues and your potential supervisor; show interest in the job, relate your skills and experience to the organization's needs, listen attentively, ask insightful questions and display enthusiasm","The executive with hiring authority; negotiate terms","A panel of external assessors; answer only what is asked"],
+  a:1,
+  why:"<b>Typically, if you are invited to visit a company, you will talk with several people: a member of the human resources department, one or two potential colleagues, and your potential supervisor.</b> The best approach at this stage is to <b>show interest in the job, relate your skills and experience to the organization's needs, listen attentively, ask insightful questions, and display enthusiasm</b> — note how different that is from “follow the interviewer's lead” at screening."},
+
+ {t:"L6 · Sequence",
+  q:"Lesson 6 says a job offer may come at the end of the selection stage. In what forms?",
+  o:["Only in writing, after references are checked","Either on the spot or a few days later by phone or mail","Always through the human resources department","Only after a final interview with an executive"],
+  a:1,
+  why:"<b>If the interviewers agree that you are a good candidate, you may receive a job offer, either on the spot or a few days later by phone or mail.</b> In other cases you may instead be invited back for a final evaluation."},
+
+ {t:"L6 · Sequence",
+  q:"At the final evaluation stage, who do you typically meet and what is the underlying objective often?",
+  o:["A member of human resources; to verify your references",
+     "A higher-ranking executive with authority to make the hiring decision and decide compensation; an underlying objective is often to sell you on the advantages of joining the organization",
+     "One or two potential colleagues; to test cultural fit",
+     "The whole department; to rank you against other candidates"],
+  a:1,
+  why:"<b>You may be invited back for a final evaluation by a higher-ranking executive who has the authority to make the hiring decision and to decide on your compensation. An underlying objective of the final stage is often to sell you on the advantages of joining the organization.</b>"},
+
+ {t:"L6 · Interview types",
+  q:"In which interview method does one or more interviewers meet with several candidates simultaneously?",
+  o:["Panel interview","Structured interview","Working interview","Group interview"],
+  a:3,
+  why:"<b>In a group interview, one or more interviewers meet with several candidates simultaneously. A key purpose is to observe how the candidates interact.</b> A <i>panel</i> interview is the reverse — you meet with several interviewers at once."},
+
+ {t:"L6 · Interview types",
+  q:"What is the difference between a behavioral interview and a situational interview?",
+  o:["A behavioral interview is conducted by a panel; a situational interview is one to one",
+     "A behavioral interview is unstructured; a situational interview follows a set sequence",
+     "A behavioral interview asks how you handled situations from your past; a situational interview focuses on how you would handle hypothetical situations on the job",
+     "A behavioral interview tests technical skill; a situational interview tests personality"],
+  a:2,
+  why:"<b>In a behavioral interview, you are asked to describe how you handled situations from your past</b> — used to assess job-related technical skills and your ability to work under pressure, coordinate with others and resolve conflict. <b>A situational interview focuses on how you would handle various hypothetical situations on the job.</b>"},
+
+ {t:"L6 · Interview types",
+  q:"What distinguishes a structured interview from an open-ended one?",
+  o:["A structured interview follows a set sequence of questions, letting interviewers screen unqualified candidates and compare answers across candidates; in an open-ended interview the interviewer adapts the line of questioning based on your responses and questions",
+     "A structured interview is conducted by a panel; an open-ended one is one to one",
+     "A structured interview is timed; an open-ended one has no time limit",
+     "A structured interview tests technical skill; an open-ended one tests personality"],
+  a:0,
+  why:"<b>A structured interview follows a set sequence of questions, allowing interviewers to screen unqualified candidates and compare answers from all candidates. In an open-ended interview, the interviewer adapts the line of questioning based on your responses and questions.</b> For the open-ended kind the lesson's advice is to <b>keep your answers focused and professional</b>."},
+
+ {t:"L6 · Interview types",
+  q:"You are shown into a room and meet several interviewers at once. Which type is this, and what does Lesson 6 advise?",
+  o:["A panel interview — try to relate to each person on the panel, and tailor your responses accordingly",
+     "A group interview — stand out from the other candidates",
+     "A stress interview — collect your thoughts before responding",
+     "A structured interview — follow the set sequence"],
+  a:0,
+  why:"<b>In a panel interview, you meet with several interviewers at once. Try to relate to each person on the panel, and tailor your responses accordingly.</b> The mirror image is the <i>group</i> interview, where one or more interviewers meet several candidates at the same time."},
+
+ {t:"L6 · Interview types",
+  q:"Which interview type does Lesson 6 call the most realistic, and why?",
+  o:["The behavioral interview, because it draws on real past situations",
+     "The working interview, because you actually perform work-related tasks",
+     "The situational interview, because it uses real job scenarios",
+     "The panel interview, because you meet the real team"],
+  a:1,
+  why:"<b>A working interview is the most realistic, as you actually perform work-related tasks.</b> A behavioral interview only asks you to <i>describe</i> past situations, and a situational interview asks about hypothetical ones."},
+
+ {t:"L6 · Interview types",
+  q:"Long silences, criticism of your appearance, deliberate interruptions and abrupt or hostile reactions — which interview is this, and what does Lesson 6 tell you to do?",
+  o:["A group interview — ignore it and focus on the other candidates",
+     "A behavioral interview — answer with a concrete past example",
+     "A stress interview — recognize what is happening, and collect your thoughts for a few seconds before you respond",
+     "An open-ended interview — keep your answers focused and professional"],
+  a:2,
+  why:"<b>During a stress interview, you might be subjected to long periods of silence, criticisms of your appearance, deliberate interruptions, and abrupt or even hostile reactions by the interviewer. If you find yourself in a stress interview, recognize what is happening and collect your thoughts for a few seconds before you respond.</b> Naming the tactic to yourself is the first half of the advice."},
+
+ {t:"L6 · Interview types",
+  q:"For which interview type does Lesson 6 say “the more you know about the job, the better you will do”?",
+  o:["The screening interview","The panel interview","The situational interview","The group interview"],
+  a:2,
+  why:"That advice attaches to the <b>situational interview</b>, which focuses on how you would handle various hypothetical situations on the job — you cannot answer well about situations you do not yet understand."},
+
+ {t:"L6 · Preparation",
+  q:"Which of these is on Lesson 6's interview preparation list?",
+  o:["Rehearse a closing statement","Learn about the organization","Prepare a portfolio of past work","Ask for the interview questions in advance"],
+  a:1,
+  why:"The six items are: <b>learn about the organization</b>, think ahead about questions, bolster your confidence, polish your interview style, present a professional image, and be ready when you arrive."},
+
+ {t:"L6 · Preparation",
+  q:"Lesson 6's preparation list ends with two items about how you present on the day. Which pair is it?",
+  o:["Present a professional image, and be ready when you arrive","Learn about the organization, and think ahead about questions","Bolster your confidence, and think ahead about questions","Polish your interview style, and learn about the organization"],
+  a:0,
+  why:"The list runs: learn about the organization, think ahead about questions, bolster your confidence, polish your interview style, <b>present a professional image</b>, and <b>be ready when you arrive</b>. The first four are done in advance; the last two are what the interviewer actually sees."}
+];
+
+/* =====================================================================
+   PART E — the four sample e-mails and 14 audit questions
+   E-mails reproduced from the UNC Writing Center guide.
+   ===================================================================== */
+const emails = {
+ e1:{cls:"poor", lbl:"E-mail 1 · less effective", who:"Student to professor",
+     body:`hey,
+i need help on my paper can i come by your office tomorrow
+
+thx`},
+ e2:{cls:"good", lbl:"E-mail 2 · more effective", who:"Student to professor",
+     body:`Hi Dr. Jones,
+
+I am in your ENGL 101 class on Thursdays, and I have a question about the paper that is due next Tuesday. I'm not sure that I understand what is meant by the following sentence in the prompt:
+
+"Write a 10 page paper arguing for or against requiring ENGL 101 for all UNC freshmen and provide adequate support for your point of view."
+
+I am not sure what would count as "adequate" support. Would using 3 sources be OK?
+
+Can I come by your office tomorrow at 2:00 pm to talk to you about my question? Please let me know if that fits your schedule. If not, I could also come by on Friday after 1:00.
+
+Thank you,
+
+Tim Smith`},
+ e3:{cls:"poor", lbl:"E-mail 3 · less effective", who:"Supervisor to staff", subj:"tomorrow",
+     body:`As you know, tomorrow afternoon we'll be meeting to discuss the status of all of our current projects. Donuts will be provided. Be sure to arrive on time and bring along the materials you have been working on this week—bring enough copies for everyone. Some of these material might include your calendars, reports, and any important emails you have sent. Also, I wanted to remind you that your parking permit requests are due later this week; you should turn those in to Ms. Jones, and if she is not at her desk when you stop by, you can email them to her.`},
+ e4:{cls:"good", lbl:"E-mail 4 · more effective", who:"Supervisor to staff", subj:"materials for Wed. staff meeting",
+     body:`Hi, everyone—
+
+For tomorrow's 3 p.m. staff meeting in the conference room, please bring 15 copies of the following materials:
+
+  • Your project calendar
+  • A one-page report describing your progress so far
+  • A list of goals for the next month
+  • Copies of any progress report messages you have sent to clients this past month
+
+See you tomorrow—
+
+Jane`}
+};
+
+const partE = [
+ {show:"e1", t:"Factor 4",
+  q:"E-mail 1 opens with “hey”, signs off “thx”, and uses no capital letters or end punctuation. Which factor does this most directly fail?",
+  o:["Factor 1 — whether e-mail is the right channel","Factor 4 — do the formality and style fit the expectations of my audience","Factor 7 — identifying yourself","Factor 8 — attachments"],
+  a:1,
+  why:"<b>Factor 4.</b> A student writing to a professor is writing to someone who expects a degree of formality. “hey”, “thx”, missing capitals and missing punctuation all signal a register that does not fit the audience."},
+
+ {show:null, t:"Factor 6",
+  q:"E-mail 1 says only “i need help on my paper”. Which factor is missing, and what would fix it?",
+  o:["Factor 3 — add a longer subject line","Factor 6 — context: it never says which class, which paper, or what the actual difficulty is","Factor 8 — attach the paper","Factor 2 — state that the message is urgent"],
+  a:1,
+  why:"<b>Factor 6, context.</b> The professor may teach several classes with several assignments. Without naming the course, the assignment and the specific point of confusion, the reader cannot follow the thread of the message or prepare a useful answer."},
+
+ {show:null, t:"Factor 7",
+  q:"E-mail 1 ends with “thx” and no name, and proposes only “tomorrow”. Which factor does this fail?",
+  o:["Factor 7 — identify yourself and make it easy for the reader to respond appropriately","Factor 5 — grammar and punctuation","Factor 1 — suitability of the channel","Factor 2 — purpose"],
+  a:0,
+  why:"<b>Factor 7.</b> The sender is unidentified, so the professor may not know who is writing, and “tomorrow” names no time, so there is nothing concrete to accept or decline. Both halves of factor 7 fail."},
+
+ {show:"e2", t:"Factor 6",
+  q:"E-mail 2 opens “I am in your ENGL 101 class on Thursdays, and I have a question about the paper that is due next Tuesday.” Which factor does that single sentence satisfy?",
+  o:["Factor 8 — attachments","Factor 3 — subject line","Factor 6 — providing enough context to follow the thread of the message","Factor 1 — channel choice"],
+  a:2,
+  why:"<b>Factor 6.</b> In one sentence the reader knows the course, the section, the assignment and the deadline — exactly the context E-mail 1 left out."},
+
+ {show:null, t:"Factor 2",
+  q:"E-mail 2 quotes the assignment prompt and then asks “I am not sure what would count as ‘adequate’ support. Would using 3 sources be OK?” What does this achieve?",
+  o:["It pads the message so it looks more serious","It makes the purpose specific and answerable, so the message is worth the reader's time (factor 2)","It shifts responsibility onto the professor","It replaces the need for a greeting"],
+  a:1,
+  why:"<b>Factor 2, purpose.</b> A vague request for “help” is an open-ended demand on the reader's time. Quoting the exact sentence and asking a closed question turns it into something the professor can answer in a line, which is what makes the message feel worth reading rather than an annoyance."},
+
+ {show:null, t:"Factor 7",
+  q:"E-mail 2 offers 2:00 pm tomorrow and, failing that, Friday after 1:00, then signs off “Tim Smith”. Which factor is this?",
+  o:["Factor 5 — formatting","Factor 7 — identifying yourself and making it easy to respond in an appropriate manner","Factor 4 — formality","Factor 3 — volume of e-mail"],
+  a:1,
+  why:"<b>Factor 7.</b> The sender is named, and offering two specific windows reduces the reply to a yes or a no. Compare E-mail 1, where the reader would have to write back just to establish who is asking and when."},
+
+ {show:"e3", t:"Factor 3",
+  q:"E-mail 3 carries the subject line “tomorrow”. Which factor does this fail?",
+  o:["Factor 3 — what will make the reader open this message rather than delete it","Factor 6 — context","Factor 8 — attachments","Factor 4 — formality"],
+  a:0,
+  why:"<b>Factor 3.</b> In a full inbox the subject line is what earns the open. “tomorrow” says nothing about the topic, the action required or the deadline, so it is easy to skip and impossible to find again later."},
+
+ {show:null, t:"Factor 5",
+  q:"E-mail 3 runs the meeting materials and the parking permit deadline together in one unbroken block of prose. Which factor does this fail?",
+  o:["Factor 2 — purpose","Factor 5 — easy to read, thoughts divided into discrete paragraphs, important items highlighted","Factor 7 — identification","Factor 1 — channel"],
+  a:1,
+  why:"<b>Factor 5.</b> Two unrelated topics sit in one paragraph with no white space, no list and no emphasis, so the parking permit deadline — a genuine due date — is buried in the middle of a sentence about Ms. Jones's desk."},
+
+ {show:null, t:"Factor 5",
+  q:"E-mail 3 says “bring enough copies for everyone” and “some of these material might include your calendars, reports”. What is the problem?",
+  o:["The tone is too formal for staff","It is too short to be taken seriously","The instructions are not specific, so each reader must guess the quantity and the items, and a grammar slip adds to the sloppiness","It should have been sent as a letter"],
+  a:2,
+  why:"<b>Factor 5 again.</b> “Enough for everyone” is not a number, “might include” is not an instruction, and “some of these material” is ungrammatical. The reader is left doing the sender's work, and the errors undercut the message."},
+
+ {show:"e4", t:"Factor 3",
+  q:"E-mail 4 uses the subject line “materials for Wed. staff meeting”. Why is this better?",
+  o:["It is shorter than the alternative","It names the topic and the occasion, so the reader can judge relevance and find it again later (factor 3)","It uses formal language","It repeats the first line of the message"],
+  a:1,
+  why:"<b>Factor 3.</b> The subject states what the message is about and what the reader has to do something about. It survives an inbox scan and it is searchable a week later."},
+
+ {show:null, t:"Factor 5",
+  q:"E-mail 4 sets the four required items as a bulleted list. Which reader benefit does that serve, and which factor is it?",
+  o:["Factor 5 — the message is easy to read, with thoughts separated and each required item visible at a glance","Factor 2 — it proves the meeting is important","Factor 6 — it supplies context","Factor 8 — it avoids attachments"],
+  a:0,
+  why:"<b>Factor 5.</b> Four discrete requirements as four bullets can be checked off one by one. This is also exactly what Lesson 2 says about <i>skimmers</i>, who read quickly and look for bulleted information."},
+
+ {show:null, t:"Factor 5",
+  q:"E-mail 4 specifies “tomorrow's 3 p.m. staff meeting in the conference room” and “15 copies”. What does that fix compared with E-mail 3?",
+  o:["It makes the message more formal","It replaces vague instructions with the specific time, place and quantity, so nothing is left to the reader's guesswork","It shortens the message","It removes the need to identify the sender"],
+  a:1,
+  why:"Time, place and quantity are the operational details the reader needs in order to act. E-mail 3 had none of them; E-mail 4 puts all three where they cannot be missed — the “important items highlighted” half of factor 5."},
+
+ {show:null, t:"Factor 1",
+  q:"Factor 1 asks whether e-mail is the right channel at all. Which statement best applies it to these four messages?",
+  o:["All four should have been phone calls","E-mail suits the two supervisor messages, since a short set of instructions goes to several people at once and they need a written record of it","E-mail is never suitable for a request to a professor","Only face-to-face meetings can convey deadlines"],
+  a:1,
+  why:"<b>Factor 1.</b> A brief, factual instruction that several people need to keep and refer back to is a good fit for e-mail. The test is not whether e-mail is easy for the sender, but whether the reader is best served by a written message, a letter, a call or a meeting."},
+
+ {show:null, t:"Factor 8",
+  q:"Factor 8 asks whether the receiver will be able to open and read any attachments. How does it apply to these four e-mails?",
+  o:["It applies to E-mail 4, which attaches the project calendar",
+     "It applies to E-mail 2, which attaches the assignment prompt",
+     "It applies to E-mail 3, which attaches the permit form",
+     "It cannot be assessed here, because none of the four messages sends a file — E-mail 2 pastes the prompt into the body instead"],
+  a:3,
+  why:"<b>Factor 8 is untested by these examples.</b> None of the four sends a file. Note what E-mail 2 does instead: it <i>pastes the relevant sentence into the message body</i>, so the reader does not have to open anything — which is often the safest way to satisfy factor 8."}
+];
+
+/* =====================================================================
+   PART F — Tuckman's five stages of team development, 6 questions
+   Source: projectmanagement.ie, "The 5 Stages of Team Development"
+   ===================================================================== */
+const partF = [
+ {t:"Stage 1",
+  q:"A team has just been assembled. Energy and excitement are high as people work to establish trust and relationships, though some tension is showing over who does what. Which stage is this?",
+  o:["Forming","Storming","Norming","Performing"],
+  a:0,
+  why:"<b>Forming.</b> Members are newly assembled and getting acquainted, with high energy and excitement as they establish trust and relationships, and some tension may emerge regarding role assignments. The leader runs introductory meetings with engaging activities, establishes ground rules, shares project goals and timelines, and defines roles based on individual expertise."},
+
+ {t:"Stage 2",
+  q:"Disagreement and tension now dominate as members stake out their positions and responsibilities. Which stage is this, and what is the leader's job?",
+  o:["Storming — apply conflict resolution techniques, listen actively to concerns, and guide the team toward resolution and cohesion",
+     "Forming — run introductory activities and set the ground rules",
+     "Norming — model the desired behaviours and let the norms settle",
+     "Adjourning — debrief and acknowledge contributions"],
+  a:0,
+  why:"<b>Storming.</b> Conflict emerges as members establish positions and responsibilities. It is a challenging phase, but it presents growth opportunities. The leader applies conflict resolution techniques, actively listens to concerns, and guides the team toward resolution and cohesion."},
+
+ {t:"Stage 3",
+  q:"At which stage does a team develop the “norms, rules, and guidelines that dictate how team members should interact”?",
+  o:["Forming","Storming","Norming","Adjourning"],
+  a:2,
+  why:"<b>Norming.</b> Members develop commitment to the team's goals and work more cohesively. The leader encourages open communication, models desired behaviours, and supports the team as they establish collaborative norms."},
+
+ {t:"Stage 4",
+  q:"The team is now working as an integrated unit, committed to collective success and operating efficiently and effectively. Which stage, and what does the leader do?",
+  o:["Norming — keep encouraging open communication until the norms hold","Storming — stay alert for the conflict that must still be coming","Adjourning — begin winding the team down","Performing — maintain support through regular check-ins, give feedback, measure progress and address issues promptly"],
+  a:3,
+  why:"<b>Performing.</b> The team functions effectively as an integrated unit and members are committed to collective success. The leader maintains support through regular check-ins, provides feedback, measures progress, and addresses issues promptly."},
+
+ {t:"Stage 5",
+  q:"The project is complete and members are preparing to transition back to their individual roles. Which stage is this, and what should the leader do?",
+  o:["Performing — push for a final burst of output","Adjourning — conduct formal debriefing sessions, discuss lessons learned, acknowledge contributions and help members reflect on team effectiveness","Norming — reset the ground rules for the next project","Forming — start recruiting the replacement team"],
+  a:1,
+  why:"<b>Adjourning.</b> The team completes its project or dissolves after achieving its objectives, and members prepare for transition back to individual roles. The leader conducts formal debriefing sessions, discusses lessons learned, acknowledges contributions, and helps members reflect on team effectiveness."},
+
+ {t:"The model",
+  q:"Which statement about Tuckman's model of team development is correct?",
+  o:["Tuckman published all five stages together in 1965",
+     "Tuckman introduced four stages in 1965, and a fifth was added in 1977 by Tuckman and his doctoral student Jensen; teams do not necessarily move through the stages linearly, and setbacks can occur",
+     "The fifth stage was added by Jensen alone in 1985",
+     "Teams always progress through the five stages in order, and a team that has reached Performing cannot slip back"],
+  a:1,
+  why:"Social psychologist <b>Bruce Wayne Tuckman introduced four stages in 1965</b>, and a <b>fifth stage was added in 1977 by Tuckman and doctoral student Jensen</b>. Teams do not necessarily move linearly through the stages — <b>setbacks can occur</b> — and the leader's competency in managing each phase significantly influences whether development proceeds smoothly."}
+];
+
+/* =====================================================================
+   Render and scoring
+   ===================================================================== */
+const LETTERS = ["a","b","c","d","e"];
+const PARTS = [
+  {data:partA, mount:"a-list", tally:"t-a", state:new Array(partA.length).fill(null)},
+  {data:partB, mount:"b-list", tally:"t-b", state:new Array(partB.length).fill(null)},
+  {data:partC, mount:"c-list", tally:"t-c", state:new Array(partC.length).fill(null)},
+  {data:partD, mount:"d-list", tally:"t-d", state:new Array(partD.length).fill(null)},
+  {data:partE, mount:"e-list", tally:"t-e", state:new Array(partE.length).fill(null)},
+  {data:partF, mount:"f-list", tally:"t-f", state:new Array(partF.length).fill(null)}
+];
+const TOTAL = PARTS.reduce((s,p) => s + p.data.length, 0);
+
+function el(tag, cls, html){
+  const n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(html !== undefined) n.innerHTML = html;
+  return n;
+}
+
+function emailCard(key){
+  const e = emails[key];
+  const box = el("div","email " + e.cls);
+  const head = el("div","email-head");
+  head.appendChild(el("span","lbl", e.lbl));
+  head.appendChild(el("span","who", e.who));
+  box.appendChild(head);
+  const body = el("div","email-body");
+  if(e.subj) body.appendChild(el("span","subj","Subject: <b>" + e.subj + "</b>"));
+  body.appendChild(document.createTextNode(e.body));
+  box.appendChild(body);
+  return box;
+}
+
+function qNodes(mount){
+  return [...mount.children].filter(n => n.classList.contains("q"));
+}
+
+function paint(part, i, reveal){
+  const item = part.data[i];
+  const wrap = qNodes(document.getElementById(part.mount))[i];
+  const picked = part.state[i];
+  if(!(reveal || picked !== null)) return;
+  wrap.querySelectorAll(".opt").forEach((b, j) => {
+    b.disabled = true;
+    b.classList.remove("correct","incorrect");
+    if(j === item.a) b.classList.add("correct");
+    if(picked !== null && j === picked && j !== item.a) b.classList.add("incorrect");
+  });
+  wrap.querySelector(".why").classList.add("show");
+}
+
+let offset = 0;
+PARTS.forEach(part => {
+  const mount = document.getElementById(part.mount);
+  const base = offset;
+  part.data.forEach((item, i) => {
+    if(item.show) mount.appendChild(emailCard(item.show));
+
+    const wrap = el("div","q");
+    const head = el("div","q-head");
+    head.appendChild(el("span","q-num", String(i + 1 + base) + "."));
+    head.appendChild(el("p","q-text", item.q));
+    if(item.t) head.appendChild(el("span","q-tag", item.t));
+    wrap.appendChild(head);
+
+    const ul = el("ul","opts");
+    item.o.forEach((opt, j) => {
+      const li = document.createElement("li");
+      const btn = el("button","opt");
+      btn.type = "button";
+      btn.appendChild(el("span","letter", LETTERS[j] + ")"));
+      btn.appendChild(el("span","opt-text", opt));
+      btn.addEventListener("click", () => {
+        if(part.state[i] !== null) return;
+        part.state[i] = j;
+        paint(part, i);
+        update();
+      });
+      li.appendChild(btn);
+      ul.appendChild(li);
+    });
+    wrap.appendChild(ul);
+    wrap.appendChild(el("div","why","<b>Why:</b> " + item.why));
+    mount.appendChild(wrap);
+  });
+  offset += part.data.length;
+});
+
+function scoreOf(part){
+  return part.state.reduce((s, pick, i) => s + (pick === part.data[i].a ? 1 : 0), 0);
+}
+
+function update(){
+  let total = 0, answered = 0;
+  PARTS.forEach(part => {
+    const s = scoreOf(part);
+    total += s;
+    answered += part.state.filter(v => v !== null).length;
+    document.getElementById(part.tally).textContent = s;
+  });
+  document.getElementById("t-all").textContent = total;
+  document.getElementById("bar").style.width = (answered / TOTAL * 100) + "%";
+
+  const done = document.getElementById("done");
+  if(answered === TOTAL){
+    done.classList.add("show");
+    const pct = Math.round(total / TOTAL * 100);
+    const parts = PARTS.map((p, i) => `${scoreOf(p)}/${p.data.length} on Part ${"ABCDEF"[i]}`).join(", ");
+    document.getElementById("done-line").innerHTML =
+      `You scored <b>${total} out of ${TOTAL}</b> (${pct}%) — ${parts}.`;
+  } else {
+    done.classList.remove("show");
+  }
+}
+
+document.getElementById("btn-show").addEventListener("click", () => {
+  PARTS.forEach(part => part.data.forEach((_, i) => paint(part, i, true)));
+});
+
+document.getElementById("btn-reset").addEventListener("click", () => {
+  PARTS.forEach(part => {
+    part.state.fill(null);
+    qNodes(document.getElementById(part.mount)).forEach(wrap => {
+      wrap.querySelectorAll(".opt").forEach(b => {
+        b.disabled = false;
+        b.classList.remove("correct","incorrect");
+      });
+      wrap.querySelector(".why").classList.remove("show");
+    });
+  });
+  update();
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+
+update();
+</script>
+
+</body>
+</html>

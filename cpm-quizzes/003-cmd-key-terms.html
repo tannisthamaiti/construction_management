@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>003-CMD Business Communications &mdash; 20 Key Terms</title>
+<style>
+  :root{
+    --bg:#f4f6f8;
+    --card:#ffffff;
+    --ink:#1f2933;
+    --muted:#6b7683;
+    --line:#d9e0e6;
+    --accent:#0b6b6b;
+    --accent-soft:#e3f1f1;
+    --model:#1a5e2a;
+    --model-soft:#e9f6ec;
+    --expl:#274b8f;
+    --expl-soft:#eaf0fb;
+    --warm:#8a5a00;
+    --warm-soft:#fdf3e0;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+  }
+  header{background:var(--accent);color:#fff;padding:28px 20px;text-align:center;}
+  header h1{margin:0 0 6px;font-size:1.5rem;}
+  header p{margin:2px 0;font-size:.9rem;opacity:.92;}
+  .wrap{max-width:1000px;margin:0 auto;padding:24px 18px 60px;}
+  .intro{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:16px 20px;margin-bottom:18px;font-size:.92rem;
+  }
+  .intro b{color:var(--accent);}
+
+  /* ---- controls ---- */
+  .controls{
+    position:sticky;top:0;z-index:10;background:var(--bg);
+    padding:12px 0;margin-bottom:16px;border-bottom:1px solid var(--line);
+  }
+  .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+  .chip{
+    font-size:.82rem;border:1px solid var(--accent);color:var(--accent);
+    background:#fff;padding:5px 13px;border-radius:20px;cursor:pointer;
+    font-family:inherit;
+  }
+  .chip:hover{background:var(--accent-soft);}
+  .chip.on{background:var(--accent);color:#fff;}
+  .search{
+    flex:1;min-width:170px;padding:6px 12px;border:1px solid var(--line);
+    border-radius:20px;font-size:.85rem;font-family:inherit;color:var(--ink);
+  }
+  .search:focus{outline:2px solid var(--accent-soft);border-color:var(--accent);}
+  .progwrap{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:.8rem;color:var(--muted);}
+  .prog{flex:1;height:6px;background:var(--line);border-radius:4px;overflow:hidden;}
+  .prog span{display:block;height:100%;width:0;background:var(--model);transition:width .3s;}
+
+  /* ---- term cards ---- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;}
+  .term{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:16px 18px;cursor:pointer;transition:.15s;
+    box-shadow:0 1px 2px rgba(0,0,0,.03);display:flex;flex-direction:column;
+  }
+  .term:hover{border-color:var(--accent);box-shadow:0 4px 12px rgba(0,0,0,.07);}
+  .term.known{border-left:4px solid var(--model);}
+  .term-top{display:flex;align-items:baseline;gap:8px;margin-bottom:6px;}
+  .term-n{
+    font-size:.7rem;font-weight:700;color:var(--accent);background:var(--accent-soft);
+    border-radius:20px;padding:2px 8px;flex-shrink:0;
+  }
+  .term-les{font-size:.7rem;color:var(--muted);margin-left:auto;flex-shrink:0;}
+  .term h3{margin:0;font-size:1.02rem;}
+  .term .hint{font-size:.78rem;color:var(--muted);margin-top:4px;font-style:italic;}
+  .term-def{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:.9rem;}
+  .term.open .term-def{display:block;}
+  .term.open .hint{display:none;}
+  .term-def .use{
+    margin-top:10px;background:var(--expl-soft);border-left:3px solid var(--expl);
+    border-radius:6px;padding:8px 12px;font-size:.85rem;
+  }
+  .term-def .use b{color:var(--expl);}
+  .knowbtn{
+    margin-top:12px;align-self:flex-start;border:1px solid var(--model);
+    background:#fff;color:var(--model);border-radius:5px;padding:4px 12px;
+    font-size:.78rem;cursor:pointer;font-family:inherit;
+  }
+  .knowbtn:hover{background:var(--model-soft);}
+  .term.known .knowbtn{background:var(--model);color:#fff;}
+  .empty{color:var(--muted);font-size:.9rem;padding:20px 0;}
+
+  /* ---- test ---- */
+  .section-banner{
+    background:var(--accent);color:#fff;font-size:1.05rem;font-weight:600;
+    padding:12px 16px;border-radius:8px;margin:34px 0 6px;
+  }
+  .section-banner small{display:block;font-size:.8rem;font-weight:400;opacity:.9;margin-top:2px;}
+  .test{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin-top:14px;}
+  .test .qnum{font-size:.78rem;color:var(--muted);margin-bottom:8px;}
+  .test .qdef{font-size:1rem;font-weight:600;margin-bottom:4px;}
+  .test .qles{font-size:.78rem;color:var(--muted);margin-bottom:14px;}
+  .opt{
+    display:block;width:100%;text-align:left;border:1px solid var(--line);
+    background:#fbfcfd;border-radius:7px;padding:9px 13px;margin-bottom:7px;
+    font-size:.93rem;font-family:inherit;color:var(--ink);cursor:pointer;transition:.12s;
+  }
+  .opt:hover:not(:disabled){background:#eef3f5;border-color:var(--accent);}
+  .opt:disabled{cursor:default;}
+  .opt.correct{background:var(--model-soft);border-color:var(--model);color:var(--model);font-weight:600;}
+  .opt.wrong{background:#fdecec;border-color:#c0392b;color:#c0392b;}
+  .fb{font-size:.88rem;margin-top:8px;min-height:20px;font-weight:600;}
+  .fb.right{color:var(--model);}
+  .fb.miss{color:#c0392b;}
+  .testbar{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap;}
+  .testbar button{
+    border:1px solid var(--accent);background:var(--accent);color:#fff;
+    padding:8px 16px;border-radius:6px;font-size:.85rem;cursor:pointer;font-family:inherit;
+  }
+  .testbar button.secondary{background:#fff;color:var(--accent);}
+  .testbar .score{margin-left:auto;font-weight:700;color:var(--accent);font-size:.9rem;}
+  .done{background:var(--model-soft);border:1px solid var(--model);border-radius:8px;padding:16px 18px;font-size:.95rem;}
+  .done b{color:var(--model);}
+  footer{text-align:center;color:var(--muted);font-size:.82rem;padding:22px;}
+  @media print{.controls,.knowbtn,.testbar{display:none;} .term-def{display:block!important;} .term .hint{display:none;}}
+</style>
+</head>
+<body>
+<style>.hub-back{max-width:1100px;margin:0 auto;padding:12px 16px;box-sizing:border-box;width:100%;font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;z-index:5}.hub-back a{color:inherit;opacity:.85;text-decoration:none;border-bottom:1px solid currentColor}.hub-back a:hover,.hub-back a:focus-visible{opacity:1}@media print{.hub-back{display:none}}</style>
+<nav class="hub-back" aria-label="Course hub"><a href="index.html">&larr; Back to course hub</a></nav>
+
+
+<header>
+  <h1>003-CMD Business Communications &mdash; 20 Key Terms</h1>
+  <p>The vocabulary to know before the test, taken from Lessons 1&ndash;6</p>
+  <p>Tap a card to reveal the meaning &middot; then test yourself at the bottom</p>
+</header>
+
+<div class="wrap">
+  <div class="intro">
+    Twenty terms drawn straight from the six lesson documents &mdash; <b>Lesson 1 (Communication Overview)</b>,
+    <b>Lesson 2 (Business Writing)</b>, <b>Lesson 3 (Workplace Communication)</b>,
+    <b>Lesson 4 (Proposal &amp; Report Writing)</b>, <b>Lesson 5 (Business Etiquette)</b> and
+    <b>Lesson 6 (Employment Communication)</b>. Each card gives the definition as the lesson states it, plus a
+    line on where you would actually meet the term. Filter by lesson, search for a word, mark the ones you know,
+    then work the 20-question self-test at the bottom.
+  </div>
+
+  <div class="controls">
+    <div class="filters">
+      <button class="chip on" data-f="all">All 20</button>
+      <button class="chip" data-f="1">Lesson 1</button>
+      <button class="chip" data-f="2">Lesson 2</button>
+      <button class="chip" data-f="3">Lesson 3</button>
+      <button class="chip" data-f="4">Lesson 4</button>
+      <button class="chip" data-f="5">Lesson 5</button>
+      <button class="chip" data-f="6">Lesson 6</button>
+      <input class="search" id="search" type="search" placeholder="Search a term or definition&hellip;">
+    </div>
+    <div class="progwrap">
+      <span id="progtxt">0 of 20 marked as known</span>
+      <span class="prog"><span id="progbar"></span></span>
+      <button class="chip" id="clearKnown">Clear</button>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none">No term matches that search.</div>
+
+  <div class="section-banner">Test yourself<small>The definition appears &mdash; pick the term it belongs to. All 20, in random order.</small></div>
+  <div class="test" id="test"></div>
+</div>
+
+<footer>003-CMD Business Communications &middot; 20 key terms from Lessons 1&ndash;6 &middot; Press Ctrl+P to print every definition as a revision sheet</footer>
+
+<script>
+const TERMS = [
+  {n:1, les:1, term:"Lateral communication",
+   hint:"One of three directions information travels in an organization",
+   def:"Communication that <b>moves information between persons at the same level</b> in an organization. It sits alongside <b>downward communication</b>, which moves information from an organization's higher levels to its lower levels, and <b>upward communication</b>, which moves it from the lower levels to the higher levels.",
+   use:"Two site supervisors agreeing a delivery sequence between themselves is lateral. The same message sent up to the project director is upward."},
+
+  {n:2, les:1, term:"Encoding and decoding",
+   hint:"What the sender does, and what the receiver does",
+   def:"In the sender&ndash;receiver model, the sender has a thought or feeling, <b>puts it into words and/or actions (encodes)</b>, and transmits the message. The receiver <b>interprets it (decodes)</b>, develops a response, encodes that response and sends a new message &mdash; which is how <b>feedback</b> reaches the original sender.",
+   use:"The loop is only complete when the sender decodes the reply. No feedback means you do not yet know the message landed."},
+
+  {n:3, les:1, term:"Active listening",
+   hint:"Two halves &mdash; and it is not the same as hearing",
+   def:"<b>Accurately listening to what is being said, and showing that you are paying attention to what is being said.</b> The lesson is explicit that listening is not the same as hearing: to listen well you must become actively involved, decide you want to listen, and focus on the sounds.",
+   use:"Nodding, summarising back and asking a clarifying question are the visible half. Both halves are required &mdash; accuracy alone is not active listening."},
+
+  {n:4, les:1, term:"Paralinguistics",
+   hint:"Worth 38% of the meaning",
+   def:"<b>The way that words are said</b>, as opposed to the words themselves. The lesson splits meaning three ways: only <b>7% is in the words spoken</b>, <b>38% is paralinguistic</b>, and <b>55% is in facial expression</b>.",
+   use:"&ldquo;That's fine&rdquo; said flatly and &ldquo;That's fine!&rdquo; said warmly are the same 7%. The other 93% is doing the work."},
+
+  {n:5, les:1, term:"Co-cultures",
+   hint:"Groups inside the dominant culture",
+   def:"Cultural groups formed on the basis of things like <b>gender, religion or age</b>, as distinct from the <b>parent or dominant culture</b>, which the lesson bases on race or ethnicity. Intercultural communication requires understanding your own culture, the cultures of other groups, the parent culture and its co-cultures, along with knowledge systems, beliefs, values, customs and behaviours.",
+   use:"Two colleagues can share a national culture and still miss each other across a generational co-culture."},
+
+  {n:6, les:2, term:"Workplace writing",
+   hint:"A form of technical writing &mdash; and it is always selling something",
+   def:"Business writing is workplace writing, <b>which is a form of technical writing</b>. The lesson states that workplace writing is generally <b>&ldquo;persuasive&rdquo; writing</b> &mdash; a r&eacute;sum&eacute; persuades an employer to offer an interview; a findings report persuades employees to follow a policy or correct a problem.",
+   use:"If you cannot say who you are persuading and of what, the document is not finished."},
+
+  {n:7, les:2, term:"Memorandum (memo)",
+   hint:"Internal, and less formal than the letter it resembles",
+   def:"<b>A more informal style of business letter, usually sent to one or more business colleagues employed within the same business unit or company.</b> It sits among the workplace writing types alongside business letters (formal, external), e-mail, reports, contracts, manuals and PowerPoint.",
+   use:"Internal and brief goes in a memo. Formal and external goes in a business letter &mdash; that is the line to remember."},
+
+  {n:8, les:2, term:"Skimmers and skeptics",
+   hint:"The two people who will read your report",
+   def:"The two main types of business report reader. <b>Skimmers read quickly and look for key words</b> &mdash; they look for bulleted information. <b>Skeptics read every word</b>, looking for logic flaws or reasons to disbelieve or say &ldquo;No&rdquo;, so they need plenty of examples, details and support statements.",
+   use:"One report has to serve both: bullets and headings for the skimmer, evidence underneath for the skeptic."},
+
+  {n:9, les:3, term:"Bcc (blind carbon copy)",
+   hint:"The addressing field that hides something",
+   def:"The field used to <b>send an email to many direct recipients without disclosing anyone's email address</b>. Compare <b>To</b>, where all email addresses can be viewed by all recipients, and <b>Cc</b>, for people who are not the direct recipients but are kept in the loop.",
+   use:"Announcing to a supplier list? Bcc. Copying your manager for visibility? Cc. Getting the fields wrong leaks contacts."},
+
+  {n:10, les:3, term:"Meeting agenda",
+   hint:"What stops the discussion going all over the place",
+   def:"The document that keeps meetings <b>focused, organized and flowing well</b>. The lesson's rules: consult everyone on the topics, <b>rank items in descending order of importance and urgency</b> so low-priority items are the ones sacrificed, take items arising from the previous meeting first, put <b>informational items before those needing decisions</b>, allow time for questions, close with a wrap-up, and keep the meeting to between 30 minutes and 1 hour 30.",
+   use:"Ranking by urgency is the part people skip &mdash; and it is the part that decides what gets dropped when time runs out."},
+
+  {n:11, les:3, term:"Positive messages",
+   hint:"The bulk of what you will actually write at work",
+   def:"Messages that are <b>routine and straightforward</b>, that <b>help workers conduct everyday business</b>, that <b>make up the bulk of workplace communication</b>, and that <b>require solid writing skills</b>. Types include simple requests for information or action, replies to customers, explanations to coworkers, instructions, and direct claims and complaints.",
+   use:"They are written in three phases: analysis/anticipation/adaptation, then research/organization/drafting, then revision/proofreading/evaluation."},
+
+  {n:12, les:4, term:"Primary research",
+   hint:"You went and got it yourself",
+   def:"<b>The original research that is carried out by you</b> &mdash; the lesson's examples are audience surveys, questionnaires, and textual analysis of media texts.",
+   use:"Interviewing ten site foremen for their own words is primary. It is slower, and it is yours."},
+
+  {n:13, les:4, term:"Secondary research",
+   hint:"Someone else already did the collecting",
+   def:"<b>The use of information that someone else has already collected</b> &mdash; existing research or theory, published audience figures, or database information. Sources named include audience analysis organizations, public archives, media databases, press archives, content libraries and social media libraries.",
+   use:"Quote it and cite it. Its weakness is that it was gathered to answer someone else's question, not yours."},
+
+  {n:14, les:4, term:"Qualitative and quantitative research",
+   hint:"Opinions versus numbers",
+   def:"<b>Qualitative research</b> is finding out about others' opinions, attitudes and ideas, as well as developing your own. <b>Quantitative research</b> is looking at numbers, figures, statistics and percentages in order to find numerical information.",
+   use:"&ldquo;Why are crews unhappy with the new schedule?&rdquo; is qualitative. &ldquo;How many crews missed the handover date?&rdquo; is quantitative."},
+
+  {n:15, les:4, term:"Unsolicited proposal",
+   hint:"Nobody asked you for it",
+   def:"A proposal sent without having been requested. The lesson notes that an <b>unsolicited proposal requires a harder &ldquo;sell&rdquo; than a solicited one</b>. Any winning proposal must be <b>targeted</b> (you have studied the other party's need), <b>well-substantiated</b> (filled with evidence backing your claims), <b>persuasive</b>, and <b>organized</b> so it is easy to evaluate.",
+   use:"Solicited means they are already comparing options. Unsolicited means you must first prove there is a problem worth paying to solve."},
+
+  {n:16, les:5, term:"Etiquette",
+   hint:"Unwritten, but they are what gets business done",
+   def:"<b>Conventional rules of social behaviour, or professional conduct.</b> These are <b>unwritten rules which act as norms to be observed by all professionals</b> and which help you realise when your behaviour is appropriate or inappropriate. The lesson stresses that the rules of business etiquette mean more than just being nice &mdash; they are the fundamental rules that get business done.",
+   use:"Introductions follow one: the lowest ranked person is always introduced to the highest ranked person, never the reverse."},
+
+  {n:17, les:5, term:"Netiquette",
+   hint:"Etiquette, but for the inbox",
+   def:"Etiquette applied to email. The lesson's problem statement is that <b>your tone in email can easily be misunderstood</b>, and its rules are: always read your email before it goes out, do not forget the rules of spelling and grammar, <b>never omit a greeting and/or closing</b>, and <b>never use ALL CAPITALS</b>.",
+   use:"Related email rules from Lesson 3: no text-speak, proper capitalization and punctuation, and avoid emoticons and acronyms."},
+
+  {n:18, les:6, term:"Behavioral interview",
+   hint:"Tell me about a time when&hellip;",
+   def:"An interview in which <b>you are asked to describe how you handled situations from your past</b>. Employers use these questions to assess job-related technical skills and your ability to work under pressure, coordinate with others, and resolve conflict.",
+   use:"It is about what you actually did. Have real examples ready with the outcome attached."},
+
+  {n:19, les:6, term:"Situational interview",
+   hint:"What would you do if&hellip;",
+   def:"An interview that <b>focuses on how you would handle various hypothetical situations on the job</b>. The lesson's advice: the more you know about the job, the better you will do.",
+   use:"The mirror image of the behavioral interview &mdash; that one asks what you did, this one asks what you would do."},
+
+  {n:20, les:6, term:"Stress interview",
+   hint:"The discomfort is deliberate",
+   def:"An interview in which you might be subjected to <b>long periods of silence, criticisms of your appearance, deliberate interruptions, and abrupt or even hostile reactions</b> from the interviewer. The lesson's advice is to <b>recognise what is happening and collect your thoughts for a few seconds before you respond</b>.",
+   use:"Naming it to yourself is the technique. The hostility is a test method, not a verdict on you."}
+];
+
+const LESSONS = {
+  1:"Lesson 1 &middot; Communication Overview",
+  2:"Lesson 2 &middot; Business Writing",
+  3:"Lesson 3 &middot; Workplace Communication",
+  4:"Lesson 4 &middot; Proposal &amp; Report Writing",
+  5:"Lesson 5 &middot; Business Etiquette",
+  6:"Lesson 6 &middot; Employment Communication"
+};
+
+/* ---------- cards ---------- */
+const grid = document.getElementById('grid');
+let known = {};
+let filter = 'all';
+
+function build(){
+  grid.innerHTML = '';
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  let shown = 0;
+  TERMS.forEach(t=>{
+    if(filter !== 'all' && String(t.les) !== filter) return;
+    if(q){
+      const hay = (t.term + ' ' + t.def + ' ' + t.use + ' ' + t.hint).toLowerCase().replace(/<[^>]+>/g,'');
+      if(hay.indexOf(q) === -1) return;
+    }
+    shown++;
+    const d = document.createElement('div');
+    d.className = 'term' + (known[t.n] ? ' known' : '');
+    d.innerHTML =
+      '<div class="term-top"><span class="term-n">'+t.n+'</span>'
+      + '<span class="term-les">'+LESSONS[t.les]+'</span></div>'
+      + '<h3>'+t.term+'</h3>'
+      + '<div class="hint">'+t.hint+'</div>'
+      + '<div class="term-def"><div>'+t.def+'</div>'
+      + '<div class="use"><b>Where you meet it:</b> '+t.use+'</div>'
+      + '<button class="knowbtn">'+(known[t.n]?'Known &#10003;':'Mark as known')+'</button></div>';
+    d.addEventListener('click', function(e){
+      if(e.target.classList.contains('knowbtn')){
+        known[t.n] = !known[t.n];
+        updateProgress();
+        build();
+        return;
+      }
+      d.classList.toggle('open');
+    });
+    grid.appendChild(d);
+  });
+  document.getElementById('empty').style.display = shown ? 'none' : 'block';
+}
+
+function updateProgress(){
+  const c = Object.values(known).filter(Boolean).length;
+  document.getElementById('progtxt').textContent = c + ' of ' + TERMS.length + ' marked as known';
+  document.getElementById('progbar').style.width = (c/TERMS.length*100) + '%';
+}
+
+document.querySelectorAll('.chip[data-f]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.chip[data-f]').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    filter = b.dataset.f;
+    build();
+  });
+});
+document.getElementById('search').addEventListener('input', build);
+document.getElementById('clearKnown').addEventListener('click',()=>{ known={}; updateProgress(); build(); });
+
+/* ---------- self test ---------- */
+const test = document.getElementById('test');
+let order = [], pos = 0, right = 0, answeredThis = false;
+
+function shuffle(a){
+  a = a.slice();
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+
+function startTest(){
+  order = shuffle(TERMS.map((_,i)=>i));
+  pos = 0; right = 0;
+  renderQ();
+}
+
+function renderQ(){
+  if(pos >= order.length){
+    const pct = Math.round(right/order.length*100);
+    test.innerHTML = '<div class="done"><b>'+right+' of '+order.length+' correct ('+pct+'%).</b> '
+      + (pct >= 80 ? 'You know these well enough to sit the test.'
+        : 'Work back through the cards for the ones you missed, then run it again.')
+      + '</div><div class="testbar"><button id="again">Run the test again</button></div>';
+    document.getElementById('again').addEventListener('click', startTest);
+    return;
+  }
+  const t = TERMS[order[pos]];
+  const wrong = shuffle(TERMS.filter(x=>x.n !== t.n)).slice(0,3);
+  const opts = shuffle(wrong.concat([t]));
+  answeredThis = false;
+
+  test.innerHTML =
+    '<div class="qnum">Question '+(pos+1)+' of '+order.length+'</div>'
+    + '<div class="qdef">'+t.def.replace(/<b>/g,'').replace(/<\/b>/g,'')+'</div>'
+    + '<div class="qles">'+LESSONS[t.les]+'</div>'
+    + opts.map(o=>'<button class="opt" data-n="'+o.n+'">'+o.term+'</button>').join('')
+    + '<div class="fb" id="fb"></div>'
+    + '<div class="testbar"><button class="secondary" id="skip">Skip &rarr;</button>'
+    + '<span class="score" id="tscore">Score: '+right+' / '+pos+'</span></div>';
+
+  test.querySelectorAll('.opt').forEach(b=>{
+    b.addEventListener('click', function(){
+      if(answeredThis) return;
+      answeredThis = true;
+      const chosen = Number(this.dataset.n);
+      test.querySelectorAll('.opt').forEach(x=>{
+        x.disabled = true;
+        if(Number(x.dataset.n) === t.n) x.classList.add('correct');
+      });
+      const fb = document.getElementById('fb');
+      if(chosen === t.n){
+        right++;
+        fb.textContent = 'Correct.';
+        fb.className = 'fb right';
+      } else {
+        this.classList.add('wrong');
+        fb.innerHTML = 'Not quite &mdash; that is <b>'+t.term+'</b>.';
+        fb.className = 'fb miss';
+      }
+      document.getElementById('tscore').textContent = 'Score: '+right+' / '+(pos+1);
+      document.getElementById('skip').textContent = 'Next →';
+    });
+  });
+  document.getElementById('skip').addEventListener('click',()=>{ pos++; renderQ(); });
+}
+
+build();
+updateProgress();
+startTest();
+</script>
+<nav class="hub-back" aria-label="Course hub"><a href="index.html">&larr; Back to course hub</a></nav>
+</body>
+</html>

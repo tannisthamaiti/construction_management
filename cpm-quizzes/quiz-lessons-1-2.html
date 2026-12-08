@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Construction Industry Quiz — Lessons 1–6</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0d1b3e; --navy-mid: #152347; --navy-light: #1e3060;
+    --accent: #5b9cf6; --accent-glow: rgba(91,156,246,0.18);
+    --gold: #f0c040; --green: #3ecf8e; --red: #f06565;
+    --white: #ffffff; --off-white: #e8eef8; --muted: #8fa3c8;
+    --card-bg: rgba(255,255,255,0.04); --border: rgba(91,156,246,0.2);
+  }
+  body { font-family: 'Inter', sans-serif; background: var(--navy); color: var(--off-white); min-height: 100vh; }
+  .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #1a2f6e 100%); padding: 60px 24px 48px; text-align: center; position: relative; overflow: hidden; border-bottom: 1px solid var(--border); }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(91,156,246,0.12) 0%, transparent 70%); pointer-events: none; }
+  .hero-eyebrow { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(32px, 5vw, 56px); font-weight: 800; line-height: 1.05; color: var(--white); margin-bottom: 14px; }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub { font-size: 15px; color: var(--muted); max-width: 560px; margin: 0 auto 32px; line-height: 1.6; }
+  .hero-tags { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px; }
+  .tag { font-size: 12px; font-weight: 600; padding: 5px 14px; border-radius: 20px; border: 1px solid var(--border); color: var(--accent); background: var(--accent-glow); }
+  .home-link { display: inline-block; margin-bottom: 28px; font-size: 13px; color: var(--muted); text-decoration: none; border: 1px solid var(--border); padding: 6px 16px; border-radius: 20px; transition: color .2s, border-color .2s; }
+  .home-link:hover { color: var(--accent); border-color: var(--accent); }
+  .scoreboard { display: inline-flex; gap: 32px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 14px; padding: 16px 32px; backdrop-filter: blur(8px); }
+  .score-item { text-align: center; }
+  .score-num { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; color: var(--white); display: block; }
+  .score-num.gold { color: var(--gold); }
+  .score-label { font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+  .progress-wrap { max-width: 820px; margin: 28px auto 0; padding: 0 24px; }
+  .progress-bar-outer { height: 6px; background: rgba(255,255,255,0.08); border-radius: 6px; overflow: hidden; }
+  .progress-bar-inner { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); border-radius: 6px; transition: width 0.5s cubic-bezier(.4,0,.2,1); width: 0%; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .section-header { max-width: 820px; margin: 40px auto 0; padding: 0 24px; display: flex; align-items: center; gap: 12px; }
+  .section-pill { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; background: var(--accent-glow); border: 1px solid var(--border); color: var(--accent); padding: 4px 12px; border-radius: 20px; white-space: nowrap; }
+  .section-line { flex: 1; height: 1px; background: var(--border); }
+  .section-count { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .quiz-area { max-width: 820px; margin: 0 auto; padding: 24px 24px 60px; display: flex; flex-direction: column; gap: 20px; }
+  .q-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: border-color 0.25s, box-shadow 0.25s; }
+  .q-card:hover { border-color: rgba(91,156,246,0.4); }
+  .q-card.answered-correct { border-color: var(--green); box-shadow: 0 0 0 1px rgba(62,207,142,0.2); }
+  .q-card.answered-wrong { border-color: var(--red); box-shadow: 0 0 0 1px rgba(240,101,101,0.2); }
+  .q-header { display: flex; align-items: flex-start; gap: 14px; padding: 22px 24px 18px; border-bottom: 1px solid var(--border); }
+  .q-num { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-glow); border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; white-space: nowrap; flex-shrink: 0; margin-top: 2px; }
+  .q-text { font-size: 15px; font-weight: 500; line-height: 1.55; color: var(--off-white); }
+  .q-options { padding: 16px 24px 20px; display: flex; flex-direction: column; gap: 8px; }
+  .option-btn { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(91,156,246,0.15); border-radius: 10px; padding: 12px 16px; cursor: pointer; text-align: left; transition: background 0.18s, border-color 0.18s, transform 0.12s; width: 100%; color: var(--off-white); font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.45; }
+  .option-btn:hover:not(:disabled) { background: var(--accent-glow); border-color: var(--accent); transform: translateX(3px); }
+  .option-btn:disabled { cursor: default; }
+  .option-btn.correct { background: rgba(62,207,142,0.12); border-color: var(--green); color: var(--green); }
+  .option-btn.wrong { background: rgba(240,101,101,0.1); border-color: var(--red); color: var(--red); }
+  .option-letter { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; width: 26px; height: 26px; border-radius: 6px; background: rgba(91,156,246,0.12); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--accent); transition: background 0.18s, color 0.18s; }
+  .option-btn.correct .option-letter { background: rgba(62,207,142,0.2); color: var(--green); border-color: var(--green); }
+  .option-btn.wrong .option-letter { background: rgba(240,101,101,0.15); color: var(--red); border-color: var(--red); }
+  .feedback { padding: 12px 24px 18px; font-size: 13px; line-height: 1.5; display: none; border-top: 1px solid var(--border); }
+  .feedback.show { display: block; }
+  .feedback.correct-fb { color: var(--green); }
+  .feedback.wrong-fb { color: var(--muted); }
+  .feedback strong { color: var(--off-white); }
+  #results-panel { display: none; max-width: 820px; margin: 0 auto 60px; padding: 0 24px; }
+  #results-panel.show { display: block; }
+  .results-card { background: linear-gradient(135deg, var(--navy-mid), var(--navy-light)); border: 1px solid var(--accent); border-radius: 20px; padding: 48px 40px; text-align: center; box-shadow: 0 0 60px rgba(91,156,246,0.12); }
+  .results-card h2 { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800; color: var(--white); margin-bottom: 8px; }
+  .results-big { font-family: 'Syne', sans-serif; font-size: 72px; font-weight: 800; color: var(--gold); line-height: 1; margin: 20px 0 8px; }
+  .results-pct { font-size: 16px; color: var(--muted); margin-bottom: 28px; }
+  .results-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 28px 0; }
+  .results-stat { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+  .results-stat-num { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; display: block; margin-bottom: 4px; }
+  .results-stat-num.g { color: var(--green); }
+  .results-stat-num.r { color: var(--red); }
+  .results-stat-num.b { color: var(--accent); }
+  .results-stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .restart-btn { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: linear-gradient(135deg, var(--accent), #3b7de8); color: var(--white); border: none; border-radius: 12px; padding: 16px 40px; cursor: pointer; transition: opacity 0.2s, transform 0.15s; margin-top: 8px; }
+  .restart-btn:hover { opacity: 0.9; transform: translateY(-2px); }
+  @media (max-width: 600px) {
+    .scoreboard { gap: 20px; padding: 14px 20px; }
+    .q-header { padding: 16px 16px 14px; }
+    .q-options { padding: 12px 16px 16px; }
+    .results-grid { grid-template-columns: 1fr 1fr; }
+    .results-card { padding: 32px 20px; }
+    .results-big { font-size: 56px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">Construction Industry</div>
+  <h1>Quiz <span>Lessons 1–6</span><br>Industry, the OBC, Building Systems &amp; Compliance</h1>
+  <p class="hero-sub">A 105-question knowledge check spanning the Ontario construction sector and code compliance, the 2012 Ontario Building Code, building design &amp; construction (structural design, materials, and sustainable building), building systems &amp; services (mechanical, electrical, plumbing and fire protection), Lesson 5 — compliance and inspection: plan review, permit issuance, the roles of building officials, inspectors and stakeholders, and conducting inspections and enforcing compliance with building codes, and Lesson 6 — emerging trends and future directions: recent OBC updates and amendments, technological advancements (BIM, drones and robotics, smart buildings, 3D printing), and future trends and challenges in regulatory compliance and code enforcement.</p>
+  <div class="hero-tags">
+    <span class="tag">105 Questions</span>
+    <span class="tag">Lessons 1–6</span>
+    <span class="tag">Compliance &amp; Inspection</span>
+    <span class="tag">Emerging Trends</span>
+  </div>
+  <br>
+  <a class="home-link" href="index.html">← Back to quiz home</a>
+  <div class="scoreboard">
+    <div class="score-item"><span class="score-num gold" id="score-display">0</span><span class="score-label">Score</span></div>
+    <div class="score-item"><span class="score-num" id="answered-display">0</span><span class="score-label">Answered</span></div>
+    <div class="score-item"><span class="score-num" id="remaining-display">105</span><span class="score-label">Remaining</span></div>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar-outer"><div class="progress-bar-inner" id="progress-bar"></div></div>
+  <div class="progress-label"><span id="progress-text">0 of 105 completed</span><span id="progress-pct">0%</span></div>
+</div>
+
+<div id="results-panel">
+  <div class="results-card">
+    <h2>Quiz Complete!</h2>
+    <div class="results-big" id="final-score">0</div>
+    <div class="results-pct" id="final-pct">0% correct</div>
+    <div class="results-grid">
+      <div class="results-stat"><span class="results-stat-num g" id="res-correct">0</span><span class="results-stat-label">Correct</span></div>
+      <div class="results-stat"><span class="results-stat-num r" id="res-wrong">0</span><span class="results-stat-label">Incorrect</span></div>
+      <div class="results-stat"><span class="results-stat-num b" id="res-total">105</span><span class="results-stat-label">Total</span></div>
+    </div>
+    <button class="restart-btn" onclick="restartQuiz()">Retake Quiz</button>
+  </div>
+</div>
+
+<div id="quiz-root"></div>
+
+<script>
+const questions = [
+  // ── LESSON 1: OVERVIEW OF THE CONSTRUCTION SECTOR ──
+  { section: "Lesson 1 — Ontario Construction Sector", q: "Why is the construction industry described as a cornerstone of Ontario's economy?", options: ["It is the only industry regulated by the province","It plays a pivotal role in job creation and economic growth, employing hundreds of thousands across many roles","It operates without support from any other industries","It focuses solely on residential housing"], answer: 1, feedback: "Construction is a cornerstone of Ontario's economy — pivotal to job creation and growth, employing hundreds of thousands from tradespeople to high-level management, and supporting ancillary industries like manufacturing and logistics." },
+  { section: "Lesson 1 — Ontario Construction Sector", q: "Which project types are named as contributing to Ontario's GDP?", options: ["Only residential and commercial","Residential, commercial, industrial, and civil engineering projects","Only government infrastructure","Only industrial facilities"], answer: 1, feedback: "Residential, commercial, industrial, and civil engineering projects all contribute to Ontario's GDP, reflecting the sector's vast scope." },
+  { section: "Lesson 1 — Ontario Construction Sector", q: "Which of the following is a specialized role that enhances efficiency, safety, and environmental compliance?", options: ["Only general labourers","Sustainability consultants and health & safety officers","Marketing managers","Retail staff"], answer: 1, feedback: "Alongside architects, engineers, contractors and tradespeople, roles such as surveyors, project managers, health & safety officers, and sustainability consultants add specialized expertise." },
+  { section: "Lesson 1 — Ontario Construction Sector", q: "Which are identified as key drivers of the industry's growth?", options: ["Population growth & urbanization, technological advancements, and government investment","Falling demand for housing","Reduced infrastructure spending","A shrinking population"], answer: 0, feedback: "Population growth and urbanization, technological advancements (e.g., modular construction and 3D printing), and government investment in public infrastructure all drive growth." },
+  { section: "Lesson 1 — Ontario Construction Sector", q: "Which green building certification is cited as increasingly common in Ontario?", options: ["ISO 9001","LEED (Leadership in Energy and Environmental Design)","OSHA","WHMIS"], answer: 1, feedback: "LEED certifications are becoming increasingly common, promoting sustainable materials and energy-efficient systems." },
+  { section: "Lesson 1 — Ontario Construction Sector", q: "Which is listed as a sustainability technique being embraced to minimize environmental impact?", options: ["Increasing on-site waste","Rainwater harvesting, solar panel integration, and advanced insulation","Avoiding all recycling","Using only non-renewable materials"], answer: 1, feedback: "Techniques such as solar panel integration, advanced insulation, and rainwater harvesting are embraced to minimize environmental impact, along with waste-reduction strategies like recycling and prefabrication." },
+
+  // ── LESSON 1: IMPORTANCE OF CODE COMPLIANCE ──
+  { section: "Lesson 1 — Importance of Code Compliance", q: "What is the primary way building codes safeguard people?", options: ["By increasing construction costs","By mandating minimum standards so structures withstand stresses and minimize hazards like fire and collapse","By speeding up sales","By reducing the number of inspections"], answer: 1, feedback: "Building codes ensure public safety by mandating minimum standards, so structures withstand environmental stresses and minimize hazards such as fire and structural failure." },
+  { section: "Lesson 1 — Importance of Code Compliance", q: "In Ontario, compliance with the Ontario Building Code (OBC) is:", options: ["Optional and advisory","A legal mandate regulating construction, renovation, and maintenance","Only required for public buildings","Only enforced in Toronto"], answer: 1, feedback: "Compliance with the OBC is not optional — it is a legal mandate regulating construction, renovation, and maintenance across the province." },
+  { section: "Lesson 1 — Importance of Code Compliance", q: "What can result from failing to comply with the OBC?", options: ["Automatic project approval","Fines, work stoppages, legal disputes, delays, and increased costs","A reduction in required materials","Faster permitting"], answer: 1, feedback: "Non-compliance can lead to fines, work stoppages, and legal disputes, and may delay timelines and escalate costs through rework or redesign." },
+  { section: "Lesson 1 — Importance of Code Compliance", q: "How do building codes support quality assurance?", options: ["By providing a uniform benchmark for materials, techniques, and designs across projects","By eliminating the need for inspections","By allowing any material to be used","By focusing only on appearance"], answer: 0, feedback: "Codes act as a benchmark for construction quality, ensuring materials, techniques, and designs meet durability, safety, and performance expectations." },
+  { section: "Lesson 1 — Importance of Code Compliance", q: "How does strict adherence to building codes reduce liability for contractors and developers?", options: ["By raising energy bills","Through risk mitigation — reducing accidents such as collapses, fires, or electrical malfunctions","By speeding up marketing","By allowing larger buildings"], answer: 1, feedback: "Strict adherence to codes supports risk mitigation, reducing the likelihood of accidents like collapses, fires, or electrical malfunctions, and lowering liability for contractors and developers while building stakeholder trust." },
+  { section: "Lesson 1 — Importance of Code Compliance", q: "How does code compliance affect inspections and approvals?", options: ["It has no effect on approvals","Code-compliant designs are more likely to receive timely approvals, avoiding delays","It guarantees a project is never inspected","It slows down every project"], answer: 1, feedback: "Meeting code standards aligns projects with inspection and permitting criteria, so code-compliant designs are more likely to receive timely approvals and smoother timelines." },
+
+  // ── LESSON 2: STRUCTURE OF THE OBC COMPENDIUM ──
+  { section: "Lesson 2 — Structure of the OBC Compendium", q: "What does Volume 1 of the 2012 OBC Compendium contain?", options: ["Only photographs of buildings","The main provisions of the OBC — standards for design, construction, and occupancy","Marketing materials","A list of contractors"], answer: 1, feedback: "Volume 1 contains the main provisions of the OBC, including standards for the design, construction, and occupancy of buildings, organized into Parts and Divisions." },
+  { section: "Lesson 2 — Structure of the OBC Compendium", q: "Which Part of the OBC covers 'Fire Protection, Occupant Safety, and Accessibility'?", options: ["Part 1","Part 3","Part 4","Part 9"], answer: 1, feedback: "Part 3 covers Fire Protection, Occupant Safety, and Accessibility. (Part 1 = Scope & Definitions, Part 4 = Structural Design, Part 9 = Housing & Small Buildings.)" },
+  { section: "Lesson 2 — Structure of the OBC Compendium", q: "The OBC's Divisions A, B, and C stand for, respectively:", options: ["Architecture, Building, Construction","Objectives, Code Requirements, and Administrative Provisions","Approvals, Bylaws, Codes","Analysis, Budget, Compliance"], answer: 1, feedback: "Divisions are A (Objectives), B (Code Requirements), and C (Administrative Provisions)." },
+  { section: "Lesson 2 — Structure of the OBC Compendium", q: "What is the role of Volume 2 of the Compendium?", options: ["It replaces Volume 1","It contains supplementary standards, tables, diagrams, and technical specifications that complement Volume 1","It lists only definitions","It is a historical archive"], answer: 1, feedback: "Volume 2 contains supplementary standards and reference materials — tables, diagrams, and technical specifications — providing clarity on acceptable solutions for code compliance." },
+
+  // ── LESSON 2: KEY DEFINITIONS & CONCEPTS ──
+  { section: "Lesson 2 — Key Definitions & Concepts", q: "Under occupancy classification, which group covers houses, apartments, or hotels?", options: ["Group A (Assembly)","Group C (Residential)","Group F (Industrial)","Group I (Institutional)"], answer: 1, feedback: "Group C (Residential) covers houses, apartments, or hotels for long-term or transient living. Group A = Assembly, Group F = Industrial, Group I = Institutional." },
+  { section: "Lesson 2 — Key Definitions & Concepts", q: "A hospital or prison, where occupants may need special care or restraint, falls under which occupancy group?", options: ["Group A (Assembly)","Group I (Institutional)","Group C (Residential)","Group F (Industrial)"], answer: 1, feedback: "Group I (Institutional) covers facilities like hospitals or prisons where occupants may require special care or restraint." },
+  { section: "Lesson 2 — Key Definitions & Concepts", q: "What does a fire-resistance rating measure?", options: ["The colour of fire-rated materials","The duration (in hours) a building element can resist fire while maintaining structural performance","The cost of fireproofing","The number of fire exits"], answer: 1, feedback: "The fire-resistance rating is the duration, in hours, that an element (walls, floors, doors) can resist fire exposure while maintaining structural performance." },
+  { section: "Lesson 2 — Key Definitions & Concepts", q: "Which Canadian standard is referenced for barrier-free (accessible) design?", options: ["CAN/CSA-B651","ISO 14001","ASTM A36","NFPA 13"], answer: 0, feedback: "Building codes reference standards such as CAN/CSA-B651 (Accessible Design for the Built Environment) in Canada, or ADA guidelines in the U.S." },
+  { section: "Lesson 2 — Key Definitions & Concepts", q: "Permanent, unchanging forces from the weight of beams, walls, and roofs are called:", options: ["Live loads","Dead loads","Environmental loads","Seismic loads"], answer: 1, feedback: "Dead loads are permanent, static forces from the weight of structural and non-structural elements. Live loads are temporary/variable; environmental loads include wind and seismic forces." },
+  { section: "Lesson 2 — Key Definitions & Concepts", q: "Environmental separation uses insulation, air barriers, and vapor barriers primarily to:", options: ["Increase a building's weight","Regulate the transfer of heat, air, and moisture for comfort, efficiency, and durability","Add decorative finishes","Speed up construction"], answer: 1, feedback: "Environmental separation regulates the transfer of heat, air, and moisture between interior and exterior — ensuring thermal comfort, energy efficiency, and durability." },
+
+  // ── LESSON 2: BUILDING CATEGORIES & REQUIREMENTS ──
+  { section: "Lesson 2 — Building Categories & Requirements", q: "Single-family homes and townhouses are regulated primarily under which Part?", options: ["Part 3","Part 9 (Residential / Small Buildings)","Part 4","Part 6"], answer: 1, feedback: "Residential buildings such as single-family homes and townhouses fall under Part 9, focused on safe, livable environments with fire safety, structural integrity, insulation, and energy efficiency." },
+  { section: "Lesson 2 — Building Categories & Requirements", q: "Which requirement is emphasized for High-Hazard Occupancies (Group F-1) such as chemical plants?", options: ["Decorative finishes only","Advanced fire suppression, explosion control, and strict storage guidelines","No special requirements","Only smoke alarms"], answer: 1, feedback: "High-Hazard Occupancies (Group F-1) require advanced fire suppression (e.g., water mist, CO₂), explosion control (blast-proof materials, pressure relief), and strict storage guidelines for hazardous substances." },
+
+  // ── LESSON 3: STRUCTURAL DESIGN & LOADS ──
+  { section: "Lesson 3 — Structural Design & Loads", q: "Permanent, static weights inherent to a structure — such as walls, floors, roofs and fixed HVAC systems — are classified as:", options: ["Live loads","Dead loads","Wind loads","Seismic loads"], answer: 1, feedback: "Dead loads are the permanent, static weights of the structure itself (walls, floors, roofs, fixed installations), calculated from material densities and dimensions." },
+  { section: "Lesson 3 — Structural Design & Loads", q: "Which of the following is an example of a live load?", options: ["The weight of the concrete floor slab","Occupants, furniture, vehicles and snow","The building's permanent roof","Fixed HVAC ductwork"], answer: 1, feedback: "Live loads are temporary or dynamic forces that change over time — occupants, furniture, vehicles, snow — and are specified in building codes by occupancy or usage." },
+  { section: "Lesson 3 — Structural Design & Loads", q: "Wind, seismic and thermal forces are grouped together as:", options: ["Dead loads","Environmental loads","Redundant loads","Safety factors"], answer: 1, feedback: "Environmental loads arise from natural phenomena — wind (horizontal pressure), seismic (earthquake movement) and thermal (expansion/contraction) — and vary by region." },
+  { section: "Lesson 3 — Structural Design & Loads", q: "In proper load distribution, forces travel to the ground in which order?", options: ["Foundations → columns → beams → slabs","Slabs → beams → columns → foundations → ground","Columns → slabs → beams → ground","Beams → foundations → slabs → columns"], answer: 1, feedback: "Slabs distribute loads to beams, beams transfer them to columns, columns carry loads down to the foundations, and foundations transfer them to the ground." },
+  { section: "Lesson 3 — Structural Design & Loads", q: "Introducing alternative load paths so a structure stays resilient against localized failures is known as:", options: ["Redundancy","Dead loading","Thermal mass","Corrosion"], answer: 0, feedback: "Redundancy means providing alternative load paths, enhancing resilience so the loss or overstress of a single component does not cause failure." },
+  { section: "Lesson 3 — Structural Design & Loads", q: "Why do engineers multiply calculated loads by a factor of safety (e.g., 1.5 or 2)?", options: ["To reduce material costs","To account for uncertainties such as material variation, workmanship and unforeseen loads","To speed up construction","To eliminate the need for building codes"], answer: 1, feedback: "Factors of safety add margin for uncertainties — variations in material properties, workmanship errors and unforeseen load increases — so structures can carry more than the anticipated maximum." },
+
+  // ── LESSON 3: MATERIALS & METHODS ──
+  { section: "Lesson 3 — Materials & Methods", q: "What is the main limitation of concrete that requires it to be reinforced with steel?", options: ["It is weak in compression","It is prone to cracking under tensile stress","It cannot resist fire","It cannot be moulded into shapes"], answer: 1, feedback: "Concrete is strong in compression and fire-resistant, but it cracks under tensile stress — so it is reinforced with steel (rebar) to carry tension." },
+  { section: "Lesson 3 — Materials & Methods", q: "A key limitation of steel as a construction material is that it:", options: ["Has low tensile strength","Is prone to corrosion without proper treatment","Cannot carry heavy loads","Is not ductile"], answer: 1, feedback: "Steel offers high tensile strength, ductility and heavy-load capacity, but it corrodes without proper treatment and needs specialized fabrication and installation." },
+  { section: "Lesson 3 — Materials & Methods", q: "Which material is lightweight, renewable and attractive, but susceptible to pests, rot and fire?", options: ["Glass","Wood","Masonry","Steel"], answer: 1, feedback: "Wood is lightweight, renewable and aesthetically pleasing, but it is susceptible to pests, rot and fire, requiring protective treatments." },
+  { section: "Lesson 3 — Materials & Methods", q: "Which construction method assembles fully pre-built modules, such as complete rooms or building sections?", options: ["Traditional construction","Pre-fabrication","Modular construction","3D printing"], answer: 2, feedback: "Modular construction uses fully pre-built modules (whole rooms or sections) — offering high assembly speed and scalability, but with design and transportation constraints." },
+  { section: "Lesson 3 — Materials & Methods", q: "Manufacturing building components such as walls and floors in a factory and assembling them on-site describes:", options: ["Pre-fabrication","Traditional bricklaying","3D printing","Passive design"], answer: 0, feedback: "Pre-fabrication manufactures components in factories for on-site assembly — giving faster construction, consistent quality and reduced on-site waste." },
+  { section: "Lesson 3 — Materials & Methods", q: "Which technology is highlighted as an emerging tool for precise monitoring and quality control on site?", options: ["Building Information Modeling (BIM) and drones","Incandescent lighting","Manual bricklaying","Single-glazed windows"], answer: 0, feedback: "Emerging trends include BIM and drones for precise monitoring and management, alongside automation, smart materials (self-healing concrete, dynamic glass) and sustainable materials." },
+
+  // ── LESSON 3: SUSTAINABLE BUILDING ──
+  { section: "Lesson 3 — Sustainable Building", q: "Double- or triple-glazed windows with low-emissivity (Low-E) coatings mainly improve a building's:", options: ["Structural strength","Insulation, by reducing heat transfer","Fire resistance","Foundation depth"], answer: 1, feedback: "Energy-efficient windows with Low-E coatings improve insulation and reduce heat transfer, cutting reliance on artificial heating and cooling." },
+  { section: "Lesson 3 — Sustainable Building", q: "Green concrete lowers CO₂ emissions by replacing some traditional cement with:", options: ["Fly ash or slag","Bamboo","Recycled glass","Low-VOC paint"], answer: 0, feedback: "Green concrete uses supplementary materials such as fly ash or slag in place of some cement, reducing the CO₂ emissions associated with cement production." },
+  { section: "Lesson 3 — Sustainable Building", q: "Treating and reusing wastewater from sinks and showers for irrigation or flushing toilets is called:", options: ["Rainwater harvesting","Greywater recycling","Thermal mass","Passive ventilation"], answer: 1, feedback: "Greywater recycling treats and reuses sink/shower wastewater for irrigation or flushing, minimising freshwater demand. Rainwater harvesting instead collects and stores rainwater." },
+  { section: "Lesson 3 — Sustainable Building", q: "Which renewable system uses the earth's stable natural temperature to heat and cool a building?", options: ["Solar photovoltaic panels","Wind turbines","Geothermal systems","LED lighting"], answer: 2, feedback: "Geothermal systems use the earth's natural, stable temperature to heat and cool buildings efficiently. Solar PV converts sunlight to electricity; wind turbines add energy in windy areas." },
+  { section: "Lesson 3 — Sustainable Building", q: "What does the green-building certification LEED stand for?", options: ["Low-Energy Environmental Design","Leadership in Energy and Environmental Design","Licensed Engineering and Efficiency Directive","Local Environmental Emission Data"], answer: 1, feedback: "LEED = Leadership in Energy and Environmental Design, a globally recognized certification covering sustainable sites, water savings, energy efficiency and materials. BREEAM is the UK-based counterpart." },
+  { section: "Lesson 3 — Sustainable Building", q: "In passive design, using materials like concrete or brick to absorb and store heat and regulate indoor temperature is known as:", options: ["Thermal mass","Greywater recycling","Redundancy","Low-VOC finishing"], answer: 0, feedback: "Thermal mass (e.g., concrete or brick) absorbs and stores heat to help regulate indoor temperatures naturally — a passive design strategy alongside building orientation and natural ventilation." },
+  { section: "Lesson 4 — Building Systems (MEP and Fire)", q: "Mechanical, electrical, plumbing and fire protection systems work together primarily to deliver:", options: ["Lower property taxes","Comfort, safety, and functionality for occupants","Faster construction schedules","Higher resale value"], answer: 1, feedback: "These four systems are integral to a building's infrastructure, working together to ensure comfort, safety, and functionality for its occupants." },
+  { section: "Lesson 4 — Building Systems (MEP and Fire)", q: "HVAC systems regulate a building's indoor air temperature, humidity, and:", options: ["Water pressure","Air quality","Electrical grounding","Structural load"], answer: 1, feedback: "HVAC — Heating, Ventilation, and Air Conditioning — regulates indoor air temperature, humidity, and air quality." },
+  { section: "Lesson 4 — Building Systems (MEP and Fire)", q: "Within HVAC, heating is typically provided by:", options: ["Exhaust fans and air filters","Boilers, furnaces, or heat pumps","Refrigeration cycles","Circuit breakers"], answer: 1, feedback: "Heating uses boilers, furnaces, or heat pumps to provide warmth, especially in cold weather. Exhaust fans and filters belong to ventilation; refrigeration cycles are air conditioning." },
+  { section: "Lesson 4 — Building Systems (MEP and Fire)", q: "In an electrical system, what is the role of a UPS (uninterruptible power supply)?", options: ["To permanently replace the grid connection","To provide temporary power to sensitive equipment until backup generators start","To cool server rooms","To distribute potable water"], answer: 1, feedback: "A UPS provides temporary power to sensitive equipment — computers, servers, medical devices — allowing time for backup generators to kick in during an outage." },
+  { section: "Lesson 4 — Building Systems (MEP and Fire)", q: "A building's waste disposal and drainage system moves used water mainly by relying on:", options: ["Compressed air","Gravity and pumps","Electrical heating","Wind pressure"], answer: 1, feedback: "Waste disposal and drainage systems transport used water to the municipal treatment facility or septic tank, relying on gravity and pumps to move water efficiently." },
+  { section: "Lesson 4 — Building Systems (MEP and Fire)", q: "Which fire protection component is an automated system that releases water when a fire is detected?", options: ["Smoke detector","Sprinkler system","Fire extinguisher","Fire-resistant door"], answer: 1, feedback: "Sprinkler systems automatically release water when a fire is detected, suppressing flames and limiting damage — often controlling a fire until fire services arrive." },
+  { section: "Lesson 4 — Regulations and Standards", q: "The National Building Code of Canada (NBC) sets standards for structural safety, fire protection, plumbing, mechanical systems, and:", options: ["Interior paint colours","Energy efficiency and accessibility","Furniture arrangement","Landscaping design"], answer: 1, feedback: "The NBC sets comprehensive standards for structural safety, fire protection, plumbing, mechanical systems, and energy efficiency — and includes accessibility requirements so buildings are usable by all people, including those with disabilities." },
+  { section: "Lesson 4 — Regulations and Standards", q: "In Canada, which organization sets the standard for electrical installations (wiring, breakers, grounding)?", options: ["NFPA","CSA Group (Canadian Standards Association)","LEED","UPC"], answer: 1, feedback: "In Canada, the CSA Group sets electrical safety standards for wiring, circuit breakers, grounding, and devices. In the United States, the equivalent is the National Electrical Code (NEC)." },
+  { section: "Lesson 4 — Regulations and Standards", q: "The Uniform Plumbing Code (UPC) and Canadian Plumbing Code (CPC) primarily govern:", options: ["Fire alarm placement","The safe, sanitary installation and maintenance of water-supply and waste systems","Electrical grounding","Elevator speeds"], answer: 1, feedback: "Plumbing codes such as the UPC (North America) and CPC (Canada) set standards for pipe materials, water pressure, venting, backflow prevention, and waste disposal — ensuring safe potable water and effective waste management." },
+  { section: "Lesson 4 — Regulations and Standards", q: "The National Fire Protection Association (NFPA) sets guidelines for fire alarms, sprinklers, fire exits, and:", options: ["Emergency lighting","Water-heater capacity","Parking layouts","Roof colours"], answer: 0, feedback: "The NFPA sets fire-protection guidelines covering fire alarms, sprinklers, fire exits, and emergency lighting, and requires regular inspection and maintenance to keep systems effective." },
+  { section: "Lesson 4 — Regulations and Standards", q: "Which of the following are energy-efficiency / green-building standards for buildings?", options: ["OSHA, WHMIS, and ISO 9001","LEED, BREEAM, and Energy Star","NEC, CSA, and UPC","Groups A, C, and F"], answer: 1, feedback: "LEED, BREEAM, and Energy Star are energy-efficiency and green-building standards that promote reduced energy consumption, sustainable materials, and lower environmental impact." },
+  { section: "Lesson 4 — System Integration and Efficiency", q: "A Building Management System (BMS) improves performance mainly by:", options: ["Replacing the need for any maintenance","Integrating HVAC, lighting, security and fire protection into a single, centrally controlled network","Increasing a building's structural load capacity","Eliminating the need for electrical codes"], answer: 1, feedback: "A BMS (or smart building technology) integrates multiple subsystems — HVAC, lighting, security, fire protection — into one network for real-time monitoring and control, improving efficiency, comfort, and energy savings." },
+  { section: "Lesson 4 — System Integration and Efficiency", q: "Which technology helps cut energy demand by matching motor and pump speed to actual need?", options: ["Variable frequency drives (VFDs)","Incandescent bulbs","Single-glazed windows","Manual thermostats"], answer: 0, feedback: "High-efficiency equipment such as variable frequency drives (VFDs) for pumps and motors — along with LED lighting and occupancy sensors — reduces overall energy demand and improves system responsiveness." },
+  { section: "Lesson 4 — System Integration and Efficiency", q: "How can a BMS support a net-zero energy building using renewable sources?", options: ["By disconnecting from the grid permanently","By prioritizing solar energy when available and switching to grid power only when necessary","By running generators continuously","By disabling HVAC controls"], answer: 1, feedback: "A BMS can prioritize solar energy when available and automatically switch to grid power when needed. Integrating renewables supports net-zero buildings, where clean energy production offsets consumption." },
+  { section: "Lesson 4 — System Integration and Efficiency", q: "In dynamic monitoring, what is the role of Internet of Things (IoT) sensors?", options: ["They physically repair equipment","They provide real-time data (temperature, humidity, air quality, occupancy) to spot inefficiencies early","They replace building codes","They store potable water"], answer: 1, feedback: "IoT sensors provide real-time data from across building systems — temperature, humidity, air quality, occupancy, equipment performance — letting operators catch inefficiencies or malfunctions before they escalate and adjust operations continuously." },
+
+  // ── LESSON 5: PLAN REVIEW & PERMIT ISSUANCE ──
+  { section: "Lesson 5 — Plan Review & Permit Issuance", q: "When does the plan review process take place?", options: ["Only after construction is finished","After a property owner or contractor submits construction plans to the local building authority","Before any plans are drawn","Only if a neighbour complains"], answer: 1, feedback: "The plan review occurs after a property owner or contractor submits a set of construction plans to the local building authority (typically the municipal planning department), ensuring the project complies with a wide range of legal and technical standards." },
+  { section: "Lesson 5 — Plan Review & Permit Issuance", q: "During plan review, zoning laws are checked primarily to confirm that a development:", options: ["Uses the cheapest materials","Is consistent with the surrounding area's intended land use (e.g., residential, commercial, industrial)","Has the tallest possible design","Skips fire-safety features"], answer: 1, feedback: "Zoning laws regulate land use and the types of buildings allowed in specific areas, ensuring new developments are consistent with the surrounding neighbourhood's intended use." },
+  { section: "Lesson 5 — Plan Review & Permit Issuance", q: "Fire codes, reviewed as part of the plan, are a subset of building codes that govern:", options: ["Interior paint colours","Fire prevention, detection, and suppression — including exits, alarms, sprinklers, and fire-resistant materials","Landscaping and parking","Property taxes"], answer: 1, feedback: "Fire codes govern fire prevention, detection, and suppression systems in buildings, including the placement of fire exits, fire alarms, sprinklers, and fire-resistant materials." },
+  { section: "Lesson 5 — Plan Review & Permit Issuance", q: "What does the permit issuance phase provide?", options: ["A guarantee the project will be profitable","Legal permission to begin construction, confirming the project meets safety, legal, and environmental requirements","Ownership of the land","An exemption from all future inspections"], answer: 1, feedback: "Once plans pass review, permit issuance grants the legal permission to begin construction, indicating the proposed project meets the necessary requirements for safety, legal compliance, and environmental impact." },
+  { section: "Lesson 5 — Plan Review & Permit Issuance", q: "At permit issuance, 'impact fees' are charged to:", options: ["Pay the architect's salary","Cover the cost of public services the new construction requires, such as roads and utilities","Reward early completion","Buy construction materials"], answer: 1, feedback: "Impact fees help cover the cost of public services required by the new construction — like roads and utilities — and are often based on the scope of the project." },
+  { section: "Lesson 5 — Plan Review & Permit Issuance", q: "What can happen if construction begins without a permit or deviates from the approved plans?", options: ["The project is automatically approved","Fines, stop-work orders, or even legal action","A permit is issued retroactively for free","Nothing, as permits are optional"], answer: 1, feedback: "Starting work without a permit, or deviating from approved plans, can result in fines, stop-work orders, or legal action — so contractors and developers must obtain the necessary permits before beginning work." },
+
+  // ── LESSON 5: OFFICIALS, INSPECTORS & STAKEHOLDERS ──
+  { section: "Lesson 5 — Officials, Inspectors & Stakeholders", q: "Building officials are best described as:", options: ["Private contractors hired by the owner","Government employees or authorized representatives who enforce building codes, safety regulations, and zoning laws in a jurisdiction","Volunteers with no legal authority","Material suppliers"], answer: 1, feedback: "Building officials are typically government employees or authorized representatives responsible for enforcing building codes, safety regulations, and zoning laws within a specific jurisdiction." },
+  { section: "Lesson 5 — Officials, Inspectors & Stakeholders", q: "If a project fails to meet required standards, building officials have the authority to:", options: ["Ignore the issue","Issue stop-work orders, impose fines, or take legal action","Take ownership of the building","Only send a friendly reminder"], answer: 1, feedback: "When a violation occurs, building officials can issue stop-work orders, fines, or take legal action, and are responsible for taking corrective measures when necessary." },
+  { section: "Lesson 5 — Officials, Inspectors & Stakeholders", q: "Inspectors typically conduct onsite inspections at key stages such as:", options: ["Only after the owners move in","Before pouring foundations, after framing, and after plumbing and electrical installations","Only during the design phase","Once every ten years"], answer: 1, feedback: "Inspectors conduct inspections during key stages of construction — such as before pouring foundations, after framing is completed, and after plumbing and electrical installations — verifying the work follows the approved plans and codes." },
+  { section: "Lesson 5 — Officials, Inspectors & Stakeholders", q: "As part of their documentation duties, inspectors:", options: ["Design the building's HVAC system","Record findings, issue inspection reports, and communicate issues or violations to officials and contractors","Sell construction materials","Approve the project's financing"], answer: 1, feedback: "Inspectors document their findings, issue inspection reports, and communicate any issues or violations to building officials and contractors — recommending corrective actions where standards are not met." },
+  { section: "Lesson 5 — Officials, Inspectors & Stakeholders", q: "Which stakeholder is responsible for initiating the project, obtaining permits, and securing financing?", options: ["The building inspector","The property owner","The material supplier","The subcontractor"], answer: 1, feedback: "Property owners initiate the construction project, must obtain the necessary permits and approvals, secure financing, and work with contractors and other professionals to ensure the work is done to standard and completed on time and within budget." },
+  { section: "Lesson 5 — Officials, Inspectors & Stakeholders", q: "Which stakeholder prepares the construction plans and documents submitted for approval and ensures the design meets building codes?", options: ["The supplier","The architect","The general labourer","The building official"], answer: 1, feedback: "Architects design the building and prepare the construction plans and documents submitted for approval, collaborating with engineers and contractors to ensure the design is feasible and complies with legal requirements." },
+
+  // ── LESSON 5: INSPECTIONS & ENFORCING COMPLIANCE ──
+  { section: "Lesson 5 — Inspections & Enforcing Compliance", q: "A pre-construction inspection mainly involves:", options: ["Checking the final paint job","Reviewing the permit application, site plans, and documents to verify zoning/environmental compliance and that the site is clear of hazards","Testing the completed elevators","Interviewing future tenants"], answer: 1, feedback: "The pre-construction inspection occurs before building begins — inspectors review the permit application, site plans, and required documents to verify zoning and environmental compliance and confirm the site is clear of hazards and ready for building." },
+  { section: "Lesson 5 — Inspections & Enforcing Compliance", q: "During a framing inspection, the inspector primarily checks:", options: ["The colour of the walls","Structural integrity and load-bearing elements, plus proper installation of windows, doors, plumbing pipes, and wiring","The landscaping plan","The building's resale price"], answer: 1, feedback: "Once the framework (walls, floors, roof) is complete, the framing inspection examines structural integrity and load-bearing elements, and checks the proper installation of windows, doors, plumbing pipes, and electrical wiring." },
+  { section: "Lesson 5 — Inspections & Enforcing Compliance", q: "When does the final inspection take place?", options: ["Before the foundation is poured","After the structure is completed but before occupancy","Halfway through framing","Only after tenants move in"], answer: 1, feedback: "The final inspection occurs after the structure is completed but before occupancy — checking overall compliance with building codes, fire safety, and final utility installations, and confirming all previous inspections were successfully passed." },
+  { section: "Lesson 5 — Inspections & Enforcing Compliance", q: "What is the purpose of a Notice of Violation (NOV)?", options: ["To congratulate the builder","To inform the builder of non-compliance and set out the violation, the steps to fix it, and a correction deadline","To cancel the building permit permanently","To increase the project budget"], answer: 1, feedback: "A Notice of Violation informs the builder or contractor about non-compliance, outlining the nature of the violation, the steps required to fix it, and a deadline for correction." },
+  { section: "Lesson 5 — Inspections & Enforcing Compliance", q: "An inspector issues a stop-work order when:", options: ["The project is ahead of schedule","A violation poses a significant safety risk, halting construction until compliance is restored","The weather is poor","The owner requests a design change"], answer: 1, feedback: "In more serious cases where a violation poses a significant safety risk, an inspector can issue a stop-work order, halting construction until the problem is addressed and compliance is restored." },
+  { section: "Lesson 5 — Inspections & Enforcing Compliance", q: "After required corrective action is completed, what typically follows?", options: ["Immediate occupancy with no further checks","A re-inspection to confirm the work now complies with codes","An automatic fine","Demolition of the building"], answer: 1, feedback: "Once violations are addressed through corrective action — such as rebuilding sections or replacing unsafe materials — a re-inspection is typically conducted to ensure compliance before work continues." },
+
+  // ── LESSON 6: RECENT UPDATES & AMENDMENTS TO THE OBC ──
+  { section: "Lesson 6 — OBC Updates & Amendments", q: "Why has the OBC expanded the minimum width for doors and hallways?", options: ["To reduce construction costs","To accommodate mobility aids such as wheelchairs and walkers","To allow more furniture to be installed","To increase the number of rooms per floor"], answer: 1, feedback: "The OBC has been updated to provide more inclusive spaces — the minimum width for doors and hallways has been expanded to accommodate mobility aids such as wheelchairs and walkers, making buildings accessible to a broader range of people." },
+  { section: "Lesson 6 — OBC Updates & Amendments", q: "Updated OBC requirements for ramps now specify:", options: ["Only the ramp's colour","Specific slope ratios and landing dimensions","The ramp's construction date","The building's occupancy group"], answer: 1, feedback: "More stringent requirements for ramps have been introduced, including specific slope ratios and landing dimensions. The updates also address elevator specifications so they meet the needs of users with mobility challenges." },
+  { section: "Lesson 6 — OBC Updates & Amendments", q: "Which features are now required in accessible washroom facilities?", options: ["Grab bars, larger stalls, and accessible sinks, toilets, and mirrors","Decorative tiling only","Automatic lighting only","Additional storage cabinets"], answer: 0, feedback: "Public and private buildings are now required to have accessible bathroom facilities, including features like grab bars, larger stalls, and accessible sinks, toilets, and mirrors — ensuring all individuals, regardless of ability, can use these essential spaces." },
+  { section: "Lesson 6 — OBC Updates & Amendments", q: "New OBC energy performance benchmarks are designed primarily to:", options: ["Increase operational costs","Align with Ontario's climate goals, reducing carbon footprints and operational costs","Eliminate the need for insulation","Speed up permit approvals"], answer: 1, feedback: "New energy performance standards and benchmarks require buildings to meet specific energy efficiency criteria. These benchmarks align with Ontario's climate goals and are designed to reduce carbon footprints and operational costs." },
+  { section: "Lesson 6 — OBC Updates & Amendments", q: "A major fire-safety update to the OBC involves stricter requirements for:", options: ["Paint finishes on exterior walls","Fire-resistance ratings of fire-rated walls, ceilings, and floors","The number of parking spaces","Window glazing colour"], answer: 1, feedback: "One of the major fire-safety updates enhances the fire-resistance ratings of building materials. Stricter requirements for fire-rated walls, ceilings, and floors help prevent the rapid spread of fires, particularly in high-rise and multi-unit residential buildings." },
+  { section: "Lesson 6 — OBC Updates & Amendments", q: "The OBC now requires advanced sprinkler systems especially in:", options: ["Detached garages","High-rise residential buildings","Temporary site trailers","Unheated storage sheds"], answer: 1, feedback: "The OBC now requires that more buildings, especially high-rise residential buildings, have advanced sprinkler systems installed — designed to mitigate fire damage by rapidly suppressing fires in their early stages." },
+  { section: "Lesson 6 — OBC Updates & Amendments", q: "Updated OBC seismic provisions particularly target:", options: ["Single-storey rural sheds","High-rise buildings and structures in areas with higher seismic activity","Interior decorating standards","Landscaping design"], answer: 1, feedback: "The Code now includes provisions addressing seismic risk, particularly for high-rise buildings and structures in areas with higher seismic activity, ensuring buildings can withstand earthquake forces and preventing catastrophic damage." },
+  { section: "Lesson 6 — OBC Updates & Amendments", q: "For buildings in flood-prone areas, the Code now includes guidelines to:", options: ["Lower floor levels to reduce wind load","Raise floor levels above anticipated floodwaters and use flood-resistant materials","Remove all drainage systems","Build exclusively in basements"], answer: 1, feedback: "For buildings located in flood-prone areas, the Code includes guidelines to raise floor levels above anticipated floodwaters and use flood-resistant materials in vulnerable areas." },
+  { section: "Lesson 6 — OBC Updates & Amendments", q: "Which measures does the OBC encourage to counter the urban heat island effect?", options: ["Reflective roofing materials, increased insulation, and green spaces","Darker roofing and less insulation","Removing all vegetation","Larger parking lots"], answer: 0, feedback: "The OBC encourages the use of reflective roofing materials, increased insulation, and green spaces to help reduce the urban heat island effect and protect buildings from overheating — improving comfort particularly during heat waves." },
+  { section: "Lesson 6 — OBC Updates & Amendments", q: "Updated stormwater management regulations may require:", options: ["Permeable surfaces, retention ponds, and other green infrastructure","Sealing all ground surfaces with asphalt","Discharging runoff directly into basements","Eliminating roof drainage"], answer: 0, feedback: "The updated OBC includes regulations for managing stormwater runoff to prevent flooding and water damage, which may include permeable surfaces, retention ponds, and other green infrastructure to absorb and manage rainwater more effectively." },
+
+  // ── LESSON 6: TECHNOLOGICAL ADVANCEMENTS ──
+  { section: "Lesson 6 — Technological Advancements", q: "What does Building Information Modeling (BIM) integrate into a single digital platform?", options: ["Only the architect's sketches","Architecture, engineering, and construction data in a detailed 3D model","Marketing and sales records","Payroll and HR data"], answer: 1, feedback: "BIM enables the creation of highly detailed 3D models, integrating architecture, engineering, and construction data into a single digital platform — usable for virtual walkthroughs, design visualization, and stakeholder coordination." },
+  { section: "Lesson 6 — Technological Advancements", q: "How does BIM deliver cost and time savings?", options: ["By removing the need for any inspections","By providing more accurate estimates of material quantities and labor needs, reducing errors and rework","By using cheaper materials automatically","By shortening the workday"], answer: 1, feedback: "BIM provides a more accurate estimate of material quantities and labor needs, leading to better budgeting and resource allocation. Detailed planning reduces errors and rework during construction, producing significant cost savings and faster delivery." },
+  { section: "Lesson 6 — Technological Advancements", q: "A key advantage of using drones for site surveys is that they:", options: ["Replace the need for building permits","Access hard-to-reach areas quickly and safely without scaffolding or cranes","Physically install structural steel","Eliminate the need for project managers"], answer: 1, feedback: "Drones are increasingly used for aerial site surveys, capturing real-time images and video for progress tracking, site inspections, and safety monitoring — accessing hard-to-reach areas quickly and safely without the need for scaffolding or cranes." },
+  { section: "Lesson 6 — Technological Advancements", q: "Robotic automation is applied to construction tasks such as:", options: ["Bricklaying, welding, and painting","Issuing building permits","Drafting zoning bylaws","Negotiating contracts"], answer: 0, feedback: "Robotics are applied in tasks such as bricklaying, welding, and painting. Robotic bricklaying allows faster, more precise wall construction, reducing human error, while automated painting robots ensure uniform coverage — cutting labor costs and hazardous exposure." },
+  { section: "Lesson 6 — Technological Advancements", q: "In a smart building, IoT devices optimize energy use by:", options: ["Running all systems at maximum output","Automatically adjusting systems based on occupancy or external environmental factors","Disconnecting the building from utilities","Operating only during business hours"], answer: 1, feedback: "IoT devices allow real-time monitoring and control of lighting, HVAC, and security. These systems can automatically adjust based on occupancy or external environmental factors, optimizing energy use." },
+  { section: "Lesson 6 — Technological Advancements", q: "Which is given as an example of smart buildings improving occupant comfort and health?", options: ["Smart thermostats maintaining optimal temperatures and air quality sensors ensuring clean, fresh air","Removing all ventilation systems","Disabling security monitoring","Fixing windows permanently shut"], answer: 0, feedback: "IoT-enabled smart buildings improve occupant comfort and health — smart thermostats maintain optimal temperatures while air quality sensors ensure ventilation systems provide clean, fresh air. Security systems like facial recognition or motion detectors enhance safety." },
+  { section: "Lesson 6 — Technological Advancements", q: "How does 3D printing improve material efficiency compared with traditional methods?", options: ["It requires more material for each component","It uses only the exact amount of material needed, greatly reducing waste","It relies entirely on hand-cutting materials","It doubles the amount of trimming required"], answer: 1, feedback: "Traditional methods often waste significant material through cutting, shaping, and trimming. 3D printing uses only the exact amount of material needed for each component, greatly reducing waste and making construction more sustainable." },
+  { section: "Lesson 6 — Technological Advancements", q: "3D printing is described as particularly valuable for which type of project?", options: ["Luxury custom mansions","Affordable housing, where cost-efficiency is a primary concern","Historic building restoration","Underground mining"], answer: 1, feedback: "3D printing can lower the cost of building components by reducing labor and material needs — particularly valuable in affordable housing, where cost-efficiency is a primary concern. Printers can use materials including recycled plastics or concrete." },
+
+  // ── LESSON 6: FUTURE TRENDS & CHALLENGES ──
+  { section: "Lesson 6 — Future Trends & Challenges", q: "For urban developments, environmental impact assessments (EIA) are expected to:", options: ["Be eliminated entirely","Become more comprehensive, emphasizing long-term ecological footprint including waste, water, and energy use","Cover only the building's exterior colour","Apply only to demolition"], answer: 1, feedback: "For urban developments, environmental impact assessments will become more comprehensive, with increased emphasis on the long-term ecological footprint of buildings — including waste management, water usage, and energy consumption." },
+  { section: "Lesson 6 — Future Trends & Challenges", q: "How might AI and machine learning be used in future code enforcement?", options: ["To replace all building materials","To analyze construction data and flag areas where non-compliance is most likely to occur","To design marketing campaigns","To set property prices"], answer: 1, feedback: "AI and machine learning could analyze construction data and flag areas where non-compliance is most likely, streamlining inspections. Digital platforms — mobile apps, cloud-based systems, and sensors — will enable more efficient real-time monitoring." },
+  { section: "Lesson 6 — Future Trends & Challenges", q: "In data-driven compliance, authorities use historical data and advanced analytics mainly to:", options: ["Identify high-risk areas and prioritize inspections","Increase administrative paperwork","Set construction worker wages","Choose building colours"], answer: 0, feedback: "By utilizing historical data and advanced analytics, authorities can identify high-risk areas, prioritize inspections, and ensure codes are followed more efficiently — improving compliance and safety outcomes while reducing administrative burdens." },
+  { section: "Lesson 6 — Future Trends & Challenges", q: "Real-time data from smart sensors embedded in buildings can give regulators continuous feedback on:", options: ["Structural integrity, energy consumption, and fire safety","Tenant shopping habits","Local traffic fines","Stock market performance"], answer: 0, feedback: "Real-time data from smart sensors embedded in buildings may provide regulators with continuous feedback on aspects like structural integrity, energy consumption, and fire safety, allowing immediate corrective action when needed." },
+  { section: "Lesson 6 — Future Trends & Challenges", q: "Why will sustainable materials such as cross-laminated timber (CLT) require specialized code adaptations?", options: ["They are never used in construction","To ensure they meet safety and durability standards","To make them more expensive","To prevent their use entirely"], answer: 1, feedback: "As new materials and methods emerge, codes must be continually updated. The use of sustainable materials such as cross-laminated timber (CLT) or recycled content requires specialized code adaptations to ensure they meet safety and durability standards." },
+  { section: "Lesson 6 — Future Trends & Challenges", q: "Prefabricated homes may need to meet specific standards tailored to their unique construction processes for:", options: ["Fire, seismic, and energy efficiency","Paint colour and signage","Landscaping and fencing","Parking and driveways"], answer: 0, feedback: "Modular construction, prefabrication, and 3D-printed buildings may introduce new complexities in structural integrity, environmental impact, and safety. Prefabricated homes may need to meet specific fire, seismic, and energy efficiency standards tailored to their processes." },
+  { section: "Lesson 6 — Future Trends & Challenges", q: "What workforce challenge does the lesson identify for the construction industry?", options: ["A surplus of over-trained inspectors","A significant shortage of skilled labor as codes grow more complex and technology advances","A complete halt to all construction","The elimination of all inspection roles"], answer: 1, feedback: "With the increasing complexity of building codes and the rapid pace of technological advancement, the industry will face a significant shortage of skilled labor. Regulatory bodies must ensure the workforce is properly trained to enforce evolving codes." },
+  { section: "Lesson 6 — Future Trends & Challenges", q: "To close the training gap, regulatory bodies may need to:", options: ["Stop issuing permits","Partner with industry associations or educational institutions to develop programs addressing skills gaps","Reduce the number of inspections to zero","Ban new building materials"], answer: 1, feedback: "The training gap could impact the speed and efficiency of code enforcement. As materials change, inspectors need updated knowledge to evaluate new products' performance — so regulators may partner with industry associations or educational institutions to address skills gaps." },
+  { section: "Lesson 6 — Future Trends & Challenges", q: "As smart buildings become common, which new area is expected to become a significant aspect of building codes?", options: ["Cybersecurity regulations protecting smart devices from tampering and data breaches","Rules on interior furniture styles","Limits on the number of windows","Restrictions on building names"], answer: 0, feedback: "Codes will need to ensure IoT systems are effective and secure from cyber threats. Cybersecurity regulations may become a significant aspect of building codes, ensuring smart devices are safe from external tampering or data breaches." },
+  { section: "Lesson 6 — Future Trends & Challenges", q: "Beyond installing smart systems, building owners may also need to demonstrate:", options: ["Ongoing monitoring and maintenance of these systems","The systems' resale value","That the systems were the cheapest available","That no one uses the systems"], answer: 0, feedback: "Building owners may also need to demonstrate ongoing monitoring and maintenance of smart building systems, which will require further regulatory guidance." },
+  { section: "Lesson 6 — Future Trends & Challenges", q: "Climate-adaptive building codes are expected to require structures to withstand:", options: ["Only ordinary daily weather","Extreme weather conditions, rising sea levels, and other environmental stresses","Only indoor temperature changes","Nothing beyond current standards"], answer: 1, feedback: "Building codes will increasingly address resilience to climate change — incorporating requirements for structures to withstand extreme weather, rising sea levels, and other environmental stresses, including reinforced infrastructure for flooding, earthquake-resistant designs, and provisions for heat waves." },
+  { section: "Lesson 6 — Future Trends & Challenges", q: "What is a key challenge to the international harmonization of building codes?", options: ["It would make trade impossible","Local needs and risks, such as seismic activity or extreme weather, may require country-specific adaptations","No country uses building codes","It would eliminate all safety regulations"], answer: 1, feedback: "Globalization may push toward international standardization to facilitate trade and collaboration by aligning sustainability standards, safety regulations, and certification processes. However, local needs and risks — such as seismic activity or extreme weather — may require country-specific adaptations to universal codes." }
+];
+
+let score = 0, answered = 0;
+const total = questions.length;
+document.getElementById('remaining-display').textContent = total;
+document.getElementById('progress-text').textContent = `0 of ${total} completed`;
+document.getElementById('res-total').textContent = total;
+
+function shuffleOptions() {
+  questions.forEach(q => {
+    const correctText = q.options[q.answer];
+    for (let i = q.options.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [q.options[i], q.options[j]] = [q.options[j], q.options[i]];
+    }
+    q.answer = q.options.indexOf(correctText);
+  });
+}
+
+function buildQuiz() {
+  const root = document.getElementById('quiz-root');
+  root.innerHTML = '';
+  let currentSection = '';
+  let sectionCount = {};
+  questions.forEach(q => { sectionCount[q.section] = (sectionCount[q.section] || 0) + 1; });
+  questions.forEach((q, i) => {
+    if (q.section !== currentSection) {
+      currentSection = q.section;
+      const startNum = i + 1;
+      const endNum = i + sectionCount[currentSection];
+      const sh = document.createElement('div');
+      sh.className = 'section-header';
+      sh.innerHTML = `<span class="section-pill">${q.section}</span><div class="section-line"></div><span class="section-count">Q${startNum}–Q${endNum}</span>`;
+      root.appendChild(sh);
+      const qa = document.createElement('div');
+      qa.className = 'quiz-area';
+      root.appendChild(qa);
+    }
+    const qa = root.querySelector('.quiz-area:last-child');
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = 'card-' + i;
+    const letters = ['A','B','C','D'];
+    const optHtml = q.options.map((opt, oi) => `<button class="option-btn" onclick="selectAnswer(${i}, ${oi})" id="opt-${i}-${oi}"><span class="option-letter">${letters[oi]}</span><span>${opt}</span></button>`).join('');
+    card.innerHTML = `<div class="q-header"><span class="q-num">Q${i+1}</span><span class="q-text">${q.q}</span></div><div class="q-options">${optHtml}</div><div class="feedback" id="feedback-${i}"></div>`;
+    qa.appendChild(card);
+  });
+}
+
+function selectAnswer(qIndex, optIndex) {
+  const q = questions[qIndex];
+  if (document.getElementById(`opt-${qIndex}-0`).disabled) return;
+  const correct = q.answer === optIndex;
+  if (correct) score++;
+  answered++;
+  for (let i = 0; i < q.options.length; i++) {
+    const btn = document.getElementById(`opt-${qIndex}-${i}`);
+    btn.disabled = true;
+    if (i === q.answer) btn.classList.add('correct');
+    else if (i === optIndex && !correct) btn.classList.add('wrong');
+  }
+  const card = document.getElementById('card-' + qIndex);
+  card.classList.add(correct ? 'answered-correct' : 'answered-wrong');
+  const fb = document.getElementById('feedback-' + qIndex);
+  fb.className = 'feedback show ' + (correct ? 'correct-fb' : 'wrong-fb');
+  fb.innerHTML = correct ? `<strong>Correct!</strong> ${q.feedback}` : `<strong>Incorrect.</strong> ${q.feedback}`;
+  updateScore();
+  if (answered === total) setTimeout(showResults, 600);
+}
+
+function updateScore() {
+  document.getElementById('score-display').textContent = score;
+  document.getElementById('answered-display').textContent = answered;
+  document.getElementById('remaining-display').textContent = total - answered;
+  const pct = Math.round((answered / total) * 100);
+  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = `${answered} of ${total} completed`;
+  document.getElementById('progress-pct').textContent = pct + '%';
+}
+
+function showResults() {
+  const panel = document.getElementById('results-panel');
+  panel.classList.add('show');
+  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const pct = Math.round((score / total) * 100);
+  document.getElementById('final-score').textContent = score + '/' + total;
+  document.getElementById('final-pct').textContent = pct + '% correct';
+  document.getElementById('res-correct').textContent = score;
+  document.getElementById('res-wrong').textContent = total - score;
+}
+
+function restartQuiz() {
+  score = 0; answered = 0;
+  updateScore();
+  document.getElementById('results-panel').classList.remove('show');
+  shuffleOptions();
+  buildQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+shuffleOptions();
+buildQuiz();
+</script>
+</body>
+</html>

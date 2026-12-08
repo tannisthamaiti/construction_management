@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Construction PM Quiz — Set A (Lessons 1–5)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0d1b3e; --navy-mid: #152347; --navy-light: #1e3060;
+    --accent: #5b9cf6; --accent-glow: rgba(91,156,246,0.18);
+    --gold: #f0c040; --green: #3ecf8e; --red: #f06565;
+    --white: #ffffff; --off-white: #e8eef8; --muted: #8fa3c8;
+    --card-bg: rgba(255,255,255,0.04); --border: rgba(91,156,246,0.2);
+  }
+  body { font-family: 'Inter', sans-serif; background: var(--navy); color: var(--off-white); min-height: 100vh; }
+  .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #1a2f6e 100%); padding: 60px 24px 48px; text-align: center; position: relative; overflow: hidden; border-bottom: 1px solid var(--border); }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(91,156,246,0.12) 0%, transparent 70%); pointer-events: none; }
+  .hero-eyebrow { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(32px, 5vw, 56px); font-weight: 800; line-height: 1.05; color: var(--white); margin-bottom: 14px; }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub { font-size: 15px; color: var(--muted); max-width: 520px; margin: 0 auto 32px; line-height: 1.6; }
+  .hero-tags { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px; }
+  .tag { font-size: 12px; font-weight: 600; padding: 5px 14px; border-radius: 20px; border: 1px solid var(--border); color: var(--accent); background: var(--accent-glow); }
+  .home-link { display: inline-block; margin-bottom: 28px; font-size: 13px; color: var(--muted); text-decoration: none; border: 1px solid var(--border); padding: 6px 16px; border-radius: 20px; transition: color .2s, border-color .2s; }
+  .home-link:hover { color: var(--accent); border-color: var(--accent); }
+  .scoreboard { display: inline-flex; gap: 32px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 14px; padding: 16px 32px; backdrop-filter: blur(8px); }
+  .score-item { text-align: center; }
+  .score-num { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; color: var(--white); display: block; }
+  .score-num.gold { color: var(--gold); }
+  .score-label { font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+  .progress-wrap { max-width: 820px; margin: 28px auto 0; padding: 0 24px; }
+  .progress-bar-outer { height: 6px; background: rgba(255,255,255,0.08); border-radius: 6px; overflow: hidden; }
+  .progress-bar-inner { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); border-radius: 6px; transition: width 0.5s cubic-bezier(.4,0,.2,1); width: 0%; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .section-header { max-width: 820px; margin: 40px auto 0; padding: 0 24px; display: flex; align-items: center; gap: 12px; }
+  .section-pill { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; background: var(--accent-glow); border: 1px solid var(--border); color: var(--accent); padding: 4px 12px; border-radius: 20px; white-space: nowrap; }
+  .section-line { flex: 1; height: 1px; background: var(--border); }
+  .section-count { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .quiz-area { max-width: 820px; margin: 0 auto; padding: 24px 24px 60px; display: flex; flex-direction: column; gap: 20px; }
+  .q-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: border-color 0.25s, box-shadow 0.25s; }
+  .q-card:hover { border-color: rgba(91,156,246,0.4); }
+  .q-card.answered-correct { border-color: var(--green); box-shadow: 0 0 0 1px rgba(62,207,142,0.2); }
+  .q-card.answered-wrong { border-color: var(--red); box-shadow: 0 0 0 1px rgba(240,101,101,0.2); }
+  .q-header { display: flex; align-items: flex-start; gap: 14px; padding: 22px 24px 18px; border-bottom: 1px solid var(--border); }
+  .q-num { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-glow); border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; white-space: nowrap; flex-shrink: 0; margin-top: 2px; }
+  .q-text { font-size: 15px; font-weight: 500; line-height: 1.55; color: var(--off-white); }
+  .q-options { padding: 16px 24px 20px; display: flex; flex-direction: column; gap: 8px; }
+  .option-btn { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(91,156,246,0.15); border-radius: 10px; padding: 12px 16px; cursor: pointer; text-align: left; transition: background 0.18s, border-color 0.18s, transform 0.12s; width: 100%; color: var(--off-white); font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.45; }
+  .option-btn:hover:not(:disabled) { background: var(--accent-glow); border-color: var(--accent); transform: translateX(3px); }
+  .option-btn:disabled { cursor: default; }
+  .option-btn.correct { background: rgba(62,207,142,0.12); border-color: var(--green); color: var(--green); }
+  .option-btn.wrong { background: rgba(240,101,101,0.1); border-color: var(--red); color: var(--red); }
+  .option-letter { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; width: 26px; height: 26px; border-radius: 6px; background: rgba(91,156,246,0.12); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--accent); transition: background 0.18s, color 0.18s; }
+  .option-btn.correct .option-letter { background: rgba(62,207,142,0.2); color: var(--green); border-color: var(--green); }
+  .option-btn.wrong .option-letter { background: rgba(240,101,101,0.15); color: var(--red); border-color: var(--red); }
+  .feedback { padding: 12px 24px 18px; font-size: 13px; line-height: 1.5; display: none; border-top: 1px solid var(--border); }
+  .feedback.show { display: block; }
+  .feedback.correct-fb { color: var(--green); }
+  .feedback.wrong-fb { color: var(--muted); }
+  .feedback strong { color: var(--off-white); }
+  #results-panel { display: none; max-width: 820px; margin: 0 auto 60px; padding: 0 24px; }
+  #results-panel.show { display: block; }
+  .results-card { background: linear-gradient(135deg, var(--navy-mid), var(--navy-light)); border: 1px solid var(--accent); border-radius: 20px; padding: 48px 40px; text-align: center; box-shadow: 0 0 60px rgba(91,156,246,0.12); }
+  .results-card h2 { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800; color: var(--white); margin-bottom: 8px; }
+  .results-big { font-family: 'Syne', sans-serif; font-size: 72px; font-weight: 800; color: var(--gold); line-height: 1; margin: 20px 0 8px; }
+  .results-pct { font-size: 16px; color: var(--muted); margin-bottom: 28px; }
+  .results-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 28px 0; }
+  .results-stat { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+  .results-stat-num { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; display: block; margin-bottom: 4px; }
+  .results-stat-num.g { color: var(--green); }
+  .results-stat-num.r { color: var(--red); }
+  .results-stat-num.b { color: var(--accent); }
+  .results-stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .restart-btn { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: linear-gradient(135deg, var(--accent), #3b7de8); color: var(--white); border: none; border-radius: 12px; padding: 16px 40px; cursor: pointer; transition: opacity 0.2s, transform 0.15s; margin-top: 8px; }
+  .restart-btn:hover { opacity: 0.9; transform: translateY(-2px); }
+  @media (max-width: 600px) {
+    .scoreboard { gap: 20px; padding: 14px 20px; }
+    .q-header { padding: 16px 16px 14px; }
+    .q-options { padding: 12px 16px 16px; }
+    .results-grid { grid-template-columns: 1fr 1fr; }
+    .results-card { padding: 32px 20px; }
+    .results-big { font-size: 56px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">Construction Project Management</div>
+  <h1>Quiz <span>Set A</span><br>Lessons 1–5</h1>
+  <p class="hero-sub">A 25-question knowledge check spanning Foundations, Organization &amp; Control, Project Control, Sustainability, and Procurement &amp; Contracts.</p>
+  <div class="hero-tags">
+    <span class="tag">25 Questions</span>
+    <span class="tag">Module 5</span>
+    <span class="tag">Set A</span>
+  </div>
+  <br>
+  <a class="home-link" href="index.html">← Back to quiz home</a>
+  <div class="scoreboard">
+    <div class="score-item"><span class="score-num gold" id="score-display">0</span><span class="score-label">Score</span></div>
+    <div class="score-item"><span class="score-num" id="answered-display">0</span><span class="score-label">Answered</span></div>
+    <div class="score-item"><span class="score-num" id="remaining-display">25</span><span class="score-label">Remaining</span></div>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar-outer"><div class="progress-bar-inner" id="progress-bar"></div></div>
+  <div class="progress-label"><span id="progress-text">0 of 25 completed</span><span id="progress-pct">0%</span></div>
+</div>
+
+<div id="results-panel">
+  <div class="results-card">
+    <h2>Quiz Complete!</h2>
+    <div class="results-big" id="final-score">0</div>
+    <div class="results-pct" id="final-pct">0% correct</div>
+    <div class="results-grid">
+      <div class="results-stat"><span class="results-stat-num g" id="res-correct">0</span><span class="results-stat-label">Correct</span></div>
+      <div class="results-stat"><span class="results-stat-num r" id="res-wrong">0</span><span class="results-stat-label">Incorrect</span></div>
+      <div class="results-stat"><span class="results-stat-num b">25</span><span class="results-stat-label">Total</span></div>
+    </div>
+    <button class="restart-btn" onclick="restartQuiz()">Retake Quiz</button>
+  </div>
+</div>
+
+<div id="quiz-root"></div>
+
+<script>
+const questions = [
+  // ── LESSON 1: FOUNDATIONS OF PROJECT MANAGEMENT ──
+  { section: "Lesson 1 — Foundations of PM", q: "How is Construction Project Management (CPM) defined?", options: ["The discipline of marketing completed buildings to clients","The specialized discipline of planning, coordinating, and overseeing construction projects from concept to completion","The legal process of acquiring construction permits","The accounting function that tracks site expenses"], answer: 1, feedback: "CPM is the specialized discipline of planning, coordinating, and overseeing construction projects from initial concept through to completion, balancing time, cost, scope, and quality." },
+  { section: "Lesson 1 — Foundations of PM", q: "Which four objectives does CPM aim to balance?", options: ["Marketing, sales, branding, and design","Time, cost, scope, and quality","Labor, materials, equipment, and overhead","Safety, sustainability, ethics, and law"], answer: 1, feedback: "The primary purpose of CPM is to deliver projects on time, within scope, within budget, and while maintaining quality standards." },
+  { section: "Lesson 1 — Foundations of PM", q: "What is the main focus of the Construction Manager role?", options: ["Overall project execution and stakeholder communication","On-site construction activities and supervising the construction team","Developing design plans and layouts","Providing structural and mechanical engineering expertise"], answer: 1, feedback: "The Construction Manager focuses on on-site construction activities, supervises the construction team, and oversees resource allocation, safety, and day-to-day operations." },
+  { section: "Lesson 1 — Project Initiation & Feasibility", q: "In project initiation, objectives should be set as SMART, meaning:", options: ["Strategic, Modern, Affordable, Realistic, Timely","Specific, Measurable, Achievable, Relevant, Time-bound","Simple, Manageable, Accurate, Reliable, Tested","Scalable, Measured, Adaptive, Robust, Trackable"], answer: 1, feedback: "SMART objectives are Specific, Measurable, Achievable, Relevant, and Time-bound, guiding the project during initiation." },
+  { section: "Lesson 1 — Project Planning Techniques", q: "The Critical Path Method (CPM) is used to identify:", options: ["The cheapest sequence of tasks","The sequence of critical tasks that determines the project's minimum duration","The tasks most likely to be cancelled","The order in which suppliers are paid"], answer: 1, feedback: "CPM identifies the sequence of critical tasks (the critical path) that determines the minimum project duration; any delay on this path directly impacts completion." },
+
+  // ── LESSON 2: ORGANIZATION, RESOURCES & TIME ──
+  { section: "Lesson 2 — Project Organization & Control", q: "Within an organizational structure, who oversees the project and manages resources?", options: ["Team Members","The Project Manager","Suppliers","External auditors"], answer: 1, feedback: "In the defined hierarchy, the Project Manager oversees the project, ensures alignment with objectives, and manages resources." },
+  { section: "Lesson 2 — Project Organization & Control", q: "Which tools are recommended for fostering team collaboration?", options: ["Figma and Adobe Suite","Asana, Jira, or Trello","Power BI and Tableau","Git and Docker"], answer: 1, feedback: "Collaboration is fostered through regular meetings, brainstorming, and collaborative project management tools such as Asana, Jira, or Trello." },
+  { section: "Lesson 2 — Resource Allocation & Management", q: "Resource leveling techniques are primarily used to:", options: ["Increase the project budget","Adjust tasks and resource assignments to avoid conflicts or overuse","Hire additional staff automatically","Eliminate the need for a schedule"], answer: 1, feedback: "Resource leveling adjusts tasks and resource assignments to avoid conflicts or overuse when managing project constraints." },
+  { section: "Lesson 2 — Resource Allocation & Management", q: "When optimizing resource utilization, managers should avoid overloading individuals because it can lead to:", options: ["Lower material costs","Burnout or inefficiency","Faster delivery","Improved morale"], answer: 1, feedback: "Overloading individuals or resources can lead to burnout or inefficiency; underutilization wastes productivity, so balance is key." },
+  { section: "Lesson 2 — Time Management & Scheduling", q: "In scheduling, milestones are best described as:", options: ["The total cost of the project","Key checkpoints that signify major accomplishments or stages","A list of all project risks","The names of the project team"], answer: 1, feedback: "Milestones are key checkpoints that signify major accomplishments or stages, act as benchmarks for performance, and keep teams motivated." },
+
+  // ── LESSON 3: PROJECT CONTROL ──
+  { section: "Lesson 3 — Cost & Project Control", q: "Cost estimation in project management is the process of:", options: ["Tracking actual costs after completion","Calculating the total anticipated costs required to complete a project","Setting the building's selling price","Allocating profit to stakeholders"], answer: 1, feedback: "Cost estimation calculates the total anticipated costs required to complete a project, covering labor, materials, equipment, and overhead." },
+  { section: "Lesson 3 — Cost & Project Control", q: "Which estimating technique uses costs from previous similar projects and is quick but less precise?", options: ["Bottom-Up Estimating","Parametric Estimating","Analogous Estimating","Three-Point Estimating"], answer: 2, feedback: "Analogous Estimating is based on the costs of previous similar projects — quick but less precise than other techniques." },
+  { section: "Lesson 3 — Quality Management", q: "Which international standard provides a framework for quality assurance?", options: ["ISO 14001","ISO 45001","ISO 9001","ISO 31000"], answer: 2, feedback: "ISO 9001 provides a framework for a systematic approach to quality, incorporated into the project lifecycle." },
+  { section: "Lesson 3 — Risk Management", q: "Shifting a risk to another party, such as through insurance, is which mitigation strategy?", options: ["Avoidance","Reduction","Transfer","Acceptance"], answer: 2, feedback: "Transfer involves shifting the risk to another party, for example through insurance or outsourcing." },
+  { section: "Lesson 3 — Monitoring & Control", q: "In Earned Value Management, Cost Variance is calculated as:", options: ["CV = EV – AC","CV = AC – EV","CV = EV + AC","CV = BAC – EV"], answer: 0, feedback: "CV = EV – AC, where EV is the budgeted cost of work completed and AC is the actual cost incurred, indicating financial performance." },
+
+  // ── LESSON 4: SUSTAINABLE PROJECTS ──
+  { section: "Lesson 4 — Sustainability in Construction", q: "Sustainability in construction is defined as practices that:", options: ["Focus solely on reducing construction costs","Meet present needs without compromising future generations' ability to meet their own","Use only recycled materials on every project","Avoid all use of machinery on site"], answer: 1, feedback: "Sustainability meets the needs of the present without compromising the ability of future generations to meet their own needs." },
+  { section: "Lesson 4 — Sustainability in Construction", q: "Sustainability focuses on which three types of impacts across a project's lifecycle?", options: ["Legal, financial, and reputational","Environmental, economic, and social","Technical, regulatory, and marketing","Safety, scheduling, and procurement"], answer: 1, feedback: "Sustainable construction focuses on environmental, economic, and social impacts throughout the project lifecycle." },
+  { section: "Lesson 4 — Sustainability in Construction", q: "The principle that involves minimizing waste and maximizing reuse or recycling of materials is:", options: ["Energy Efficiency","Water Efficiency","Resource Efficiency","Eco-Friendly Materials"], answer: 2, feedback: "Resource Efficiency involves minimizing waste and maximizing the reuse or recycling of materials." },
+  { section: "Lesson 4 — Economic Benefits", q: "LEED and BREEAM are examples of:", options: ["Health and safety inspection bodies","Eco-friendly certifications that can increase property value","Government tax relief programs","International construction unions"], answer: 1, feedback: "LEED and BREEAM are eco-friendly certifications that can increase property value and enhance ROI for green-certified projects." },
+  { section: "Lesson 4 — Sustainable Practices", q: "Prefabricated and modular construction is cited as a sustainable practice mainly because it:", options: ["Increases site complexity","Minimizes construction waste","Speeds up the permitting process","Removes the need for engineers"], answer: 1, feedback: "Prefabricated and modular construction is highlighted as a sustainable practice because it minimizes waste." },
+
+  // ── LESSON 5: PROCUREMENT & CONTRACTS ──
+  { section: "Lesson 5 — Procurement", q: "Procurement is defined as the process of:", options: ["Designing the project's architecture","Acquiring goods, services, or works from external sources cost-effectively and efficiently","Hiring and training the project team","Closing out completed contracts"], answer: 1, feedback: "Procurement is the process of acquiring goods, services, or works from external sources in the most cost-effective and efficient manner." },
+  { section: "Lesson 5 — Procurement", q: "Which is the FIRST key step in the procurement process?", options: ["Negotiation","Needs Assessment","Tendering/Bidding","Supplier Selection"], answer: 1, feedback: "Needs Assessment — identifying what is required and why — is the first step, followed by market research, budgeting, and supplier selection." },
+  { section: "Lesson 5 — Procurement", q: "Direct procurement refers to:", options: ["Office supplies and maintenance services","Goods/services directly related to core operations, such as raw materials","Goods bought without any supplier","Services procured only from overseas"], answer: 1, feedback: "Direct procurement covers goods/services directly related to core operations (e.g., raw materials); indirect procurement covers supportive goods like office supplies." },
+  { section: "Lesson 5 — Contract Management", q: "Which is a key phase of contract management?", options: ["Site excavation","Contract drafting and negotiation","Concrete curing","Tax filing"], answer: 1, feedback: "Key phases include contract drafting and negotiation, approval and execution, monitoring and compliance, amendments, and closure or renewal." },
+  { section: "Lesson 5 — Contract Management", q: "Service-Level Agreements (SLAs) in a contract are used to:", options: ["Define the expected levels of service performance","List the project's stakeholders","Set the construction site address","Record safety incidents"], answer: 0, feedback: "SLAs define expected levels of service performance and are a critical component of contract management." }
+];
+
+let score = 0, answered = 0;
+const total = questions.length;
+
+// Randomize option order each load/retake so the correct answer isn't always in the same position.
+function shuffleOptions() {
+  questions.forEach(q => {
+    const correctText = q.options[q.answer];
+    for (let i = q.options.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [q.options[i], q.options[j]] = [q.options[j], q.options[i]];
+    }
+    q.answer = q.options.indexOf(correctText);
+  });
+}
+
+function buildQuiz() {
+  const root = document.getElementById('quiz-root');
+  root.innerHTML = '';
+  let currentSection = '';
+  let sectionCount = {};
+  questions.forEach(q => { sectionCount[q.section] = (sectionCount[q.section] || 0) + 1; });
+  questions.forEach((q, i) => {
+    if (q.section !== currentSection) {
+      currentSection = q.section;
+      const startNum = i + 1;
+      const endNum = i + sectionCount[currentSection];
+      const sh = document.createElement('div');
+      sh.className = 'section-header';
+      sh.innerHTML = `<span class="section-pill">${q.section}</span><div class="section-line"></div><span class="section-count">Q${startNum}–Q${endNum}</span>`;
+      root.appendChild(sh);
+      const qa = document.createElement('div');
+      qa.className = 'quiz-area';
+      root.appendChild(qa);
+    }
+    const qa = root.querySelector('.quiz-area:last-child');
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = 'card-' + i;
+    const letters = ['A','B','C','D'];
+    const optHtml = q.options.map((opt, oi) => `<button class="option-btn" onclick="selectAnswer(${i}, ${oi})" id="opt-${i}-${oi}"><span class="option-letter">${letters[oi]}</span><span>${opt}</span></button>`).join('');
+    card.innerHTML = `<div class="q-header"><span class="q-num">Q${i+1}</span><span class="q-text">${q.q}</span></div><div class="q-options">${optHtml}</div><div class="feedback" id="feedback-${i}"></div>`;
+    qa.appendChild(card);
+  });
+}
+
+function selectAnswer(qIndex, optIndex) {
+  const q = questions[qIndex];
+  if (document.getElementById(`opt-${qIndex}-0`).disabled) return;
+  const correct = q.answer === optIndex;
+  if (correct) score++;
+  answered++;
+  for (let i = 0; i < q.options.length; i++) {
+    const btn = document.getElementById(`opt-${qIndex}-${i}`);
+    btn.disabled = true;
+    if (i === q.answer) btn.classList.add('correct');
+    else if (i === optIndex && !correct) btn.classList.add('wrong');
+  }
+  const card = document.getElementById('card-' + qIndex);
+  card.classList.add(correct ? 'answered-correct' : 'answered-wrong');
+  const fb = document.getElementById('feedback-' + qIndex);
+  fb.className = 'feedback show ' + (correct ? 'correct-fb' : 'wrong-fb');
+  fb.innerHTML = correct ? `<strong>Correct!</strong> ${q.feedback}` : `<strong>Incorrect.</strong> ${q.feedback}`;
+  updateScore();
+  if (answered === total) setTimeout(showResults, 600);
+}
+
+function updateScore() {
+  document.getElementById('score-display').textContent = score;
+  document.getElementById('answered-display').textContent = answered;
+  document.getElementById('remaining-display').textContent = total - answered;
+  const pct = Math.round((answered / total) * 100);
+  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = `${answered} of ${total} completed`;
+  document.getElementById('progress-pct').textContent = pct + '%';
+}
+
+function showResults() {
+  const panel = document.getElementById('results-panel');
+  panel.classList.add('show');
+  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const pct = Math.round((score / total) * 100);
+  document.getElementById('final-score').textContent = score + '/' + total;
+  document.getElementById('final-pct').textContent = pct + '% correct';
+  document.getElementById('res-correct').textContent = score;
+  document.getElementById('res-wrong').textContent = total - score;
+}
+
+function restartQuiz() {
+  score = 0; answered = 0;
+  updateScore();
+  document.getElementById('results-panel').classList.remove('show');
+  shuffleOptions();
+  buildQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+shuffleOptions();
+buildQuiz();
+</script>
+</body>
+</html>

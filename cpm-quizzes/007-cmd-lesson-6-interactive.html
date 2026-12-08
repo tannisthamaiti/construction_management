@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 6 | Construction Cost &amp; Cost Control</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --ink:#071633;
+  --field:#0D2350;
+  --sky:#9FCCE8;
+  --sky-deep:#4E8FBF;
+  --paper:#F5F7FA;
+  --card:#FFFFFF;
+  --rule:#D6DEE8;
+  --muted:#5B6B84;
+  --bad:#C2453A;
+  --good:#1F7A5C;
+  --warn:#C8871A;
+  --shadow:0 1px 2px rgba(7,22,51,.06),0 8px 24px rgba(7,22,51,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:'Oswald',system-ui,sans-serif;font-weight:700;letter-spacing:.01em;margin:0;line-height:1.06}
+.mono{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+a{color:var(--sky-deep)}
+
+/* ---------- hero ---------- */
+.hero{background:var(--ink);color:#fff;padding:64px 0 56px;border-bottom:6px solid var(--sky)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.home-link{display:inline-block;font-family:'Oswald',system-ui,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);text-decoration:none;border:1px solid rgba(159,204,232,.45);border-radius:2px;padding:7px 14px;margin-bottom:26px;transition:background .15s,color .15s}
+.home-link:hover{background:var(--sky);color:var(--ink)}
+.home-link.on-paper{color:var(--sky-deep);border-color:var(--rule);margin-bottom:0}
+.home-link.on-paper:hover{background:var(--field);border-color:var(--field);color:#fff}
+.bottom-nav{max-width:1180px;margin:0 auto;padding:30px 28px 6px}
+.eyebrow{font-family:'Barlow Condensed','Oswald',sans-serif;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--sky);font-weight:600}
+.hero h1{font-size:clamp(38px,7vw,76px);text-transform:uppercase;margin:14px 0 0}
+.hero h1 span{display:block;color:var(--sky)}
+.hero p.lede{max-width:62ch;color:#C8D7E6;margin:22px 0 0;font-size:17px}
+.goals{display:grid;gap:0;margin-top:40px;border-top:1px solid rgba(159,204,232,.35)}
+.goal{display:grid;grid-template-columns:56px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid rgba(159,204,232,.35);align-items:baseline}
+.goal .n{font-family:'IBM Plex Mono',monospace;color:var(--sky);font-size:13px}
+.goal b{font-family:'Oswald',sans-serif;font-weight:700;letter-spacing:.02em}
+
+/* ---------- sticky ledger ---------- */
+.ledger{position:sticky;top:0;z-index:50;background:var(--field);color:#fff;border-bottom:1px solid rgba(255,255,255,.14);box-shadow:0 6px 18px rgba(7,22,51,.18)}
+.ledger-in{max-width:1180px;margin:0 auto;padding:12px 28px;display:grid;grid-template-columns:minmax(220px,1.1fr) 2.4fr;gap:26px;align-items:center}
+.ledger-title{font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
+.ledger-sub{font-size:12px;color:#A9BDD4;line-height:1.35;margin-top:2px}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.stat{border-left:2px solid rgba(159,204,232,.45);padding-left:9px}
+.stat .k{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#A9BDD4;white-space:nowrap}
+.stat .v{font-family:'IBM Plex Mono',monospace;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:1px}
+.v.bad{color:#FF9E95}.v.good{color:#7FE0BC}
+.scrub{display:flex;align-items:center;gap:12px;margin-top:9px}
+.scrub input[type=range]{flex:1;accent-color:var(--sky);height:4px}
+.scrub label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#A9BDD4;white-space:nowrap}
+.readout{grid-column:1/-1;font-size:12.5px;color:#CFE0EE;border-top:1px solid rgba(255,255,255,.12);padding-top:9px;margin-top:2px}
+.readout b{color:#fff}
+
+/* ---------- layout ---------- */
+.shell{max-width:1180px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:206px 1fr;gap:44px;align-items:start}
+nav.toc{position:sticky;top:150px;padding:34px 0;font-size:13.5px}
+nav.toc .grp{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+nav.toc a{display:block;padding:4px 0 4px 11px;border-left:2px solid var(--rule);color:var(--ink);text-decoration:none}
+nav.toc a:hover{border-left-color:var(--sky-deep);color:var(--sky-deep)}
+main{padding:34px 0 90px;min-width:0}
+
+/* ---------- sections ---------- */
+section{margin-bottom:56px;scroll-margin-top:150px}
+.sec-head{border-top:3px solid var(--ink);padding-top:14px;margin-bottom:26px}
+.sec-head .num{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--sky-deep);letter-spacing:.08em}
+.sec-head h2{font-size:clamp(26px,3.6vw,40px);text-transform:uppercase;margin-top:6px}
+h3{font-size:22px;margin:38px 0 4px}
+h3 .tag{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.06em;display:block;font-weight:400;margin-bottom:5px;text-transform:uppercase}
+h4{font-size:15px;letter-spacing:.06em;text-transform:uppercase;margin:22px 0 6px;color:var(--field)}
+p{margin:10px 0}
+ul{margin:8px 0;padding-left:20px}
+li{margin:5px 0}
+.pdf-block{border-left:3px solid var(--sky);background:#EDF3F9;padding:14px 18px;margin:14px 0;border-radius:0 4px 4px 0}
+.pdf-block p:first-child{margin-top:0}.pdf-block p:last-child{margin-bottom:0}
+.obj{font-weight:600}
+
+/* ---------- example box ---------- */
+.ex{background:var(--card);border:1px solid var(--rule);border-radius:6px;box-shadow:var(--shadow);margin:20px 0;overflow:hidden}
+.ex-head{background:var(--field);color:#fff;padding:9px 18px;font-family:'Oswald',sans-serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+.ex-body{padding:18px 20px}
+.calc{font-family:'IBM Plex Mono',monospace;font-size:14px;background:#F2F5F9;border:1px solid var(--rule);border-radius:4px;padding:12px 14px;margin:10px 0;white-space:pre-wrap;line-height:1.75}
+.interp{border-left:3px solid var(--good);padding:2px 0 2px 14px;margin:12px 0 2px;font-size:15px}
+.interp.bad-i{border-left-color:var(--bad)}
+.flag{display:inline-block;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:var(--warn);color:#fff;padding:2px 9px;border-radius:3px;vertical-align:2px;margin-left:8px}
+
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--card);border:1px solid var(--rule)}
+caption{caption-side:top;text-align:left;font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-bottom:7px}
+th,td{padding:8px 12px;border-bottom:1px solid var(--rule);text-align:left}
+th{background:#EDF1F6;font-family:'Oswald',sans-serif;font-weight:500;font-size:12px;letter-spacing:.07em;text-transform:uppercase}
+td.n,th.n{text-align:right;font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+tr.total td{border-top:2px solid var(--ink);font-weight:600;background:#EDF1F6}
+.neg{color:var(--bad)}.pos{color:var(--good)}
+
+/* ---------- figures ---------- */
+figure{margin:22px 0;background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:16px 18px 12px;box-shadow:var(--shadow)}
+figcaption{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.05em;color:var(--muted);text-transform:uppercase;margin-bottom:12px;border-bottom:1px solid var(--rule);padding-bottom:9px}
+figcaption b{color:var(--ink)}
+.cbox{position:relative;height:340px}
+.cbox.tall{height:400px}
+.fig-note{font-size:12.5px;color:var(--muted);margin:10px 0 0;border-top:1px solid var(--rule);padding-top:9px}
+
+/* ---------- before/after ---------- */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin:16px 0;background:var(--card)}
+.ba>div{padding:14px 18px}
+.ba .before{background:#FBF1F0;border-right:1px solid var(--rule)}
+.ba .after{background:#EFF7F3}
+.ba h5{font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 7px;color:var(--muted)}
+.ba .before h5{color:var(--bad)}.ba .after h5{color:var(--good)}
+.metric{font-family:'IBM Plex Mono',monospace;font-size:13px;margin-top:9px;padding-top:9px;border-top:1px solid rgba(7,22,51,.1)}
+
+/* ---------- trends ---------- */
+.trend{border-top:1px solid var(--rule);padding:16px 0}
+.trend h4{margin:0 0 4px;font-size:16px;text-transform:none;letter-spacing:0;font-family:'Oswald',sans-serif;color:var(--ink)}
+.vignette{background:#EDF3F9;border-left:3px solid var(--sky-deep);padding:11px 16px;margin-top:10px;font-size:14.5px}
+.vignette b{font-family:'Oswald',sans-serif;letter-spacing:.06em;font-size:12px;text-transform:uppercase;display:block;color:var(--sky-deep);margin-bottom:3px}
+
+/* ---------- problems ---------- */
+.prob{background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:15px 18px;margin:14px 0;box-shadow:var(--shadow)}
+.prob .pid{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--sky-deep);letter-spacing:.06em}
+.key{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:15px 18px;margin:14px 0}
+.key .pid{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--sky-deep)}
+details.addins{background:#FFF9EE;border:1px solid #E8D5AE;border-radius:6px;padding:14px 18px}
+details.addins summary{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.1em;font-size:13px;cursor:pointer;color:#8A6314}
+
+footer{background:var(--ink);color:#A9BDD4;padding:34px 0;font-size:13px;border-top:6px solid var(--sky)}
+footer b{color:#fff}
+
+@media (max-width:900px){
+  html{scroll-padding-top:210px}
+  .shell{grid-template-columns:1fr;gap:0}
+  nav.toc{position:static;padding:24px 0 0;columns:2;font-size:13px}
+  .ledger-in{grid-template-columns:1fr;gap:10px;padding:10px 20px}
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .ba{grid-template-columns:1fr}
+  .ba .before{border-right:0;border-bottom:1px solid var(--rule)}
+  .wrap,.shell{padding:0 20px}
+  .cbox{height:300px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+:focus-visible{outline:3px solid var(--sky-deep);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="home-link" href="index.html">&larr; Back to course hub</a>
+    <div class="eyebrow">Lesson Six &nbsp;/&nbsp; Construction Management</div>
+    <h1>Construction Cost<span>&amp; Cost Control</span></h1>
+    <p class="lede">Introduction to Project Evaluation and Continuous Improvement. This lesson explores the overview of project evaluation, continuous improvement, cost management processes, and construction cost management, worked through a single project from first pour to final closeout.</p>
+    <div class="goals">
+      <div class="goal"><span class="n">01</span><span><b>Explore</b> post-project evaluation techniques.</span></div>
+      <div class="goal"><span class="n">02</span><span><b>Understand</b> continuous improvement in cost management processes.</span></div>
+      <div class="goal"><span class="n">03</span><span><b>Examine</b> future trends in construction cost management.</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="ledger">
+  <div class="ledger-in">
+    <div>
+      <div class="ledger-title">Harbourview Commons</div>
+      <div class="ledger-sub">4-storey mixed-use, Hamilton ON &nbsp;·&nbsp; BAC $8,000,000 &nbsp;·&nbsp; 14-month baseline<br>Illustrative teaching data</div>
+      <div class="scrub">
+        <label for="mo">Month</label>
+        <input type="range" id="mo" min="1" max="15" value="8" step="1" aria-label="Reporting month">
+        <span class="mono" id="moLabel" style="font-size:13px;min-width:96px">M8</span>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="k">PV</div><div class="v mono" id="sPV">—</div></div>
+      <div class="stat"><div class="k">EV</div><div class="v mono" id="sEV">—</div></div>
+      <div class="stat"><div class="k">AC</div><div class="v mono" id="sAC">—</div></div>
+      <div class="stat"><div class="k">CV</div><div class="v mono" id="sCV">—</div></div>
+      <div class="stat"><div class="k">CPI</div><div class="v mono" id="sCPI">—</div></div>
+      <div class="stat"><div class="k">SPI</div><div class="v mono" id="sSPI">—</div></div>
+    </div>
+    <div class="readout" id="readout"></div>
+  </div>
+</div>
+
+<div class="shell">
+<nav class="toc" aria-label="Lesson contents">
+  <div class="grp">Case</div>
+  <a href="#case">The project</a>
+  <div class="grp">1 · Evaluation</div>
+  <a href="#cost">Cost analysis</a>
+  <a href="#sched">Schedule analysis</a>
+  <a href="#quality">Quality assessment</a>
+  <a href="#stake">Stakeholder feedback</a>
+  <a href="#risk">Risk management review</a>
+  <a href="#perf">Performance metrics</a>
+  <div class="grp">2 · Improvement</div>
+  <a href="#monitor">Regular monitoring</a>
+  <a href="#feedback">Feedback loops</a>
+  <a href="#standard">Standardization</a>
+  <a href="#tools">Cost control tools</a>
+  <a href="#collab">Collaborative approach</a>
+  <div class="grp">3 · Trends</div>
+  <a href="#trends">Eight future trends</a>
+  <div class="grp">Practice</div>
+  <a href="#problems">Practice problems</a>
+  <a href="#answers">Answer key</a>
+  <a href="#additions">Suggested additions</a>
+</nav>
+
+<main>
+
+<!-- ============ CASE ============ -->
+<section id="case">
+  <div class="sec-head"><div class="num">Running case study</div><h2>Harbourview Commons</h2></div>
+  <p>Every number in this lesson describes one job. <b>Harbourview Commons</b> is a four-storey mixed-use building in Hamilton, Ontario: ground-floor retail with three residential floors above, 38 units, gross floor area 4,650 m². Baseline budget at completion (BAC) is <span class="mono">$8,000,000 CAD</span>. Baseline duration is 14 months. The building was turned over in month 15.</p>
+  <p>Read the cost breakdown once. Section 1 evaluates it after the fact, Section 2 asks how the process that produced it should change, and Section 3 asks what will change the process next.</p>
+
+  <div class="tbl-wrap">
+  <table>
+    <caption>Table 0.1 &nbsp;Baseline budget by cost category (illustrative teaching data, CAD)</caption>
+    <thead><tr><th>Category</th><th>Type</th><th class="n">Budget</th><th class="n">% of BAC</th></tr></thead>
+    <tbody>
+      <tr><td>Labour</td><td>Direct</td><td class="n">1,840,000</td><td class="n">23.0%</td></tr>
+      <tr><td>Materials</td><td>Direct</td><td class="n">2,150,000</td><td class="n">26.9%</td></tr>
+      <tr><td>Equipment</td><td>Direct</td><td class="n">530,000</td><td class="n">6.6%</td></tr>
+      <tr><td>Subcontracts</td><td>Direct</td><td class="n">1,800,000</td><td class="n">22.5%</td></tr>
+      <tr><td>Site overhead</td><td>Indirect</td><td class="n">560,000</td><td class="n">7.0%</td></tr>
+      <tr><td>General conditions</td><td>Indirect</td><td class="n">480,000</td><td class="n">6.0%</td></tr>
+      <tr><td>Insurance and bonding</td><td>Indirect</td><td class="n">240,000</td><td class="n">3.0%</td></tr>
+      <tr><td>Contingency</td><td>Indirect</td><td class="n">400,000</td><td class="n">5.0%</td></tr>
+      <tr class="total"><td>Total (BAC)</td><td>—</td><td class="n">8,000,000</td><td class="n">100%</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <figure>
+    <figcaption><b>Figure 0.1</b> &nbsp;Baseline budget, direct and indirect split</figcaption>
+    <div class="cbox"><canvas id="chBudget"></canvas></div>
+    <p class="fig-note">Direct costs total $6,320,000 (79.0%). Indirect costs total $1,680,000 (21.0%). The contingency line is a budget allowance, not a scope of work, which matters when we read the variance waterfall in Figure 1.2.</p>
+  </figure>
+
+  <p>Move the <b>Month</b> slider in the bar above to any reporting period from M1 to M15. The four earned value figures recalculate live and the marker on Figure 1.1 moves with it.</p>
+</section>
+
+<!-- ============ SECTION 1 ============ -->
+<section id="sec1">
+  <div class="sec-head"><div class="num">Section 1</div><h2>Post-Project Evaluation Techniques</h2></div>
+  <p>Six techniques, applied to Harbourview Commons at closeout. Each one has an objective, a method, key components, and an outcome you can act on.</p>
+</section>
+
+<!-- 1.1 COST ANALYSIS -->
+<section id="cost">
+  <h3><span class="tag">Technique 1</span>Cost Analysis</h3>
+  <div class="pdf-block">
+    <p><span class="obj">Objective:</span> Determine whether the project was delivered within its budget.</p>
+    <p><span class="obj">How it works:</span> Compare the estimated project budget with the actual costs incurred. This includes direct costs (labour, materials) and indirect costs (overheads).</p>
+    <p><span class="obj">Key components:</span> Cost Variance, the difference between the budgeted cost and the actual cost of work performed, <b>CV = EV &minus; AC</b>. Cost Performance Index, a measure of cost efficiency, <b>CPI = EV / AC</b>.</p>
+    <p><span class="obj">Outcome:</span> Identify cost overruns, underspending, and the causes behind discrepancies. If overruns occurred, investigate whether they were due to poor forecasting, scope changes, or unforeseen risks.</p>
+  </div>
+
+  <figure>
+    <figcaption><b>Figure 1.1</b> &nbsp;Cumulative PV, EV and AC by month (the S-curve)</figcaption>
+    <div class="cbox tall"><canvas id="chS"></canvas></div>
+    <p class="fig-note">The dashed marker follows the month slider. PV stops at $8,000,000 in M14 because that is where the baseline ends. AC keeps climbing to M15 because the work did not.</p>
+  </figure>
+
+  <div class="ex">
+    <div class="ex-head">Worked example 1.1 &nbsp;·&nbsp; Cost variance at closeout</div>
+    <div class="ex-body">
+      <p>At final closeout (M15) all scope is complete, so EV equals BAC. Actual cost to date is $8,590,000.</p>
+      <div class="calc">CV = EV &minus; AC
+CV = 8,000,000 &minus; 8,590,000
+CV = &minus;590,000
+
+CPI = EV / AC
+CPI = 8,000,000 / 8,590,000
+CPI = 0.931</div>
+      <p class="interp bad-i">CPI = 0.931, so the project returned 93.1 cents of budgeted value per dollar spent, a 6.9% cost overrun of $590,000 against an $8,000,000 baseline.</p>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head">Worked example 1.2 &nbsp;·&nbsp; Where the $590,000 went</div>
+    <div class="ex-body">
+      <p>CV tells you the size of the problem. The breakdown tells you the address of it.</p>
+      <div class="tbl-wrap">
+      <table>
+        <caption>Table 1.1 &nbsp;Budget versus actual by cost category (illustrative teaching data, CAD)</caption>
+        <thead><tr><th>Category</th><th class="n">Budget</th><th class="n">Actual</th><th class="n">Variance</th><th class="n">% of variance</th></tr></thead>
+        <tbody>
+          <tr><td>Labour</td><td class="n">1,840,000</td><td class="n">2,095,000</td><td class="n neg">+255,000</td><td class="n">43.2%</td></tr>
+          <tr><td>Materials</td><td class="n">2,150,000</td><td class="n">2,368,000</td><td class="n neg">+218,000</td><td class="n">36.9%</td></tr>
+          <tr><td>Equipment</td><td class="n">530,000</td><td class="n">574,000</td><td class="n neg">+44,000</td><td class="n">7.5%</td></tr>
+          <tr><td>Subcontracts</td><td class="n">1,800,000</td><td class="n">1,912,000</td><td class="n neg">+112,000</td><td class="n">19.0%</td></tr>
+          <tr><td>Site overhead</td><td class="n">560,000</td><td class="n">638,000</td><td class="n neg">+78,000</td><td class="n">13.2%</td></tr>
+          <tr><td>General conditions</td><td class="n">480,000</td><td class="n">543,000</td><td class="n neg">+63,000</td><td class="n">10.7%</td></tr>
+          <tr><td>Insurance and bonding</td><td class="n">240,000</td><td class="n">240,000</td><td class="n">0</td><td class="n">0.0%</td></tr>
+          <tr><td>Contingency (drawn 220,000 of 400,000)</td><td class="n">400,000</td><td class="n">220,000</td><td class="n pos">&minus;180,000</td><td class="n">&minus;30.5%</td></tr>
+          <tr class="total"><td>Total</td><td class="n">8,000,000</td><td class="n">8,590,000</td><td class="n neg">+590,000</td><td class="n">100%</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="interp bad-i">Labour and materials together carry 80.1% of the overrun. The unused $180,000 of contingency is the only favourable line, and it is favourable only because the allowance was never fully drawn, not because any work was done more cheaply.</p>
+    </div>
+  </div>
+
+  <figure>
+    <figcaption><b>Figure 1.2</b> &nbsp;Variance waterfall, baseline to actual</figcaption>
+    <div class="cbox"><canvas id="chWaterfall"></canvas></div>
+    <p class="fig-note">Each bar starts where the previous one ended. Red bars add to the overrun, the green bar releases unspent contingency, and the navy bar is the net position of +$590,000.</p>
+  </figure>
+</section>
+
+<!-- 1.2 SCHEDULE ANALYSIS -->
+<section id="sched">
+  <h3><span class="tag">Technique 2</span>Schedule Analysis</h3>
+  <div class="pdf-block">
+    <p><span class="obj">Objective:</span> Assess whether the project was completed on time and understand the reasons for any delays.</p>
+    <p><span class="obj">How it works:</span> Evaluate the actual project timeline against the planned schedule, tracking milestones, task completion rates, and the final delivery date.</p>
+    <p><span class="obj">Key components:</span> Schedule Variance, the difference between planned progress and actual progress, <b>SV = EV &minus; PV</b>. Schedule Performance Index, a measure of schedule efficiency, <b>SPI = EV / PV</b>.</p>
+    <p><span class="obj">Outcome:</span> Identify if delays occurred and their causes such as resource shortages, scope creep, or unforeseen issues. Understanding the root cause helps prevent similar delays in future projects.</p>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head">Worked example 1.3 &nbsp;·&nbsp; Schedule position at the M8 gate review</div>
+    <div class="ex-body">
+      <p>At the end of month 8 the baseline says $4,400,000 of work should be earned. The site has earned $4,000,000 and spent $4,280,000.</p>
+      <div class="calc">SV = EV &minus; PV
+SV = 4,000,000 &minus; 4,400,000
+SV = &minus;400,000
+
+SPI = EV / PV
+SPI = 4,000,000 / 4,400,000
+SPI = 0.909</div>
+      <p class="interp bad-i">SPI = 0.909, so the crew is completing 90.9 cents of scheduled work for every dollar the baseline expected, roughly 9% behind plan and $400,000 of work short at the halfway gate.</p>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head">Worked example 1.4 &nbsp;·&nbsp; The M3 trap, good CPI and bad SPI at the same time <span class="flag">Counterintuitive</span></div>
+    <div class="ex-body">
+      <p>Three months in, the monthly cost report showed the project <i>under</i> budget. The site superintendent read that as good news. Here is the full picture at M3, where PV = $800,000, EV = $768,000, AC = $760,000.</p>
+      <div class="calc">CV  = 768,000 &minus; 760,000     = +8,000
+CPI = 768,000 / 760,000     = 1.011   (favourable)
+
+SV  = 768,000 &minus; 800,000     = &minus;32,000
+SPI = 768,000 / 800,000     = 0.960   (unfavourable)</div>
+      <p class="interp bad-i">The project is not under budget because it is efficient. It is under budget because it is behind: less work was put in place, so less money went out the door. CPI above 1.0 alongside SPI below 1.0 is the classic signature of a slow start, and it is the moment to add resources, not to relax.</p>
+      <p style="font-size:14px;margin-top:12px"><b>Rule of thumb for students:</b> never read CPI without SPI beside it. One index alone can only ever tell you half of a two-variable problem.</p>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head">Worked example 1.5 &nbsp;·&nbsp; The SPI that recovers on paper only <span class="flag">Counterintuitive</span></div>
+    <div class="ex-body">
+      <p>Watch SPI across the last four periods, then at closeout.</p>
+      <div class="calc">M12   SPI = 6,760,000 / 7,360,000 = 0.918
+M13   SPI = 7,240,000 / 7,760,000 = 0.933
+M14   SPI = 7,600,000 / 8,000,000 = 0.950
+M15   SPI = 8,000,000 / 8,000,000 = 1.000</div>
+      <p class="interp bad-i">SPI climbs to a perfect 1.000, and the project still finished a month late. Because PV can never exceed BAC, EV catches up to PV by definition once all scope is complete. SPI always ends at 1.0 on every project, on time or not, so it is a mid-project steering metric and worthless as a closeout verdict. The honest closeout schedule measure is the calendar: 15 months against a 14-month baseline, a 7.1% duration overrun.</p>
+    </div>
+  </div>
+
+  <figure>
+    <figcaption><b>Figure 1.3</b> &nbsp;CPI and SPI by month against the 1.00 reference line</figcaption>
+    <div class="cbox"><canvas id="chIndex"></canvas></div>
+    <p class="fig-note">Both indices sit below 1.00 from M4 onward. Note the crossover in the first three months, where CPI is above the line while SPI is already below it, and the false recovery of SPI in the final periods.</p>
+  </figure>
+</section>
+
+<!-- 1.3 QUALITY -->
+<section id="quality">
+  <h3><span class="tag">Technique 3</span>Quality Assessment</h3>
+  <div class="pdf-block">
+    <p><span class="obj">Objective:</span> Ensure the project meets the predefined quality standards.</p>
+    <p><span class="obj">How it works:</span> Review the final deliverables and verify that they meet the agreed quality criteria, specifications, and standards set at the beginning of the project.</p>
+    <p><span class="obj">Key components:</span> Inspection and testing, covering inspections, audits and product testing during and after the project. Defects and rework, tracking any defects, errors, or rework needed to achieve the desired quality.</p>
+    <p><span class="obj">Outcome:</span> Determine if quality expectations were met, identify areas for improvement, and evaluate the effectiveness of quality control processes.</p>
+  </div>
+
+  <div class="tbl-wrap">
+  <table>
+    <caption>Table 1.2 &nbsp;Defect log at closeout, 216 recorded items (illustrative teaching data, CAD)</caption>
+    <thead><tr><th>Defect type</th><th class="n">Occurrences</th><th class="n">Rework cost</th><th class="n">% of cost</th><th class="n">Cumulative %</th></tr></thead>
+    <tbody>
+      <tr><td>Concrete slab levelness out of tolerance</td><td class="n">34</td><td class="n">62,500</td><td class="n">33.5%</td><td class="n">33.5%</td></tr>
+      <tr><td>Mechanical and electrical rough-in clashes</td><td class="n">21</td><td class="n">48,200</td><td class="n">25.9%</td><td class="n">59.4%</td></tr>
+      <tr><td>Window flashing and air barrier detailing</td><td class="n">27</td><td class="n">31,700</td><td class="n">17.0%</td><td class="n">76.4%</td></tr>
+      <tr><td>Drywall and paint finish defects</td><td class="n">58</td><td class="n">19,400</td><td class="n">10.4%</td><td class="n">86.8%</td></tr>
+      <tr><td>Door hardware and millwork installation</td><td class="n">19</td><td class="n">12,300</td><td class="n">6.6%</td><td class="n">93.4%</td></tr>
+      <tr><td>Fire-stopping omissions</td><td class="n">11</td><td class="n">8,100</td><td class="n">4.3%</td><td class="n">97.7%</td></tr>
+      <tr><td>Miscellaneous punch list</td><td class="n">46</td><td class="n">4,200</td><td class="n">2.3%</td><td class="n">100.0%</td></tr>
+      <tr class="total"><td>Total</td><td class="n">216</td><td class="n">186,400</td><td class="n">100%</td><td class="n">—</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <figure>
+    <figcaption><b>Figure 1.4</b> &nbsp;Pareto chart of rework cost by defect type</figcaption>
+    <div class="cbox"><canvas id="chPareto"></canvas></div>
+    <p class="fig-note">Bars are rework cost against the left axis. The line is cumulative percentage against the right axis. Three of seven defect types account for 76.4% of rework cost.</p>
+  </figure>
+
+  <div class="ex">
+    <div class="ex-head">Worked example 1.6 &nbsp;·&nbsp; Counting defects versus costing them <span class="flag">Counterintuitive</span></div>
+    <div class="ex-body">
+      <p>Rank the log two ways and you get two different priority lists.</p>
+      <div class="calc">By occurrence:  drywall and paint   58 items  =  26.9% of all defects
+By cost:        drywall and paint   $19,400   =  10.4% of rework cost
+                cost per occurrence           =  $334
+
+By occurrence:  M&amp;E rough-in clash  21 items  =   9.7% of all defects
+By cost:        M&amp;E rough-in clash  $48,200   =  25.9% of rework cost
+                cost per occurrence           =  $2,295</div>
+      <p class="interp bad-i">A rough-in clash costs 6.9 times what a paint defect costs to correct, so an inspection programme tuned to the most <i>frequent</i> complaint would spend its effort on 10.4% of the problem. Rework cost drives the priority, not the defect count.</p>
+      <p style="font-size:14px;margin-top:12px"><b>Tie back to the budget:</b> the $186,400 rework total sits inside the labour and materials overruns in Table 1.1, so 31.6% of the project's $590,000 cost variance is quality failure, not estimating failure.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 1.4 STAKEHOLDER -->
+<section id="stake">
+  <h3><span class="tag">Technique 4</span>Stakeholder Feedback</h3>
+  <div class="pdf-block">
+    <p><span class="obj">Objective:</span> Evaluate stakeholder satisfaction and project outcomes from multiple perspectives.</p>
+    <p><span class="obj">How it works:</span> Collect feedback from stakeholders such as clients, project team members, contractors, and other involved parties to assess their satisfaction with the project process and outcome.</p>
+    <p><span class="obj">Key components:</span> Surveys and interviews, to gather qualitative and quantitative data on stakeholders' experiences. Engagement and communication, analysing how well the project engaged stakeholders and whether communication met their expectations.</p>
+    <p><span class="obj">Outcome:</span> Provide insight into the overall perception of the project's success, identify any issues with relationships or expectations, and inform future communication strategies.</p>
+  </div>
+
+  <div class="tbl-wrap">
+  <table>
+    <caption>Table 1.3 &nbsp;Closeout survey, mean score out of 5, 31 respondents across 5 groups (illustrative teaching data)</caption>
+    <thead><tr><th>Group</th><th class="n">n</th><th class="n">Communication</th><th class="n">Cost transparency</th><th class="n">Schedule management</th><th class="n">Final quality</th><th class="n">Group mean</th></tr></thead>
+    <tbody>
+      <tr><td>Owner and client team</td><td class="n">4</td><td class="n">4.2</td><td class="n">3.1</td><td class="n">2.8</td><td class="n">4.0</td><td class="n">3.53</td></tr>
+      <tr><td>Design consultants</td><td class="n">6</td><td class="n">3.8</td><td class="n">3.4</td><td class="n">3.0</td><td class="n">4.1</td><td class="n">3.58</td></tr>
+      <tr><td>Trade contractors</td><td class="n">11</td><td class="n">3.3</td><td class="n">2.6</td><td class="n">2.5</td><td class="n">3.6</td><td class="n">3.00</td></tr>
+      <tr><td>Site team</td><td class="n">7</td><td class="n">4.0</td><td class="n">3.0</td><td class="n">2.9</td><td class="n">3.9</td><td class="n">3.45</td></tr>
+      <tr><td>Building operator and tenant rep</td><td class="n">3</td><td class="n">3.6</td><td class="n">3.3</td><td class="n">3.2</td><td class="n">4.3</td><td class="n">3.60</td></tr>
+      <tr class="total"><td>Dimension mean</td><td class="n">31</td><td class="n">3.78</td><td class="n">3.08</td><td class="n">2.88</td><td class="n">3.98</td><td class="n">3.43</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <figure>
+    <figcaption><b>Figure 1.5</b> &nbsp;Satisfaction by stakeholder group and dimension</figcaption>
+    <div class="cbox tall"><canvas id="chStake"></canvas></div>
+    <p class="fig-note">Scale 1 (very dissatisfied) to 5 (very satisfied). Read the chart in columns for group differences and in colours for dimension differences.</p>
+  </figure>
+
+  <div class="ex">
+    <div class="ex-head">Worked example 1.7 &nbsp;·&nbsp; Reading the survey against the cost record</div>
+    <div class="ex-body">
+      <div class="calc">Lowest dimension overall   schedule management   2.88 / 5
+Highest dimension overall  final quality         3.98 / 5
+Lowest single cell         trade contractors,
+                           cost transparency     2.60 / 5
+Spread, best to worst group                      0.60 points</div>
+      <p class="interp bad-i">Quality scored well everywhere, which agrees with an owner who accepted the building, while schedule scored lowest in all five groups, which agrees with the one-month overrun. The outlier worth acting on is trade contractor cost transparency at 2.60, the lowest cell in the survey: the group closest to the $255,000 labour overrun is the group least confident it could see cost information coming.</p>
+      <p style="font-size:14px;margin-top:12px"><b>Outcome:</b> the survey did not discover the overrun, the cost report did. What the survey adds is <i>why</i> nobody stopped it, which is a communication finding and feeds directly into Section 2.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 1.5 RISK -->
+<section id="risk">
+  <h3><span class="tag">Technique 5</span>Risk Management Review</h3>
+  <div class="pdf-block">
+    <p><span class="obj">Objective:</span> Evaluate how effectively risks were managed throughout the project.</p>
+    <p><span class="obj">How it works:</span> Analyse whether the identified risks were successfully mitigated or if any new risks emerged during the project lifecycle.</p>
+    <p><span class="obj">Key components:</span> Risk identification, reviewing how well potential risks were identified and whether any unanticipated risks occurred. Risk mitigation, evaluating how well mitigation strategies were implemented and their effectiveness.</p>
+    <p><span class="obj">Outcome:</span> Assess the success of the risk management plan, identify lessons learned about risk preparedness, and improve future risk management approaches.</p>
+  </div>
+
+  <div class="tbl-wrap">
+  <table>
+    <caption>Table 1.4 &nbsp;Risk register review, probability and impact scored 1 to 5 (illustrative teaching data)</caption>
+    <thead><tr><th>Risk</th><th class="n">P before</th><th class="n">I before</th><th class="n">Score</th><th class="n">P after</th><th class="n">I after</th><th class="n">Score</th><th class="n">Change</th></tr></thead>
+    <tbody>
+      <tr><td>R1 Winter concrete pour delays</td><td class="n">4</td><td class="n">4</td><td class="n">16</td><td class="n">3</td><td class="n">2</td><td class="n">6</td><td class="n pos">&minus;10</td></tr>
+      <tr><td>R2 Material price escalation</td><td class="n">4</td><td class="n">3</td><td class="n">12</td><td class="n">3</td><td class="n">3</td><td class="n">9</td><td class="n pos">&minus;3</td></tr>
+      <tr><td>R3 Skilled trade labour shortage</td><td class="n">3</td><td class="n">4</td><td class="n">12</td><td class="n">3</td><td class="n">3</td><td class="n">9</td><td class="n pos">&minus;3</td></tr>
+      <tr><td>R4 Late owner design changes, retail fit-out</td><td class="n">3</td><td class="n">3</td><td class="n">9</td><td class="n">4</td><td class="n">4</td><td class="n">16</td><td class="n neg">+7</td></tr>
+      <tr><td>R5 Permit and inspection delays</td><td class="n">2</td><td class="n">4</td><td class="n">8</td><td class="n">2</td><td class="n">2</td><td class="n">4</td><td class="n pos">&minus;4</td></tr>
+      <tr><td>R6 Mechanical subcontractor default</td><td class="n">2</td><td class="n">5</td><td class="n">10</td><td class="n">1</td><td class="n">4</td><td class="n">4</td><td class="n pos">&minus;6</td></tr>
+      <tr><td>R7 Soil and groundwater conditions</td><td class="n">3</td><td class="n">4</td><td class="n">12</td><td class="n">1</td><td class="n">3</td><td class="n">3</td><td class="n pos">&minus;9</td></tr>
+      <tr><td>R8 Curtain wall glazing lead times</td><td class="n">4</td><td class="n">3</td><td class="n">12</td><td class="n">2</td><td class="n">3</td><td class="n">6</td><td class="n pos">&minus;6</td></tr>
+      <tr class="total"><td>Portfolio score</td><td class="n">—</td><td class="n">—</td><td class="n">91</td><td class="n">—</td><td class="n">—</td><td class="n">57</td><td class="n pos">&minus;34</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <figure>
+    <figcaption><b>Figure 1.6</b> &nbsp;Risk heat map, probability against impact, before and after mitigation</figcaption>
+    <div class="cbox tall"><canvas id="chRisk"></canvas></div>
+    <p class="fig-note">Hollow markers are the pre-mitigation position, solid markers the post-mitigation position. Movement toward the bottom left is successful mitigation. R4 moved the wrong way.</p>
+  </figure>
+
+  <div class="ex">
+    <div class="ex-head">Worked example 1.8 &nbsp;·&nbsp; The risk that got worse</div>
+    <div class="ex-body">
+      <div class="calc">Portfolio score before mitigation   91
+Portfolio score after mitigation    57
+Reduction                           34 points, 37.4%
+
+R4 late owner design changes
+  before  P3 x I3 = 9
+  after   P4 x I4 = 16
+  change  +7, the only increase in the register</div>
+      <p class="interp bad-i">A 37.4% portfolio reduction looks like a well-run risk plan, and seven of eight risks moved the right way. The single risk that moved the wrong way is the one that was under-scored at the outset: retail fit-out changes were logged as a moderate design nuisance, then arrived as three change orders in months 9 to 11 that drove rework, resequencing, and a share of the labour overrun.</p>
+      <p style="font-size:14px;margin-top:12px"><b>Lesson for the register:</b> a portfolio average hides the tail. Review the register by exception, one line at a time, and pay attention to any risk whose score rose during delivery, because that is a risk the team misread rather than mismanaged.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 1.6 PERFORMANCE METRICS -->
+<section id="perf">
+  <h3><span class="tag">Technique 6</span>Performance Metrics</h3>
+  <div class="pdf-block">
+    <p><span class="obj">Objective:</span> Use measurable criteria to evaluate project success.</p>
+    <p><span class="obj">How it works:</span> Performance metrics are specific, quantifiable measures that reflect the project's objectives and success factors. Key Performance Indicators are used to assess project performance.</p>
+    <p><span class="obj">Key components:</span> Cost Variance and Schedule Variance, which assess the financial and temporal efficiency of the project. Quality metrics, which could include defect rates, customer satisfaction surveys, or product testing results.</p>
+    <p><span class="obj">Outcome:</span> Evaluate whether the project met its primary performance goals. If performance was subpar, determine why certain KPIs were not met and suggest corrective actions.</p>
+  </div>
+
+  <div class="ex">
+    <div class="ex-head">Worked example 1.9 &nbsp;·&nbsp; The Harbourview Commons KPI scorecard</div>
+    <div class="ex-body">
+      <p>Every figure below has already been derived in this section. A scorecard is not new measurement, it is the same measurement assembled so a reader can see the whole job at once.</p>
+      <div class="tbl-wrap">
+      <table>
+        <caption>Table 1.5 &nbsp;Closeout scorecard against target (illustrative teaching data)</caption>
+        <thead><tr><th>KPI</th><th class="n">Target</th><th class="n">Actual</th><th class="n">Result</th></tr></thead>
+        <tbody>
+          <tr><td>Cost variance (CV)</td><td class="n">&ge; 0</td><td class="n">&minus;590,000</td><td class="n neg">Missed</td></tr>
+          <tr><td>Cost performance index (CPI)</td><td class="n">&ge; 1.00</td><td class="n">0.931</td><td class="n neg">Missed</td></tr>
+          <tr><td>Schedule variance (SV) at M14</td><td class="n">&ge; 0</td><td class="n">&minus;400,000</td><td class="n neg">Missed</td></tr>
+          <tr><td>Duration</td><td class="n">14 months</td><td class="n">15 months</td><td class="n neg">Missed</td></tr>
+          <tr><td>Rework cost as % of BAC</td><td class="n">&le; 1.5%</td><td class="n">2.33%</td><td class="n neg">Missed</td></tr>
+          <tr><td>Defect density per 1,000 m²</td><td class="n">&le; 40</td><td class="n">46.5</td><td class="n neg">Missed</td></tr>
+          <tr><td>Stakeholder satisfaction, overall mean</td><td class="n">&ge; 3.50</td><td class="n">3.43</td><td class="n neg">Missed</td></tr>
+          <tr><td>Stakeholder satisfaction, final quality</td><td class="n">&ge; 3.50</td><td class="n">3.98</td><td class="n pos">Met</td></tr>
+          <tr><td>Risk portfolio score reduction</td><td class="n">&ge; 30%</td><td class="n">37.4%</td><td class="n pos">Met</td></tr>
+          <tr><td>Lost-time incidents</td><td class="n">0</td><td class="n">0</td><td class="n pos">Met</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="calc">Rework as % of BAC   = 186,400 / 8,000,000        = 2.33%
+Defect density       = 216 defects / 4,650 m² x 1,000 = 46.5 per 1,000 m²</div>
+      <p class="interp bad-i">Three KPIs met, seven missed. The pattern is consistent rather than random: everything relating to cost and time failed, everything relating to the finished product and to safety passed. Harbourview Commons delivered the right building by the wrong route, which tells you the corrective action belongs in the cost management <i>process</i>, and that is exactly where Section 2 goes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 2 ============ -->
+<section id="sec2">
+  <div class="sec-head"><div class="num">Section 2</div><h2>Continuous Improvement in Cost Management Processes</h2></div>
+  <p>Section 1 judged one project. Section 2 changes the process so the next one reads differently. Five strategies, each shown as the practice before the Harbourview review and the practice adopted after it, with the change that was actually measured.</p>
+</section>
+
+<section id="monitor">
+  <h3><span class="tag">Strategy 1</span>Regular Monitoring and Reporting</h3>
+  <div class="pdf-block">
+    <p><span class="obj">Purpose:</span> The foundation of effective cost management is consistent tracking. Regularly comparing actual expenditures to the planned budget lets project managers identify discrepancies or potential issues before they escalate.</p>
+    <p><span class="obj">Implementation:</span> Set regular intervals for reviewing project costs, weekly or monthly. Use dashboards or detailed reports to highlight variances and trends. Establish a clear process for tracking direct and indirect costs including labour, materials, overhead and unexpected contingencies. Make adjustments based on the feedback from these reports.</p>
+    <p><span class="obj">Benefits:</span> Provides early warning signs of potential budget overruns, allowing corrective action in time to minimise impact.</p>
+  </div>
+  <div class="ba">
+    <div class="before"><h5>Before</h5>Cost reports were assembled monthly and issued roughly three weeks after month end, built by hand from accounting exports. The month 5 slab levelness overrun was visible in the data on day 1 of month 6 and reached the project manager on day 24.
+      <div class="metric">Variance detection lag: <b>24 days</b><br>Repeat occurrences before correction: <b>3 floors</b></div></div>
+    <div class="after"><h5>After</h5>Cost-to-date dashboard refreshed weekly against a fixed variance threshold, with an exception report issued the next working day whenever any cost code exceeds 5% of its committed value.
+      <div class="metric">Variance detection lag: <b>6 days</b><br>Repeat occurrences before correction: <b>1 floor</b><br>Avoided rework, floors 3 and 4: <b>$38,000</b></div></div>
+  </div>
+</section>
+
+<section id="feedback">
+  <h3><span class="tag">Strategy 2</span>Feedback Loops</h3>
+  <div class="pdf-block">
+    <p><span class="obj">Purpose:</span> A feedback loop enables the collection of data and insights from project stakeholders, helping identify gaps or inefficiencies in the cost management process. Continuous feedback ensures improvements are based on real-world experience and lessons learned.</p>
+    <p><span class="obj">Implementation:</span> Create structured channels for team members, contractors and clients to give feedback on the cost management process. Encourage open discussion of budget challenges including unforeseen costs and scope changes. Use post-project reviews to identify successful strategies and areas needing improvement.</p>
+    <p><span class="obj">Benefits:</span> Improves decision-making by ensuring adjustments are based on diverse insights and experiences.</p>
+  </div>
+  <div class="ba">
+    <div class="before"><h5>Before</h5>No structured channel. Trades raised cost concerns verbally at the weekly coordination meeting, where they competed with sequencing and access issues and were rarely minuted. This is the practice that produced the 2.60 out of 5 trade contractor cost transparency score in Table 1.3.
+      <div class="metric">Cost suggestions formally logged: <b>3 per quarter</b><br>Change order dispute cycle: <b>19 days</b></div></div>
+    <div class="after"><h5>After</h5>Biweekly cost review with trade foremen present, a standing agenda item for anticipated cost pressure, and a closeout survey issued to every party within two weeks of substantial performance.
+      <div class="metric">Cost suggestions formally logged: <b>17 per quarter</b><br>Adopted on next project: <b>9 of 14 reviewed</b><br>Change order dispute cycle: <b>8 days</b><br>Avoided cost, next project: <b>$71,000</b></div></div>
+  </div>
+</section>
+
+<section id="standard">
+  <h3><span class="tag">Strategy 3</span>Process Standardization</h3>
+  <div class="pdf-block">
+    <p><span class="obj">Purpose:</span> Standardising cost management procedures across projects ensures consistency, efficiency and scalability. When teams use the same approach they work faster, reduce errors, and can apply lessons learned from previous projects.</p>
+    <p><span class="obj">Implementation:</span> Develop standard operating procedures for budgeting, monitoring and reporting costs. Ensure all project teams are trained in these standardised processes and tools. Refine processes based on past projects, incorporating stakeholder feedback to eliminate unnecessary complexity.</p>
+    <p><span class="obj">Benefits:</span> Increased efficiency, reduced risk of mistakes, and easier replication of cost management practices across multiple projects.</p>
+  </div>
+  <div class="ba">
+    <div class="before"><h5>Before</h5>Each project manager used a personal budget template. Three different cost code structures were live across the office, so Harbourview's labour line could not be compared against the two previous mixed-use builds without manual remapping.
+      <div class="metric">Estimate preparation: <b>46 hours</b><br>Invoice coding error rate: <b>7.2%</b><br>Cost code structures in use: <b>3</b></div></div>
+    <div class="after"><h5>After</h5>One documented SOP for budgeting, monitoring and reporting, with a single work breakdown structure cost code list applied to every project and a half-day onboarding session for each project team.
+      <div class="metric">Estimate preparation: <b>28 hours</b><br>Invoice coding error rate: <b>1.9%</b><br>Cost code structures in use: <b>1</b></div></div>
+  </div>
+</section>
+
+<section id="tools">
+  <h3><span class="tag">Strategy 4</span>Cost Control Tools</h3>
+  <div class="pdf-block">
+    <p><span class="obj">Purpose:</span> Advanced software and automated systems are crucial for effective cost tracking and reporting. These tools allow real-time monitoring and enable quicker response to potential budget issues.</p>
+    <p><span class="obj">Implementation:</span> Use cost management software that integrates project scheduling, resource allocation and financial tracking in real time. Employ predictive analytics to foresee potential cost overruns before they occur. Enable project teams to input data consistently and give managers up-to-date reports and forecasts.</p>
+    <p><span class="obj">Benefits:</span> Real-time data ensures decisions are based on accurate, current financial information, leading to more effective cost control.</p>
+  </div>
+  <div class="ba">
+    <div class="before"><h5>Before</h5>A spreadsheet rebuilt each month by re-keying accounting exports, with the schedule held separately in scheduling software. EV had to be estimated by hand at each gate review, which is why the M8 position took eleven days to produce.
+      <div class="metric">Monthly reporting effort: <b>32 hours</b><br>Forecast error at 60% complete: <b>&plusmn;6.5%</b><br>EV calculation: <b>manual, at gates only</b></div></div>
+    <div class="after"><h5>After</h5>Integrated cost and schedule platform with live committed cost from purchase orders and subcontracts, automatic EV roll-up from the same WBS the schedule uses, and a forecast at completion recalculated on every data refresh.
+      <div class="metric">Monthly reporting effort: <b>9 hours</b><br>Forecast error at 60% complete: <b>&plusmn;2.1%</b><br>EV calculation: <b>automatic, weekly</b></div></div>
+  </div>
+</section>
+
+<section id="collab">
+  <h3><span class="tag">Strategy 5</span>Collaborative Approach</h3>
+  <div class="pdf-block">
+    <p><span class="obj">Purpose:</span> Encouraging collaboration among all project stakeholders fosters a culture of shared responsibility for cost management. It helps identify cost-saving opportunities, mitigate financial risks, and align all parties on objectives.</p>
+    <p><span class="obj">Implementation:</span> Facilitate regular team meetings where stakeholders discuss financial updates, challenges and potential savings. Create cross-functional teams to evaluate cost-saving measures such as optimising supply chains, reducing waste, or improving resource efficiency. Empower team members to suggest ways to cut costs without compromising quality.</p>
+    <p><span class="obj">Benefits:</span> By leveraging the knowledge and ideas of all team members, cost-saving opportunities are more easily identified and implemented.</p>
+  </div>
+  <div class="ba">
+    <div class="before"><h5>Before</h5>Cost was discussed between the project manager and the owner. Trades saw a fixed subcontract value and a change order process, and had no route to propose a cheaper method. The mechanical contractor knew about the rough-in clash risk in month 4 and had no forum in which raising it was their business.
+      <div class="metric">Parties in cost conversations: <b>2</b><br>Value engineering items raised: <b>1</b><br>Value engineering saving: <b>$0 net</b></div></div>
+    <div class="after"><h5>After</h5>Monthly cost workshop with owner, designer, site team and lead trades, and a cross-functional group on material logistics and waste. Any party may propose a saving, and proposals are assessed on cost and specification together so nothing is accepted by degrading scope.
+      <div class="metric">Parties in cost conversations: <b>7</b><br>Value engineering items adopted: <b>6</b><br>Value engineering saving: <b>$124,000 net</b><br>Specification reductions accepted: <b>0</b></div></div>
+  </div>
+
+  <figure>
+    <figcaption><b>Figure 2.1</b> &nbsp;Cycle time and effort before and after the process changes</figcaption>
+    <div class="cbox"><canvas id="chBA"></canvas></div>
+    <p class="fig-note">Units are given in each label. Shorter is better on every measure. The largest proportional gain is variance detection lag, down 75%, which is the measure most directly tied to catching an overrun while it can still be corrected.</p>
+  </figure>
+
+  <figure>
+    <figcaption><b>Figure 2.2</b> &nbsp;Documented saving and avoided cost by strategy</figcaption>
+    <div class="cbox"><canvas id="chSave"></canvas></div>
+    <p class="fig-note">Total $290,120 across the five strategies, against a $590,000 cost variance on Harbourview Commons. Continuous improvement recovers a share of a known loss, it does not repay it, and the point of Section 2 is that the share grows with each cycle.</p>
+  </figure>
+
+  <div class="ex">
+    <div class="ex-head">Worked example 2.1 &nbsp;·&nbsp; Costing a process change</div>
+    <div class="ex-body">
+      <p>Standardisation cut estimate preparation from 46 hours to 28 hours. The office prepares 22 estimates a year at a loaded rate of $85 per hour.</p>
+      <div class="calc">Hours saved per estimate   = 46 &minus; 28              = 18 hours
+Annual hours saved         = 18 x 22                = 396 hours
+Annual saving              = 396 x $85              = $33,660
+
+One-off cost of the change:
+  SOP development                                    = $9,500
+  Training, 14 staff x 4 hours x $85                 = $4,760
+  Total investment                                   = $14,260
+
+Payback = 14,260 / 33,660 x 12                       = 5.1 months</div>
+      <p class="interp">A process change is a capital decision like any other. Presenting it with a payback period is how you get it approved, and it is also the honest test of whether the change is worth making at all.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 3 ============ -->
+<section id="trends">
+  <div class="sec-head"><div class="num">Section 3</div><h2>Future Trends in Construction Cost Management</h2></div>
+  <p><span class="obj">Objective:</span> Anticipate the changes and advancements that will shape construction cost management in the coming years.</p>
+  <p>There is no measured data for a project that has not been built, so each trend below is shown as a short scenario: what it would have changed on Harbourview Commons, tied to a finding you have already seen in Section 1. No market figures are quoted, because none would be real.</p>
+
+  <div class="trend">
+    <h4>1 &nbsp;Technology Integration</h4>
+    <p>Increased use of technology like Building Information Modeling, Artificial Intelligence and automation to enhance cost forecasting and control.</p>
+    <div class="vignette"><b>Scenario</b>The 21 mechanical and electrical rough-in clashes in Table 1.2 were found in the field by a foreman with a tape measure, at $2,295 each. In a model-first workflow the same conflicts surface in coordination review before any duct is ordered, where the cost of the fix is drafting time. The trend does not remove the clashes, it moves the moment of discovery to the cheapest point on the curve.</div>
+  </div>
+
+  <div class="trend">
+    <h4>2 &nbsp;Sustainability Considerations</h4>
+    <p>Growing focus on cost management techniques that incorporate sustainable building practices, renewable energy and eco-friendly materials.</p>
+    <div class="vignette"><b>Scenario</b>Harbourview's budget stops at handover, so a cheaper envelope always wins on paper. If the same estimate is prepared on a whole-life basis, the window flashing and air barrier package that generated 27 defects becomes an energy performance liability the owner carries for thirty years, and the cost case for doing it properly the first time can finally be written down.</div>
+  </div>
+
+  <div class="trend">
+    <h4>3 &nbsp;Data Analytics</h4>
+    <p>Use of big data and predictive analytics to forecast costs more accurately and make better financial decisions.</p>
+    <div class="vignette"><b>Scenario</b>CPI crossed below 1.00 at M4 and stayed there. A human read that as noise for two more months. A model trained on the firm's closed projects treats a four-period downward CPI trend as a leading indicator and issues the alert at M5, which is the difference between correcting a slab process and repeating it on three floors.</div>
+  </div>
+
+  <div class="trend">
+    <h4>4 &nbsp;Cloud-based Tools</h4>
+    <p>Adoption of cloud computing for real-time access to project financials and collaborative decision-making.</p>
+    <div class="vignette"><b>Scenario</b>The 24-day reporting lag in Strategy 1 existed because the cost record lived in one office on one machine. When the same record is available to the superintendent on site and to the owner's representative at the same moment, the argument shifts from what the number is to what to do about it.</div>
+  </div>
+
+  <div class="trend">
+    <h4>5 &nbsp;Risk Management Advances</h4>
+    <p>More sophisticated methods of managing cost-related risks, such as digital twins or advanced simulation techniques.</p>
+    <div class="vignette"><b>Scenario</b>R4 was scored P3 x I3 by a group of experienced people in a room, and it arrived as P4 x I4. Simulation replaces the single point estimate with a distribution: rather than one $8,000,000 answer, the team sees the range of outcomes and how much of that range is driven by owner-side design change, which is exactly the variable that was under-weighted.</div>
+  </div>
+
+  <div class="trend">
+    <h4>6 &nbsp;Modular and Prefabricated Construction</h4>
+    <p>Increased use of prefabrication and modular techniques that streamline the construction process and reduce costs.</p>
+    <div class="vignette"><b>Scenario</b>Winter pour delays (R1) and the slab levelness defects that cost $62,500 are both consequences of doing wet, tolerance-sensitive work outdoors in Ontario in February. Prefabricated floor assemblies move that work into a heated plant with fixed jigs. The trade-off is real and must be estimated, not assumed: factory premium and craning cost against site labour hours and weather risk.</div>
+  </div>
+
+  <div class="trend">
+    <h4>7 &nbsp;Global Supply Chain Management</h4>
+    <p>Improved tracking and control of materials and resources in an increasingly globalised construction industry.</p>
+    <div class="vignette"><b>Scenario</b>R8, curtain wall glazing lead times, was mitigated the expensive way: by ordering early and carrying the material. Better visibility of the supplier's actual production queue lets the team hold a shorter buffer with the same confidence, which frees working capital without spending the schedule float it was protecting.</div>
+  </div>
+
+  <div class="trend">
+    <h4>8 &nbsp;Collaborative Contracting Models</h4>
+    <p>Shift towards more collaborative forms of contracting such as integrated project delivery, emphasising cost efficiency and risk-sharing.</p>
+    <div class="vignette"><b>Scenario</b>Under a fixed-price subcontract, the mechanical contractor's cheapest response to a rough-in clash is a change order, so information about the clash has negative value to them until the work is exposed. A contract with a shared savings pool changes that arithmetic, and the 2.60 out of 5 cost transparency score in Table 1.3 is a symptom of the commercial structure, not of the personalities on site.</div>
+  </div>
+
+  <div class="tbl-wrap" style="margin-top:30px">
+  <table>
+    <caption>Table 3.1 &nbsp;Which Harbourview finding each trend addresses (qualitative mapping, no data)</caption>
+    <thead><tr><th>Trend</th><th>Section 1 finding it acts on</th><th>Evaluation technique</th></tr></thead>
+    <tbody>
+      <tr><td>Technology integration</td><td>21 rough-in clashes, $48,200 rework</td><td>Quality assessment</td></tr>
+      <tr><td>Sustainability considerations</td><td>27 envelope detailing defects</td><td>Quality assessment</td></tr>
+      <tr><td>Data analytics</td><td>CPI below 1.00 from M4, unactioned</td><td>Cost analysis</td></tr>
+      <tr><td>Cloud-based tools</td><td>24-day variance detection lag</td><td>Performance metrics</td></tr>
+      <tr><td>Risk management advances</td><td>R4 mis-scored, +7 during delivery</td><td>Risk management review</td></tr>
+      <tr><td>Modular and prefabricated construction</td><td>R1 winter delays, $62,500 slab rework</td><td>Schedule analysis</td></tr>
+      <tr><td>Global supply chain management</td><td>R8 glazing lead times</td><td>Risk management review</td></tr>
+      <tr><td>Collaborative contracting models</td><td>Cost transparency 2.60 / 5</td><td>Stakeholder feedback</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ============ PROBLEMS ============ -->
+<section id="problems">
+  <div class="sec-head"><div class="num">Practice</div><h2>Practice Problems</h2></div>
+  <p>Nine problems, three per section. All data comes from Harbourview Commons. Answers are in the separate key that follows.</p>
+
+  <h4>Section 1 &nbsp;·&nbsp; Post-project evaluation</h4>
+  <div class="prob"><div class="pid">Problem 1.1</div><p>At the end of month 10 the project records PV = $6,080,000, EV = $5,480,000 and AC = $5,930,000. Calculate CV, CPI, SV and SPI, and write one sentence interpreting each index. State whether the project is over or under budget and ahead of or behind schedule.</p></div>
+  <div class="prob"><div class="pid">Problem 1.2</div><p>At month 3 the project shows CPI = 1.011 and SPI = 0.960. A site superintendent reads the cost report and tells the owner the job is running under budget. Explain in three to four sentences why this statement is misleading, what is actually happening, and what corrective action you would recommend at M3.</p></div>
+  <div class="prob"><div class="pid">Problem 1.3</div><p>Using the defect log in Table 1.2: (a) which three defect types would you target for a corrective quality programme and what percentage of total rework cost do they represent, (b) calculate the rework cost per occurrence for drywall and paint defects and for mechanical and electrical rough-in clashes, and (c) explain why drywall defects are not the top priority despite being the most frequent.</p></div>
+
+  <h4>Section 2 &nbsp;·&nbsp; Continuous improvement</h4>
+  <div class="prob"><div class="pid">Problem 2.1</div><p>Weekly reporting cut the variance detection lag from 24 days to 6 days. On a cost code where an undetected overrun accrues at approximately $14,500 per week, calculate the cost avoided per detected event. Show your conversion from days to weeks.</p></div>
+  <div class="prob"><div class="pid">Problem 2.2</div><p>The standardised invoice coding process reduced the coding error rate from 7.2% to 1.9%. The office processes 1,840 invoices per year and each coding error takes 1.1 hours to identify and correct at a loaded rate of $62 per hour. Calculate the annual saving, rounded to the nearest dollar.</p></div>
+  <div class="prob"><div class="pid">Problem 2.3</div><p>The integrated cost control platform cut monthly reporting effort from 32 hours to 9 hours at a loaded rate of $85 per hour. Licensing costs $1,150 per month and implementation was a one-time $18,000. Calculate (a) the annual labour saving, (b) the annual net saving after licensing, and (c) whether the implementation pays back inside two years. State one benefit of the platform from the before-and-after box that your calculation does not capture.</p></div>
+
+  <h4>Section 3 &nbsp;·&nbsp; Future trends</h4>
+  <div class="prob"><div class="pid">Problem 3.1</div><p>Risk R4, late owner design changes to the retail fit-out, was the only risk whose score rose during delivery, from 9 to 16. Name the two trends from Section 3 that would most directly have reduced this risk and justify each choice in one or two sentences. Do not name a trend that acts on a different Harbourview finding.</p></div>
+  <div class="prob"><div class="pid">Problem 3.2</div><p>Risk R8, curtain wall glazing lead times, was mitigated by ordering early and storing material on site. Identify the trend that addresses this risk, describe what would change in practice, and propose two measurable indicators you would track on the next project to prove the change worked.</p></div>
+  <div class="prob"><div class="pid">Problem 3.3</div><p>Suppose the residential floor assemblies represent 55% of the actual labour cost of $2,095,000, and prefabricating them would cut the labour hours on those assemblies by 18% while adding a $96,000 factory and craning premium to materials. Calculate the labour saving, the net effect on total cost, and state one risk in Table 1.4 that this change would reduce and one it would not.</p></div>
+</section>
+
+<!-- ============ ANSWERS ============ -->
+<section id="answers">
+  <div class="sec-head"><div class="num">Answer key</div><h2>Answer Key</h2></div>
+  <p style="color:var(--muted);font-size:14px">Instructor copy. Detach before distributing the problem set.</p>
+
+  <div class="key"><div class="pid">Answer 1.1</div>
+    <div class="calc">CV  = EV &minus; AC = 5,480,000 &minus; 5,930,000 = &minus;450,000
+CPI = EV / AC = 5,480,000 / 5,930,000 = 0.924
+SV  = EV &minus; PV = 5,480,000 &minus; 6,080,000 = &minus;600,000
+SPI = EV / PV = 5,480,000 / 6,080,000 = 0.901</div>
+    <p>CPI = 0.924, so 92.4 cents of budgeted value per dollar spent, a 7.6% cost inefficiency and $450,000 over budget for the work performed. SPI = 0.901, so 90.1 cents of scheduled work delivered per dollar planned, roughly 10% behind plan with $600,000 of planned work not yet earned. The project is over budget and behind schedule.</p>
+  </div>
+
+  <div class="key"><div class="pid">Answer 1.2</div>
+    <p>The statement is misleading because CPI compares cost to <i>work performed</i>, not to the calendar. At M3 the project has earned $768,000 against a plan of $800,000, so it is $32,000 of work short. Spending is low because output is low, not because the work is being done efficiently. The favourable CPI of 1.011 is a rounding-scale margin of $8,000, which is 0.1% of BAC and well inside estimating noise, while the schedule shortfall is four times larger. Recommended action at M3: investigate the cause of the slow start, add crew or extend hours on the critical path, and reforecast, because recovering a 4% schedule shortfall at 10% complete is far cheaper than recovering it at 60% complete. Accept full credit for any answer that identifies the cause as reduced output rather than efficiency and proposes a schedule-side correction.</p>
+  </div>
+
+  <div class="key"><div class="pid">Answer 1.3</div>
+    <p><b>(a)</b> Concrete slab levelness, mechanical and electrical rough-in clashes, and window flashing and air barrier detailing. Together $62,500 + $48,200 + $31,700 = $142,400, which is 142,400 / 186,400 = <b>76.4%</b> of total rework cost.</p>
+    <div class="calc">(b) Drywall and paint      = 19,400 / 58 = $334 per occurrence
+    M&amp;E rough-in clash    = 48,200 / 21 = $2,295 per occurrence
+    Ratio                 = 2,295 / 334 = 6.9 times</div>
+    <p><b>(c)</b> Drywall defects are 26.9% of the defect count but only 10.4% of rework cost, because each one is cheap to correct and is fixed inside normal finishing sequence. A rough-in clash costs 6.9 times as much per event because correcting it means opening completed work and resequencing trades. Quality effort should be allocated by cost exposure, not by complaint volume, otherwise the inspection programme spends most of its attention on the least expensive tenth of the problem.</p>
+  </div>
+
+  <div class="key"><div class="pid">Answer 2.1</div>
+    <div class="calc">Reduction in lag   = 24 &minus; 6              = 18 days
+Convert to weeks   = 18 / 7                = 2.571 weeks
+Cost avoided       = 2.571 x 14,500        = $37,286
+
+Round to           = $37,300 per detected event</div>
+    <p>Accept $37,286 to $37,300. Accept a five-working-day week conversion (18 / 5 = 3.6 weeks, $52,200) only if the student states the assumption explicitly, since the accrual rate is quoted per calendar week.</p>
+  </div>
+
+  <div class="key"><div class="pid">Answer 2.2</div>
+    <div class="calc">Error rate reduction  = 7.2% &minus; 1.9%          = 5.3%
+Errors avoided        = 1,840 x 0.053        = 97.52 errors
+Hours avoided         = 97.52 x 1.1          = 107.27 hours
+Annual saving         = 107.27 x 62          = $6,651</div>
+    <p>Accept $6,650 to $6,652 for rounding. A common error is applying 1.9% rather than the 5.3% difference, which gives $2,384 and should be marked as a method error, not an arithmetic one.</p>
+  </div>
+
+  <div class="key"><div class="pid">Answer 2.3</div>
+    <div class="calc">(a) Hours saved per month  = 32 &minus; 9           = 23 hours
+    Annual hours saved    = 23 x 12          = 276 hours
+    Annual labour saving  = 276 x 85         = $23,460
+
+(b) Annual licensing       = 1,150 x 12       = $13,800
+    Annual net saving      = 23,460 &minus; 13,800 = $9,660
+
+(c) Payback on $18,000     = 18,000 / 9,660   = 1.86 years
+    Inside two years?      = yes, by 1.7 months</div>
+    <p>Uncaptured benefit, any one of: forecast error at 60% complete improved from &plusmn;6.5% to &plusmn;2.1%, which reduces the size of surprises rather than the cost of reporting them; EV moved from manual at gate reviews only to automatic weekly, which is what makes the 6-day detection lag in Strategy 1 possible. Credit any answer that identifies a benefit affecting decision quality rather than administrative hours, and note for discussion that a marginal 1.86-year payback becomes clearly positive once the avoided-overrun benefit is included.</p>
+  </div>
+
+  <div class="key"><div class="pid">Answer 3.1</div>
+    <p><b>Collaborative contracting models</b> and <b>risk management advances</b> are the two expected answers.</p>
+    <p>Collaborative contracting: R4 is an owner-side risk, and a fixed-price structure gives the owner no cost signal at the moment a late change is requested. Integrated delivery with a shared savings pool puts the cost of a month-9 fit-out change in front of the party choosing to make it, which reduces probability rather than absorbing impact.</p>
+    <p>Risk management advances: R4 was mis-scored at P3 x I3 by consensus judgement. Simulation and scenario modelling test the register against a range of change-order timings and volumes, which would have exposed how sensitive the labour line is to late fit-out change and driven a higher initial score and a larger allowance.</p>
+    <p>Also creditable with strong justification: technology integration, on the grounds that a coordinated model shortens the time to price and absorb a design change. Do not credit modular construction, global supply chain management, or sustainability, which act on R1, R8 and the envelope package respectively.</p>
+  </div>
+
+  <div class="key"><div class="pid">Answer 3.2</div>
+    <p><b>Trend:</b> global supply chain management.</p>
+    <p><b>What changes:</b> the current mitigation buys certainty with money, ordering glazing early and carrying it on site, which ties up working capital, consumes lay-down area and exposes the material to damage. Supplier-level visibility of the actual production queue and shipment status lets the team hold a shorter, evidence-based buffer at the same confidence level, so the float that the early order was protecting is preserved without the carrying cost.</p>
+    <p><b>Indicators,</b> any two of: actual against quoted lead time in days per major package; days of schedule float consumed by material delivery; value of material held on site before it is required; number of delivery-driven resequencing events; variance between forecast and actual delivery date. Credit any indicator that is measurable, tied to lead time or float, and observable before the risk materialises rather than after.</p>
+  </div>
+
+  <div class="key"><div class="pid">Answer 3.3</div>
+    <div class="calc">Labour on residential assemblies = 2,095,000 x 0.55 = $1,152,250
+Labour saving at 18%             = 1,152,250 x 0.18 = $207,405
+Materials premium                                    = &minus;$96,000
+Net effect on total cost         = 207,405 &minus; 96,000  = $111,405 saving
+
+As % of BAC                      = 111,405 / 8,000,000 = 1.39%
+Revised total actual cost        = 8,590,000 &minus; 111,405 = $8,478,595</div>
+    <p><b>Risk reduced:</b> R1 winter concrete pour delays, since tolerance-sensitive work moves into a controlled plant and off the weather-exposed critical path. R3 skilled trade labour shortage is also creditable, since fewer site hours are required.</p>
+    <p><b>Risk not reduced:</b> R4 late owner design changes, since prefabrication makes late change <i>harder</i> and more expensive once assemblies are in production, so the exposure arguably rises. R2 material price escalation is also creditable, since the factory premium is itself a purchased input. Credit any answer that names a specific register line and explains the mechanism.</p>
+    <p><b>Discussion point:</b> the calculation assumes the 18% reduction applies to the full labour value of those assemblies and that no other line moves. Ask students what else changes, for example craning, site overhead duration, and design fees for a prefabrication-ready model.</p>
+  </div>
+</section>
+
+<!-- ============ ADDITIONS ============ -->
+<section id="additions">
+  <div class="sec-head"><div class="num">Outside the lesson</div><h2>Suggested Additions</h2></div>
+  <p>Everything above stays inside the source deck: its three sections, its six techniques, its five strategies, its eight trends and its four formulas. The following are not in the deck and have deliberately been kept out of the lesson body. They are listed here for you to accept or reject.</p>
+  <details class="addins" open>
+    <summary>Five things the deck does not cover</summary>
+    <ul style="margin-top:14px">
+      <li><b>Forecasting formulas.</b> The deck gives CV, CPI, SV and SPI, all of which look backward. Estimate at Completion and To-Complete Performance Index would let students answer the question a project manager actually asks at M8, which is where this job ends up. On Harbourview, EAC = BAC / CPI = 8,000,000 / 0.935 = $8,556,000 at M8, within 0.4% of the real closeout figure of $8,590,000. That is a persuasive teaching moment and it is one formula away.</li>
+      <li><b>Lessons learned register as a deliverable.</b> Section 1 produces findings and Section 2 produces process changes, but nothing in the deck names the artifact that carries a finding from one project to the next or says who owns it.</li>
+      <li><b>Change order and scope change control.</b> Risk R4 in this case study is a change control failure, and the deck's evaluation techniques can detect its cost consequence without giving students any vocabulary for the process that should have governed it.</li>
+      <li><b>Cash flow as distinct from cost.</b> The S-curve in Figure 1.1 is a cost curve. A contractor can be profitable on CPI and still insolvent on cash, and holdback under Ontario's construction lien framework makes that a live issue for this audience.</li>
+      <li><b>A named improvement cycle.</b> Section 2 describes continuous improvement without naming plan-do-check-act or any equivalent. Adding one gives the five strategies a spine, though it does introduce a framework the deck avoids.</li>
+    </ul>
+  </details>
+</section>
+
+</main>
+</div>
+
+<div class="bottom-nav"><a class="home-link on-paper" href="index.html">&larr; Back to course hub</a></div>
+
+<footer>
+  <div class="wrap">
+    <b>Lesson 6, Construction Cost &amp; Cost Control.</b> Harbourview Commons is a fictional project. Every cost, schedule, defect, survey and risk figure in this lesson is <b>illustrative teaching data</b> created to make the calculations work, and none of it is drawn from a real project, industry benchmark, published survey or market source. Content, section order, terminology and formulas follow the Lesson 6 source deck.
+  </div>
+</footer>
+
+<script>
+const K = n => '$' + (n/1000).toFixed(0) + 'K';
+const M = n => '$' + (n/1000000).toFixed(2) + 'M';
+const C = n => n.toLocaleString('en-CA');
+
+/* ---- illustrative teaching data, dollars ---- */
+const months = ['M1','M2','M3','M4','M5','M6','M7','M8','M9','M10','M11','M12','M13','M14','M15'];
+const PV = [160000,400000,800000,1360000,2000000,2720000,3520000,4400000,5280000,6080000,6800000,7360000,7760000,8000000,8000000];
+const EV = [152000,384000,768000,1292000,1880000,2530000,3240000,4000000,4750000,5480000,6180000,6760000,7240000,7600000,8000000];
+const AC = [148000,372000,760000,1300000,1940000,2660000,3430000,4280000,5120000,5930000,6700000,7350000,7780000,8120000,8590000];
+
+const ink='#071633', field='#0D2350', sky='#4E8FBF', skyLite='#9FCCE8', bad='#C2453A', good='#1F7A5C', warn='#C8871A', muted='#5B6B84', rule='#D6DEE8';
+Chart.defaults.font.family = "'IBM Plex Sans', system-ui, sans-serif";
+Chart.defaults.font.size = 12;
+Chart.defaults.color = muted;
+
+/* vertical marker plugin for the S-curve */
+const marker = {
+  id:'marker',
+  afterDatasetsDraw(c){
+    const i = c.$mo; if(i==null) return;
+    const x = c.scales.x.getPixelForValue(i);
+    const ct = c.ctx, top = c.chartArea.top, bot = c.chartArea.bottom;
+    ct.save(); ct.setLineDash([5,4]); ct.strokeStyle = warn; ct.lineWidth = 2;
+    ct.beginPath(); ct.moveTo(x, top); ct.lineTo(x, bot); ct.stroke();
+    ct.setLineDash([]); ct.fillStyle = warn;
+    ct.fillRect(x-19, top-1, 38, 17);
+    ct.fillStyle = '#fff'; ct.font = "600 11px 'IBM Plex Mono', monospace"; ct.textAlign='center';
+    ct.fillText(months[i], x, top+11);
+    ct.restore();
+  }
+};
+
+/* ---- Fig 0.1 budget ---- */
+new Chart(document.getElementById('chBudget'), {
+  type:'bar',
+  data:{
+    labels:['Labour','Materials','Equipment','Subcontracts','Site overhead','General conditions','Insurance and bonding','Contingency'],
+    datasets:[{
+      label:'Baseline budget',
+      data:[1840000,2150000,530000,1800000,560000,480000,240000,400000],
+      backgroundColor:['#0D2350','#0D2350','#0D2350','#0D2350','#9FCCE8','#9FCCE8','#9FCCE8','#9FCCE8'],
+      borderRadius:2, barPercentage:.8
+    }]
+  },
+  options:{indexAxis:'y', maintainAspectRatio:false, plugins:{legend:{display:false},
+    tooltip:{callbacks:{label:c=>'$'+C(c.raw)+' ('+(c.raw/80000).toFixed(1)+'% of BAC)'}}},
+    scales:{x:{ticks:{callback:v=>K(v)},grid:{color:rule}},y:{grid:{display:false}}}}
+});
+
+/* ---- Fig 1.1 S-curve ---- */
+const sChart = new Chart(document.getElementById('chS'), {
+  type:'line',
+  data:{labels:months, datasets:[
+    {label:'PV  Planned value', data:PV, borderColor:muted, backgroundColor:'transparent', borderDash:[7,4], borderWidth:2, pointRadius:0, tension:.35},
+    {label:'EV  Earned value',  data:EV, borderColor:sky,   backgroundColor:'rgba(78,143,191,.10)', borderWidth:3, fill:true, pointRadius:0, tension:.35},
+    {label:'AC  Actual cost',   data:AC, borderColor:bad,   backgroundColor:'transparent', borderWidth:3, pointRadius:0, tension:.35}
+  ]},
+  options:{maintainAspectRatio:false, interaction:{mode:'index',intersect:false},
+    plugins:{legend:{position:'top',labels:{boxWidth:22,usePointStyle:false}},
+      tooltip:{callbacks:{label:c=>c.dataset.label.split(' ')[0]+': $'+C(c.raw)}}},
+    scales:{y:{ticks:{callback:v=>M(v)},grid:{color:rule},title:{display:true,text:'Cumulative cost, CAD'}},
+            x:{grid:{display:false}}}},
+  plugins:[marker]
+});
+
+/* ---- Fig 1.2 CPI SPI ---- */
+const cpi = EV.map((e,i)=>+(e/AC[i]).toFixed(3));
+const spi = EV.map((e,i)=>+(e/PV[i]).toFixed(3));
+new Chart(document.getElementById('chIndex'), {
+  type:'line',
+  data:{labels:months, datasets:[
+    {label:'CPI = EV / AC', data:cpi, borderColor:bad, borderWidth:3, pointRadius:3, pointBackgroundColor:bad, tension:.3},
+    {label:'SPI = EV / PV', data:spi, borderColor:sky, borderWidth:3, pointRadius:3, pointBackgroundColor:sky, tension:.3},
+    {label:'1.00 on plan', data:new Array(15).fill(1), borderColor:ink, borderWidth:1.5, borderDash:[4,4], pointRadius:0}
+  ]},
+  options:{maintainAspectRatio:false, interaction:{mode:'index',intersect:false},
+    plugins:{legend:{position:'top'},tooltip:{callbacks:{label:c=>c.dataset.label.split(' ')[0]+': '+c.raw.toFixed(3)}}},
+    scales:{y:{min:.85,max:1.06,grid:{color:rule},title:{display:true,text:'Index value'}},x:{grid:{display:false}}}}
+});
+
+/* ---- Fig 1.3 waterfall ---- */
+new Chart(document.getElementById('chWaterfall'), {
+  type:'bar',
+  data:{labels:['Labour','Materials','Equipment','Subcontracts','Site overhead','General conditions','Insurance','Contingency released','Net variance'],
+    datasets:[{
+      data:[[0,255000],[255000,473000],[473000,517000],[517000,629000],[629000,707000],[707000,770000],[770000,770000],[770000,590000],[0,590000]],
+      backgroundColor:[bad,bad,bad,bad,bad,bad,'#B8C4D2',good,ink], borderRadius:2, barPercentage:.72
+    }]},
+  options:{maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>{
+      const d=c.raw, delta=d[1]-d[0];
+      return (delta>=0?'+':'')+'$'+C(delta)+'  (running: $'+C(d[1])+')';}}}},
+    scales:{y:{ticks:{callback:v=>'$'+C(v)},grid:{color:rule},title:{display:true,text:'Variance from baseline, CAD'}},
+            x:{grid:{display:false},ticks:{maxRotation:52,minRotation:38,font:{size:10.5}}}}}
+});
+
+/* ---- Fig 1.4 Pareto ---- */
+const pLbl=['Slab levelness','M&E rough-in clash','Flashing / air barrier','Drywall and paint','Hardware and millwork','Fire-stopping','Misc punch list'];
+const pCost=[62500,48200,31700,19400,12300,8100,4200];
+let run=0; const pCum=pCost.map(v=>{run+=v; return +(run/186400*100).toFixed(1);});
+new Chart(document.getElementById('chPareto'), {
+  data:{labels:pLbl, datasets:[
+    {type:'bar', label:'Rework cost', data:pCost, backgroundColor:field, borderRadius:2, yAxisID:'y', barPercentage:.75, order:2},
+    {type:'line', label:'Cumulative %', data:pCum, borderColor:warn, borderWidth:3, pointRadius:4, pointBackgroundColor:warn, yAxisID:'y1', tension:.15, order:1}
+  ]},
+  options:{maintainAspectRatio:false,
+    plugins:{legend:{position:'top'},tooltip:{callbacks:{label:c=>c.dataset.type==='bar'?'$'+C(c.raw):c.raw+'% cumulative'}}},
+    scales:{y:{position:'left',ticks:{callback:v=>'$'+C(v)},grid:{color:rule},title:{display:true,text:'Rework cost, CAD'}},
+            y1:{position:'right',min:0,max:100,ticks:{callback:v=>v+'%'},grid:{display:false},title:{display:true,text:'Cumulative %'}},
+            x:{grid:{display:false},ticks:{maxRotation:40,minRotation:28,font:{size:10.5}}}}}
+});
+
+/* ---- Fig 1.5 stakeholder ---- */
+new Chart(document.getElementById('chStake'), {
+  type:'bar',
+  data:{labels:['Owner and client','Design consultants','Trade contractors','Site team','Operator and tenant rep'],
+    datasets:[
+      {label:'Communication',      data:[4.2,3.8,3.3,4.0,3.6], backgroundColor:field},
+      {label:'Cost transparency',  data:[3.1,3.4,2.6,3.0,3.3], backgroundColor:sky},
+      {label:'Schedule management',data:[2.8,3.0,2.5,2.9,3.2], backgroundColor:bad},
+      {label:'Final quality',      data:[4.0,4.1,3.6,3.9,4.3], backgroundColor:good}
+    ]},
+  options:{maintainAspectRatio:false,
+    plugins:{legend:{position:'top'},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.raw.toFixed(1)+' / 5'}}},
+    scales:{y:{min:0,max:5,grid:{color:rule},title:{display:true,text:'Mean score out of 5'}},x:{grid:{display:false},ticks:{font:{size:11}}}}}
+});
+
+/* ---- Fig 1.6 risk heat map ---- */
+const rNames=['R1 Winter pours','R2 Price escalation','R3 Labour shortage','R4 Owner design changes','R5 Permit delays','R6 Sub default','R7 Soil conditions','R8 Glazing lead times'];
+const rBefore=[{x:4,y:4},{x:4,y:3},{x:3,y:4},{x:3,y:3},{x:2,y:4},{x:2,y:5},{x:3,y:4},{x:4,y:3}];
+const rAfter =[{x:3,y:2},{x:3,y:3},{x:3,y:3},{x:4,y:4},{x:2,y:2},{x:1,y:4},{x:1,y:3},{x:2,y:3}];
+new Chart(document.getElementById('chRisk'), {
+  type:'scatter',
+  data:{datasets:[
+    {label:'Before mitigation', data:rBefore, pointRadius:11, pointHoverRadius:14, backgroundColor:'rgba(194,69,58,.10)', borderColor:bad, borderWidth:2.5},
+    {label:'After mitigation',  data:rAfter,  pointRadius:11, pointHoverRadius:14, backgroundColor:'rgba(31,122,92,.85)', borderColor:good, borderWidth:2.5}
+  ]},
+  options:{maintainAspectRatio:false,
+    plugins:{legend:{position:'top'},
+      tooltip:{callbacks:{label:c=>rNames[c.dataIndex]+'  P'+c.raw.x+' x I'+c.raw.y+' = '+(c.raw.x*c.raw.y)}}},
+    scales:{
+      x:{min:.5,max:5.5,ticks:{stepSize:1,callback:v=>Number.isInteger(v)?v:''},grid:{color:rule},title:{display:true,text:'Probability, 1 rare to 5 almost certain'}},
+      y:{min:.5,max:5.5,ticks:{stepSize:1,callback:v=>Number.isInteger(v)?v:''},grid:{color:rule},title:{display:true,text:'Impact, 1 negligible to 5 severe'}}}}
+});
+
+/* ---- Fig 2.1 before after ---- */
+new Chart(document.getElementById('chBA'), {
+  type:'bar',
+  data:{labels:['Variance detection lag (days)','Change order dispute cycle (days)','Estimate preparation (hours)','Monthly cost reporting (hours)'],
+    datasets:[
+      {label:'Before', data:[24,19,46,32], backgroundColor:bad, borderRadius:2, barPercentage:.72},
+      {label:'After',  data:[6,8,28,9],   backgroundColor:good, borderRadius:2, barPercentage:.72}
+    ]},
+  options:{indexAxis:'y', maintainAspectRatio:false,
+    plugins:{legend:{position:'top'},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.raw}}},
+    scales:{x:{grid:{color:rule},title:{display:true,text:'Days or hours, see label'}},y:{grid:{display:false},ticks:{font:{size:11}}}}}
+});
+
+/* ---- Fig 2.2 savings ---- */
+new Chart(document.getElementById('chSave'), {
+  type:'bar',
+  data:{labels:['Regular monitoring','Feedback loops','Process standardization','Cost control tools','Collaborative approach'],
+    datasets:[{label:'Documented saving and avoided cost', data:[38000,71000,33660,23460,124000], backgroundColor:[field,field,field,field,sky], borderRadius:2, barPercentage:.7}]},
+  options:{maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'$'+C(c.raw)}}},
+    scales:{y:{ticks:{callback:v=>'$'+C(v)},grid:{color:rule},title:{display:true,text:'CAD'}},
+            x:{grid:{display:false},ticks:{maxRotation:28,minRotation:0,font:{size:10.5}}}}}
+});
+
+/* ---- ledger scrubber ---- */
+const el = id => document.getElementById(id);
+function setLedger(i){
+  const pv=PV[i], ev=EV[i], ac=AC[i];
+  const cv=ev-ac, c=ev/ac, s=ev/pv;
+  el('moLabel').textContent = i===14 ? 'M15 closeout' : months[i];
+  el('sPV').textContent = M(pv);
+  el('sEV').textContent = M(ev);
+  el('sAC').textContent = M(ac);
+  el('sCV').textContent = (cv>=0?'+':'\u2212')+'$'+C(Math.abs(cv));
+  el('sCV').className = 'v mono ' + (cv>=0?'good':'bad');
+  el('sCPI').textContent = c.toFixed(3);
+  el('sCPI').className = 'v mono ' + (c>=1?'good':'bad');
+  el('sSPI').textContent = s.toFixed(3);
+  el('sSPI').className = 'v mono ' + (s>=1?'good':'bad');
+
+  let note;
+  if(i===14){
+    note = '<b>M15, closeout.</b> All scope complete, so EV equals BAC and SPI reads a perfect 1.000 on a project that finished a month late. CPI = 0.931 is the verdict that survives: $590,000 over budget, 6.9% of BAC.';
+  } else if(i<3){
+    note = '<b>'+months[i]+'.</b> CPI = '+c.toFixed(3)+' is above 1.00 and SPI = '+s.toFixed(3)+' is below it. Under budget only because the work is behind. See worked example 1.4.';
+  } else if(i===3){
+    note = '<b>M4.</b> CPI crosses below 1.00 for the first time and stays there for the rest of the job. This is the period a trend alert should have fired.';
+  } else if(i===7){
+    note = '<b>M8, halfway gate review.</b> CV = \u2212$280,000 and SV = \u2212$400,000. Over budget and behind schedule at the point where correction is still affordable.';
+  } else if(i>=11){
+    note = '<b>'+months[i]+'.</b> SPI is recovering toward 1.000 because PV is capped at BAC, not because the project caught up. Do not read a late-period SPI as good news.';
+  } else {
+    note = '<b>'+months[i]+'.</b> CV = \u2212$'+C(Math.abs(cv))+', so the project has spent $'+C(Math.abs(cv))+' more than the value of the work put in place. CPI = '+c.toFixed(3)+', SPI = '+s.toFixed(3)+'.';
+  }
+  el('readout').innerHTML = note;
+  sChart.$mo = i; sChart.update('none');
+}
+el('mo').addEventListener('input', e => setLedger(+e.target.value - 1));
+setLedger(7);
+</script>
+</body>
+</html>

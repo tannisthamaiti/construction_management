@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>011-CMD Lessons 1&ndash;7 Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E1B2C;
+  --paper:#EDEFF3;
+  --card:#FFFFFF;
+  --rule:#C7CEDA;
+  --steel:#5B7C99;
+  --hivis:#F2B705;
+  --signal:#E8503A;
+  --signal-soft:#FBE9E6;
+  --good:#2E7D5B;
+  --good-soft:#E4F1EA;
+  --muted:#5A6676;
+  --sans:"Barlow","Helvetica Neue",Arial,sans-serif;
+  --cond:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:17px;line-height:1.55;font-variant-numeric:tabular-nums}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+a{color:var(--ink)}
+
+/* masthead */
+.mast{background:var(--ink);color:#fff;padding:36px 0 32px}
+.mast .kicker{font-family:var(--cond);font-size:19px;letter-spacing:.04em;color:var(--hivis);margin:0 0 6px}
+.mast h1{font-family:var(--cond);font-weight:700;text-transform:uppercase;
+  font-size:clamp(34px,6.6vw,64px);line-height:.94;margin:0 0 12px}
+.mast p{margin:0;max-width:64ch;color:#C6D0DE}
+.home-link{display:inline-block;font-family:var(--cond);font-size:17px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--hivis);text-decoration:none;border:1px solid #35496380;border-radius:2px;padding:6px 13px;margin-bottom:20px;
+  transition:background .15s,color .15s}
+.home-link:hover{background:var(--hivis);color:var(--ink);border-color:var(--hivis)}
+.home-link.on-paper{color:var(--muted);border-color:var(--rule);margin:0}
+.home-link.on-paper:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.bottom-nav{padding:26px 0 10px}
+
+/* sticky score */
+.scorebar{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff;
+  box-shadow:0 4px 14px rgba(14,27,44,.22)}
+.sb-in{max-width:980px;margin:0 auto;padding:9px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tally{font-family:var(--cond);font-size:19px;color:#B9C6D6;display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.tally span.p{white-space:nowrap}
+.tally b{color:var(--hivis);font-size:22px}
+.tally .tot{color:#fff;border-left:1px solid #354963;padding-left:12px}
+.tally .tot b{color:#fff}
+.sb-in .sp{flex:1;min-width:10px}
+.scorebar button{font-family:var(--cond);font-size:16px;letter-spacing:.04em;text-transform:uppercase;
+  background:transparent;color:var(--hivis);border:1px solid #35496380;padding:6px 13px;border-radius:2px;cursor:pointer}
+.scorebar button:hover{background:var(--hivis);color:var(--ink);border-color:var(--hivis)}
+.prog{height:4px;background:#233149}
+.prog span{display:block;height:100%;width:0;background:var(--hivis);transition:width .3s}
+
+/* intro */
+.intro{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--hivis);
+  border-radius:4px;padding:18px 22px;margin:26px 0 0}
+.intro p{margin:0 0 8px;max-width:none;font-size:16px}
+.intro p:last-child{margin-bottom:0}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.jump a{font-family:var(--cond);font-size:17px;text-decoration:none;border:1px solid var(--rule);
+  color:var(--muted);padding:5px 12px;border-radius:2px}
+.jump a:hover{border-color:var(--ink);color:var(--ink)}
+
+/* part heads */
+.part{margin:38px 0 18px;padding-bottom:10px;border-bottom:3px solid var(--ink);scroll-margin-top:64px}
+.part .kicker{font-family:var(--cond);font-size:17px;letter-spacing:.1em;text-transform:uppercase;color:var(--steel)}
+.part h2{font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:clamp(25px,4vw,38px);
+  line-height:1;margin:3px 0 0}
+.part p{margin:7px 0 0;color:var(--muted);font-size:15.5px}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:16px 20px;margin-bottom:13px}
+.q-head{display:flex;gap:11px;align-items:baseline}
+.q-num{font-family:var(--cond);font-size:21px;color:var(--steel);flex-shrink:0}
+.q-text{margin:0;font-size:16.5px;font-weight:500;max-width:none}
+.q-tag{margin-left:auto;flex-shrink:0;font-family:var(--cond);font-size:15px;color:var(--muted);
+  background:var(--paper);border:1px solid var(--rule);padding:1px 9px;border-radius:2px;white-space:nowrap}
+.opts{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.opt{width:100%;display:flex;gap:10px;align-items:baseline;text-align:left;
+  border:1px solid var(--rule);background:#fff;border-radius:3px;padding:9px 13px;
+  font-family:inherit;font-size:16px;color:inherit;cursor:pointer;transition:border-color .12s,background .12s}
+.opt:hover:not(:disabled){border-color:var(--steel);background:#F4F7FA}
+.opt:disabled{cursor:default}
+.opt .l{font-family:var(--cond);font-size:18px;color:var(--muted);flex-shrink:0;min-width:1.5em}
+.opt.correct{border-color:var(--good);background:var(--good-soft)}
+.opt.correct .l{color:var(--good)}
+.opt.wrong{border-color:var(--signal);background:var(--signal-soft)}
+.opt.wrong .l{color:var(--signal)}
+.why{display:none;margin-top:11px;padding:11px 14px;background:var(--ink);color:#DCE4EE;
+  border-radius:3px;font-size:15.5px}
+.why.show{display:block}
+.why b{color:var(--hivis)}
+
+.done{background:var(--ink);color:#fff;border-radius:4px;padding:20px 24px;margin-top:26px;display:none}
+.done.show{display:block}
+.done h3{font-family:var(--cond);font-size:26px;text-transform:uppercase;margin:0 0 6px;color:var(--hivis)}
+.done p{margin:5px 0;color:#DCE4EE;max-width:none;font-size:16px}
+
+footer{background:var(--ink);color:#8FA3BA;padding:28px 0;font-size:14.5px;margin-top:36px}
+footer b{color:#fff}
+
+@media print{
+  .scorebar,.jump,.home-link{display:none}
+  .why{display:block;background:#fff;color:#000;border:1px solid #999}
+  .why b{color:#000}
+  .q{page-break-inside:avoid}
+  body{background:#fff}
+}
+@media(max-width:620px){
+  .q{padding:14px 15px}
+  .q-tag{margin-left:0;order:3}
+  .tally{font-size:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <a class="home-link" href="index.html">&larr; Back to course hub</a>
+    <p class="kicker">Construction Industry &amp; Environment / Lessons One to Seven</p>
+    <h1>70-Question<br>Lesson Quiz</h1>
+    <p>Ten auto-graded questions from each of the seven lesson documents &mdash; sustainable construction foundations,
+    environmental impacts, sustainable design principles, sustainable construction practices, case studies,
+    stakeholder engagement and regulation, and emerging trends and technologies. Pick an answer and it locks,
+    marks itself, and explains why.</p>
+  </div>
+</header>
+
+<div class="scorebar">
+  <div class="sb-in">
+    <div class="tally">
+      <span class="p">L1 <b id="t-0">0</b>/10</span>
+      <span class="p">L2 <b id="t-1">0</b>/10</span>
+      <span class="p">L3 <b id="t-2">0</b>/10</span>
+      <span class="p">L4 <b id="t-3">0</b>/10</span>
+      <span class="p">L5 <b id="t-4">0</b>/10</span>
+      <span class="p">L6 <b id="t-5">0</b>/10</span>
+      <span class="p">L7 <b id="t-6">0</b>/10</span>
+      <span class="p tot">Total <b id="t-all">0</b>/70</span>
+    </div>
+    <div class="sp"></div>
+    <button type="button" id="btn-show">Show all answers</button>
+    <button type="button" id="btn-reset">Reset</button>
+  </div>
+  <div class="prog"><span id="bar"></span></div>
+</div>
+
+<div class="wrap">
+  <div class="intro">
+    <p><b>Every question comes from the lesson documents.</b> Ten questions per lesson, seventy in total, drawn from
+    each of the three sections in every lesson. Each explanation names the slide it comes from and quotes the lesson
+    wherever it states something in its own words, so a wrong answer tells you exactly which slide to go back to.</p>
+    <p>Correct answers are spread across all four positions in every lesson, so the letter pattern gives nothing away.</p>
+    <div class="jump">
+      <a href="#p0">L1 &middot; Intro to sustainable construction</a>
+      <a href="#p1">L2 &middot; Environmental impacts</a>
+      <a href="#p2">L3 &middot; Sustainable design</a>
+      <a href="#p3">L4 &middot; Sustainable practices</a>
+      <a href="#p4">L5 &middot; Case studies</a>
+      <a href="#p5">L6 &middot; Stakeholders &amp; regulation</a>
+      <a href="#p6">L7 &middot; Emerging trends</a>
+    </div>
+  </div>
+
+  <div id="mount"></div>
+
+  <div class="done" id="done">
+    <h3>All 70 answered</h3>
+    <p id="done-line"></p>
+    <p>Use <b>Show all answers</b> to read every explanation in one pass, or <b>Reset</b> to start again.</p>
+  </div>
+</div>
+
+<div class="wrap bottom-nav"><a class="home-link on-paper" href="index.html">&larr; Back to course hub</a></div>
+
+<footer>
+  <div class="wrap">
+    <b>011-CMD Construction Industry &amp; Environment &mdash; Lessons 1 to 7.</b>
+    Seventy questions built from the seven lesson documents, ten per lesson. Where an explanation quotes a
+    definition or list, the wording follows the lesson slides. Press Ctrl+P to print the quiz with every explanation
+    shown.
+  </div>
+</footer>
+
+
+<script>
+const LESSONS = [
+{
+ id:"p0", n:"Lesson 1", title:"Introduction to Sustainable Construction",
+ blurb:"The definition and principles of sustainable construction, the historical context and evolution of sustainability in the industry, and the environmental challenges facing the construction sector.",
+ qs:[
+ {t:"Definition",
+  q:"According to Lesson 1, sustainable construction covers which stages of a building's life?",
+  o:["Design and construction only, ending at handover to the owner",
+     "Designing, constructing, operating, maintaining, and decommissioning",
+     "Construction and demolition, the two stages with the most waste",
+     "Operation and maintenance, once the building is occupied"],
+  a:1,
+  why:"Slide 4: sustainable construction is <b>\"the practice of designing, constructing, operating, maintaining, and decommissioning buildings with minimal environmental impact\"</b> — the whole lifecycle, not just the build."},
+
+ {t:"Principles",
+  q:"Rainwater harvesting and greywater recycling are listed as practices under which principle of sustainable construction?",
+  o:["Health and Well-being",
+     "Economic Viability",
+     "Environmental Protection",
+     "Resource Efficiency"],
+  a:3,
+  why:"Slide 5: <b>Resource Efficiency</b> means using water, energy, materials and land judiciously to avoid waste and overexploitation. Its listed practices include <b>\"implementing water-saving measures like rainwater harvesting and greywater recycling.\"</b>"},
+
+ {t:"Principles",
+  q:"Using low-VOC materials, erosion control and pollinator-friendly landscaping are practices under which principle?",
+  o:["Environmental Protection",
+     "Energy Efficiency",
+     "Economic Viability",
+     "Resource Efficiency"],
+  a:0,
+  why:"Slide 7: <b>Environmental Protection</b> means preserving ecosystems, reducing pollution and promoting biodiversity. Its practices include low-VOC materials to reduce air and water pollution, erosion control and stormwater management, and green roofs or pollinator-friendly landscaping."},
+
+ {t:"Early awareness",
+  q:"Which 1962 publication does the lesson credit with highlighting the environmental impact of industrial practices?",
+  o:["Our Common Future, by the World Commission on Environment and Development",
+     "The first LEED reference guide, by the U.S. Green Building Council",
+     "Silent Spring, by Rachel Carson",
+     "The BREEAM assessment manual, by the Building Research Establishment"],
+  a:2,
+  why:"Slide 11: the roots of sustainability in construction trace back to the mid-20th century and works such as <b>Silent Spring by Rachel Carson in 1962</b>. <i>Our Common Future</i> is the 1987 Brundtland Report, LEED dates from 1998 and BREEAM from 1990."},
+
+ {t:"Brundtland Report",
+  q:"The 1987 Brundtland Report defined sustainable development as:",
+  o:["Building only with renewable materials that can be regrown within a generation",
+     "Meeting the needs of the present without compromising the ability of future generations to meet their own needs",
+     "Reducing a building's energy use to zero over the course of a year",
+     "Certifying every new building against a third-party green standard"],
+  a:1,
+  why:"Slide 13: the Brundtland Report (<i>Our Common Future</i>, UN World Commission on Environment and Development) defined sustainable development as <b>\"meeting the needs of the present without compromising the ability of future generations to meet their own needs.\"</b>"},
+
+ {t:"Green building standards",
+  q:"Which rating system does the lesson describe as the first building assessment standard?",
+  o:["LEED, launched in the U.S. in 1998",
+     "WELL, launched by the International WELL Building Institute",
+     "Cradle to Cradle, launched in Germany",
+     "BREEAM, launched in the UK in 1990"],
+  a:3,
+  why:"Slide 14: <b>BREEAM</b>, originating in the UK in <b>1990</b>, \"became the first building assessment standard, setting benchmarks for sustainability and inspiring similar programs worldwide.\" LEED followed in the U.S. in 1998."},
+
+ {t:"Current trends",
+  q:"Deconstruction and designing for disassembly are part of which current trend?",
+  o:["Circular economy practices",
+     "Climate-resilient buildings",
+     "Digital tools for sustainability",
+     "Net-zero energy buildings"],
+  a:0,
+  why:"Slide 16: the industry is shifting toward <b>circular economy principles</b>, emphasizing resource reuse and recycling. <b>\"Deconstruction practices and designing for disassembly are gaining momentum,\"</b> reducing waste and extending material life cycles."},
+
+ {t:"Carbon emissions",
+  q:"Roughly what share of global CO₂ emissions does Lesson 1 attribute to cement production?",
+  o:["About 2%",
+     "About 25%",
+     "About 8%",
+     "About 40%"],
+  a:2,
+  why:"Slide 20: <b>\"Cement production: A major source of CO₂ emissions, accounting for roughly 8% of global emissions.\"</b> The same figure appears again in Lesson 2."},
+
+ {t:"Resource depletion",
+  q:"What does the lesson say excessive sand mining does?",
+  o:["Raises the price of glass but has little environmental effect",
+     "Degrades river ecosystems and coastal areas, disrupting aquatic habitats and increasing erosion",
+     "Releases methane as the sand decomposes",
+     "Mainly causes noise complaints from nearby residents"],
+  a:1,
+  why:"Slide 19: under Resource Depletion, <b>sand scarcity</b> — \"Excessive sand mining degrades river ecosystems and coastal areas, disrupting aquatic habitats and increasing erosion.\""},
+
+ {t:"Waste generation",
+  q:"Why is construction waste in landfills a greenhouse gas problem, according to the lesson?",
+  o:["Concrete in landfills absorbs oxygen from the air",
+     "Steel in landfills rusts and releases carbon dioxide",
+     "Landfilled plastics turn directly into ozone",
+     "Organic components decompose and release methane"],
+  a:3,
+  why:"Slide 22: under <b>Landfill overflow</b>, a large portion of construction and demolition waste ends up in landfills, \"occupying valuable land and <b>releasing methane as organic components decompose</b>.\""}
+ ]
+},
+{
+ id:"p1", n:"Lesson 2", title:"Environmental Impacts of Construction",
+ blurb:"Carbon footprint and greenhouse gas emissions, resource depletion and waste generation, and the impacts of construction on biodiversity and ecosystems.",
+ qs:[
+ {t:"On-site energy",
+  q:"Why do diesel generators on construction sites produce higher emissions per unit of energy?",
+  o:["They burn natural gas instead of diesel",
+     "They are not as efficient as centralized power plants",
+     "They run only at night, when the air is colder",
+     "They are always oversized for the tools they power"],
+  a:1,
+  why:"Slide 7: construction sites use temporary power such as diesel generators, which <b>\"are not as efficient as centralized power plants, resulting in higher emissions per unit of energy produced.\"</b>"},
+
+ {t:"Energy-intensive processes",
+  q:"Which two parts of cement production does the lesson identify as the source of its emissions?",
+  o:["Mixing concrete on site and pumping it into forms",
+     "Quarrying sand and washing aggregate",
+     "The calcination of limestone and the combustion of fossil fuels in kilns",
+     "Packaging cement in bags and shipping it overseas"],
+  a:2,
+  why:"Slide 6: <b>\"Cement production, specifically the calcination of limestone and the combustion of fossil fuels in kilns, is responsible for approximately 8% of global CO₂ emissions.\"</b>"},
+
+ {t:"Broader impacts",
+  q:"Which materials does the lesson link to the urban heat island effect?",
+  o:["Asphalt and concrete",
+     "Timber and bamboo",
+     "Glass and aluminum",
+     "Insulation and drywall"],
+  a:0,
+  why:"Slide 9: \"The use of energy-intensive materials like <b>asphalt and concrete</b> contributes to the urban heat island effect, which raises temperatures in urban areas, further increasing energy demand for cooling.\""},
+
+ {t:"Mitigation",
+  q:"\"Streamlining supply chains to minimize trips and ensure fully loaded transports\" describes which mitigation strategy?",
+  o:["Local Sourcing",
+     "Carbon Capture",
+     "Energy-Efficient Machinery",
+     "Optimized Logistics"],
+  a:3,
+  why:"Slide 10: <b>Optimized Logistics</b> — \"Streamlining supply chains to minimize trips and ensure fully loaded transports.\" Local Sourcing is the separate strategy of using locally available materials to cut transport emissions."},
+
+ {t:"Resource depletion",
+  q:"What does the lesson say the unsustainable extraction of sand and gravel leads to?",
+  o:["Higher sea levels and stronger hurricanes",
+     "Altered river ecosystems, affected water tables and desertification in some areas",
+     "Faster growth of timber in nearby forests",
+     "A shortage of steel for structural components"],
+  a:1,
+  why:"Slide 12: sand and gravel, crucial for concrete and asphalt, \"are extracted at unsustainable rates. This extraction <b>alters river ecosystems, affects water tables, and leads to desertification in some areas</b>.\""},
+
+ {t:"Types of waste",
+  q:"Which group does the lesson list as hazardous construction waste?",
+  o:["Concrete, asphalt and brick",
+     "Plastic sheeting, insulation and packaging",
+     "Asbestos, lead-based paints and treated wood",
+     "Scrap steel, aluminum and copper"],
+  a:2,
+  why:"Slide 13: <b>Hazardous Materials</b> — \"Items such as asbestos, lead-based paints, and treated wood pose significant health and environmental risks if not handled correctly.\" Plastic sheeting and packaging are listed separately as non-biodegradable waste."},
+
+ {t:"Improper disposal",
+  q:"What is the consequence of landfill overload described in the lesson?",
+  o:["It reduces landfill lifespan and forces new landfill sites to be developed",
+     "It lowers the cost of tipping fees for contractors",
+     "It improves soil fertility around the landfill",
+     "It has no effect, since construction waste is inert"],
+  a:0,
+  why:"Slide 14: <b>Landfill Overload</b> — \"Excessive construction waste clogs landfills, <b>reducing their lifespan and necessitating the development of new landfill sites</b>.\""},
+
+ {t:"Habitat disruption",
+  q:"What is habitat fragmentation?",
+  o:["Replanting a cleared site with a mix of native and non-native species",
+     "Moving wildlife to a protected area before construction starts",
+     "Breaking large ecosystems into smaller, isolated patches",
+     "Building a green roof that splits a habitat across two levels"],
+  a:2,
+  why:"Slide 17: \"Habitat fragmentation, where <b>large ecosystems are broken into smaller, isolated patches</b>, can hinder migration, breeding, and food access for species that rely on large territories or specific conditions.\""},
+
+ {t:"Runoff",
+  q:"How does sedimentation from construction runoff harm aquatic plants?",
+  o:["It raises the water temperature above what plants can survive",
+     "It adds nutrients that make plants grow too fast",
+     "It changes the water's salt content",
+     "It reduces sunlight penetration, affecting photosynthesis"],
+  a:3,
+  why:"Slide 18: \"<b>Sedimentation reduces sunlight penetration, affecting photosynthetic aquatic plants</b>, while toxic substances may lead to bioaccumulation, harming organisms up the food chain.\""},
+
+ {t:"Invasive species",
+  q:"How do construction activities introduce invasive species, according to the lesson?",
+  o:["By moving soil, materials and machinery between areas",
+     "By planting native trees on finished sites",
+     "By installing light fixtures that attract insects",
+     "By reducing the use of pesticides on site"],
+  a:0,
+  why:"Slide 20: \"Construction activities often involve <b>moving soil, materials, and machinery</b>, which can unintentionally introduce invasive species to new areas.\" These species can outcompete native flora and fauna."}
+ ]
+},
+{
+ id:"p2", n:"Lesson 3", title:"Sustainable Design Principles",
+ blurb:"Life cycle assessment and environmental impact analysis, design for energy efficiency and passive solar strategies, and the use of sustainable materials and building systems.",
+ qs:[
+ {t:"LCA stages",
+  q:"In which stage of a Life Cycle Assessment are the system boundaries and the functional unit set?",
+  o:["Inventory Analysis (LCI)",
+     "Impact Assessment (LCIA)",
+     "Goal and Scope Definition",
+     "Interpretation"],
+  a:2,
+  why:"Slide 5: <b>Goal and Scope Definition</b> means \"establishing the purpose of the LCA, the boundaries of the system, and the functional unit (the unit of analysis).\" It is the first of the four stages."},
+
+ {t:"LCA stages",
+  q:"Gathering data on energy inputs, raw materials, emissions and waste for each life cycle phase is which LCA stage?",
+  o:["Inventory Analysis (LCI)",
+     "Goal and Scope Definition",
+     "Interpretation",
+     "Impact Assessment (LCIA)"],
+  a:0,
+  why:"Slide 5: <b>Inventory Analysis (LCI)</b> — \"Gathering data on energy inputs, raw materials, emissions, and waste for each life cycle phase.\" Impact Assessment then <i>analyzes</i> that inventory data for environmental impacts."},
+
+ {t:"Certifications",
+  q:"Alongside LEED and BREEAM, which certification does the lesson name as third-party validation of environmental performance?",
+  o:["ISO 9001",
+     "ENERGY STAR Gold",
+     "Passive Solar Plus",
+     "Cradle to Cradle"],
+  a:3,
+  why:"Slide 12: under Sustainable Certifications, achieving \"LEED, BREEAM, or <b>Cradle to Cradle</b> that provide third-party validation of the environmental performance of products or buildings.\""},
+
+ {t:"Passive solar",
+  q:"In the northern hemisphere, how are passive solar buildings generally oriented?",
+  o:["Longest walls facing north, to avoid overheating",
+     "Longest walls facing south, to maximize winter sun",
+     "Longest walls facing east, to catch the morning sun",
+     "Shortest walls facing south, to reduce glare"],
+  a:1,
+  why:"Slide 17: \"In the northern hemisphere, buildings are generally oriented with the <b>longest walls facing south</b> to maximize exposure to the sun during winter months,\" allowing solar heat gain to warm the interior naturally."},
+
+ {t:"Thermal mass",
+  q:"Which materials does the lesson give as examples of thermal mass?",
+  o:["Fiberglass, cellulose and spray foam",
+     "Bamboo, cork and hemp",
+     "Concrete, brick, stone and water",
+     "Low-E glass, LED panels and skylights"],
+  a:2,
+  why:"Slide 18: thermal mass is material that absorbs, stores and releases heat slowly. \"Materials like <b>concrete, brick, stone, and water</b> feature prominently in passive solar design because they store heat during the day and release it at night.\" Fiberglass, cellulose and spray foam are insulation (slide 14)."},
+
+ {t:"Shading",
+  q:"Why do roof overhangs work as a passive shading device?",
+  o:["They block high-angle summer sun while still letting lower-angle winter sun in",
+     "They block all sunlight year-round to keep the building cool",
+     "They reflect winter sun back out to prevent glare",
+     "They collect rainwater to cool the walls by evaporation"],
+  a:0,
+  why:"Slide 18: \"Roof overhangs, awnings, and exterior shades can <b>block high-angle summer sun while still allowing lower-angle winter sun to enter</b>.\" Deciduous trees do the same seasonally — shade in summer, sun in winter after the leaves fall."},
+
+ {t:"Natural ventilation",
+  q:"What is the stack effect?",
+  o:["Fresh air entering one side of a building while stale air exits the other",
+     "Stacking thermal mass walls to store more heat",
+     "Using rooftop fans to push cool air down through the building",
+     "Hot air rising and escaping through high vents while cooler air is drawn in from lower levels"],
+  a:3,
+  why:"Slide 20: buildings use the <b>stack effect</b> with \"ventilation chimneys or vents that allow hot air to rise and escape while pulling in cooler air from lower levels.\" Air entering one side and leaving the other is <i>cross-ventilation</i> (slide 19)."},
+
+ {t:"Renewable materials",
+  q:"Why does the lesson single out bamboo as a sustainable alternative for flooring, furniture and structure?",
+  o:["It is the strongest building material available",
+     "It grows much faster than traditional hardwoods",
+     "It never needs to be treated or finished",
+     "It is always sourced locally in Canada"],
+  a:1,
+  why:"Slide 24: bamboo, cork and natural fibres are renewable and biodegradable. \"Bamboo, for example, <b>grows much faster than traditional hardwoods</b>, making it a sustainable alternative for flooring, furniture, and structural components.\""},
+
+ {t:"Low-maintenance materials",
+  q:"Which material does the lesson give as an example of a low-maintenance choice?",
+  o:["Metal roofing",
+     "Natural linoleum",
+     "Clay-based paint",
+     "Reclaimed wood"],
+  a:0,
+  why:"Slide 26: Low-Maintenance — \"Using materials that require minimal upkeep—such as <b>metal roofing</b>, which has a long lifespan and doesn't require frequent painting.\" Natural linoleum and clay-based paints are given as <i>non-toxic</i> examples."},
+
+ {t:"Green building systems",
+  q:"Rainwater harvesting systems in buildings are used for:",
+  o:["Drinking water, after boiling",
+     "Fire sprinklers only",
+     "Non-potable uses such as irrigation, flushing toilets and cooling systems",
+     "Replacing the municipal sewer connection"],
+  a:2,
+  why:"Slide 27: rainwater harvesting systems \"capture and store rainwater for <b>non-potable uses such as irrigation, flushing toilets, and cooling systems</b>,\" reducing dependence on municipal water."}
+ ]
+},
+{
+ id:"p3", n:"Lesson 4", title:"Sustainable Construction Practices",
+ blurb:"Green building certification and rating systems, waste reduction and recycling initiatives, and water conservation measures in construction.",
+ qs:[
+ {t:"LEED",
+  q:"Which organization developed LEED?",
+  o:["The Building Research Establishment (BRE)",
+     "The International WELL Building Institute (IWBI)",
+     "The UN World Commission on Environment and Development",
+     "The U.S. Green Building Council (USGBC)"],
+  a:3,
+  why:"Slide 4: LEED \"was developed by the <b>U.S. Green Building Council (USGBC)</b> to provide a framework for environmentally responsible and resource-efficient construction.\""},
+
+ {t:"LEED levels",
+  q:"A project scores 64 LEED points. What certification level does it reach?",
+  o:["Certified",
+     "Silver",
+     "Gold",
+     "Platinum"],
+  a:2,
+  why:"Slide 9: Certified 40–49, Silver 50–59, <b>Gold 60–79</b>, Platinum 80+. 64 points falls in the Gold band."},
+
+ {t:"BREEAM ratings",
+  q:"What is the highest BREEAM performance rating?",
+  o:["Outstanding",
+     "Excellent",
+     "Platinum",
+     "Very Good"],
+  a:0,
+  why:"Slide 14: BREEAM ratings run Pass, Good, Very Good, Excellent, <b>Outstanding</b> — \"market-leading performance in environmental and social sustainability.\" Platinum is a LEED level, not BREEAM."},
+
+ {t:"WELL",
+  q:"What is the main focus of the WELL Building Standard?",
+  o:["Reducing construction waste sent to landfill",
+     "The health and well-being of building occupants",
+     "The embodied carbon of structural materials",
+     "Energy modelling for HVAC systems"],
+  a:1,
+  why:"Slide 16: WELL \"prioritizes the <b>health and well-being of building occupants</b>.\" Administered by the IWBI, it covers air, water, lighting, nutrition, fitness, comfort and mind."},
+
+ {t:"Waste hierarchy",
+  q:"In a waste management plan, what order does the waste hierarchy put the options in?",
+  o:["Recycling, reuse, prevention, then disposal",
+     "Disposal, recycling, reuse, then prevention",
+     "Reuse, prevention, disposal, then recycling",
+     "Prevention, reuse, recycling, then disposal as the last resort"],
+  a:3,
+  why:"Slide 18: <b>Waste Hierarchy</b> — \"Prioritize waste prevention, followed by reuse, recycling, and disposal as the last resort.\""},
+
+ {t:"On-site segregation",
+  q:"Dedicated labelled bins, colour-coded containers and real-time feedback are all part of which practice?",
+  o:["Prefabrication",
+     "On-site segregation, to improve recycling rates",
+     "Material reuse of structural components",
+     "Certified hazardous disposal"],
+  a:1,
+  why:"Slide 19: \"Efficient segregation at the construction site is crucial for <b>improving recycling rates</b>,\" using dedicated bins, colour coding, waste monitoring and real-time feedback."},
+
+ {t:"Prefabrication",
+  q:"How does precision manufacturing in prefabrication reduce waste?",
+  o:["Components are fabricated to exact specifications, minimizing material offcuts",
+     "Factories burn their offcuts to generate power",
+     "Prefabricated parts need no packaging at all",
+     "Workers on site are trained to reuse every scrap"],
+  a:0,
+  why:"Slide 21: <b>Precision Manufacturing</b> — \"Components are fabricated to exact specifications, minimizing material offcuts.\" The other benefits listed are streamlined logistics and enhanced quality control."},
+
+ {t:"Low-water concrete",
+  q:"Fly ash and slag are used in alternative concrete mix designs to:",
+  o:["Make concrete set faster in winter",
+     "Increase the strength of steel reinforcement",
+     "Reduce the water demand",
+     "Colour the concrete for architectural finishes"],
+  a:2,
+  why:"Slide 24: Alternative Mix Designs — \"concrete mixes that utilize supplementary cementitious materials like <b>fly ash or slag, which can reduce the water demand</b>.\""},
+
+ {t:"Admixtures",
+  q:"What do water-reducing admixtures such as superplasticizers do?",
+  o:["Make the concrete waterproof once cured",
+     "Speed up curing so less water evaporates",
+     "Replace cement entirely",
+     "Maintain workability while using less water"],
+  a:3,
+  why:"Slide 24: \"Incorporate water-reducing admixtures, such as superplasticizers, to <b>maintain workability while using less water</b>.\""},
+
+ {t:"On-site water recycling",
+  q:"What are sedimentation tanks used for on a construction site?",
+  o:["Storing drinking water for site offices",
+     "Filtering and cleaning construction wastewater for reuse in tasks like dust suppression or mixing mortar",
+     "Holding hazardous waste until a certified recycler collects it",
+     "Measuring rainfall to plan concrete pours"],
+  a:1,
+  why:"Slide 25: <b>Sediment Control</b> — \"Install sedimentation tanks to filter and clean construction wastewater for tasks like dust suppression or mixing mortar.\""}
+ ]
+},
+{
+ id:"p4", n:"Lesson 5", title:"Case Studies in Sustainable Construction",
+ blurb:"Analysis of exemplary sustainable construction projects, lessons learned and best practices, and the economic and social benefits of sustainable construction.",
+ qs:[
+ {t:"The Edge",
+  q:"Which building achieved a BREEAM Outstanding rating with a score of 98.36%?",
+  o:["Bullitt Center, Seattle",
+     "Bosco Verticale, Milan",
+     "Masdar City, UAE",
+     "The Edge, Amsterdam"],
+  a:3,
+  why:"Slide 7: <b>The Edge, Amsterdam</b>, \"touted as the world's most sustainable office building,\" achieved \"a BREEAM Outstanding rating, with an unprecedented score of 98.36%.\""},
+
+ {t:"Bosco Verticale",
+  q:"What is the defining feature of Bosco Verticale in Milan?",
+  o:["A pair of residential towers with over 900 trees and thousands of shrubs and plants",
+     "A net-positive office powered entirely by solar energy",
+     "A carbon-neutral city with driverless electric vehicles",
+     "IoT sensors that adjust lighting by occupancy"],
+  a:0,
+  why:"Slide 8: Bosco Verticale is \"a pair of residential towers incorporating <b>over 900 trees</b> and thousands of shrubs and plants.\" The greenery filters air, regulates temperature and supports biodiversity."},
+
+ {t:"Bullitt Center",
+  q:"Which features belong to the Bullitt Center in Seattle?",
+  o:["Wind towers for natural cooling and solar farms",
+     "Composting toilets, a rainwater-to-potable-water system, and a 250-year lifespan",
+     "Over 900 trees on its balconies",
+     "A 98.36% BREEAM score and occupancy-based lighting"],
+  a:1,
+  why:"Slide 9: the Bullitt Center is net-positive energy on solar power, with <b>composting toilets and a rainwater-to-potable-water system</b>, 100% non-toxic materials, and <b>a lifespan of 250 years</b>."},
+
+ {t:"Masdar City",
+  q:"How are buildings in Masdar City designed to stay cool in the desert climate?",
+  o:["Geothermal heat pumps under every building",
+     "Green roofs planted with native grasses",
+     "Wind towers for natural cooling",
+     "Smart glass that tints in strong sun"],
+  a:2,
+  why:"Slide 10: Masdar City's \"buildings [are] designed with <b>wind towers for natural cooling</b> in the desert climate.\" It is powered entirely by renewables and uses electric, driverless vehicles."},
+
+ {t:"Early collaboration",
+  q:"Which benefit of early planning and collaboration is about cost?",
+  o:["Avoidance of costly changes, by addressing challenges early",
+     "Holistic design solutions",
+     "Enhanced communication",
+     "Cultural relevance"],
+  a:0,
+  why:"Slide 12: <b>Avoidance of Costly Changes</b> — \"Addressing potential challenges early in the planning process reduces the risk of expensive modifications later in the project lifecycle.\" The other two listed benefits are holistic design and enhanced communication."},
+
+ {t:"Life Cycle Analysis",
+  q:"What does \"assessment beyond initial costs\" mean in the lesson's case for Life Cycle Analysis?",
+  o:["Choosing the material with the lowest purchase price",
+     "Comparing bids from at least three suppliers",
+     "Adding a contingency to the construction budget",
+     "Considering a material's environmental footprint from production to disposal"],
+  a:3,
+  why:"Slide 13: <b>Assessment Beyond Initial Costs</b> — \"LCA considers the environmental footprint of materials <b>from production to disposal</b>, promoting the selection of sustainable options.\""},
+
+ {t:"Local context",
+  q:"Why does the lesson recommend incorporating local architectural styles and materials?",
+  o:["They are always cheaper than imported materials",
+     "Building codes require them for certification",
+     "They foster community acceptance and reduce the footprint of imported materials",
+     "They remove the need for passive design"],
+  a:2,
+  why:"Slide 14: <b>Cultural Relevance</b> — \"Incorporating local architectural styles and materials <b>fosters community acceptance and reduces the environmental footprint of imported materials</b>.\""},
+
+ {t:"Economic benefits",
+  q:"Job creation in renewable energy, eco-friendly materials and energy auditing is classed as which kind of benefit?",
+  o:["A social benefit",
+     "An economic benefit",
+     "An environmental payoff",
+     "A design benefit"],
+  a:1,
+  why:"Slide 19: <b>Job Creation in Green Industries</b> is listed under <b>Economic Benefits</b> — demand for skilled labour in green sectors \"creates a ripple effect, boosting local economies and fostering innovation.\""},
+
+ {t:"Social benefits",
+  q:"Green roofs, reflective materials and vegetation that lower city temperatures deliver which social benefit?",
+  o:["Increased property value",
+     "Promotion of community cohesion",
+     "Access to incentives and tax benefits",
+     "Reduction in urban heat island effects"],
+  a:3,
+  why:"Slide 20: <b>Reduction in Urban Heat Island Effects</b> — sustainable urban designs \"incorporate green roofs, reflective materials, and vegetation to mitigate heat absorption,\" making cities more comfortable during heat waves."},
+
+ {t:"Social benefits",
+  q:"Universal design principles that ensure access for people with disabilities fall under which benefit?",
+  o:["Increased accessibility and inclusivity",
+     "Education and awareness",
+     "Improved resilience to climate change",
+     "Enhanced health and well-being"],
+  a:0,
+  why:"Slide 21: <b>Increased Accessibility and Inclusivity</b> — \"Sustainable construction emphasizes universal design principles, ensuring accessibility for individuals with disabilities.\""}
+ ]
+},
+{
+ id:"p5", n:"Lesson 6", title:"Stakeholder Engagement and Regulation",
+ blurb:"The role of government policies and regulations in promoting sustainability, collaboration between industry stakeholders and community engagement, and ethics and corporate social responsibility in construction.",
+ qs:[
+ {t:"Policies vs regulations",
+  q:"How does the lesson distinguish government policies from regulations?",
+  o:["Policies apply to private projects; regulations apply to public ones",
+     "Policies provide the framework; regulations enforce it to ensure compliance",
+     "Policies are mandatory; regulations are voluntary guidelines",
+     "Policies cover materials; regulations cover only emissions"],
+  a:1,
+  why:"Slide 5: \"While <b>policies provide the framework, regulations enforce these frameworks to ensure compliance</b>.\" Slide 4 describes policies as establishing clear guidelines industries must follow."},
+
+ {t:"Penalties",
+  q:"Which penalties for non-compliance does the lesson say governments may impose?",
+  o:["Fines, fees, or forcing construction to halt",
+     "Loss of LEED certification only",
+     "Mandatory tax credits for the next project",
+     "A public apology from the developer"],
+  a:0,
+  why:"Slide 6: \"Governments may impose <b>fines, fees, or even force companies to halt construction</b> if they fail to meet environmental standards or violate building codes.\""},
+
+ {t:"Promoting innovation",
+  q:"Green public transportation systems and energy-efficient government buildings are examples of:",
+  o:["Penalties for non-compliance",
+     "Environmental protection laws",
+     "Public-private partnerships",
+     "Waste minimization regulations"],
+  a:2,
+  why:"Slide 7: under <b>Public-Private Partnerships</b>, \"public incentives can support private construction companies in investing in more sustainable infrastructure projects, such as green public transportation systems or energy-efficient government buildings.\""},
+
+ {t:"Industry stakeholders",
+  q:"Which stakeholder initiates and finances a project, focusing on feasibility, profitability and deadlines?",
+  o:["Contractors",
+     "Investors",
+     "Regulatory bodies",
+     "Developers"],
+  a:3,
+  why:"Slide 9: <b>Developers</b> \"initiate and finance the project, overseeing its planning, execution, and final delivery. Their focus is often on project feasibility, profitability, and adherence to deadlines.\""},
+
+ {t:"Industry stakeholders",
+  q:"What does collaboration with suppliers ensure, according to the lesson?",
+  o:["That the project meets local building codes",
+     "That materials are delivered on time, meet quality standards and align with sustainability goals",
+     "That returns on investment are optimized",
+     "That on-site safety standards are followed"],
+  a:1,
+  why:"Slide 9: suppliers provide materials and equipment, and \"their collaboration ensures that resources are <b>delivered on time, meet quality standards, and align with environmental sustainability goals</b>.\""},
+
+ {t:"Community engagement",
+  q:"Through which channels does the lesson suggest keeping the community informed about project progress?",
+  o:["Newsletters, public meetings, or dedicated project websites",
+     "Only formal letters from the municipality",
+     "Private meetings with the investors",
+     "Signs posted after construction is complete"],
+  a:0,
+  why:"Slide 10: <b>Providing Information</b> — progress, timeline changes and disruptions should be shared \"through <b>newsletters, public meetings, or dedicated project websites</b>.\""},
+
+ {t:"Ethics",
+  q:"\"Acting in the best interests of clients and avoiding situations where personal or financial interests could undermine professional duties\" describes:",
+  o:["Accountability",
+     "Fair treatment",
+     "Honesty and transparency",
+     "Avoiding conflicts of interest"],
+  a:3,
+  why:"Slide 14: <b>Avoiding Conflicts of Interest</b> — companies \"must act in the best interests of their clients and avoid situations where their personal or financial interests could undermine their professional duties.\""},
+
+ {t:"CSR",
+  q:"Health and safety standards, training and development, and fair labour practices are part of which CSR area?",
+  o:["Environmental responsibility",
+     "Community engagement",
+     "Worker welfare",
+     "Ethical sourcing"],
+  a:2,
+  why:"Slide 17: <b>Worker Welfare</b> — \"a core CSR initiative in construction involves ensuring safe and healthy working conditions,\" including health and safety standards, training and development, and fair labour practices."},
+
+ {t:"Sustainable business",
+  q:"What does ethical sourcing mean in the lesson?",
+  o:["Buying the cheapest materials available",
+     "Choosing sustainably sourced materials and suppliers who follow ethical labour standards",
+     "Sourcing only from overseas suppliers",
+     "Letting the client choose every material"],
+  a:1,
+  why:"Slide 18: <b>Ethical Sourcing</b> — \"Choosing building materials that are sustainably sourced, reducing the environmental impact of mining or deforestation,\" including recycled materials and \"suppliers who adhere to ethical labor standards.\""},
+
+ {t:"Long-term CSR",
+  q:"How does CSR help with legislative compliance and risk management?",
+  o:["CSR-driven companies tend to stay ahead of regulations, reducing legal and financial risk",
+     "CSR exempts companies from environmental regulations",
+     "CSR shifts all legal risk to subcontractors",
+     "CSR replaces the need for building permits"],
+  a:0,
+  why:"Slide 19: \"<b>CSR-driven companies tend to stay ahead of regulations</b> that address environmental sustainability and workers' rights, reducing legal and financial risks associated with non-compliance.\""}
+ ]
+},
+{
+ id:"p6", n:"Lesson 7", title:"Emerging Trends and Technologies",
+ blurb:"Building Information Modeling (BIM) for sustainability, renewable energy integration in construction, and innovations in materials and construction techniques.",
+ qs:[
+ {t:"BIM",
+  q:"How does Lesson 7 define Building Information Modeling (BIM)?",
+  o:["A 2D drafting standard for construction drawings",
+     "A scheduling method for finding the critical path",
+     "A green building certification for energy use",
+     "A digital representation of the physical and functional characteristics of a building"],
+  a:3,
+  why:"Slide 4: BIM \"is a <b>digital representation of the physical and functional characteristics of a building</b>.\" It creates 3D models with detailed data on geometry, spatial relationships and material properties, shared among all stakeholders."},
+
+ {t:"Energy simulation",
+  q:"What does BIM energy efficiency simulation allow designers to do?",
+  o:["Simulate how a building will perform energy-wise before construction starts",
+     "Measure actual energy bills after occupancy only",
+     "Generate electricity from the 3D model",
+     "Replace insulation with digital controls"],
+  a:0,
+  why:"Slide 5: \"BIM allows designers to <b>simulate how a building will perform energy-wise before construction starts</b>,\" testing insulation, HVAC and lighting to find the most energy-efficient configuration."},
+
+ {t:"Lifecycle management",
+  q:"How does BIM support a building after construction is finished?",
+  o:["It is archived and no longer used once the building opens",
+     "It is used only to settle contract claims",
+     "Facility managers use it to monitor performance, maintenance needs and equipment replacement",
+     "It is converted into the building's insurance policy"],
+  a:2,
+  why:"Slide 12: \"<b>Facility managers can use BIM to monitor and maintain the building's performance over time</b>, addressing issues such as energy usage, maintenance needs, and equipment replacement.\""},
+
+ {t:"Geothermal",
+  q:"How do geothermal heat pumps regulate indoor climate?",
+  o:["By burning natural gas stored underground",
+     "By extracting heat from the ground in winter and releasing it back into the ground in summer",
+     "By converting sunlight into heat through rooftop panels",
+     "By drawing cold air from the ground through open vents"],
+  a:1,
+  why:"Slide 16: geothermal systems use the stable temperature of the earth, with \"geothermal heat pumps, which <b>extract heat from the ground in winter and release it back into the ground in summer</b>.\""},
+
+ {t:"Energy storage",
+  q:"Why do renewable energy systems often need battery storage?",
+  o:["Because generation is not constant, for example at night or on windless days",
+     "Because batteries are required to qualify for LEED",
+     "Because grid electricity cannot be used in new buildings",
+     "Because solar panels only work when connected to a battery"],
+  a:0,
+  why:"Slide 16: storage such as batteries ensures \"a steady power supply even when <b>energy generation is not constant (e.g., at night or on windless days)</b>.\""},
+
+ {t:"Net-zero",
+  q:"What makes a building \"net-zero\" in the lesson's definition?",
+  o:["It uses no electricity at all",
+     "It produces zero construction waste",
+     "It has zero carbon emissions during construction",
+     "The energy produced on site equals or exceeds the energy it consumes"],
+  a:3,
+  why:"Slide 18: net-zero buildings are \"buildings where the <b>total energy produced on-site</b> (through solar, wind, or geothermal systems) <b>equals or exceeds the total energy consumed</b>.\" Surplus can be sold back to the grid."},
+
+ {t:"Advanced materials",
+  q:"How does self-healing concrete repair its cracks?",
+  o:["Workers inject epoxy into cracks during annual inspections",
+     "Steel fibres in the mix pull the cracks closed",
+     "Bacteria or additives activate when moisture enters cracks and produce limestone to seal them",
+     "A coating melts in hot weather and flows into the cracks"],
+  a:2,
+  why:"Slide 21: self-healing concrete \"contains <b>bacteria or other additives that activate when moisture enters cracks, producing limestone to seal the fissures</b>,\" increasing lifespan and cutting maintenance."},
+
+ {t:"Advanced materials",
+  q:"Why is carbon fibre useful for reinforcing beams, bridges and facades?",
+  o:["It is cheaper than steel",
+     "It has high tensile strength and low weight",
+     "It absorbs carbon dioxide from the air",
+     "It is fully biodegradable"],
+  a:1,
+  why:"Slide 21: carbon fibre's \"<b>high tensile strength and low weight</b> make it ideal for reducing the overall load on buildings while improving their structural integrity.\""},
+
+ {t:"Sustainable timber",
+  q:"Which modern technique allows timber to be used in larger structures?",
+  o:["Cross-laminated timber (CLT)",
+     "Self-healing timber",
+     "3D-printed timber",
+     "Smart timber glazing"],
+  a:0,
+  why:"Slide 21: \"Modern techniques such as <b>cross-laminated timber (CLT)</b> allow wood to be used in larger structures,\" with lower carbon emissions than steel or concrete. Timber also acts as a natural carbon sink."},
+
+ {t:"Construction techniques",
+  q:"What does smart glass do?",
+  o:["Generates electricity like a solar panel",
+     "Repairs its own cracks when exposed to moisture",
+     "Displays the building's BIM model to occupants",
+     "Adjusts its transparency or tint depending on sunlight and temperature"],
+  a:3,
+  why:"Slide 22: \"Smart glass windows <b>adjust their transparency or tint depending on sunlight and temperature</b>, helping to regulate indoor climate conditions without the need for additional air conditioning or heating.\""}
+ ]
+}
+];
+
+/* ===================== render and scoring ===================== */
+const LET = ["a","b","c","d"];
+const state = LESSONS.map(L => new Array(L.qs.length).fill(null));
+const TOTAL = LESSONS.reduce((s,L) => s + L.qs.length, 0);
+
+function el(tag, cls, html){
+  const n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(html !== undefined) n.innerHTML = html;
+  return n;
+}
+
+const mount = document.getElementById("mount");
+let running = 0;
+
+LESSONS.forEach((L, li) => {
+  const head = el("div","part");
+  head.id = L.id;
+  head.appendChild(el("div","kicker", L.n + " &middot; " + L.qs.length + " marks"));
+  head.appendChild(el("h2", null, L.title));
+  head.appendChild(el("p", null, L.blurb));
+  mount.appendChild(head);
+
+  const list = el("div","qlist");
+  list.dataset.lesson = li;
+  L.qs.forEach((item, i) => {
+    const num = ++running;
+    const wrap = el("div","q");
+    const qh = el("div","q-head");
+    qh.appendChild(el("span","q-num", num + "."));
+    qh.appendChild(el("p","q-text", item.q));
+    if(item.t) qh.appendChild(el("span","q-tag", item.t));
+    wrap.appendChild(qh);
+
+    const ul = el("ul","opts");
+    item.o.forEach((opt, j) => {
+      const li2 = document.createElement("li");
+      const b = el("button","opt");
+      b.type = "button";
+      b.appendChild(el("span","l", LET[j] + ")"));
+      b.appendChild(el("span",null, opt));
+      b.addEventListener("click", () => {
+        if(state[li][i] !== null) return;
+        state[li][i] = j;
+        paint(li, i);
+        update();
+      });
+      li2.appendChild(b);
+      ul.appendChild(li2);
+    });
+    wrap.appendChild(ul);
+    wrap.appendChild(el("div","why","<b>Why:</b> " + item.why));
+    list.appendChild(wrap);
+  });
+  mount.appendChild(list);
+});
+
+const lists = [...document.querySelectorAll(".qlist")];
+
+function paint(li, i, reveal){
+  const item = LESSONS[li].qs[i];
+  const wrap = lists[li].children[i];
+  const picked = state[li][i];
+  if(!(reveal || picked !== null)) return;
+  wrap.querySelectorAll(".opt").forEach((b, j) => {
+    b.disabled = true;
+    b.classList.remove("correct","wrong");
+    if(j === item.a) b.classList.add("correct");
+    if(picked !== null && j === picked && j !== item.a) b.classList.add("wrong");
+  });
+  wrap.querySelector(".why").classList.add("show");
+}
+
+function scoreOf(li){
+  return state[li].reduce((s, pick, i) => s + (pick === LESSONS[li].qs[i].a ? 1 : 0), 0);
+}
+
+function update(){
+  let total = 0, answered = 0;
+  LESSONS.forEach((L, li) => {
+    const s = scoreOf(li);
+    total += s;
+    answered += state[li].filter(v => v !== null).length;
+    document.getElementById("t-" + li).textContent = s;
+  });
+  document.getElementById("t-all").textContent = total;
+  document.getElementById("bar").style.width = (answered / TOTAL * 100) + "%";
+
+  const done = document.getElementById("done");
+  if(answered === TOTAL){
+    done.classList.add("show");
+    const per = LESSONS.map((L, li) => `${scoreOf(li)}/${L.qs.length} on ${L.n}`).join(", ");
+    document.getElementById("done-line").innerHTML =
+      `You scored <b>${total} out of ${TOTAL}</b> (${Math.round(total/TOTAL*100)}%) — ${per}.`;
+  } else {
+    done.classList.remove("show");
+  }
+}
+
+document.getElementById("btn-show").addEventListener("click", () => {
+  LESSONS.forEach((L, li) => L.qs.forEach((_, i) => paint(li, i, true)));
+});
+
+document.getElementById("btn-reset").addEventListener("click", () => {
+  LESSONS.forEach((L, li) => {
+    state[li].fill(null);
+    [...lists[li].children].forEach(wrap => {
+      wrap.querySelectorAll(".opt").forEach(b => {
+        b.disabled = false;
+        b.classList.remove("correct","wrong");
+      });
+      wrap.querySelector(".why").classList.remove("show");
+    });
+  });
+  update();
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+
+update();
+</script>
+
+</body>
+</html>

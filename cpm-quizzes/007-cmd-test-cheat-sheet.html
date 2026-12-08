@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>007-CMD Test Cheat Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#071633;
+  --field:#0D2350;
+  --sky:#9FCCE8;
+  --sky-deep:#4E8FBF;
+  --sky-soft:#E7F0F8;
+  --paper:#F5F7FA;
+  --card:#FFFFFF;
+  --rule:#D6DEE8;
+  --muted:#5B6B84;
+  --bad:#C2453A;
+  --bad-soft:#FBEDEC;
+  --good:#1F7A5C;
+  --good-soft:#E9F5F0;
+  --shadow:0 1px 2px rgba(7,22,51,.06),0 8px 24px rgba(7,22,51,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:'Oswald',system-ui,sans-serif;font-weight:700;letter-spacing:.01em;margin:0;line-height:1.12}
+.mono{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+a{color:var(--sky-deep)}
+
+.hero{background:var(--ink);color:#fff;padding:40px 0 34px;border-bottom:6px solid var(--sky)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+.home-link{display:inline-block;font-family:'Oswald',system-ui,sans-serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);text-decoration:none;border:1px solid rgba(159,204,232,.45);border-radius:2px;padding:6px 13px;margin-bottom:22px;transition:background .15s,color .15s}
+.home-link:hover{background:var(--sky);color:var(--ink)}
+.home-link.on-paper{color:var(--sky-deep);border-color:var(--rule);margin-bottom:0}
+.home-link.on-paper:hover{background:var(--field);border-color:var(--field);color:#fff}
+.eyebrow{font-family:'Oswald',sans-serif;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--sky);font-weight:600}
+.hero h1{font-size:clamp(28px,4.6vw,46px);text-transform:uppercase;margin:12px 0 0}
+.hero h1 span{display:block;color:var(--sky)}
+.hero .sub{color:#C8D7E6;margin:14px 0 0;font-size:16px;max-width:66ch}
+
+/* ---------- cover block ---------- */
+.shell{max-width:1000px;margin:0 auto;padding:26px 24px 40px}
+.cover{background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:22px 24px;margin-bottom:22px;box-shadow:var(--shadow)}
+.cover h2{font-size:19px;text-transform:uppercase;letter-spacing:.05em}
+.fields{display:flex;gap:26px;flex-wrap:wrap;margin:14px 0 18px}
+.field{font-size:14.5px}
+.field .lab{font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block}
+.field .val{font-weight:600}
+.field .blank{display:inline-block;min-width:170px;border-bottom:1px solid var(--rule);height:1.3em}
+
+table.marks{width:100%;border-collapse:collapse;font-size:14.5px;max-width:620px}
+table.marks th,table.marks td{border:1px solid var(--rule);padding:8px 12px;text-align:left}
+table.marks th{background:var(--field);color:#fff;font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:11.5px}
+table.marks td.num{text-align:right;font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+table.marks td.achieved{font-weight:600;color:var(--sky-deep)}
+table.marks tr.total td{font-weight:700;background:#FAFCFD}
+table.marks tr.pct td{background:#FAFCFD}
+
+/* ---------- sections ---------- */
+.section{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--sky-deep);border-radius:3px;padding:22px 26px;margin-bottom:22px;box-shadow:var(--shadow);scroll-margin-top:20px}
+.section-head .tag{display:inline-block;font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;background:var(--sky-soft);color:var(--sky-deep);padding:3px 10px;border-radius:2px;margin-bottom:8px}
+.section-head h2{font-size:24px;text-transform:uppercase;letter-spacing:.03em}
+.rubric{font-size:14.5px;color:var(--muted);margin:8px 0 0;max-width:76ch}
+
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0 18px;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+.controls button{
+  font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--rule);background:#fff;color:var(--muted);padding:6px 13px;border-radius:2px;cursor:pointer;
+}
+.controls button:hover{border-color:var(--sky-deep);color:var(--sky-deep);background:var(--sky-soft)}
+
+.q{padding:16px 0;border-bottom:1px solid var(--rule)}
+.q:last-child{border-bottom:none}
+.q-head{display:flex;gap:11px;align-items:baseline}
+.q-num{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--sky-deep);flex-shrink:0}
+.q-text{margin:0;font-size:15.5px;font-weight:600}
+.q-marks{margin-left:auto;flex-shrink:0;font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--sky-soft);padding:2px 9px;border-radius:2px}
+.q-sub{margin-left:auto;flex-shrink:0;font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#8A5A00;background:#FBF2E0;padding:2px 9px;border-radius:2px}
+.q-sub + .q-marks{margin-left:7px}
+.q-note{font-size:13.5px;color:var(--muted);font-style:italic;margin:5px 0 0 33px}
+
+.opts{list-style:none;margin:11px 0 0 33px;padding:0;display:grid;gap:6px}
+.opt{
+  width:100%;display:flex;gap:10px;align-items:baseline;text-align:left;
+  border:1px solid var(--rule);background:#fff;border-radius:2px;padding:8px 12px;
+  font-family:inherit;font-size:14.5px;color:inherit;cursor:pointer;transition:border-color .12s,background .12s;
+}
+.opt:hover:not(:disabled){border-color:var(--sky-deep);background:var(--sky-soft)}
+.opt:disabled{cursor:default}
+.opt .letter{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--muted);flex-shrink:0;min-width:2.2em}
+.opt.correct{border-color:var(--good);background:var(--good-soft)}
+.opt.correct .letter{color:var(--good)}
+.opt.incorrect{border-color:var(--bad);background:var(--bad-soft)}
+.opt.incorrect .letter{color:var(--bad)}
+.verdict{margin:10px 0 0 33px;font-size:14px;border-left:3px solid var(--rule);padding-left:11px}
+.verdict.ok{border-left-color:var(--good);color:var(--good)}
+.verdict.no{border-left-color:var(--bad);color:var(--bad)}
+
+.answerbox{
+  width:calc(100% - 33px);margin:11px 0 0 33px;min-height:96px;resize:vertical;
+  font-family:inherit;font-size:14.5px;line-height:1.55;color:inherit;
+  border:1px solid var(--rule);border-radius:2px;padding:10px 12px;background:#FBFCFD;
+}
+.answerbox:focus{outline:2px solid var(--sky-deep);outline-offset:-1px;background:#fff}
+.b-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:11px 0 0 33px}
+.b-actions button{
+  font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--sky-deep);background:#fff;color:var(--sky-deep);padding:6px 13px;border-radius:2px;cursor:pointer;
+}
+.b-actions button:hover{background:var(--sky-soft)}
+.selfmark{margin-left:auto;display:flex;align-items:center;gap:7px;font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.selfmark input{
+  width:66px;font-family:'IBM Plex Mono',monospace;font-size:14px;text-align:right;
+  border:1px solid var(--rule);border-radius:2px;padding:5px 8px;color:inherit;background:#fff;
+}
+.reveal{display:none;margin:13px 0 0 33px;border-left:3px solid var(--sky);background:#FAFCFD;padding:13px 16px;border-radius:0 2px 2px 0}
+.reveal.show{display:block}
+.reveal h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky-deep);margin-bottom:8px}
+.reveal p{font-size:14.5px;margin:0 0 9px}
+.reveal p:last-child{margin-bottom:0}
+.reveal ul{margin:0 0 9px;padding-left:20px;font-size:14.5px}
+.reveal ul ul{margin-top:5px}
+.reveal li{margin-bottom:5px}
+.reveal .lead{font-family:'Oswald',sans-serif;letter-spacing:.06em;text-transform:uppercase;font-size:13px;color:var(--field);margin:12px 0 6px;font-weight:700}
+.reveal .lead:first-child{margin-top:0}
+
+.endpaper{text-align:center;font-family:'Oswald',sans-serif;letter-spacing:.2em;text-transform:uppercase;font-size:13px;color:var(--muted);padding:8px 0 4px}
+.bottom-nav{max-width:1000px;margin:0 auto;padding:6px 24px 30px}
+footer{background:var(--ink);color:#A9BDD4;padding:30px 0;font-size:13px;border-top:6px solid var(--sky)}
+footer b{color:#fff}
+
+@media print{
+  .controls,.b-actions,.home-link,.hero{display:none}
+  .reveal{display:block}
+  .answerbox{display:none}
+  .section,.cover{page-break-inside:avoid;box-shadow:none;border-left-width:1px}
+  body{background:#fff}
+}
+@media (max-width:640px){
+  .section,.cover{padding:18px 16px}
+  .opts,.verdict,.answerbox,.b-actions,.reveal,.q-note{margin-left:0}
+  .answerbox{width:100%}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="home-link" href="index.html">&larr; Back to course hub</a>
+    <div class="eyebrow">Construction Management &middot; Test Cheat Sheet</div>
+    <h1>Construction Cost<span>&amp; Construction Cost Control</span></h1>
+    <p class="sub">Test cheat sheet (007-CMD). Every question, option, keyed answer and model answer on this page is
+    reproduced from the test memorandum exactly as it appears there, apart from Section A question 5, which is
+    marked <b>Substituted</b>.</p>
+  </div>
+</header>
+
+<div class="shell">
+
+  <div class="cover">
+    <h2>007-CMD Test Cheat Sheet</h2>
+    <div class="fields">
+      <div class="field"><span class="lab">Date</span><span class="blank"></span></div>
+      <div class="field"><span class="lab">Time allowed</span><span class="val">120 Minutes</span></div>
+    </div>
+    <table class="marks">
+      <thead>
+        <tr><th>Question</th><th class="num" style="text-align:right">Possible mark</th><th class="num" style="text-align:right">Mark achieved</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Section A &ndash; Multiple choice</td><td class="num">25</td><td class="num achieved" id="ms-a">0</td></tr>
+        <tr><td>Section B &ndash; Short questions</td><td class="num">55</td><td class="num achieved" id="ms-b">0</td></tr>
+        <tr class="total"><td>TOTAL</td><td class="num">80</td><td class="num achieved" id="ms-total">0</td></tr>
+        <tr class="pct"><td>PERCENTAGE</td><td class="num">100</td><td class="num achieved" id="ms-pct">0</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <section class="section" id="section-a">
+    <div class="section-head">
+      <span class="tag">Section A</span>
+      <h2>Multiple choice questions</h2>
+      <p class="rubric">Read the following questions carefully and select the best answer. Circle the correct answer.
+      <b>25 marks.</b></p>
+    </div>
+    <div class="controls">
+      <button type="button" id="a-showall">Show all answers</button>
+      <button type="button" id="a-reset">Clear section A</button>
+    </div>
+    <div id="a-list"></div>
+  </section>
+
+  <section class="section" id="section-b">
+    <div class="section-head">
+      <span class="tag">Section B</span>
+      <h2>Short questions</h2>
+      <p class="rubric">Answer ALL of the following questions. Write your answer, then reveal the memorandum answer and
+      enter your mark. <b>55 marks.</b></p>
+    </div>
+    <div class="controls">
+      <button type="button" id="b-models-on">Show all memorandum answers</button>
+      <button type="button" id="b-models-off">Hide all memorandum answers</button>
+      <button type="button" id="b-reset">Clear section B</button>
+    </div>
+    <div id="b-list"></div>
+  </section>
+
+  <p class="endpaper">[End of paper]</p>
+
+</div>
+
+<div class="bottom-nav"><a class="home-link on-paper" href="index.html">&larr; Back to course hub</a></div>
+
+<footer>
+  <div class="wrap">
+    <b>007-CMD Construction Cost and Construction Cost Control &mdash; Test Cheat Sheet.</b>
+    Questions, options, keyed answers and model answers are reproduced from the memorandum without alteration,
+    including the questions that repeat within Section A and the option numbering used on question 24.
+    The one exception is Section A question 5, marked <b>Substituted</b>, which replaces the memorandum's question
+    about a book chapter with a value engineering question drawn from Lesson 4.
+    Press Ctrl+P to print the paper with every memorandum answer shown.
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   Section A — 25 multiple choice questions, 1 mark each.
+   Questions, options and keyed answers as per the memorandum.
+   ============================================================ */
+const sectionA = [
+ {q:"What are the two main components of project control in construction projects?",
+  o:["Quality and Safety","Time and Cost","Scope and Resources","Communication and Stakeholder Management"],
+  a:1, ans:"B) Time and Cost"},
+
+ {q:"What is the key to successful project control in construction projects?",
+  o:["Managing Stakeholder Expectations","Fusing Cost to Quality","Integrating Cost to Schedule","Implementing Agile Methodologies"],
+  a:2, ans:"C) Integrating Cost to Schedule"},
+
+ {q:"What is the foundation of project control in construction projects?",
+  o:["Risk Management","Quality Assurance","Budget and Schedule","Stakeholder Engagement"],
+  a:2, ans:"C) Budget and Schedule"},
+
+ {q:"How can managing the schedule help manage costs in construction projects?",
+  o:["By increasing project scope","By focusing on cost only","By integrating cost and schedule","By ignoring schedule deviations"],
+  a:2, ans:"C) By integrating cost and schedule"},
+
+ {q:"What is the main goal of value engineering in a construction project?",
+  o:["To cut costs by lowering the quality of the finished building",
+     "To achieve the required function at the lowest cost, without compromising quality",
+     "To extend the project schedule so that cheaper labour can be used",
+     "To increase the project budget so that premium materials can be specified"],
+  a:1, ans:"B) To achieve the required function at the lowest cost, without compromising quality",
+  sub:true},
+
+ {q:"What is emphasized as a key component throughout the text in managing construction projects?",
+  o:["Risk Avoidance","Stakeholder Conflict Resolution","Planning","Quality Control"],
+  a:2, ans:"C) Planning"},
+
+ {q:"What is the purpose of creating a plan in project control?",
+  o:["To measure progress","To evaluate risks","To set unrealistic goals","To avoid communication"],
+  a:0, ans:"A) To measure progress"},
+
+ {q:"How can project managers ensure accurate cost estimation in construction projects?",
+  o:["Avoiding historical data","Ignoring stakeholder input","Collaborative approach","Lack of communication"],
+  a:2, ans:"C) Collaborative approach"},
+
+ {q:"What is a common challenge in project control related to resource allocation?",
+  o:["Scope Creep","Communication Breakdown","Inadequate resource planning","Lack of risk management"],
+  a:2, ans:"C) Inadequate resource planning"},
+
+ {q:"What is the key to overcoming scope creep in construction projects?",
+  o:["Implementing a robust change management process","Ignoring scope changes","Avoiding stakeholder involvement","Not monitoring project progress"],
+  a:0, ans:"A) Implementing a robust change management process"},
+
+ {q:"How can project managers address communication breakdown in project control?",
+  o:["Establishing clear communication channels","Avoiding project meetings","Using outdated communication tools","Ignoring project team members"],
+  a:0, ans:"A) Establishing clear communication channels"},
+
+ {q:"What is the purpose of risk management in project control?",
+  o:["To increase project scope","To avoid project delays","To identify and mitigate potential risks","To ignore project risks"],
+  a:2, ans:"C) To identify and mitigate potential risks"},
+
+ {q:"What can inadequate quality control measures lead to in construction projects?",
+  o:["Increased project scope","Decreased project costs","Rework, delays, and increased costs","Improved project timelines"],
+  a:2, ans:"C) Rework, delays, and increased cost"},
+
+ {q:"How can project managers ensure timely delivery of materials and services from vendors?",
+  o:["Avoiding vendor contracts","Monitoring vendor performance","Ignoring vendor issues","Lack of communication with vendors"],
+  a:1, ans:"B) Monitoring vendor performance"},
+
+ {q:"What is the key to successful project control in construction projects?",
+  o:["Avoiding project management tools","Implementing Agile Methodologies","Utilizing project management software","Focusing on cost only"],
+  a:2, ans:"C) Utilizing project management software"},
+
+ {q:"What is the purpose of establishing a baseline in project control?",
+  o:["To avoid project risks","To track project progress","To increase project scope","To ignore project stakeholders"],
+  a:1, ans:"B) To track project progress"},
+
+ {q:"How can project managers address resource allocation challenges in project control?",
+  o:["Conducting resource planning early","Avoiding resource allocation","Ignoring resource requirements","Lack of communication with stakeholders"],
+  a:0, ans:"A) Conducting resource planning early"},
+
+ {q:"What is the key to overcoming communication breakdown in project control?",
+  o:["Holding regular meetings","Avoiding project team members","Using outdated communication tools","Ignoring project progress"],
+  a:0, ans:"A) Holding regular meetings"},
+
+ {q:"What is the purpose of risk management in project control?",
+  o:["To increase project scope","To avoid project delays","To identify and mitigate potential risks","To ignore project risks"],
+  a:2, ans:"C) To identify and mitigate potential risks"},
+
+ {q:"What can inadequate quality control measures lead to in construction projects?",
+  o:["Increased project scope","Decreased project costs","Rework, delays, and increased costs","Improved project timelines"],
+  a:2, ans:"C) Rework, delays, and increased costs"},
+
+ {q:"How can project managers ensure timely delivery of materials and services from vendors?",
+  o:["Avoiding vendor contracts","Monitoring vendor performance","Ignoring vendor issues","Lack of communication with vendors"],
+  a:1, ans:"B) Monitoring vendor performance"},
+
+ {q:"What is the key to successful project control in construction projects?",
+  o:["Avoiding project management tools","Implementing Agile Methodologies","Utilizing project management software","Focusing on cost only"],
+  a:2, ans:"C) Utilizing project management software"},
+
+ {q:"What is the purpose of establishing a baseline in project control?",
+  o:["To avoid project risks","To track project progress","To increase project scope","To ignore project stakeholders"],
+  a:1, ans:"B) To track project progress"},
+
+ {q:"How can project managers address resource allocation challenges in project control?",
+  o:["Conducting resource planning early","Avoiding resource allocation","Ignoring resource requirements","Lack of communication with stakeholders"],
+  labels:["1.1.","1.2.","1.3.","1.4."],
+  a:0, ans:"A) Conducting resource planning early"},
+
+ {q:"What is the key to overcoming communication breakdown in project control?",
+  o:["Holding regular meetings","Avoiding project team members","Using outdated communication tools","Ignoring project progress"],
+  a:0, ans:"A) Holding regular meetings"}
+];
+
+/* ============================================================
+   Section B — 6 short questions, 55 marks.
+   Model answers as per the memorandum.
+   ============================================================ */
+const sectionB = [
+ {m:12,
+  q:"Explain the significance of integrating cost and schedule in project control for construction projects, and provide two benefits of integration.",
+  note:"(8 marks for explanation, 4 marks for benefits)",
+  model:`<p>Construction projects are complex undertakings with intertwined aspects. Integrating cost and schedule
+control allows for:</p>
+<ul>
+  <li><b>Proactive Decision-Making:</b> By understanding the impact of changes on both cost and schedule, managers can
+  make informed decisions. For instance, accelerating the schedule might incur overtime costs, while delaying a task
+  could impact future milestones and potentially lead to higher material costs due to fluctuations.</li>
+  <li><b>Early Risk Identification:</b> When cost and schedule are viewed together, potential risks become more
+  apparent. For example, a delay in material delivery can affect both the project timeline and budget due to potential
+  rescheduling of labor and potential material price increases.</li>
+  <li><b>Improved Resource Allocation:</b> Resource allocation becomes more efficient when considering both cost and
+  schedule. Managers can optimize resource use by prioritizing tasks that are critical for both cost control and
+  schedule adherence.</li>
+  <li><b>Enhanced Communication and Collaboration:</b> Integration fosters better communication between cost estimators,
+  schedulers, and project teams. Everyone involved understands how their decisions impact both aspects, leading to more
+  collaborative problem-solving.</li>
+</ul>
+<div class="lead">Benefits of Integration:</div>
+<ul>
+  <li><b>Increased Project Efficiency:</b> By proactively managing both cost and schedule, projects can be delivered
+  more efficiently, avoiding unnecessary costs and delays.</li>
+  <li><b>Improved Project Predictability:</b> Integration allows for more accurate forecasting of project outcomes,
+  minimizing surprises and enhancing project control.</li>
+  <li><b>Enhanced Stakeholder Confidence:</b> Stakeholders gain confidence in project delivery when they see a clear
+  connection between cost and schedule management. This transparency fosters trust and reduces concerns about project
+  success.</li>
+</ul>`},
+
+ {m:6,
+  q:"Explore the role of accurate project control in providing historical cost data for future construction projects. How can historical cost data derived from project control processes be leveraged to enhance cost estimation and improve project performance in the construction industry?",
+  model:`<p>Accurate project control serves as a valuable source of historical cost data that can be utilized to refine
+cost estimation and enhance project performance on future construction projects. By analyzing past project data,
+construction firms can identify trends, patterns, and cost drivers, allowing for more precise cost forecasting and
+budgeting. Historical cost data also enables organizations to benchmark performance, evaluate project efficiency, and
+identify areas for improvement. By leveraging insights from previous projects through effective project control,
+construction companies can enhance their cost estimation accuracy, optimize resource allocation, and drive better
+project outcomes, ultimately increasing profitability and competitiveness in the industry.</p>`},
+
+ {m:8,
+  q:"Explain the significance of pre-construction planning in establishing a strong foundation for effective project control in construction projects. How does thorough pre-construction planning contribute to project success, risk mitigation, and stakeholder satisfaction?",
+  model:`<p>Pre-construction planning plays a crucial role in laying the groundwork for effective project control in
+construction projects. By defining project objectives, establishing clear communication channels, and setting
+performance baselines during the pre-construction phase, project managers can create a roadmap for successful project
+execution. Thorough pre-construction planning enables teams to identify potential risks, develop mitigation strategies,
+and anticipate challenges, leading to proactive risk management and improved project outcomes. Additionally, by engaging
+stakeholders early in the planning process, project managers can align expectations, foster collaboration, and enhance
+stakeholder satisfaction throughout the project lifecycle. Ultimately, robust pre-construction planning sets the stage
+for effective project control, enabling teams to monitor progress, manage costs, and deliver projects on time and within
+budget.</p>`},
+
+ {m:16,
+  q:"In project control, the budget and schedule are fundamental to a project's financial and time-based aspects. They work together to provide a clear roadmap for project execution and enable effective monitoring and management of project performance. compare these two components under the following headings:",
+  note:"4.1 What they represent (2) · 4.2 Components (6) · 4.3 Functions (8)",
+  model:`<div class="lead">Budget:</div>
+<ul>
+  <li><b>Represents:</b> The total authorized financial resources allocated for the project's completion.</li>
+  <li><b>Components:</b>
+    <ul>
+      <li><b>Direct Costs:</b> Materials, labour, and equipment directly used in construction activities.</li>
+      <li><b>Indirect Costs:</b> Overheads like administrative expenses, utilities, and insurance.</li>
+      <li><b>Contingency Reserves:</b> Funds allocated for unforeseen events or scope changes.</li>
+    </ul>
+  </li>
+  <li><b>Functions:</b>
+    <ul>
+      <li>Defines the financial limitations of the project.</li>
+      <li>Facilitates cost forecasting and cost control measures.</li>
+      <li>Allows for tracking of actual expenditures against the baseline budget.</li>
+      <li>Identifies potential cost overruns and enables timely corrective actions.</li>
+    </ul>
+  </li>
+</ul>
+<div class="lead">Schedule:</div>
+<ul>
+  <li><b>Represents:</b> The planned sequence of activities required to complete the project, outlining the duration and
+  dependencies between tasks.</li>
+  <li><b>Components:</b>
+    <ul>
+      <li><b>Work Breakdown Structure (WBS):</b> Breaks down the project into manageable tasks and sub-tasks.</li>
+      <li><b>Gantt Chart:</b> Visually depicts the project schedule, showing task durations, dependencies, and
+      milestones.</li>
+      <li><b>Critical Path Method (CPM):</b> Identifies the longest sequence of tasks that determines the overall
+      project duration.</li>
+    </ul>
+  </li>
+  <li><b>Functions:</b>
+    <ul>
+      <li>Defines the planned timeline for project completion.</li>
+      <li>Facilitates resource allocation and scheduling of manpower and equipment.</li>
+      <li>Enables tracking of project progress against the baseline schedule.</li>
+      <li>Identifies potential delays and allows for adjustments to maintain project timeline.</li>
+    </ul>
+  </li>
+</ul>`},
+
+ {m:8,
+  q:"The project control process acts as the nervous system of any successful project. Elaborate on the four essential steps of the project control process and their significance in project management.",
+  model:`<div class="lead">Planning and establishing the baseline:</div>
+<ul>
+  <li>This is the foundation for effective project control. It involves creating a detailed project management plan
+  (PMP) that outlines the project scope, schedule, budget, resources, and quality standards. This baseline becomes the
+  benchmark against which progress is measured.</li>
+</ul>
+<div class="lead">Monitoring and measuring progress:</div>
+<ul>
+  <li>This step involves collecting real-time data on project execution. It allows for comparison with the established
+  baseline and helps identify potential deviations early on.</li>
+</ul>
+<div class="lead">Evaluating deviations and identifying issues:</div>
+<ul>
+  <li>Analysing the collected data allows for the identification of variances from the baseline plan. This stage
+  involves understanding the root cause of deviations, assessing their impact on project outcomes, and prioritizing
+  corrective actions.</li>
+</ul>
+<div class="lead">Implementing corrective actions:</div>
+<ul>
+  <li>This is the action-oriented stage where project managers take steps to address identified deviations and get the
+  project back on track. Proactive measures can minimize negative impacts and prevent further issues.</li>
+</ul>`},
+
+ {m:5,
+  q:"Discuss the role of pre-construction planning in establishing a strong foundation for effective project control.",
+  model:`<p>Pre-construction planning is important as it:</p>
+<ul>
+  <li>Lays out the project's blueprint</li>
+  <li>Defines project scope</li>
+  <li>Establishes baselines (schedule, budget, quality) for performance measurement</li>
+  <li>Cultivates clear communication channels</li>
+  <li>Empowers proactive risk management strategies.</li>
+</ul>
+<p>By addressing these aspects, pre-construction planning provides a solid foundation for managing costs, schedules, and
+quality throughout the construction phase.</p>`}
+];
+
+/* ============================================================
+   Render and behaviour
+   ============================================================ */
+const LETTERS = ["a","b","c","d","e"];
+const answered = new Array(sectionA.length).fill(null);
+const bMarks   = new Array(sectionB.length).fill(0);
+
+function el(tag, cls, html){
+  const n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(html !== undefined) n.innerHTML = html;
+  return n;
+}
+
+const aList = document.getElementById("a-list");
+sectionA.forEach((item, i) => {
+  const wrap = el("div","q");
+  const head = el("div","q-head");
+  head.appendChild(el("span","q-num", String(i+1) + "."));
+  head.appendChild(el("p","q-text", item.q));
+  if(item.sub) head.appendChild(el("span","q-sub","Substituted"));
+  head.appendChild(el("span","q-marks","1 mark"));
+  wrap.appendChild(head);
+
+  const ul = el("ul","opts");
+  item.o.forEach((opt, j) => {
+    const li = document.createElement("li");
+    const btn = el("button","opt");
+    btn.type = "button";
+    btn.appendChild(el("span","letter", item.labels ? item.labels[j] : LETTERS[j] + ")"));
+    btn.appendChild(el("span","opt-text", opt));
+    btn.addEventListener("click", () => choose(i, j));
+    li.appendChild(btn);
+    ul.appendChild(li);
+  });
+  wrap.appendChild(ul);
+
+  const v = el("div","verdict");
+  v.style.display = "none";
+  wrap.appendChild(v);
+  aList.appendChild(wrap);
+});
+
+function choose(i, j){
+  if(answered[i] !== null) return;
+  answered[i] = j;
+  paintA(i);
+  updateMarks();
+}
+
+function paintA(i, forceReveal){
+  const item = sectionA[i];
+  const wrap = aList.children[i];
+  const btns = wrap.querySelectorAll(".opt");
+  const picked = answered[i];
+  if(!(forceReveal || picked !== null)) return;
+
+  btns.forEach((b, j) => {
+    b.disabled = true;
+    b.classList.remove("correct","incorrect");
+    if(j === item.a) b.classList.add("correct");
+    if(picked !== null && j === picked && j !== item.a) b.classList.add("incorrect");
+  });
+
+  const v = wrap.querySelector(".verdict");
+  v.style.display = "block";
+  const ok = picked === item.a;
+  v.className = "verdict " + (picked === null ? "" : (ok ? "ok" : "no"));
+  const lead = picked === null ? "" : (ok ? "<b>Correct.</b> " : "<b>Not quite.</b> ");
+  v.innerHTML = lead + "<b>Answer:</b> " + item.ans;
+}
+
+document.getElementById("a-showall").addEventListener("click", () => {
+  sectionA.forEach((_, i) => paintA(i, true));
+});
+document.getElementById("a-reset").addEventListener("click", () => {
+  sectionA.forEach((_, i) => {
+    answered[i] = null;
+    const wrap = aList.children[i];
+    wrap.querySelectorAll(".opt").forEach(b => {
+      b.disabled = false;
+      b.classList.remove("correct","incorrect");
+    });
+    const v = wrap.querySelector(".verdict");
+    v.style.display = "none";
+    v.innerHTML = "";
+  });
+  updateMarks();
+});
+
+const bList = document.getElementById("b-list");
+sectionB.forEach((item, i) => {
+  const wrap = el("div","q");
+
+  const head = el("div","q-head");
+  head.appendChild(el("span","q-num", String(i+1) + "."));
+  head.appendChild(el("p","q-text", item.q));
+  head.appendChild(el("span","q-marks","(" + item.m + ")"));
+  wrap.appendChild(head);
+
+  if(item.note) wrap.appendChild(el("p","q-note", item.note));
+
+  const ta = el("textarea","answerbox");
+  ta.placeholder = "Write your answer here before revealing the memorandum answer.";
+  ta.setAttribute("aria-label","Answer to short question " + (i+1));
+  wrap.appendChild(ta);
+
+  const acts = el("div","b-actions");
+  const mb = el("button",null,"Show memorandum answer"); mb.type = "button";
+  acts.appendChild(mb);
+
+  const sm = el("label","selfmark");
+  sm.appendChild(el("span",null,"Mark achieved"));
+  const mi = document.createElement("input");
+  mi.type = "number"; mi.min = "0"; mi.max = String(item.m); mi.step = "1"; mi.value = "";
+  mi.addEventListener("input", () => {
+    let v = parseFloat(mi.value);
+    if(isNaN(v) || v < 0) v = 0;
+    if(v > item.m){ v = item.m; mi.value = String(item.m); }
+    bMarks[i] = v;
+    updateMarks();
+  });
+  sm.appendChild(mi);
+  sm.appendChild(el("span",null,"/ " + item.m));
+  acts.appendChild(sm);
+  wrap.appendChild(acts);
+
+  const model = el("div","reveal model",
+      "<h4>Memorandum answer &mdash; " + item.m + " marks</h4>" + item.model);
+  wrap.appendChild(model);
+
+  mb.addEventListener("click", () => {
+    model.classList.toggle("show");
+    mb.textContent = model.classList.contains("show") ? "Hide memorandum answer" : "Show memorandum answer";
+  });
+
+  bList.appendChild(wrap);
+});
+
+function bulkReveal(on){
+  document.querySelectorAll("#b-list .reveal.model").forEach(r => r.classList.toggle("show", on));
+  document.querySelectorAll("#b-list .b-actions button").forEach(btn => {
+    btn.textContent = on ? "Hide memorandum answer" : "Show memorandum answer";
+  });
+}
+document.getElementById("b-models-on").addEventListener("click", () => bulkReveal(true));
+document.getElementById("b-models-off").addEventListener("click",() => bulkReveal(false));
+document.getElementById("b-reset").addEventListener("click", () => {
+  document.querySelectorAll("#b-list .answerbox").forEach(t => t.value = "");
+  document.querySelectorAll("#b-list .selfmark input").forEach(inp => inp.value = "");
+  bMarks.fill(0);
+  bulkReveal(false);
+  updateMarks();
+});
+
+function updateMarks(){
+  const a = answered.reduce((s, pick, i) => s + (pick === sectionA[i].a ? 1 : 0), 0);
+  const b = bMarks.reduce((s, v) => s + (v || 0), 0);
+  const total = a + b;
+  document.getElementById("ms-a").textContent = a;
+  document.getElementById("ms-b").textContent = Math.round(b * 10) / 10;
+  document.getElementById("ms-total").textContent = Math.round(total * 10) / 10;
+  document.getElementById("ms-pct").textContent = Math.round(total / 80 * 100);
+}
+updateMarks();
+</script>
+
+</body>
+</html>

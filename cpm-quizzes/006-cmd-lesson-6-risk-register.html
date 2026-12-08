@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>006-CMD Lesson 6: Risk Register</title>
+<style>
+  :root{
+    --bg:#f5f3ee; --card:#ffffff; --ink:#1f2a24; --muted:#5b665f;
+    --green:#2f6b4f; --green-2:#e3efe7; --sand:#efe6d4; --amber:#b9772b; --amber-2:#f8ead6;
+    --blue:#2c5d87; --blue-2:#e2ecf5; --red:#a23b32; --red-2:#f6e1de; --line:#dcd8cf;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:17px}
+  header{background:var(--green);color:#fff;padding:22px 28px 0}
+  header .kicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+  header h1{margin:4px 0 14px;font-size:28px;font-weight:650}
+  nav{display:flex;flex-wrap:wrap;gap:4px}
+  nav button{background:transparent;border:0;color:#e9f3ee;padding:10px 14px;font-size:15px;cursor:pointer;border-radius:8px 8px 0 0}
+  nav button.active{background:var(--bg);color:var(--green);font-weight:650}
+  main{max-width:1100px;margin:0 auto;padding:26px 22px 60px}
+  section{display:none} section.active{display:block}
+  h2{font-size:24px;margin:0 0 6px;color:var(--green)}
+  h3{margin:0 0 6px;font-size:19px}
+  .lead{color:var(--muted);margin:0 0 20px}
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:20px;background:var(--green-2);color:var(--green);font-weight:600;margin-right:6px}
+  .tag.amber{background:var(--amber-2);color:var(--amber)} .tag.blue{background:var(--blue-2);color:var(--blue)}
+  .btn{background:var(--green);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-size:15px;cursor:pointer}
+  .btn.secondary{background:#fff;color:var(--green);border:1px solid var(--green)}
+  .btn:disabled{opacity:.45;cursor:default}
+  a{color:var(--blue)}
+  .links{margin-top:10px;font-size:14.5px}
+  .links a{display:inline-block;margin:3px 10px 3px 0}
+  ul{padding-left:20px;margin:6px 0}
+  .callout{background:var(--sand);border-left:4px solid var(--amber);padding:12px 16px;border-radius:6px;margin:16px 0}
+  .goal{display:flex;gap:14px;align-items:flex-start}
+  .goal .num{flex:0 0 38px;height:38px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+
+  /* reveal cards */
+  .reveal{cursor:pointer;transition:box-shadow .15s}
+  .reveal:hover{box-shadow:0 3px 12px rgba(0,0,0,.08)}
+  .reveal .hidden{display:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+  .reveal.open .hidden{display:block}
+  .reveal .hint{font-size:13px;color:var(--muted)}
+
+  /* sorting */
+  .pool{display:flex;flex-wrap:wrap;gap:8px;min-height:50px;padding:10px;border:1px dashed var(--line);border-radius:10px;background:#fff}
+  .chip{background:#fff;border:1px solid #bfc8c2;border-radius:20px;padding:6px 13px;font-size:15px;cursor:pointer;user-select:none}
+  .chip.sel{outline:3px solid var(--amber);background:var(--amber-2)}
+  .chip.ok{background:var(--green-2);border-color:var(--green)}
+  .chip.bad{background:var(--red-2);border-color:var(--red)}
+  .bins{display:grid;gap:12px;margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .bin{border:2px solid var(--line);border-radius:10px;padding:10px;min-height:120px;background:#fbfaf7;cursor:pointer}
+  .bin h4{margin:0 0 8px;font-size:15px}
+  .bin .pool{border:0;padding:0;background:transparent;min-height:40px}
+  .feedback{margin-top:10px;font-weight:600}
+  .feedback.good{color:var(--green)} .feedback.warn{color:var(--red)}
+
+  /* case studies */
+  .cs-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .cs-tabs button{border:1px solid var(--green);background:#fff;color:var(--green);padding:8px 14px;border-radius:20px;cursor:pointer;font-size:15px}
+  .cs-tabs button.active{background:var(--green);color:#fff}
+  .cs-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0}
+  .fact{background:var(--green-2);border-radius:8px;padding:10px}
+  .fact b{display:block;font-size:20px;color:var(--green)}
+  .fact span{font-size:13px;color:var(--muted)}
+  .q{margin-top:14px;background:var(--blue-2);border-radius:8px;padding:12px}
+  .opts{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+  .opt{text-align:left;border:1px solid #b9c7d4;background:#fff;border-radius:8px;padding:8px 12px;cursor:pointer;font-size:15.5px}
+  .opt.right{background:var(--green-2);border-color:var(--green)}
+  .opt.wrong{background:var(--red-2);border-color:var(--red)}
+  .explain{margin-top:8px;font-size:15px}
+
+  /* accordion */
+  .acc{border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:10px;overflow:hidden}
+  .acc button.head{width:100%;text-align:left;background:#fff;border:0;padding:14px 16px;font-size:17px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between}
+  .acc .body{display:none;padding:0 16px 14px}
+  .acc.open .body{display:block}
+
+  /* calculator */
+  .calc{display:grid;grid-template-columns:minmax(260px,1fr) minmax(300px,1.3fr);gap:18px}
+  @media (max-width:760px){.calc{grid-template-columns:1fr}}
+  label{display:block;font-size:14.5px;margin:10px 0 4px;color:var(--muted)}
+  input[type=range]{width:100%}
+  .val{font-weight:700;color:var(--ink)}
+  .out{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .out .fact b{font-size:22px}
+  canvas{width:100%;height:260px;background:#fff;border:1px solid var(--line);border-radius:8px}
+
+  /* quiz */
+  .progress{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:10px 0 18px}
+  .progress div{height:100%;background:var(--green);width:0}
+  table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--green-2)}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+  textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:15.5px}
+  select{font:inherit;font-size:14.5px;padding:3px}
+</style>
+  .home-link{display:inline-block;color:#e9f3ee;text-decoration:none;font-size:14.5px;font-weight:600;margin-bottom:8px}
+  .home-link:hover{text-decoration:underline}
+  .bottom-nav{max-width:1100px;margin:0 auto;padding:0 22px 10px}
+  .bottom-nav .home-link{color:var(--green)}
+  header{padding-bottom:18px}
+</style>
+</head>
+<body>
+<header>
+  <a class="home-link" href="index.html">&larr; Back to course hub</a>
+  <div class="kicker">006-CMD · Construction Planning &amp; Scheduling · Lesson 6</div>
+  <h1>Risk Register</h1>
+</header>
+
+<main>
+<section id="register" class="active">
+  <h2>Build Your Own Risk Register</h2>
+  <p class="lead">Choose a project you know (a house, a school addition, a road job) and build a register for it. Scores and priorities are calculated for you. You can download your register as a spreadsheet file (CSV) and open it in Excel.</p>
+  <div class="card">
+    <label>Project name</label><input id="projName" type="text" placeholder="e.g. 3-storey townhouse block, Stoney Creek" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;font:inherit">
+    <div style="overflow-x:auto;margin-top:14px">
+    <table id="regTable">
+      <thead><tr><th>#</th><th>Risk description</th><th>Category</th><th>Likelihood (1 to 5)</th><th>Impact (1 to 5)</th><th>Score</th><th>Response</th><th>Action</th><th>Owner</th><th>Status</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="addRow">Add risk</button>
+      <button class="btn secondary" id="sortRows">Sort by score</button>
+      <button class="btn secondary" id="loadEx">Load an example</button>
+      <button class="btn secondary" id="csv">Download CSV</button>
+    </div>
+    <div class="feedback" id="regFb"></div>
+  </div>
+  <div class="callout"><b>Your turn:</b> Add at least 6 risks covering at least 4 different categories. For every risk scored 10 or higher, write a specific action and name an owner. Update the status as if you were at the halfway point of the project.</div>
+</section>
+</main>
+
+<div class="bottom-nav"><a class="home-link" href="index.html">&larr; Back to course hub</a></div>
+<footer>006-CMD Construction Planning &amp; Scheduling · Lesson 6 · Risk Management and Project Communication · Risk Register</footer>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lvl=s=>s>=10?'High':s>=5?'Medium':'Low';
+const col=s=>s>=10?'#f2c9c4':s>=5?'#f8ead6':'#d8ecd9';
+/* ---------- 4. register ---------- */
+const cats=['Delays','Cost','Resources','Weather','Regulatory','Health and safety','Site conditions','Other'];
+const resp=['Avoid','Reduce','Transfer','Accept'];const stat=['Open','Monitoring','Closed'];
+let reg=[];
+function blank(){return{d:'',c:'Delays',l:3,i:3,r:'Reduce',a:'',o:'',s:'Open'}}
+function renderReg(){
+  const tb=$('regTable').querySelector('tbody');
+  const opt=(arr,v)=>arr.map(x=>`<option${x==v?' selected':''}>${x}</option>`).join('');
+  const inp='padding:5px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:14.5px';
+  tb.innerHTML=reg.map((r,k)=>{const sc=r.l*r.i;return `<tr>
+   <td>${k+1}</td>
+   <td><textarea data-k="${k}" data-f="d" style="${inp};min-height:44px;width:200px">${esc(r.d)}</textarea></td>
+   <td><select data-k="${k}" data-f="c" style="${inp}">${opt(cats,r.c)}</select></td>
+   <td><select data-k="${k}" data-f="l" style="${inp}">${opt([1,2,3,4,5],r.l)}</select></td>
+   <td><select data-k="${k}" data-f="i" style="${inp}">${opt([1,2,3,4,5],r.i)}</select></td>
+   <td style="background:${col(sc)};font-weight:700">${sc}<br><span style="font-weight:400;font-size:12px">${lvl(sc)}</span></td>
+   <td><select data-k="${k}" data-f="r" style="${inp}">${opt(resp,r.r)}</select></td>
+   <td><textarea data-k="${k}" data-f="a" style="${inp};min-height:44px;width:180px">${esc(r.a)}</textarea></td>
+   <td><input data-k="${k}" data-f="o" value="${esc(r.o)}" style="${inp};width:110px"></td>
+   <td><select data-k="${k}" data-f="s" style="${inp}">${opt(stat,r.s)}</select></td>
+   <td><button class="btn secondary" data-del="${k}" style="padding:4px 9px">✕</button></td></tr>`}).join('');
+  tb.querySelectorAll('[data-f]').forEach(el=>{const ev=el.tagName==='SELECT'?'onchange':'oninput';el[ev]=()=>{const r=reg[+el.dataset.k],f=el.dataset.f;r[f]=(f==='l'||f==='i')?+el.value:el.value;if(el.tagName==='SELECT')renderReg();check()}});
+  tb.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{reg.splice(+b.dataset.del,1);renderReg()});
+  check();
+}
+function check(){
+  const n=reg.filter(r=>r.d.trim()).length,c=new Set(reg.filter(r=>r.d.trim()).map(r=>r.c)).size;
+  const hiMissing=reg.filter(r=>r.l*r.i>=10&&(!r.a.trim()||!r.o.trim())).length;
+  const fb=$('regFb');
+  if(n>=6&&c>=4&&hiMissing===0){fb.className='feedback good';fb.textContent=`${n} risks in ${c} categories, and every high risk has an action and owner. Your register meets the task.`}
+  else{fb.className='feedback warn';fb.textContent=`Progress: ${n} of 6 risks, ${c} of 4 categories. High risks missing an action or owner: ${hiMissing}.`}
+}
+$('addRow').onclick=()=>{reg.push(blank());renderReg()};
+$('sortRows').onclick=()=>{reg.sort((a,b)=>b.l*b.i-a.l*a.i);renderReg()};
+$('loadEx').onclick=()=>{if(reg.some(r=>r.d.trim())&&!confirmReplace())return;
+  $('projName').value='3-storey townhouse block, Stoney Creek';
+  reg=[
+   {d:'Freezing weather delays foundation concrete in December',c:'Weather',l:4,i:3,r:'Reduce',a:'Use insulated blankets and heaters; schedule pours on milder days; add 5 weather days',o:'Site superintendent',s:'Monitoring'},
+   {d:'Roof trusses delivered late',c:'Delays',l:3,i:3,r:'Reduce',a:'Order at design approval; weekly check with supplier',o:'Project coordinator',s:'Open'},
+   {d:'Lumber price increase after contract',c:'Cost',l:3,i:4,r:'Transfer',a:'Price escalation clause in contract; lock supplier price at order',o:'Project manager',s:'Closed'},
+   {d:'Framing crew shortage in spring',c:'Resources',l:3,i:4,r:'Reduce',a:'Book framing subcontractor early; identify a backup crew',o:'Project manager',s:'Open'},
+   {d:'Site plan approval delayed',c:'Regulatory',l:2,i:4,r:'Reduce',a:'Pre-consultation meeting with city; submit complete package',o:'Developer',s:'Closed'},
+   {d:'Fall from roof during shingle installation',c:'Health and safety',l:2,i:5,r:'Reduce',a:'Fall protection plan, guardrails and anchors; Working at Heights training checked',o:'Roofing subcontractor supervisor',s:'Open'},
+   {d:'Unmapped utility found during servicing',c:'Site conditions',l:2,i:3,r:'Reduce',a:'Ontario One Call locates 5+ business days ahead; hand-dig near marks',o:'Excavation foreman',s:'Monitoring'}
+  ];renderReg()};
+function confirmReplace(){const fb=$('regFb');if(fb.dataset.warned==='1'){fb.dataset.warned='';return true}fb.dataset.warned='1';fb.className='feedback warn';fb.textContent='This will replace your current rows. Click "Load an example" again to confirm.';return false}
+$('csv').onclick=()=>{
+  const head=['#','Risk','Category','Likelihood','Impact','Score','Level','Response','Action','Owner','Status'];
+  const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const rows=[[ 'Project',$('projName').value]].concat([head],reg.map((r,k)=>[k+1,r.d,r.c,r.l,r.i,r.l*r.i,lvl(r.l*r.i),r.r,r.a,r.o,r.s]));
+  const blob=new Blob([rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='risk_register.csv';a.click();
+};
+reg=[blank(),blank(),blank()];renderReg();
+</script>
+</body>
+</html>

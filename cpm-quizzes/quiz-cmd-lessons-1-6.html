@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>006-CMD Lessons 1&ndash;6 Quiz with Explanations</title>
+<style>
+  :root{
+    --bg:#f4f6f8;
+    --card:#ffffff;
+    --ink:#1f2933;
+    --muted:#6b7683;
+    --line:#d9e0e6;
+    --accent:#0b6b6b;
+    --accent-soft:#e3f1f1;
+    --model:#1a5e2a;
+    --model-soft:#e9f6ec;
+    --expl:#274b8f;
+    --expl-soft:#eaf0fb;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+  }
+  header{
+    background:var(--accent);
+    color:#fff;
+    padding:28px 20px;
+    text-align:center;
+  }
+  header h1{margin:0 0 6px;font-size:1.5rem;}
+  header p{margin:2px 0;font-size:.9rem;opacity:.92;}
+  .wrap{max-width:900px;margin:0 auto;padding:24px 18px 60px;}
+  .intro{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:16px 20px;
+    margin-bottom:20px;
+    font-size:.92rem;
+  }
+  .intro b{color:var(--accent);}
+  .lesson-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+  .lesson-nav a{
+    text-decoration:none;
+    font-size:.82rem;
+    border:1px solid var(--accent);
+    color:var(--accent);
+    padding:5px 11px;
+    border-radius:20px;
+  }
+  .lesson-nav a:hover{background:var(--accent-soft);}
+  .q{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:18px 20px;
+    margin-bottom:20px;
+    box-shadow:0 1px 2px rgba(0,0,0,.03);
+  }
+  .q-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px;}
+  .q-num{font-weight:700;color:var(--accent);font-size:1.05rem;}
+  .marks{
+    background:var(--accent-soft);
+    color:var(--accent);
+    font-size:.78rem;
+    font-weight:600;
+    padding:3px 10px;
+    border-radius:20px;
+    white-space:nowrap;
+  }
+  .q-text{font-size:1rem;margin:4px 0 14px;}
+  textarea{
+    width:100%;
+    min-height:80px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:10px 12px;
+    font-family:inherit;
+    font-size:.95rem;
+    resize:vertical;
+    background:#fbfcfd;
+  }
+  textarea:focus{outline:2px solid var(--accent-soft);border-color:var(--accent);}
+  .btn-row{margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;}
+  button.toggle{
+    border:1px solid var(--line);
+    background:#fff;
+    color:var(--ink);
+    padding:6px 14px;
+    border-radius:6px;
+    font-size:.85rem;
+    cursor:pointer;
+    transition:.15s;
+  }
+  button.toggle:hover{background:#f0f3f5;}
+  button.model-btn{border-color:var(--model);color:var(--model);}
+  button.model-btn:hover{background:var(--model-soft);}
+  button.expl-btn{border-color:var(--expl);color:var(--expl);}
+  button.expl-btn:hover{background:var(--expl-soft);}
+  .reveal{display:none;margin-top:12px;border-radius:8px;padding:12px 14px;font-size:.92rem;}
+  .reveal.show{display:block;}
+  .model-box{background:var(--model-soft);border-left:4px solid var(--model);}
+  .model-box b{color:var(--model);}
+  .model-box ul{margin:8px 0 0;padding-left:20px;}
+  .model-box li{margin-bottom:6px;}
+  .expl-box{background:var(--expl-soft);border-left:4px solid var(--expl);}
+  .expl-box b{color:var(--expl);}
+  .controls{
+    position:sticky;top:0;z-index:10;
+    background:var(--bg);
+    padding:10px 0;
+    margin-bottom:16px;
+    display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+    border-bottom:1px solid var(--line);
+  }
+  .controls button{
+    border:1px solid var(--accent);
+    background:var(--accent);
+    color:#fff;
+    padding:8px 16px;
+    border-radius:6px;
+    font-size:.85rem;
+    cursor:pointer;
+  }
+  .controls button.secondary{background:#fff;color:var(--accent);}
+  .controls .score{margin-left:auto;font-weight:700;color:var(--accent);font-size:.9rem;}
+  footer{text-align:center;color:var(--muted);font-size:.82rem;padding:20px;}
+  .section-banner{
+    background:var(--accent);
+    color:#fff;
+    font-size:1.05rem;
+    font-weight:600;
+    padding:12px 16px;
+    border-radius:8px;
+    margin:30px 0 6px;
+    scroll-margin-top:60px;
+  }
+  .section-banner small{display:block;font-size:.8rem;font-weight:400;opacity:.9;margin-top:2px;}
+  .sub-head{
+    font-weight:700;color:var(--accent);font-size:.95rem;
+    margin:20px 0 10px;text-transform:uppercase;letter-spacing:.03em;
+  }
+  .mcq{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:16px 20px;
+    margin-bottom:16px;
+    box-shadow:0 1px 2px rgba(0,0,0,.03);
+  }
+  .mcq-q{font-weight:600;margin-bottom:10px;}
+  .mcq-q .num{color:var(--accent);margin-right:6px;}
+  .opt{
+    display:block;
+    width:100%;
+    text-align:left;
+    border:1px solid var(--line);
+    background:#fbfcfd;
+    border-radius:7px;
+    padding:9px 13px;
+    margin-bottom:7px;
+    font-size:.93rem;
+    font-family:inherit;
+    color:var(--ink);
+    cursor:pointer;
+    transition:.12s;
+  }
+  .opt:hover:not(:disabled){background:#eef3f5;border-color:var(--accent);}
+  .opt:disabled{cursor:default;}
+  .opt.correct{background:var(--model-soft);border-color:var(--model);color:var(--model);font-weight:600;}
+  .opt.wrong{background:#fdecec;border-color:#c0392b;color:#c0392b;}
+  .opt .tick{float:right;font-weight:700;}
+  .mcq-feedback{font-size:.85rem;margin-top:6px;min-height:18px;font-weight:600;}
+  .mcq-feedback.right{color:var(--model);}
+  .mcq-feedback.miss{color:#c0392b;}
+  .mcq-expl{
+    display:none;
+    margin-top:10px;
+    background:var(--expl-soft);
+    border-left:4px solid var(--expl);
+    border-radius:8px;
+    padding:10px 14px;
+    font-size:.9rem;
+  }
+  .mcq-expl.show{display:block;}
+  .mcq-expl b{color:var(--expl);}
+</style>
+</head>
+<body>
+<style>.hub-back{max-width:1100px;margin:0 auto;padding:12px 16px;box-sizing:border-box;width:100%;font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;z-index:5}.hub-back a{color:inherit;opacity:.85;text-decoration:none;border-bottom:1px solid currentColor}.hub-back a:hover,.hub-back a:focus-visible{opacity:1}@media print{.hub-back{display:none}}</style>
+<nav class="hub-back" aria-label="Course hub"><a href="index.html">&larr; Back to course hub</a></nav>
+
+<header>
+  <h1>006-CMD, Lessons 1&ndash;6 Quiz</h1>
+  <p>Construction Management, Construction Planning &amp; Scheduling</p>
+  <p>Interactive practice quiz with worked explanations, built from Lessons 1 to 6, plus the full 80-mark exam practice set</p>
+</header>
+
+<div class="wrap">
+  <div class="intro">
+    This quiz is drawn directly from the content of <b>Lessons 1&ndash;6</b>. Each lesson has a set of
+    multiple-choice questions and a few short-answer questions. For every multiple-choice item, click an
+    option to see whether it is right or wrong and read a <b>Why</b> explanation. For short-answer items,
+    type your response first, then reveal the model answer and an explanation of how to earn the marks.
+    The final section, <b>Exam Practice Set</b>, is the full 80-mark paper drawn from the 006-CMD Test
+    Memorandum (Section A, 25 multiple choice; Section B, 11 short answer), included here so all of your
+    revision sits on one page.
+    <div class="lesson-nav">
+      <a href="#L1">1 &middot; Introduction</a>
+      <a href="#L2">2 &middot; Initiation &amp; Scope</a>
+      <a href="#L3">3 &middot; Techniques &amp; Software</a>
+      <a href="#L4">4 &middot; Resource Allocation</a>
+      <a href="#L5">5 &middot; Monitoring &amp; Control</a>
+      <a href="#L6">6 &middot; Risk &amp; Communication</a>
+      <a href="#EX">Exam Practice Set</a>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button onclick="toggleAll('model',true)">Show all model answers</button>
+    <button class="secondary" onclick="toggleAll('model',false)">Hide all</button>
+    <button onclick="resetQuiz()">Reset MCQs</button>
+    <span class="score" id="score"></span>
+  </div>
+
+  <div id="quiz"></div>
+
+  <footer>006-CMD practice quiz, adapted from Lessons 1&ndash;6 for study. Attempt each question before revealing answers or explanations.</footer>
+</div>
+
+<script>
+const lessons = [
+  {
+    id:"L1",
+    title:"Lesson 1 &middot; Introduction to Construction Planning &amp; Scheduling",
+    subtitle:"Project management overview, objectives, roles, the five phases, and key scheduling terminology.",
+    mcqs:[
+      {q:"How is Construction Project Management (CPM) best defined?", opts:["Only the on-site supervision of trades","The process of planning, coordinating and managing a build from initial concept to final delivery","The drafting of architectural blueprints","The financing and sale of completed buildings"], correct:1,
+       expl:"CPM spans the <b>whole life of the project</b>, from concept and design to final handover, integrating tasks, teams and stages. On-site supervision and design are parts of it, not the whole definition."},
+      {q:"Every construction project is judged against four linked constraints. Which set is correct?", opts:["Time, cost, materials, labour","Timeframe, budget, scope, quality","Design, permits, safety, handover","Risk, resources, reporting, review"], correct:1,
+       expl:"The four linked constraints are <b>timeframe, budget, scope and quality</b>. They must be balanced together, rushing time can inflate cost and erode quality."},
+      {q:"Which is NOT one of the five phases of construction project management?", opts:["Initiation","Planning","Procurement","Closing"], correct:2,
+       expl:"The five phases are <b>Initiation, Planning, Execution, Monitoring &amp; Controlling, and Closing</b>. Procurement is an activity within the project, not one of the five named phases."},
+      {q:"In which phase are the project's scope, purpose, goals and overall feasibility first defined, and permits obtained?", opts:["Initiation","Execution","Monitoring &amp; Controlling","Closing"], correct:0,
+       expl:"<b>Initiation</b> defines scope, purpose, goals and feasibility and secures approvals and permits before any crew mobilises. Planning then turns that into a detailed schedule."},
+      {q:"What does 'float' (slack) mean in scheduling?", opts:["Extra budget held in reserve","The amount of time a task can be delayed without affecting the project completion date","The number of spare workers on site","The gap between two milestones"], correct:1,
+       expl:"Float is the <b>time a task can slip without delaying the project finish</b>. Tasks with zero float are on the critical path; any delay to them hits the end date directly."},
+      {q:"A wall cannot be painted until it has been built. Which dependency type is this?", opts:["Start-to-Start (SS)","Finish-to-Finish (FF)","Finish-to-Start (FS)","Start-to-Finish (SF)"], correct:2,
+       expl:"This is <b>Finish-to-Start</b>: the successor (paint) cannot start until the predecessor (build the wall) finishes. FS is the most common dependency in construction schedules."},
+      {q:"What is a Work Breakdown Structure (WBS)?", opts:["A ranking of workers by seniority","A hierarchical decomposition of the total project scope into smaller, manageable work packages","A list of health-and-safety rules","A financial statement of project costs"], correct:1,
+       expl:"A WBS breaks the entire scope into <b>work packages</b>, each with its own tasks, resources and deadlines. It is the foundation for scheduling, costing, assigning responsibility and identifying risk."},
+      {q:"What does a Gantt chart primarily show?", opts:["A pie chart of the project budget","A bar chart of tasks against time, showing durations, dependencies and progress","A map of the construction site","An organisation chart of the project team"], correct:1,
+       expl:"A Gantt chart is a <b>horizontal bar chart on a timeline</b>: each bar is a task, its length is the duration, and it shows dependencies, start/finish dates and progress at a glance."}
+    ],
+    shorts:[
+      {marks:5, q:"List the five phases of construction project management and briefly state what each achieves.",
+       model:["Initiation, define scope, goals and feasibility; secure approvals and permits.","Planning, develop the detailed plan: timelines, resources, costs and risk strategies.","Execution, carry out the construction work and coordinate resources and subcontractors.","Monitoring &amp; Controlling, run alongside execution to track progress, manage KPIs and adjust.","Closing, finalise the work, complete inspections, hand over and record lessons learned."],
+       expl:"Give the phases in order and pair each with a one-line purpose. A common error is merging monitoring into execution, remember it is a distinct, concurrent phase that measures performance against the plan."},
+      {marks:3, q:"Define float (slack) and explain why understanding it matters to a project manager.",
+       model:["Float is the amount of time a task can be delayed without delaying the overall project completion date.","Tasks with zero float are critical, any delay to them pushes out the finish date.","Knowing float tells the PM which delays are harmless and which threaten the deadline, so risk and resources can be focused on critical activities."],
+       expl:"Define it, then tie it to decision-making: float separates critical from non-critical work, so the PM knows a delay to a task with float (e.g. landscaping) is safe, while a delay to a zero-float task is not."}
+    ]
+  },
+  {
+    id:"L2",
+    title:"Lesson 2 &middot; Project Initiation &amp; Scope Definition",
+    subtitle:"Project charter, stakeholders, SMART objectives, the WBS, and scope verification &amp; control.",
+    mcqs:[
+      {q:"What is the primary role of a project charter?", opts:["To list every task in the project","To formally authorise the project and give a high-level overview of scope, objectives and stakeholders","To record daily site progress","To calculate the critical path"], correct:1,
+       expl:"The charter is a formal document, usually issued by the sponsor, that <b>authorises the project and commits funding</b>, outlining objectives, high-level scope, stakeholders, assumptions and constraints."},
+      {q:"In SMART objectives, what do the letters stand for?", opts:["Simple, Managed, Agreed, Realistic, Tracked","Specific, Measurable, Achievable, Relevant, Time-bound","Strategic, Modular, Actionable, Reviewed, Timely","Scoped, Marked, Assigned, Resourced, Tested"], correct:1,
+       expl:"SMART = <b>Specific, Measurable, Achievable, Relevant, Time-bound</b>. Each element makes an objective clear and testable, e.g. 'complete the frame to Level 6 by end of Month 8, within the frame budget.'"},
+      {q:"On a power/interest grid, how should a stakeholder with HIGH power and HIGH interest be handled?", opts:["Monitor only","Keep informed","Keep satisfied","Manage closely"], correct:3,
+       expl:"High power + high interest stakeholders (e.g. the client/owner) must be <b>managed closely</b>. High-power/low-interest are kept satisfied; low-power/high-interest are kept informed; low-power/low-interest are monitored."},
+      {q:"What is 'scope creep'?", opts:["A planned, approved increase in project scope","The uncontrolled expansion of scope without adjusting time, cost or resources","A reduction in the project deliverables","The handover of scope to a subcontractor"], correct:1,
+       expl:"Scope creep is the <b>uncontrolled, unapproved growth of scope</b> without matching changes to schedule, budget or resources. A formal change-control process is what prevents it."},
+      {q:"In a WBS, what is a 'work package'?", opts:["The full set of project drawings","The smallest unit of work, a discrete task with defined scope, resources, timeline and deliverable","A group of stakeholders","The contingency budget"], correct:1,
+       expl:"A work package is the <b>lowest-level component of the WBS</b>, small enough to assign to one crew and track individually (e.g. 'form, rebar, pour and cure the Level 3 slab')."},
+      {q:"Which pairing correctly distinguishes scope verification from scope control?", opts:["Verification manages changes; control confirms deliverables","Verification confirms deliverables meet requirements; control manages changes to prevent scope creep","Both mean the same thing","Verification sets the budget; control sets the schedule"], correct:1,
+       expl:"<b>Verification</b> confirms completed work matches the agreed requirements (inspections, sign-offs). <b>Control</b> manages changes systematically so scope creep is prevented. They are complementary, not identical."}
+    ],
+    shorts:[
+      {marks:5, q:"Explain what makes an objective SMART, and give a construction example of a SMART objective.",
+       model:["Specific, clear and unambiguous (what, why, how).","Measurable, has criteria/metrics to track and confirm completion.","Achievable, realistic given resources, time and constraints.","Relevant, aligned with the wider project or organisational goals.","Time-bound, has a clear deadline. Example: 'Complete the structural frame to Level 6 by end of Month 8, within the frame budget, using two tower cranes.'"],
+       expl:"Define each letter briefly, then anchor it with one concrete, measurable, dated example. A vague objective ('build it well') fails because it is neither specific, measurable, nor time-bound."},
+      {marks:4, q:"Describe the difference between scope verification and scope control in construction project management.",
+       model:["Scope verification confirms that deliverables and completed work align with the defined requirements and stakeholder expectations, often through inspections, testing or client sign-off, 'the work is right.'","Scope control focuses on managing changes to the scope systematically, so every change is evaluated, approved and documented, preventing scope creep.","Together they keep the project on time, on budget and to specification."],
+       expl:"Name and define both. Verification is acceptance of finished work; control is disciplined change management. Mentioning that control prevents scope creep, and verification uses inspections/sign-offs, secures the marks."}
+    ]
+  },
+  {
+    id:"L3",
+    title:"Lesson 3 &middot; Scheduling Techniques &amp; Software",
+    subtitle:"Critical Path Method, Precedence Diagram Method, scheduling software, and building schedules.",
+    mcqs:[
+      {q:"What does the Critical Path Method (CPM) identify?", opts:["The cheapest sequence of tasks","The longest sequence of dependent tasks, which sets the minimum project duration","The tasks with the most float","The order in which materials are delivered"], correct:1,
+       expl:"CPM finds the <b>longest chain of dependent activities</b> (the critical path); this determines the minimum time to complete the project. Tasks on it have zero float and cannot slip without delaying the project."},
+      {q:"In the Precedence Diagram Method (PDM), how are activities represented?", opts:["As arrows, with nodes as events","As nodes (rectangles) connected by arrows showing dependencies","As bars on a timeline","As rows in a spreadsheet"], correct:1,
+       expl:"PDM is an activity-on-node method: each activity is a <b>node/rectangle</b> and arrows connect them to show sequence and dependencies. It typically forms the basis of the critical path calculation."},
+      {q:"Which company develops Primavera P6, and what is it known for?", opts:["Microsoft, small-team simplicity","Oracle, the industry standard for large, complex projects","Adobe, graphic design","Autodesk, 3D modelling"], correct:1,
+       expl:"Primavera P6 is developed by <b>Oracle</b> and is the industry standard for large, complex projects, offering resource leveling, risk analysis, multi-project scheduling, scalability and comprehensive reporting."},
+      {q:"Which is a stated LIMITATION of CPM?", opts:["It cannot show task dependencies","It primarily focuses on time and may not account for limited resources unless combined with techniques like resource leveling","It only works for very small projects","It requires no task-duration estimates"], correct:1,
+       expl:"CPM <b>neglects resource constraints</b> by default, it focuses on time and logic. It also grows complex on large projects and depends on accurate duration estimates."},
+      {q:"What is the purpose of 'what-if' analysis in scheduling software?", opts:["To automatically pay subcontractors","To evaluate alternative scenarios and understand the impact of changes, risks or resource reallocation on the timeline","To generate the site safety plan","To design the building"], correct:1,
+       expl:"What-if analysis lets the manager <b>test alternative scenarios</b> (delays, risks, resource shifts) and see their effect on the schedule before committing, supporting proactive management."},
+      {q:"When creating a schedule in software, what is set as the 'baseline'?", opts:["The final actual schedule at project end","The initial approved schedule, saved so future progress can be compared against it","The list of suppliers","The critical path only"], correct:1,
+       expl:"The <b>baseline</b> is the initial approved schedule captured as a reference point; actual progress is then compared to it to measure deviations, this underpins monitoring and EVM."}
+    ],
+    shorts:[
+      {marks:6, q:"Compare and contrast the Critical Path Method (CPM) and the Precedence Diagram Method (PDM).",
+       model:["CPM focuses on identifying the longest path of dependent activities (the critical path) that determines the minimum project duration, highlighting critical activities that cannot be delayed.","PDM graphically represents the relationships and dependencies between activities using nodes (rectangles) for activities and arrows for their sequence.","Both are network techniques used for scheduling and identifying the critical path; they differ in emphasis, CPM on the longest path/critical activities, PDM on visualising dependencies, and PDM typically forms the basis for the CPM calculation."],
+       expl:"Offer a similarity and a difference. Both find the critical path; CPM emphasises the longest path and criticality, PDM emphasises the node-and-arrow depiction of dependencies. Structure as 'both do X, but differ in Y' to earn compare-and-contrast marks."},
+      {marks:5, q:"Outline the main steps to create a project schedule using scheduling software.",
+       model:["Define the project scope, deliverables and Work Breakdown Structure (WBS).","Identify all tasks and estimate their durations (using historical data or expert judgment).","Assign task dependencies (FS, SS, FF, SF) per the Precedence Diagramming Method.","Allocate resources to each task, using leveling/allocation features to avoid conflicts.","Use the software to calculate the critical path and set the schedule baseline for future comparison."],
+       expl:"Present the five steps in order, scope/WBS first, then tasks and durations, dependencies, resources, and finally critical-path calculation and baseline. The logical sequence itself is part of the answer."}
+    ]
+  },
+  {
+    id:"L4",
+    title:"Lesson 4 &middot; Resource Allocation &amp; Optimization",
+    subtitle:"Resource management loop, leveling vs smoothing, schedule optimization, and case studies.",
+    mcqs:[
+      {q:"What is the defining feature of resource LEVELING?", opts:["It never changes the schedule","It balances resource demand with availability, even if this extends the project duration","It only applies to financial resources","It ignores the critical path entirely by design"], correct:1,
+       expl:"Leveling prioritises <b>resource constraints over the schedule</b>: tasks are delayed so demand never exceeds available supply, which may extend the project and can shift the critical path."},
+      {q:"How does resource SMOOTHING differ from leveling?", opts:["It extends the project duration","It keeps the project duration fixed, adjusting only non-critical tasks within their float","It hires more workers automatically","It applies only to the critical path"], correct:1,
+       expl:"Smoothing keeps the <b>end date fixed</b> and only shifts non-critical tasks within their available float to even out resource use. The critical path is left untouched."},
+      {q:"The four-step continuous resource management loop is:", opts:["Design, build, test, deliver","Plan, allocate, monitor, adjust","Estimate, order, install, inspect","Identify, transfer, accept, review"], correct:1,
+       expl:"Resource management runs as a continuous loop: <b>Plan &rarr; Allocate &rarr; Monitor &rarr; Adjust</b>, repeated (often weekly) across the project."},
+      {q:"What distinguishes PERT from CPM?", opts:["PERT ignores dependencies","PERT uses three-point (optimistic, most-likely, pessimistic) probabilistic time estimates for uncertain durations","PERT only works without software","PERT is used only for budgeting"], correct:1,
+       expl:"PERT incorporates <b>probabilistic three-point estimates</b> to handle uncertainty in task durations, giving a more realistic timeline where durations are hard to predict."},
+      {q:"When resources are severely constrained and the schedule can be flexible, which technique is preferred?", opts:["Resource smoothing","Resource leveling","Fast-tracking","Crashing"], correct:1,
+       expl:"When resource availability is the binding constraint and the deadline can move, use <b>leveling</b>. Use smoothing instead when the deadline is fixed and only minor adjustments are needed."},
+      {q:"What does 'over-allocation' of a resource mean?", opts:["A resource is given more work than it can handle in the available time","A resource is used below its capacity","A resource is shared between two projects","A resource has been fully paid for"], correct:0,
+       expl:"Over-allocation means a resource is <b>assigned more work than its capacity</b> (e.g. one crane needed by three trades at once). Leveling and smoothing exist to remove it; the opposite problem is under-utilisation."}
+    ],
+    shorts:[
+      {marks:5, q:"Explain the difference between resource leveling and resource smoothing, and when each is used.",
+       model:["Resource leveling balances demand with availability and may extend the project duration; it can change the critical path and is used when resources are severely constrained.","Resource smoothing minimises fluctuations in resource use while keeping the project duration fixed; it adjusts only non-critical tasks within their float and does not affect the critical path.","Choose leveling when limited resources are the main constraint and the schedule is flexible; choose smoothing when the deadline is critical and only minor balancing is needed."],
+       expl:"The deciding factor is what is allowed to move. Leveling can push the end date to fix over-allocation; smoothing protects the end date and only uses float. State that contrast plus the 'when to use each' rule."},
+      {marks:4, q:"Describe the four steps of the continuous resource management loop.",
+       model:["Planning, identify the resources each task needs and estimate quantities (using the WBS and historical data), then schedule them.","Allocation, assign resources by priority (critical-path tasks first), distribute across phases and balance to avoid over-allocation.","Monitoring, track usage with Gantt charts/dashboards, measure utilisation and spot idle or overloaded resources.","Adjusting, reallocate dynamically in response to delays or shortages, using contingency plans and stakeholder input."],
+       expl:"List the loop in order and give each step a purpose. Stress that it is continuous, the PM cycles plan-allocate-monitor-adjust repeatedly rather than doing it once."}
+    ]
+  },
+  {
+    id:"L5",
+    title:"Lesson 5 &middot; Schedule Monitoring &amp; Control",
+    subtitle:"Baseline schedules, progress tracking, Earned Value Management (EVM), and change control.",
+    mcqs:[
+      {q:"What is a schedule baseline?", opts:["The live, constantly updated schedule","The approved, fixed version of the schedule used as the reference point for measuring progress","A list of outstanding tasks","The project's contingency reserve"], correct:1,
+       expl:"A baseline is the <b>approved, frozen schedule</b> (planned start, finish and duration of every task). All progress is measured against it, never against a moving target."},
+      {q:"What is the formula for the Schedule Performance Index (SPI)?", opts:["SPI = EV &minus; PV","SPI = EV / PV","SPI = PV / EV","SPI = EV / AC"], correct:1,
+       expl:"<b>SPI = EV / PV</b> (earned value divided by planned value). It measures schedule efficiency: 1 = on schedule, &gt;1 ahead, &lt;1 behind."},
+      {q:"An SPI of 0.84 tells you the project is:", opts:["Ahead of schedule","Exactly on schedule","Behind schedule","Over budget but on schedule"], correct:2,
+       expl:"SPI &lt; 1 means <b>behind schedule</b>, only 84% of the planned work has been earned. (SPI is about schedule; cost status is read from CPI = EV/AC.)"},
+      {q:"Which formula gives Schedule Variance (SV)?", opts:["SV = EV &minus; PV","SV = EV &minus; AC","SV = PV &minus; AC","SV = BAC &minus; EV"], correct:0,
+       expl:"<b>SV = EV &minus; PV</b>. A negative SV means behind schedule; positive means ahead. (EV &minus; AC is Cost Variance, CV.)"},
+      {q:"What does Earned Value (EV) represent?", opts:["The money actually spent so far","The budgeted cost of the work actually completed by the data date","The total approved project budget","The value of work scheduled but not yet done"], correct:1,
+       expl:"EV is the <b>budgeted cost of work actually completed</b> by the data date. Compare it with PV (planned) for schedule status and AC (actual cost) for cost status."},
+      {q:"What is the role of a Change Control Board (CCB)?", opts:["To carry out the physical construction","To review, evaluate and approve or reject proposed schedule/scope changes","To supply materials","To run the safety inductions"], correct:1,
+       expl:"A CCB of key stakeholders <b>evaluates each change request's impact</b> (time, cost, resources, quality) and approves, rejects or modifies it, keeping changes controlled and documented."},
+      {q:"If SPI is below 1, Estimate to Complete (duration) can be forecast as:", opts:["Planned Duration &times; SPI","Planned Duration / SPI","Planned Duration &minus; SPI","BAC / SPI"], correct:1,
+       expl:"<b>ETC = Total Planned Duration / SPI</b>. For Green Valley: 20 weeks / 0.84 &asymp; 23.8 weeks, about 4 weeks late if the trend continues."}
+    ],
+    shorts:[
+      {marks:6, q:"At the end of Week 8 a project has PV = $190,000, EV = $160,000 and AC = $185,000. Calculate SV, SPI, CV and CPI, and state what each result means.",
+       model:["SV = EV &minus; PV = 160,000 &minus; 190,000 = &minus;$30,000 (behind schedule).","SPI = EV / PV = 160,000 / 190,000 = 0.84 (behind schedule, ~84% of planned work earned).","CV = EV &minus; AC = 160,000 &minus; 185,000 = &minus;$25,000 (over budget).","CPI = EV / AC = 160,000 / 185,000 = 0.86 (over budget, spending $1.00 to earn $0.86 of work)."],
+       expl:"Show each formula, substitute the numbers, and interpret. Both indices are below 1, so the project is behind schedule and over budget. Always attach a plain-language meaning to each figure, not just the number."},
+      {marks:4, q:"Discuss the significance of establishing a baseline schedule in construction project management.",
+       model:["The baseline is the approved, fixed version of the plan and serves as the reference point for measuring performance and progress.","It provides the standard against which actual progress is compared, so deviations, delays and variances are identified early.","It anchors EVM, forecasting and change control, without a fixed baseline you cannot objectively answer whether the project is ahead or behind."],
+       expl:"Emphasise comparison: 'behind' or 'ahead' only has meaning relative to an agreed, frozen plan. Note that the baseline underpins EVM and change control, and enables early detection of deviations."}
+    ]
+  },
+  {
+    id:"L6",
+    title:"Lesson 6 &middot; Risk Management &amp; Communication",
+    subtitle:"Identifying and assessing risk, mitigation strategies, stakeholder communication, and project review.",
+    mcqs:[
+      {q:"Which set correctly lists the four main risk-response strategies?", opts:["Avoid, reduce, transfer, accept","Identify, measure, report, close","Plan, do, check, act","Insure, ignore, delay, escalate"], correct:0,
+       expl:"The four risk responses are <b>avoid</b> (change the plan to eliminate it), <b>reduce</b> (lower probability/impact), <b>transfer</b> (shift it via insurance/contracts), and <b>accept</b> (plan for a minor/unavoidable risk)."},
+      {q:"A risk matrix (probability-impact chart) plots risks against which two axes?", opts:["Cost and time","Likelihood and impact","Scope and quality","Internal and external"], correct:1,
+       expl:"A risk matrix has <b>likelihood on one axis and impact on the other</b>. Risks in the high-likelihood/high-impact quadrant demand urgent mitigation; low/low risks are less of a concern."},
+      {q:"Which is a QUANTITATIVE risk-assessment technique that uses computer simulation to model a range of possible outcomes?", opts:["SWOT analysis","Expert judgment","Monte Carlo simulation","Risk register"], correct:2,
+       expl:"<b>Monte Carlo simulation</b> uses repeated computer simulations to predict the likelihood of different outcomes, accounting for uncertainty in duration and cost, a quantitative technique."},
+      {q:"What is a risk register?", opts:["A one-off checklist completed at project start","A living document recording identified risks, their likelihood, impact and mitigation strategies, updated as the project evolves","A legal contract with insurers","A schedule of site inspections"], correct:1,
+       expl:"A risk register is a <b>living document</b> that logs each risk with its likelihood, impact and mitigation, and is continuously updated as risks change and new ones emerge."},
+      {q:"In a SWOT analysis, what do the four letters stand for?", opts:["Scope, Work, Objectives, Time","Strengths, Weaknesses, Opportunities, Threats","Safety, Wellbeing, Operations, Training","Suppliers, Workers, Owners, Teams"], correct:1,
+       expl:"SWOT = <b>Strengths, Weaknesses, Opportunities, Threats</b>. It helps a team assess internal factors (strengths/weaknesses) and external factors (opportunities/threats) affecting project success."},
+      {q:"Which risk in a risk matrix requires the most urgent attention and mitigation?", opts:["Low impact, low probability","High impact, low probability","Low impact, high probability","High impact, high probability"], correct:3,
+       expl:"A risk in the <b>high-impact, high-probability</b> quadrant is both likely and damaging, so it needs urgent mitigation. Low/low risks may simply be monitored or accepted."}
+    ],
+    shorts:[
+      {marks:6, q:"Outline the four main strategies for responding to identified risks in a construction project.",
+       model:["Avoiding the risk, change the project plan or approach to eliminate the risk entirely (e.g. using alternative suppliers if shortages are likely).","Reducing the probability or impact, take steps to lower the chance or effect (e.g. scheduling around weather, adding resources, ensuring compliance in advance).","Transferring the risk, shift responsibility to another party through insurance or contracts/subcontracting.","Accepting the risk, for minor or unavoidable risks, accept it and plan accordingly (e.g. budgeting extra time for possible weather delays)."],
+       expl:"Name all four responses and give a distinct example of each. A frequent slip is listing 'insurance' twice, keep transfer (insurance/contracts) separate from reduce (lowering likelihood/impact)."},
+      {marks:5, q:"Describe three tools or techniques used to assess risk in construction scheduling.",
+       model:["Risk matrices, categorise risks by likelihood and impact to prioritise mitigation.","Monte Carlo simulation, a quantitative method using computer simulation to model a range of possible cost/schedule outcomes.","SWOT analysis, assessing Strengths, Weaknesses, Opportunities and Threats to find internal and external factors.","(Also acceptable: expert judgment, and risk registers as a living record of risks and mitigations.)"],
+       expl:"Name each tool and say briefly what it does. A strong answer mixes a qualitative tool (risk matrix, SWOT, expert judgment) with a quantitative one (Monte Carlo), showing you understand both approaches."}
+    ]
+  },
+  {
+    id:"EX",
+    title:"Exam Practice Set &middot; Full Paper (80 marks)",
+    subtitle:"From the 006-CMD Test Memorandum. Section A, 25 multiple choice (25 marks). Section B, 11 short answer (55 marks).",
+    mcqLabel:"Section A, multiple choice",
+    shortLabel:"Section B, short answer",
+    mcqs:[
+      {q:"What is the primary objective of construction planning and scheduling?", opts:["Cost optimization","Time management","Quality assurance","Risk elimination"], correct:1,
+       expl:"Planning and scheduling exist to sequence activities and control <b>time</b>, deciding what happens when and how long it takes. Cost and quality matter, but they are managed by other processes; risk can only be reduced, never fully eliminated."},
+      {q:"What is the purpose of a Work Breakdown Structure (WBS) in construction projects?", opts:["To allocate financial resources","To define project scope and tasks","To manage human resources","To track project milestones"], correct:1,
+       expl:"A WBS decomposes the total project into smaller, manageable work packages, so it <b>defines the full scope and the tasks</b> that make it up. Budgeting, staffing and milestone tracking all build on the WBS, but they are not its core purpose."},
+      {q:"Which scheduling technique is commonly used to identify the longest path in a project's timeline?", opts:["Critical Path Method (CPM)","Precedence Diagram Method (PDM)","Gantt chart","Resource leveling"], correct:0,
+       expl:"The <b>Critical Path Method</b> finds the longest continuous chain of dependent activities; that chain sets the shortest possible project duration and has zero float. A Gantt chart only displays the schedule, and resource leveling adjusts resource use."},
+      {q:"Which software is widely used for construction project scheduling?", opts:["Microsoft Excel","Primavera P6","AutoCAD","Adobe Illustrator"], correct:1,
+       expl:"<b>Primavera P6</b> is the industry-standard tool built specifically for construction scheduling (CPM logic, resources, baselines). AutoCAD is for drafting and Illustrator for graphics; Excel can help but is not a dedicated scheduling package."},
+      {q:"What is the purpose of resource leveling in construction scheduling?", opts:["To reduce project costs","To optimize resource allocation","To accelerate project completion","To monitor project progress"], correct:1,
+       expl:"Resource leveling smooths peaks and troughs in demand so people, plant and materials are used evenly, <b>optimising resource allocation</b> and removing over-allocation. It often lengthens (not shortens) the schedule."},
+      {q:"What is Earned Value Management (EVM) used for in construction project management?", opts:["To calculate project profitability","To measure schedule performance","To estimate resource availability","To track material costs"], correct:1,
+       expl:"EVM compares the value of work actually completed against the planned value, so it objectively <b>measures schedule (and cost) performance</b> and progress. It is a performance-measurement tool, not a profitability or inventory tool."},
+      {q:"What is a common risk mitigation strategy in construction scheduling?", opts:["Adding buffer time to tasks","Ignoring potential risks","Fast-tracking all project activities","Decreasing communication with stakeholders"], correct:0,
+       expl:"<b>Adding buffer (contingency) time</b> absorbs delays so a slipped activity does not automatically push out the whole project. Ignoring risks, blanket fast-tracking, and cutting communication all increase risk instead of reducing it."},
+      {q:"What does a baseline schedule represent in construction project management?", opts:["Initial project budget","Approved project plan","Current project status","Future project milestones"], correct:1,
+       expl:"A baseline is the <b>approved, frozen version of the plan</b> saved as a reference point. Actual progress is later compared against it to spot variances. It is not the live status and not just the budget."},
+      {q:"Which stage of the project management process involves establishing project objectives and goals?", opts:["Execution","Planning","Monitoring","Closing"], correct:1,
+       expl:"Objectives, scope and goals are set during the <b>Planning</b> stage, before work begins. Execution carries out the plan, monitoring tracks it, and closing finalises and hands over the project."},
+      {q:"What is the key benefit of using scheduling software in construction projects?", opts:["Increased manual effort","Improved accuracy and efficiency","Decreased project complexity","Limited communication options"], correct:1,
+       expl:"Software automates calculations and updates, giving <b>greater accuracy and efficiency</b> than manual methods. It reduces manual effort and improves communication rather than limiting it, and it does not change the underlying complexity of the project."},
+      {q:"What is the purpose of scope verification in construction project management?", opts:["To change project objectives","To ensure all project work is included","To allocate financial resources","To monitor project risks"], correct:1,
+       expl:"Scope verification confirms that deliverables match the agreed requirements, so <b>all required work is included and accepted</b>. It checks completeness against the scope; it does not change objectives or handle budgeting."},
+      {q:"Which term refers to the process of adjusting project schedules based on resource availability?", opts:["Resource leveling","Critical Path Method (CPM)","Work Breakdown Structure (WBS)","Scope verification"], correct:0,
+       expl:"<b>Resource leveling</b> reschedules activities to fit the resources that are actually available, resolving over-allocation. CPM analyses time/logic, the WBS defines scope, and scope verification checks deliverables."},
+      {q:"What is the primary focus of risk management in construction scheduling?", opts:["Maximizing project profits","Minimizing project duration","Identifying and mitigating potential issues","Avoiding stakeholder communication"], correct:2,
+       expl:"Risk management is about <b>identifying potential problems early and reducing their likelihood or impact</b>. Profit and duration are outcomes influenced by good risk management, not its focus, and it depends on strong communication."},
+      {q:"Which technique is used to identify dependencies between project tasks?", opts:["Resource leveling","Critical Path Method (CPM)","Gantt chart","Earned Value Management (EVM)"], correct:1,
+       expl:"<b>CPM</b> is built on the logical dependencies (predecessor/successor links) between activities and uses them to calculate the critical path. Leveling handles resources, a Gantt chart just displays bars, and EVM measures performance."},
+      {q:"What role does effective communication play in construction project management?", opts:["Increases project costs","Delays project completion","Enhances collaboration and reduces risks","Limits stakeholder involvement"], correct:2,
+       expl:"Clear communication keeps everyone aligned, so it <b>improves collaboration and reduces risks</b> caused by misunderstandings. The other options describe the harm caused by <em>poor</em> communication."},
+      {q:"What is the primary purpose of progress tracking in construction project management?", opts:["To create additional work","To monitor project performance","To reduce project scope","To increase resource allocation"], correct:1,
+       expl:"Progress tracking exists to <b>monitor performance</b> against the plan so deviations can be caught and corrected. It is a control activity, not a way to add work, cut scope, or add resources."},
+      {q:"How does resource smoothing differ from resource leveling in construction scheduling?", opts:["Smoothing focuses on cost reduction, while leveling focuses on time management.","Smoothing focuses on time management, while leveling focuses on cost reduction.","Smoothing reduces resource conflicts, while leveling increases conflicts.","Smoothing increases project duration, while leveling decreases duration."], correct:0,
+       expl:"Per this course's memo, <b>smoothing is treated as the cost-focused technique and leveling as the time-focused one</b>. (In practice the key contrast is that smoothing keeps the end date fixed by using float, while leveling may extend the schedule to remove over-allocation, see the leveling-versus-smoothing short-answer question in Section B below.)"},
+      {q:"Which stage of project management involves finalizing all project activities and delivering the completed project?", opts:["Planning","Execution","Monitoring","Closing"], correct:3,
+       expl:"The <b>Closing</b> stage finalises all activities, completes handover and formally delivers the project. Planning sets it up, execution builds it, and monitoring runs alongside execution."},
+      {q:"What is the primary benefit of using scheduling software for construction projects?", opts:["Reduced need for project documentation","Improved resource allocation","Limited project visibility","Decreased stakeholder engagement"], correct:1,
+       expl:"Scheduling software helps assign and balance resources against activities, giving <b>better resource allocation</b>. It actually improves documentation, visibility and stakeholder engagement rather than reducing them."},
+      {q:"What does Risk Mitigation involve in construction project management?", opts:["Accepting all identified risks","Ignoring potential risks","Reducing the impact of risks","Increasing project complexity"], correct:2,
+       expl:"Mitigation means taking action to <b>reduce a risk's probability or impact</b> (for example contingency plans or buffers). Simply accepting or ignoring risks is not mitigation, and adding complexity would create risk."},
+      {q:"Which scheduling technique focuses on determining the earliest and latest start and finish times for project tasks?", opts:["Precedence Diagram Method (PDM)","Critical Path Method (CPM)","Gantt chart","Resource leveling"], correct:0,
+       expl:"In this course's memo the <b>Precedence Diagram Method</b> is the answer for calculating early/late starts and finishes (forward and backward pass) using activity-on-node logic. A Gantt chart only shows the result; leveling adjusts resources."},
+      {q:"How does earned value management (EVM) help in measuring schedule performance?", opts:["By tracking project milestones","By comparing planned and actual progress","By adjusting resource allocation","By increasing project costs"], correct:1,
+       expl:"EVM works by <b>comparing planned value with the actual value of completed work</b>, producing schedule and cost variances. Milestone tracking alone gives no variance, and EVM measures rather than adjusts or adds cost."},
+      {q:"What is the purpose of establishing a change control procedure in construction project management?", opts:["To avoid project completion","To accommodate scope changes","To limit stakeholder involvement","To increase project risks"], correct:1,
+       expl:"Change control provides a formal way to <b>review, approve and document scope changes</b> so they are managed and scope creep is prevented. It supports, rather than blocks, completion and involves stakeholders in decisions."},
+      {q:"Which term refers to adjusting project schedules to balance resource demand?", opts:["Resource leveling","Critical Path Method (CPM)","Work Breakdown Structure (WBS)","Scope verification"], correct:0,
+       expl:"<b>Resource leveling</b> rearranges activities to even out resource demand and remove peaks. CPM analyses time/logic, the WBS defines scope, and scope verification confirms deliverables."},
+      {q:"What role does risk management play in construction project scheduling?", opts:["To ignore potential risks","To increase project complexity","To identify and mitigate potential issues","To limit project visibility"], correct:2,
+       expl:"Risk management's role is to <b>identify potential issues and mitigate them</b> so the schedule stays realistic and resilient. The other options describe the opposite of good practice."}
+    ],
+    shorts:[
+      {marks:3, q:"Describe the purpose of creating a Work Breakdown Structure (WBS) in construction project management.",
+       model:["The purpose of creating a WBS is to break down the project into smaller, manageable components or work packages, allowing for better organization, resource allocation, and tracking of project progress."],
+       expl:"A large project is too big to plan or control as a single block. Splitting it into work packages turns it into pieces you can estimate, assign, cost and monitor individually, which is why the WBS is the foundation for scheduling, budgeting and progress reporting."},
+      {marks:6, q:"Compare and contrast the Critical Path Method (CPM) and the Precedence Diagram Method (PDM) in construction scheduling.",
+       model:["CPM focuses on determining the longest path of activities in a project, identifying critical activities that cannot be delayed without delaying the project.","PDM emphasizes the relationships and dependencies between activities using nodes and arrows to represent activities and their sequences.","Both methods are used for scheduling and identifying critical paths, but they differ in their approach and visualization techniques."],
+       expl:"The examiner wants both a similarity and a difference. Similarity: both are network techniques used to schedule work and find the critical path. Difference: CPM emphasises the longest path and which activities are critical, whereas PDM emphasises how activities relate (its node-and-link diagram and dependency types). Structure your answer as 'both do X, but they differ in Y' to earn the compare-and-contrast marks."},
+      {marks:4, q:"Explain the concept of resource leveling in construction project scheduling and its significance.",
+       model:["Resource leveling is the process of optimizing resource utilization by smoothing out resource peaks and troughs in a project schedule.","It ensures a more balanced workload for resources over time, reducing overallocation and improving project efficiency and resource management."],
+       expl:"Two marks are for defining the technique (smoothing peaks and troughs of resource demand) and two for its significance (a balanced workload, less over-allocation, better efficiency). Always pair the 'what it is' with 'why it matters' when a question asks for a concept and its significance."},
+      {marks:5, q:"Discuss the role of Earned Value Management (EVM) in measuring schedule performance in construction projects.",
+       model:["EVM integrates cost, schedule, and scope aspects to assess project performance.","It measures the value of work completed against the planned value, providing insights into schedule variance, cost variance, and project progress.","EVM helps project managers track schedule performance objectively and make data-driven decisions to keep projects on track."],
+       expl:"EVM's strength is that it turns progress into numbers. By comparing planned value with the value actually earned, it produces schedule variance and cost variance, which tell you objectively whether you are ahead or behind and over or under budget. Mention the objectivity and the data-driven decisions it enables to secure the higher-tariff marks."},
+      {marks:7, q:"Outline three risk mitigation strategies commonly used in construction project management.",
+       model:["Risk transfer: Transferring risks to third parties such as insurance companies or subcontractors through contracts and agreements.","Risk avoidance: Avoiding potential risks by altering project plans, methodologies, or locations to minimize exposure to identified risks.","Risk mitigation plans: Developing contingency plans and strategies to reduce the impact of identified risks if they occur, such as backup resources or alternative scheduling options."],
+       expl:"These map to the standard risk-response categories: transfer (shift the risk to someone better placed to carry it, e.g. insurance or a subcontract), avoidance (change the plan so the risk cannot occur), and mitigation/contingency (accept it may occur but prepare to limit its impact). Give one clear example per strategy, since this is a 7-mark question rewarding distinct, well-explained points."},
+      {marks:6, q:"Identify three key benefits of using scheduling software (e.g., Primavera P6, Microsoft Project) in construction project management.",
+       model:["Enhanced efficiency: Scheduling software automates scheduling tasks, saving time and reducing errors compared to manual methods.","Improved communication: Software allows for real-time collaboration and sharing of project schedules with stakeholders, fostering better communication and transparency.","Resource optimization: Software tools help optimize resource allocation, identify critical paths, and manage dependencies, leading to better resource utilization and project planning."],
+       expl:"Group the benefits so they do not overlap: one about speed/accuracy (automation), one about people (communication and sharing), and one about resources/logic (allocation, critical path, dependencies). Three genuinely distinct benefits, each briefly justified, is what earns full marks rather than three versions of the same point."},
+      {marks:5, q:"Describe the process of scope verification and control in construction project management.",
+       model:["Scope verification involves confirming that all deliverables and work completed align with the project scope and requirements, often through inspections or client reviews.","Scope control focuses on managing changes to the project scope, ensuring that any modifications are approved, documented, and integrated into the project plan to prevent scope creep and maintain project alignment."],
+       expl:"Treat this as two linked processes. Verification is backward-looking acceptance, checking that what has been delivered matches the agreed scope, usually via inspection or client sign-off. Control is change management, ensuring any change to the scope is formally approved and documented so 'scope creep' does not slip in unnoticed. Name and define both to cover the marks."},
+      {marks:4, q:"Explain the difference between resource leveling and resource smoothing techniques in construction project scheduling.",
+       model:["Resource leveling aims to eliminate resource overallocation by adjusting the project schedule, often resulting in a longer project duration but with balanced resource utilization.","Resource smoothing aims to minimize fluctuations in resource demand by adjusting non-critical activities within their float, maintaining the project duration but with smoother resource utilization patterns."],
+       expl:"The deciding factor is what is allowed to move. Leveling prioritises fixing over-allocation even if the finish date slips, so the end date can change. Smoothing prioritises keeping the finish date, so it only shifts non-critical activities within their available float. Remember: leveling can extend duration; smoothing cannot."},
+      {marks:4, q:"Discuss the significance of establishing baseline schedules in construction project management.",
+       model:["Baseline schedules serve as a reference point for measuring project performance and progress.","They provide a standard against which actual progress can be compared, helping to identify deviations, delays, or variances from the original plan."],
+       expl:"A baseline is the approved plan frozen in time. Its whole value is comparison: without a fixed reference you cannot tell whether you are ahead or behind, because 'behind' only has meaning relative to an agreed plan. Stress that it enables early detection of deviations and variances."},
+      {marks:6, q:"Outline two risk assessment techniques used in construction project scheduling.",
+       model:["Quantitative risk analysis: Using statistical models and data to quantify and prioritize risks based on their potential impact and likelihood of occurrence.","Qualitative risk analysis: Assessing risks qualitatively based on expert judgment, historical data, and risk matrices to categorize risks and determine their significance to the project."],
+       expl:"The two techniques are opposites in approach. Quantitative uses numbers, data and statistical models to put figures on probability and impact. Qualitative uses judgement, experience and tools like a probability/impact matrix to rank risks without precise numbers. Naming both and contrasting 'numbers vs judgement' earns the marks."},
+      {marks:5, q:"Describe the role of critical thinking skills in optimizing construction schedules. Provide two examples of how critical thinking can be applied in scheduling decisions.",
+       model:["Critical thinking in scheduling involves analyzing data, identifying patterns, and making informed decisions to improve schedule efficiency and effectiveness.","Examples include identifying alternative scheduling options to minimize project duration, evaluating resource constraints to allocate resources effectively, and prioritizing tasks based on their impact on project milestones and goals."],
+       expl:"The question has two parts, so answer both. First define critical thinking in this context (analysing data, spotting patterns, weighing options to make reasoned decisions). Then give two concrete scheduling examples, such as comparing alternative sequences to shorten duration, or prioritising activities by their impact on milestones. No examples means you lose roughly half the marks."}
+    ]
+  }
+];
+
+// ---- render ----
+const quiz = document.getElementById('quiz');
+let mcqCounter = 0;
+let shortCounter = 0;
+const mcqRegistry = {};
+let answered = {};
+
+lessons.forEach(les=>{
+  const banner = document.createElement('div');
+  banner.className = 'section-banner';
+  banner.id = les.id;
+  banner.innerHTML = `${les.title}<small>${les.subtitle}</small>`;
+  quiz.appendChild(banner);
+
+  const mHead = document.createElement('div');
+  mHead.className = 'sub-head';
+  mHead.textContent = les.mcqLabel || 'Multiple choice';
+  quiz.appendChild(mHead);
+
+  les.mcqs.forEach(item=>{
+    mcqCounter++;
+    const id = mcqCounter;
+    mcqRegistry[id] = item;
+    const letters = ['a','b','c','d'];
+    const div = document.createElement('div');
+    div.className = 'mcq';
+    const optsHtml = item.opts.map((o,i)=>
+      `<button class="opt" onclick="pick(${id},${i},this)"><b>${letters[i]})</b> ${o}</button>`
+    ).join('');
+    div.innerHTML = `
+      <div class="mcq-q"><span class="num">${id}.</span>${item.q}</div>
+      ${optsHtml}
+      <div class="mcq-feedback" id="fb-${id}"></div>
+      <div class="mcq-expl" id="ex-${id}"><b>Why:</b> ${item.expl}</div>
+    `;
+    quiz.appendChild(div);
+  });
+
+  const sHead = document.createElement('div');
+  sHead.className = 'sub-head';
+  sHead.textContent = les.shortLabel || 'Short answer';
+  quiz.appendChild(sHead);
+
+  les.shorts.forEach(item=>{
+    shortCounter++;
+    const modelList = item.model.map(m=>`<li>${m}</li>`).join('');
+    const div = document.createElement('div');
+    div.className = 'q';
+    div.innerHTML = `
+      <div class="q-head">
+        <span class="q-num">Q${shortCounter}</span>
+        <span class="marks">${item.marks} mark${item.marks>1?'s':''}</span>
+      </div>
+      <div class="q-text">${item.q}</div>
+      <textarea placeholder="Type your answer here..."></textarea>
+      <div class="btn-row">
+        <button class="toggle model-btn" onclick="reveal(this,'model')">Show model answer</button>
+        <button class="toggle expl-btn" onclick="reveal(this,'expl')">Show explanation</button>
+      </div>
+      <div class="reveal model-box" data-type="model"><b>Model answer:</b><ul>${modelList}</ul></div>
+      <div class="reveal expl-box" data-type="expl"><b>Explanation:</b> ${item.expl}</div>
+    `;
+    quiz.appendChild(div);
+  });
+});
+
+const letters = ['a','b','c','d'];
+function pick(id, chosen, btn){
+  if(answered[id]!==undefined) return;
+  const item = mcqRegistry[id];
+  const group = btn.parentElement;
+  const buttons = group.querySelectorAll('.opt');
+  buttons.forEach((b,i)=>{
+    b.disabled = true;
+    if(i===item.correct){b.classList.add('correct');b.insertAdjacentHTML('beforeend','<span class="tick">&#10003;</span>');}
+  });
+  const fb = document.getElementById('fb-'+id);
+  if(chosen===item.correct){
+    fb.textContent = 'Correct';
+    fb.className = 'mcq-feedback right';
+    answered[id] = true;
+  } else {
+    btn.classList.add('wrong');
+    btn.insertAdjacentHTML('beforeend','<span class="tick">&#10007;</span>');
+    fb.textContent = 'Incorrect. Correct answer: '+letters[item.correct]+') '+item.opts[item.correct];
+    fb.className = 'mcq-feedback miss';
+    answered[id] = false;
+  }
+  document.getElementById('ex-'+id).classList.add('show');
+  updateScore();
+}
+
+function updateScore(){
+  const total = mcqCounter;
+  const done = Object.keys(answered).length;
+  const right = Object.values(answered).filter(Boolean).length;
+  const el = document.getElementById('score');
+  el.textContent = done ? `Score: ${right} / ${done} answered (of ${total})` : '';
+}
+
+function resetQuiz(){
+  answered = {};
+  document.querySelectorAll('.opt').forEach(b=>{
+    b.disabled=false;b.classList.remove('correct','wrong');
+    const tick=b.querySelector('.tick');if(tick)tick.remove();
+  });
+  document.querySelectorAll('.mcq-feedback').forEach(f=>{f.textContent='';f.className='mcq-feedback';});
+  document.querySelectorAll('.mcq-expl').forEach(e=>e.classList.remove('show'));
+  updateScore();
+}
+
+function reveal(btn, type){
+  const box = btn.closest('.q').querySelector(`.reveal[data-type="${type}"]`);
+  const shown = box.classList.toggle('show');
+  const label = type==='model' ? 'model answer' : 'explanation';
+  btn.textContent = (shown ? 'Hide ' : 'Show ') + label;
+}
+
+function toggleAll(type, show){
+  document.querySelectorAll(`.reveal[data-type="${type}"]`).forEach(box=>{
+    box.classList.toggle('show', show);
+  });
+  document.querySelectorAll(`.${type}-btn`).forEach(btn=>{
+    const label = type==='model' ? 'model answer' : 'explanation';
+    btn.textContent = (show ? 'Hide ' : 'Show ') + label;
+  });
+}
+</script>
+<nav class="hub-back" aria-label="Course hub"><a href="index.html">&larr; Back to course hub</a></nav>
+</body>
+</html>

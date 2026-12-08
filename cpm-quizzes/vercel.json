@@ -1,0 +1,112 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/005-cmd-test-memorandum",
+      "destination": "/005-cmd-test-cheat-sheet",
+      "permanent": true
+    },
+    {
+      "source": "/005-cmd-lessons-1-3-quiz",
+      "destination": "/005-cmd-lessons-1-6-quiz",
+      "permanent": true
+    },
+    {
+      "source": "/005-cmd-lessons-1-5-quiz",
+      "destination": "/005-cmd-lessons-1-6-quiz",
+      "permanent": true
+    },
+    {
+      "source": "/003-cmd-lessons-1-2-quiz",
+      "destination": "/003-cmd-lessons-1-6-quiz",
+      "permanent": true
+    },
+    {
+      "source": "/003-cmd-lessons-1-4-quiz",
+      "destination": "/003-cmd-lessons-1-6-quiz",
+      "permanent": true
+    },
+    {
+      "source": "/003-cmd-lessons-1-5-quiz",
+      "destination": "/003-cmd-lessons-1-6-quiz",
+      "permanent": true
+    },
+    {
+      "source": "/007-cmd-test-memorandum",
+      "destination": "/007-cmd-test-cheat-sheet",
+      "permanent": true
+    },
+    {
+      "source": "/007CMD_Lesson_6_Interactive",
+      "destination": "/007-cmd-lesson-6-interactive",
+      "permanent": true
+    },
+    {
+      "source": "/007-cmd-lessons-1-3-quiz",
+      "destination": "/007-cmd-lessons-1-6-quiz",
+      "permanent": true
+    },
+    {
+      "source": "/007-cmd-lessons-1-4-quiz",
+      "destination": "/007-cmd-lessons-1-6-quiz",
+      "permanent": true
+    },
+    {
+      "source": "/007-cmd-lessons-1-5-quiz",
+      "destination": "/007-cmd-lessons-1-6-quiz",
+      "permanent": true
+    },
+    {
+      "source": "/002-ca-word-commands-test",
+      "destination": "/002-cmd-theory-test-cheat-sheet",
+      "permanent": true
+    },
+    {
+      "source": "/002-cmd-lessons-1-2-quiz",
+      "destination": "/002-cmd-lessons-1-6-quiz",
+      "permanent": true
+    },
+    {
+      "source": "/004-cmd-lessons-1-3-quiz",
+      "destination": "/004-cmd-lessons-1-10-quiz",
+      "permanent": true
+    },
+    {
+      "source": "/004-cmd-ihrm-lesson-1",
+      "destination": "/004-cmd-workbook",
+      "permanent": true
+    },
+    {
+      "source": "/004-cmd-test-memorandum",
+      "destination": "/004-cmd-test-cheat-sheet",
+      "permanent": true
+    },
+    {
+      "source": "/010-cmd-lessons-1-5-quiz",
+      "destination": "/010-cmd-lessons-1-9-quiz",
+      "permanent": true
+    },
+    {
+      "source": "/009-cmd-lessons-1-5-workbook",
+      "destination": "/009-cmd-lessons-1-7-workbook",
+      "permanent": true
+    },
+    {
+      "source": "/010-cmd-review",
+      "destination": "/010-cmd-3-hour-review",
+      "permanent": true
+    },
+    {
+      "source": "/010-cmd-180-minute-review",
+      "destination": "/010-cmd-3-hour-review",
+      "permanent": true
+    },
+    {
+      "source": "/010-cmd-test-memorandum",
+      "destination": "/010-cmd-3-hour-review",
+      "permanent": true
+    }
+  ]
+}

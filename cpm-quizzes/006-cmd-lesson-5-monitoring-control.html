@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 5: Monitoring and Control</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE: plain classroom handout, calm and exact
+   IDEA: the site office wall at Maple Court: the approved schedule, this week's update, the change log
+   PICTURE: grey baseline bars under live bars that move when progress or decisions change
+   COLOUR and TYPE: white, concrete grey, safety orange for critical and late, steel blue for the plan, green for ahead; Barlow Condensed signage + Barlow
+   LAYOUT: orange title band, one topic per band: notes first, then a live tool, then practice */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15181b);--ink:light-dark(#1b1f23,#eceef0);--mut:light-dark(#5b6770,#a3adb5);
+--line:light-dark(#dfe3e6,#30373c);--panel:light-dark(#f3f4f5,#1e2226);
+--or:light-dark(#d9480f,#ff7a33);--st:light-dark(#3d6b8c,#7fb0d3);--stl:light-dark(#d5e3ec,#2a3f4e);--orl:light-dark(#fde3d5,#4a2a1a);
+--ok:light-dark(#2b7a4b,#6fc391);--okl:light-dark(#dcefe3,#1f3a2b);--base:light-dark(#aab2b9,#5a646c);--band:light-dark(#d9480f,#a8380c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:32px}h3{font-size:21px;margin-top:1.2em}
+p{max-width:70ch}
+a{color:var(--st)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--band);color:#fff;padding-block:28px 24px}
+header p{margin:.3em 0 0;font-size:17px}
+.home-link{display:inline-block;margin-bottom:12px;color:#fff;opacity:.9;font-weight:600;text-decoration:none}.home-link:hover{opacity:1;text-decoration:underline}
+.home-link.bottom{color:var(--or);opacity:1;margin:0}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:6px max(5vw,16px)}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:600}
+nav a:hover,nav a:focus-visible{background:var(--panel)}
+section.band+section.band{border-top:1px solid var(--line)}
+section[id]{scroll-margin-top:56px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:14px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.crit td:first-child{box-shadow:inset 4px 0 var(--or)}
+input[type=number],select{font:inherit;font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+input[type=number]{width:8.5em;text-align:right}
+button{font:inherit;font-weight:600;min-height:44px;padding:6px 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;text-align:left}
+button:hover:not(:disabled){border-color:var(--mut)}button.pri{background:var(--or);border-color:var(--or);color:var(--bg)}
+button:disabled{cursor:default;opacity:.75}
+:focus-visible{outline:3px solid var(--st);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px;align-items:start}
+.grid2.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:900px){.grid2,.grid2.even{grid-template-columns:minmax(0,1fr)}}
+.steps{background:var(--panel);border-radius:10px;padding:16px 20px}
+.steps ol,.steps ul{margin:0;padding-left:1.3em}.steps li{margin:.35em 0}
+.stats{display:flex;flex-wrap:wrap;gap:12px 28px;margin:10px 0 14px}
+.stat b{display:block;font:700 34px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}.stat span{color:var(--mut);font-size:14px}
+.stat.bad b{color:var(--or)}.stat.good b{color:var(--ok)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--mut);font-size:14px;margin:6px 0}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.key i.ln{height:0;width:18px;border-top:3px solid;border-radius:0;vertical-align:4px}.key i.ds{border-top-style:dashed}
+/* gantt */
+.gantt{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);align-items:center}
+.gantt .lab{font-size:14px;line-height:1.2;padding:2px 8px 2px 0}.gantt .lab b{display:inline-block;width:1.1em}
+.track{position:relative;height:36px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px var(--cw))}
+.bar{position:absolute;top:5px;height:19px;border-radius:4px;background:var(--st);color:var(--bg);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;transition:left .25s,width .25s}
+.bar.c{background:var(--or)}.bar span{position:relative}
+.bar .pg{position:absolute;left:0;top:0;bottom:0;background:light-dark(rgba(0,0,0,.42),rgba(255,255,255,.45))}
+.bl{position:absolute;bottom:4px;height:6px;border-radius:3px;background:var(--base);transition:left .25s,width .25s}
+.now{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--ink)}
+.axis{position:relative;height:20px;font-size:13px;color:var(--mut)}.axis span{position:absolute;transform:translateX(-50%)}
+.ms{position:absolute;top:8px;width:20px;height:20px;margin-left:-10px;background:var(--ink);color:var(--bg);transform:rotate(45deg);border-radius:3px}
+.ms em{display:block;transform:rotate(-45deg);font:600 12px/20px Barlow,sans-serif;text-align:center;font-style:normal}
+.stamp{display:inline-block;border:3px solid var(--ok);color:var(--ok);font:700 20px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:8px 12px;border-radius:6px;transform:rotate(-2deg);margin:10px 0}
+@media(max-width:520px){.gantt{grid-template-columns:minmax(0,6.4em) minmax(0,1fr)}.bar span{display:none}.gantt .lab{font-size:13px}}
+input[type=range]{width:min(320px,100%);accent-color:var(--or);height:44px}
+.formula{font:600 22px/1.4 "Barlow Condensed",sans-serif;background:var(--panel);border-radius:8px;padding:10px 14px;display:inline-block;margin:4px 8px 4px 0}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px 32px;margin:18px 0 24px}
+.notes h3{margin:0 0 .3em}.notes p{margin:0 0 1em}.notes ul,.notes ol{margin:0 0 1em;padding-left:1.2em}.notes li{margin:.2em 0}
+.after{margin-top:24px}
+.time{display:inline-block;background:var(--orl);color:var(--ink);font:600 14px/1 Barlow,sans-serif;padding:6px 10px;border-radius:999px;margin-bottom:10px}
+.agenda{list-style:none;padding:0;margin:0;max-width:820px}
+.agenda li{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4em;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.agenda .t{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.agenda .m{color:var(--mut);text-align:right;white-space:nowrap}
+.agenda li.brk{color:var(--mut)}
+.task{border:2px solid var(--st);border-radius:10px;padding:16px 20px;margin:20px 0}
+.task>h3{margin-top:0;color:var(--st)}
+details{border:1px solid var(--line);border-radius:8px;padding:0 14px;margin:10px 0}
+details[open]{padding-bottom:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.card h3{margin-top:0}.card p:last-child,.card ul:last-child{margin-bottom:0}.card ul{padding-left:1.2em;margin:.4em 0}
+.brkband{background:var(--panel);text-align:center}
+.real{border-left:4px solid var(--st);background:var(--panel);border-radius:0 10px 10px 0;padding:14px 18px;margin:18px 0;max-width:900px}
+.real h3{margin-top:0}.real p{margin:.4em 0}
+.warn{border-left:4px solid var(--or);background:var(--orl);border-radius:0 10px 10px 0;padding:12px 18px;margin:18px 0;max-width:900px}
+.warn p{margin:.3em 0}
+/* stepper tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+/* daily log form */
+.form{border:1px solid var(--ink);border-radius:6px;max-width:900px;font-size:15px}
+.form .hd{background:var(--ink);color:var(--bg);font:700 18px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.03em;padding:8px 12px;border-radius:4px 4px 0 0}
+.form dl{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);margin:0}
+.form dt,.form dd{margin:0;padding:7px 12px;border-top:1px solid var(--line)}
+.form dt{font-weight:600;color:var(--mut)}
+@media(max-width:560px){.form dl{grid-template-columns:minmax(0,1fr)}.form dd{border-top:0;padding-top:0}}
+/* choices */
+.q{border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.q p{margin:0 0 10px}
+.q .opts{display:flex;flex-wrap:wrap;gap:8px}
+.q .opts.col{flex-direction:column;align-items:stretch}
+.q button.right{border-color:var(--ok);background:var(--okl)}
+.q button.wrong{border-color:var(--or);background:var(--orl)}
+.q .why{margin:10px 0 0;background:var(--panel);border-radius:8px;padding:10px 14px}
+.quiz{display:grid;gap:14px}
+.score{font:700 24px/1.1 "Barlow Condensed",sans-serif}
+.pill{display:inline-block;font:600 14px/1 Barlow,sans-serif;padding:6px 10px;border-radius:999px;background:var(--stl)}
+.pill.good{background:var(--okl);box-shadow:inset 0 0 0 1px var(--ok)}.pill.poor{background:var(--orl);box-shadow:inset 0 0 0 1px var(--or)}
+.cr{border:2px solid var(--ink);border-radius:10px;padding:16px 20px}
+.cr h3{margin-top:.2em}.cr dl{margin:0 0 12px}.cr dt{font-weight:600;color:var(--mut);font-size:14px;margin-top:8px}.cr dd{margin:0}
+.cr .opts{display:flex;flex-direction:column;gap:8px}
+.cr button.chosen{border-color:var(--ink);box-shadow:inset 4px 0 var(--ink)}
+svg{display:block;width:100%;height:auto}
+.chart{min-width:500px}
+svg text{font:12px Barlow,sans-serif;fill:var(--mut)}
+svg .gl{stroke:var(--line);stroke-width:1}svg .axl{stroke:var(--ink);stroke-width:1.5}
+svg .pv{stroke:var(--st)}svg .ev{stroke:var(--or)}svg .ac{stroke:var(--mut)}svg .ink{stroke:var(--ink)}
+svg .ln{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}svg .dash{stroke-dasharray:6 6}
+svg .lbl{fill:var(--ink);font-weight:600}
+.res td:nth-child(3){font-weight:600}
+.links{columns:2 320px;column-gap:40px;padding-left:1.2em}.links li{margin:.35em 0;break-inside:avoid}
+@media(prefers-reduced-motion:reduce){.bar,.bl{transition:none}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 6px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<a class="home-link" href="index.html">&larr; Back to course hub</a>
+<h1>Schedule monitoring and control</h1>
+<p>Construction Planning and Scheduling, Lesson 5. A 3-hour class built on one project: approve its baseline, update it at week 17, measure it with earned value, then decide six change requests.</p>
+</div></header>
+
+<nav><div class="scroll">
+<a href="#agenda">Agenda</a><a href="#baseline">Baseline</a><a href="#tracking">Tracking</a><a href="#evm">Earned value</a><a href="#change">Change control</a><a href="#cases">Case studies</a><a href="#wrap">Wrap-up</a>
+</div></nav>
+
+<section class="band" id="agenda"><div class="wrap">
+<span class="time">0:00 to 0:10</span>
+<h2>Lesson goals and agenda</h2>
+<p>By the end of this lesson you will be able to:</p>
+<ul><li>Build a baseline schedule and explain why it is approved and then left unchanged.</li>
+<li>Track progress against the baseline and report it clearly.</li>
+<li>Use earned value (PV, EV, SV and SPI) to measure schedule performance and forecast a finish date.</li>
+<li>Take a schedule change through a change control process.</li></ul>
+<p><b>Warm-up (5 min):</b> at the week 17 site meeting for a six-storey condominium, the superintendent says, "We are about 40% done on the structure." Is that good news or bad news? What else do you need to know before you can answer?</p>
+<details><summary>Show the answer</summary>
+<p>You need the plan. If the approved schedule says the structure should be 50% done by week 17, then 40% is bad news. If it says 30%, it is good news. A progress number means little until you compare it with a baseline. That comparison is what this lesson is about, and you will work out the exact answer in the earned value section.</p></details>
+<ol class="agenda">
+<li><span class="t">0:00 to 0:10</span><a href="#agenda">Goals and warm-up</a><span class="m">10 min</span></li>
+<li><span class="t">0:10 to 0:40</span><a href="#baseline">Establishing the baseline schedule</a><span class="m">30 min</span></li>
+<li><span class="t">0:40 to 1:10</span><a href="#tracking">Progress tracking and reporting</a><span class="m">30 min</span></li>
+<li class="brk"><span class="t">1:10 to 1:20</span><span>Break</span><span class="m">10 min</span></li>
+<li><span class="t">1:20 to 2:10</span><a href="#evm">Earned value for schedule performance</a><span class="m">50 min</span></li>
+<li><span class="t">2:10 to 2:40</span><a href="#change">Change control procedures</a><span class="m">30 min</span></li>
+<li><span class="t">2:40 to 2:50</span><a href="#cases">Case studies in groups</a><span class="m">10 min</span></li>
+<li><span class="t">2:50 to 3:00</span><a href="#wrap">Wrap-up, exit ticket and quiz</a><span class="m">10 min</span></li>
+</ol>
+</div></section>
+
+<section class="band" id="baseline"><div class="wrap">
+<span class="time">0:10 to 0:40</span>
+<h2>Establishing the baseline schedule</h2>
+<p>A baseline schedule is the approved version of the plan: the start dates, finish dates, durations and links that everyone has agreed to. Once it is approved it is saved and left unchanged. Every later progress report is measured against it.</p>
+
+<h3>Define the schedule baseline in four steps</h3>
+<div class="cards">
+<div class="card"><h3>1. Identify the tasks</h3><p>List all the work. Break the project into work packages using the work breakdown structure (WBS). A real schedule for a mid-rise building has hundreds of tasks. In class we use ten summary activities.</p></div>
+<div class="card"><h3>2. Determine durations</h3><p>Estimate how long each task takes, using quantities, crew sizes and records from past jobs. Keep it realistic. Example: six floors of structure at two weeks a floor is 12 weeks.</p></div>
+<div class="card"><h3>3. Establish dependencies</h3><p>Decide what must wait for what. Most links are finish-to-start: foundations finish, then the structure starts. Some tasks start together (start-to-start), and some cannot finish until another finishes (finish-to-finish). The links turn a list into a network.</p></div>
+<div class="card"><h3>4. Set milestones and deadlines</h3><p>A milestone is a key point with no duration, such as "structure topped out" or "occupancy permit issued". Milestones give the owner and the lender simple points to check progress against.</p></div>
+</div>
+
+<h3>The project: Maple Court</h3>
+<p>Maple Court is a six-storey, 48-suite concrete condominium with an $18 million construction budget. Every tool in this lesson uses it. All links are finish-to-start and durations are in weeks.</p>
+<div class="scroll"><table>
+<thead><tr><th>Activity</th><th>Waits for</th><th class="n">Duration (weeks)</th><th class="n">Budget</th></tr></thead>
+<tbody id="ptab"></tbody></table></div>
+<div class="key"><span><i style="background:var(--or);width:4px"></i>Orange edge: on the critical path once the links are applied</span></div>
+
+<h3>Build the Maple Court baseline</h3>
+<p>Click step 1 and walk forward. Each step adds one thing to the chart. Step 5 is the approved baseline that the rest of the lesson measures against.</p>
+<div class="tabs" id="bTabs" role="group" aria-label="Baseline steps"></div>
+<div class="grid2">
+<div><div id="bGantt"></div>
+<div class="key" id="bKey"></div></div>
+<div class="steps" id="bText" aria-live="polite"></div>
+</div>
+
+<div class="notes after">
+<div><h3>Use scheduling tools</h3>
+<ul><li><b>Gantt chart:</b> tasks as bars on a timeline, with durations, links and milestones. Everyone can read it at a glance.</li>
+<li><b>Scheduling software:</b> Microsoft Project, Primavera P6 or Asana store the baseline, update progress, level resources and report planned against actual.</li>
+<li><b>Critical path method (CPM):</b> finds the longest chain of linked tasks. Any delay to a task on that chain delays the finish date.</li></ul>
+<p><a href="https://support.microsoft.com/en-us/project/set-and-save-a-baseline">See how a baseline is saved in Microsoft Project</a> (Microsoft Support, with screenshots).</p></div>
+<div><h3>Align the baseline with</h3>
+<ul><li><b>Project objectives:</b> the required completion date, phased handovers and any fixed constraints.</li>
+<li><b>Resource availability:</b> crews, the tower crane and long-lead items such as elevators, switchgear and windows. Level the resources first (Lesson 4).</li>
+<li><b>Stakeholder expectations:</b> the owner, the lender, the trades and the City inspectors. Agree the key milestones with them.</li>
+<li><b>Contingency and buffer time:</b> allow for weather days, repeat inspections and late deliveries. Enough to be realistic, without hiding the real dates.</li></ul></div>
+<div><h3>Approval and monitoring</h3>
+<ol><li>Review the schedule with the stakeholders.</li>
+<li>Get formal approval. The approved schedule is now the baseline.</li>
+<li>Save it. From here on it changes only through an approved change request.</li>
+<li>Use it as the benchmark. Any deviation gets a corrective action or a formal schedule change.</li></ol></div>
+</div>
+
+<div class="real"><h3>On a real Ontario job</h3>
+<p>York Region District School Board adds schedule rules to its CCDC 2 construction contracts. The contractor submits a schedule within 5 calendar days of the award. Once the owner accepts it, it becomes the baseline. Progress is checked every week against it, and an updated schedule comes with every payment application. The contractor may not change the schedule without the owner's written consent.</p>
+<p><a href="https://www2.yrdsb.ca/sites/default/files/2023-11/Supplementary-Conditions-CCDC2-2020.pdf">Read the board's supplementary conditions (PDF)</a>. Look for the changes to GC 3.4, Construction Schedule.</p></div>
+
+<div class="task"><h3>Quick check (5 min): update, approved change, or not allowed?</h3>
+<p>After the baseline is approved, things happen on site. For each one, decide what it does to the baseline.</p>
+<div class="quiz" id="bQuiz"></div></div>
+
+<div class="task"><h3>Practice 1 (5 min): test the baseline</h3>
+<p>Use the Maple Court chart at step 5. Work out the new finish week for each case, one at a time.</p>
+<ol type="a"><li>Underground site services (D) takes 5 weeks instead of 3.</li>
+<li>MEP rough-in (G) takes 11 weeks instead of 10.</li>
+<li>Building envelope (F) takes 11 weeks instead of 8.</li></ol>
+<details><summary>Show the answer</summary>
+<p>a) Still week 45. D and landscaping (I) have 29 weeks of float, so 2 extra weeks are absorbed.</p>
+<p>b) Week 46. G is on the critical path, so every extra week moves the finish.</p>
+<p>c) Week 46. F has only 2 weeks of float. The first 2 extra weeks use the float and the third moves the finish. F is now critical and G has 1 week of float. A change can move the critical path, so check it again after every change.</p></details></div>
+</div></section>
+
+<section class="band" id="tracking"><div class="wrap">
+<span class="time">0:40 to 1:10</span>
+<h2>Progress tracking and reporting</h2>
+<p>Tracking means comparing what has actually happened with the baseline, at regular intervals, so that delays show up while there is still time to act.</p>
+<div class="notes">
+<div><h3>Regular monitoring against the baseline</h3>
+<ul><li><b>Purpose:</b> keep the project in line with the plan and catch delays and scope creep early.</li>
+<li><b>Process:</b> compare completed tasks, dates, resource use and milestones with the baseline.</li>
+<li><b>Frequency:</b> daily on fast interior work, weekly on most building projects, monthly for owner reports. The standard CCDC 2 contract asks the contractor to update the schedule monthly unless the contract says otherwise.</li></ul></div>
+<div><h3>Where the information comes from</h3>
+<ul><li><b>Status updates:</b> each foreman or subcontractor reports what is complete, what is in progress, problems and help needed.</li>
+<li><b>Daily logs:</b> the site record of weather, crew counts, work done, deliveries and delays.</li>
+<li><b>Team input:</b> short daily huddles and weekly coordination meetings. People on site see a bottleneck days before it reaches a report.</li></ul></div>
+<div><h3>Measuring completion and finding delays</h3>
+<ul><li>Agree how percent complete is measured before the work starts: floors poured, suites boarded, metres of pipe laid. "About 40%" from memory is a guess.</li>
+<li>Compare actual dates and progress with the baseline in a Gantt chart or tracking sheet.</li>
+<li>When a task is behind, find the cause (crew shortage, late delivery, weather, scope change), then act: move resources, change the sequence, or adjust dates through change control.</li></ul></div>
+</div>
+
+<h3>A daily log from Maple Court</h3>
+<div class="form"><div class="hd">MAPLE COURT: DAILY SITE LOG</div><dl>
+<dt>Day</dt><dd>Week 17, Wednesday. Prepared by the site superintendent.</dd>
+<dt>Weather</dt><dd>Morning: light rain, 6°C. Afternoon: cloudy, 9°C. Lost time: 3 hours.</dd>
+<dt>Crew on site</dt><dd>Forming: 6 carpenters (8 planned). Rebar: 5. Labourers: 4. Crane operator: 1. Electricians: 2.</dd>
+<dt>Work completed</dt><dd>Level 3 slab formwork, gridlines A to D. Level 2 column forms stripped. Electrical conduit placed, level 3 east side.</dd>
+<dt>Deliveries</dt><dd>Rebar for level 3 received, 3 days later than ordered.</dd>
+<dt>Equipment</dt><dd>Tower crane, 7 hours. No concrete pump today.</dd>
+<dt>Inspections</dt><dd>Structural engineer reviewed the level 2 columns. Accepted.</dd>
+<dt>Delays and issues</dt><dd>Forming crew short 2 carpenters for the sixth working day. Level 3 pour moved from Friday to next Tuesday.</dd>
+<dt>Safety</dt><dd>Toolbox talk on guardrails at the slab edge. No incidents.</dd></dl></div>
+<p><b>Read it like a scheduler (3 min):</b> which three entries explain why the structure is falling behind? Which one would you raise with the forming subcontractor today?</p>
+<p>Free forms to practise with: <a href="https://www.smartsheet.com/content/daily-construction-log-templates">daily construction log templates</a> (Smartsheet, Excel and Word) and a <a href="https://www.procore.com/en-gb/library/daily-log-construction-template">daily log guide and template</a> (Procore).</p>
+
+<h3>Week 17 update: enter the progress and read the schedule</h3>
+<p>It is the end of week 17. Three reports have come in. Enter what they say, then read the chart.</p>
+<div class="cards">
+<div class="card"><h3>Site superintendent</h3><p>"The structure started on time in week 11. Levels 1 and 2 are poured. Level 3 is about 40% formed and reinforced."</p><p style="color:var(--mut);font-size:14px">Agreed measure: each floor is one sixth of the structure. Two floors and 40% of a third is 2.4 of 6 floors.</p></div>
+<div class="card"><h3>Civil foreman</h3><p>"Underground services finished at the end of week 10. The water connection needed a second City inspection. Landscaping and paving followed straight after and are done."</p></div>
+<div class="card"><h3>Daily logs, weeks 15 to 17</h3><p>Forming crew short 2 carpenters on 8 working days. Rain stopped work on 2 days. One rebar delivery was 3 days late.</p></div>
+</div>
+<div class="row">
+<label for="tPct"><b>Structure complete: <span id="tPctV"></span>%</b></label><input type="range" id="tPct" min="20" max="70" step="5" value="50">
+<label for="tD"><b>Site services finished at end of week</b></label><select id="tD"><option value="9">9 (as planned)</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select>
+<button class="pri" id="tFill">Enter the week 17 reports</button><button id="tPlan">Back to the plan</button>
+</div>
+<div class="stats" id="tStats" aria-live="polite"></div>
+<div class="grid2">
+<div><div id="tGantt"></div>
+<div class="key"><span><i style="background:var(--or)"></i>Critical</span><span><i style="background:var(--st)"></i>Has float</span><span><i style="background:linear-gradient(90deg,var(--mut) 55%,var(--line) 55%)"></i>Shaded part of a bar: work done</span><span><i style="background:var(--base);height:6px;vertical-align:2px"></i>Baseline</span><span><i style="background:var(--ink);width:2px"></i>Today, end of week 17</span></div></div>
+<div><h3 style="margin-top:0">Burndown: floors of structure left to build</h3>
+<div class="scroll"><div id="tBurn" class="chart" style="min-width:380px"></div></div>
+<div class="key"><span><i class="ln" style="border-color:var(--st)"></i>Planned</span><span><i class="ln" style="border-color:var(--or)"></i>Actual</span><span><i class="ln ds" style="border-color:var(--or)"></i>Forecast at the current rate</span></div>
+<div class="steps" style="margin-top:14px"><h3 style="margin-top:0">Progress report, end of week 17</h3><ul id="tRep"></ul></div></div>
+</div>
+<div class="steps" style="margin-top:20px"><h3 style="margin-top:0">What to notice once the reports are entered</h3><ol>
+<li><b>Site services finished 1 week late and nothing happened.</b> That chain has 29 weeks of float, so the finish date does not move. Record it anyway.</li>
+<li><b>The structure is at 40% when the plan says 50%.</b> It has earned 40% in 6 weeks. At that rate it needs 15 weeks, so it ends in week 26 and not week 23.</li>
+<li><b>The structure is critical.</b> Every activity after it moves 3 weeks, and occupancy moves from week 45 to week 48.</li>
+<li>A delay changes the finish date only when the activity is critical or the delay is longer than its float.</li>
+</ol></div>
+
+<div class="notes after">
+<div><h3>What a progress report contains</h3>
+<ul><li><b>Milestones achieved</b> since the last report.</li>
+<li><b>Remaining tasks</b> with their dates, and the risks ahead.</li>
+<li><b>Key metrics:</b> percent complete, resource use, budget, days ahead or behind, and earned value figures.</li>
+<li><b>Issues and actions:</b> what is being done, by whom, by when.</li></ul>
+<p>Send it to the owner, the consultant and the trades by email, at the site meeting or in a presentation.</p></div>
+<div><h3>Visual aids</h3>
+<ul><li><b>Dashboard:</b> the key numbers on one screen, like the tiles above the chart.</li>
+<li><b>Progress graph:</b> bars, lines or an S-curve of work done over time.</li>
+<li><b>Gantt chart with baseline:</b> the grey bar under each live bar shows the slip at a glance.</li>
+<li><b>Burndown chart:</b> work left over time. It is common on agile projects and works for any repeated unit such as floors or suites.</li></ul></div>
+<div><h3>Discussion (3 min)</h3>
+<p>The owner has five minutes. Which one picture from this page would you show, and why?</p></div>
+</div>
+
+<div class="task"><h3>Practice 2 (7 min): write the report</h3>
+<p>In pairs, write a week 17 progress note to the owner in four lines: milestones achieved, current status, the main issue and its cause, and the action you propose. Use the numbers from the chart.</p>
+<details><summary>Show a sample answer</summary>
+<p><b>Milestones:</b> foundations were completed on time at week 11. Site services and landscaping are complete.<br>
+<b>Status:</b> the structure is 40% complete against a plan of 50%. At the current rate it will finish in week 26, three weeks late, and occupancy will move from week 45 to week 48.<br>
+<b>Issue and cause:</b> the forming crew has been two carpenters short, with two rain days and one late rebar delivery.<br>
+<b>Action:</b> we are pricing a second forming crew and an earlier start for the envelope and mechanical trades on the lower floors, and will bring both as change requests to next week's meeting.</p></details></div>
+</div></section>
+
+<section class="band brkband"><div class="wrap"><span class="time">1:10 to 1:20</span><h2 style="margin:0">Break</h2></div></section>
+
+<section class="band" id="evm"><div class="wrap">
+<span class="time">1:20 to 2:10</span>
+<h2>Earned value for schedule performance</h2>
+<p>Earned value management (EVM) turns "how far along are we?" into numbers you can compare. It puts the plan and the progress into the same unit: dollars of budgeted work.</p>
+<div class="cards">
+<div class="card"><h3>Budget at completion (BAC)</h3><p>The total approved budget for the activity or the project.</p></div>
+<div class="card"><h3>Planned value (PV)</h3><p>The budgeted value of the work that <i>should</i> be done by today, according to the baseline.</p></div>
+<div class="card"><h3>Earned value (EV)</h3><p>The budgeted value of the work that <i>is</i> done by today. EV = percent complete × BAC.</p></div>
+<div class="card"><h3>Actual cost (AC)</h3><p>What has really been spent so far. You need it for cost performance, not for schedule performance.</p></div>
+</div>
+<p style="margin-top:20px"><span class="formula">SV = EV − PV</span><span class="formula">SPI = EV ÷ PV</span><span class="formula">Forecast duration = planned duration ÷ SPI</span></p>
+<div class="scroll"><table style="max-width:820px"><thead><tr><th>Result</th><th>Schedule variance (SV)</th><th>Schedule performance index (SPI)</th></tr></thead><tbody>
+<tr><td>Ahead of schedule</td><td>Positive</td><td>Greater than 1</td></tr>
+<tr><td>On schedule</td><td>Zero</td><td>Exactly 1</td></tr>
+<tr><td>Behind schedule</td><td>Negative</td><td>Less than 1</td></tr></tbody></table></div>
+
+<h3>Start small: a drywall crew</h3>
+<p>A crew must board 10 identical suites in 10 days. The budget is $2,000 a suite, so BAC = $20,000. At the end of day 4, 3 suites are finished and $7,000 has been spent.</p>
+<div class="steps"><ol>
+<li><b>PV:</b> by day 4 the plan says 4 suites. 4 × $2,000 = $8,000.</li>
+<li><b>EV:</b> 3 suites are done. 3 × $2,000 = $6,000.</li>
+<li><b>SV</b> = $6,000 − $8,000 = −$2,000. Negative, so the crew is behind by $2,000 of work, which is one suite.</li>
+<li><b>SPI</b> = $6,000 ÷ $8,000 = 0.75. The crew is working at 75% of the planned rate.</li>
+<li><b>Forecast duration</b> = 10 days ÷ 0.75 = 13.3 days. At this rate the job takes about 3 days longer.</li>
+</ol></div>
+
+<h3>Earned value calculator</h3>
+<p>Load an example or type your own numbers. The calculator assumes the work is planned at an even rate, so PV = BAC × time elapsed ÷ planned duration.</p>
+<div class="row"><button id="cP1">Drywall crew, day 4</button><button class="pri" id="cP2">Maple Court structure, week 17</button></div>
+<div class="grid2 even">
+<div>
+<div class="scroll"><table><tbody>
+<tr><td><label for="cBac">Budget at completion (BAC), $</label></td><td class="n"><input type="number" id="cBac" min="1" step="1000"></td></tr>
+<tr><td><label for="cDur">Planned duration, <span class="cu"></span></label></td><td class="n"><input type="number" id="cDur" min="1" step="1"></td></tr>
+<tr><td><label for="cEl">Time elapsed, <span class="cu"></span></label></td><td class="n"><input type="number" id="cEl" min="0.5" step="0.5"></td></tr>
+<tr><td><label for="cPct">Percent complete</label></td><td class="n"><input type="number" id="cPct" min="1" max="100" step="1"></td></tr>
+<tr><td><label for="cAc">Actual cost so far (AC), $</label></td><td class="n"><input type="number" id="cAc" min="1" step="1000"></td></tr>
+</tbody></table></div>
+<div class="scroll"><table class="res" style="margin-top:14px"><thead><tr><th>Measure</th><th>Formula</th><th class="n">Value</th><th>Reading</th></tr></thead><tbody id="cRes" aria-live="polite"></tbody></table></div>
+</div>
+<div>
+<div class="scroll"><div id="cChart" class="chart"></div></div>
+<div class="key"><span><i class="ln" style="border-color:var(--st)"></i>Planned value (PV)</span><span><i class="ln" style="border-color:var(--or)"></i>Earned value (EV)</span><span><i class="ln ds" style="border-color:var(--or)"></i>EV forecast at the current rate</span><span><i class="ln ds" style="border-color:var(--mut)"></i>Actual cost (AC)</span><span><i style="background:var(--or);opacity:.4;width:9px"></i>Gap between EV and PV today: schedule variance (SV)</span></div>
+<p id="cSay" style="font-weight:600" aria-live="polite"></p>
+</div>
+</div>
+<div class="warn"><p><b>Estimate to complete (ETC) is money, not time.</b> ETC is the dollars still needed to finish. To forecast time, use the SPI: forecast duration = planned duration ÷ SPI.</p>
+<p><b>The warm-up answer:</b> 40% at week 17 is bad news. The plan was 50%, so SPI = 0.80, the structure needs 15 weeks and not 12, and Maple Court moves from week 45 to week 48 unless the team recovers time.</p></div>
+
+<div class="notes after">
+<div><h3>Identifying trends and variances</h3>
+<p>One SPI value is a snapshot. A run of values is a trend. Calculate SPI at every update and plot it. An SPI that stays below 1, or keeps falling, means the schedule is slipping and needs corrective action.</p></div>
+<div><h3>Proactively addressing schedule risks</h3>
+<ul><li><b>Early warning:</b> SV and SPI show a delay weeks before a milestone is missed.</li>
+<li><b>Forecasting:</b> use SPI to estimate the finish at the current rate.</li>
+<li><b>Corrective action:</b> reassign resources, change the sequence, or improve the work method. Lesson 4 gave you two tools: crashing and fast-tracking.</li></ul></div>
+<div><h3>Activity or whole project?</h3>
+<p>For all of Maple Court at week 17, PV = <span id="pPv"></span> and EV = <span id="pEv"></span>, so SPI = <span id="pSpi"></span>. That looks mild. The structure alone is at 0.80, and the structure is critical. SPI does not know which work is on the critical path, so always read it together with the schedule.</p></div>
+</div>
+
+<h3>Trend analysis: SPI of the structure, week by week</h3>
+<p>The dark line is what was measured up to week 17. The two coloured lines show what happens next with no action, and with a second forming crew from week 18.</p>
+<div class="grid2">
+<div><div class="scroll"><div id="sChart" class="chart"></div></div>
+<div class="key"><span><i class="ln" style="border-color:var(--ink)"></i>Measured, weeks 12 to 17</span><span><i class="ln" style="border-color:var(--or)"></i>No action</span><span><i class="ln" style="border-color:var(--st)"></i>Second forming crew</span></div></div>
+<div class="steps"><h3 style="margin-top:0">Read the chart</h3><ol>
+<li>SPI fell six updates in a row: 0.96, 0.90, 0.88, 0.84, 0.82, 0.80. The trend was visible by week 14, three weeks before the site meeting.</li>
+<li>With no action, the structure finishes in week 26, three weeks late.</li>
+<li>With a second crew it finishes in week 24, one week late.</li>
+<li><b>Both lines end at 1.00.</b> When an activity is finally complete, EV equals PV, even if it finished late. Late in an activity or a project, check the dates on the critical path as well as the SPI.</li>
+</ol></div>
+</div>
+
+<div class="scroll after"><table><thead><tr><th>Measure</th><th>Formula</th><th>What it tells you</th></tr></thead><tbody>
+<tr><td>Schedule variance (SV)</td><td>EV − PV</td><td>Negative means behind schedule</td></tr>
+<tr><td>Schedule performance index (SPI)</td><td>EV ÷ PV</td><td>Below 1 means behind schedule</td></tr>
+<tr><td>Forecast duration</td><td>Planned duration ÷ SPI</td><td>Time needed at the current rate</td></tr>
+<tr><td>Cost variance (CV)</td><td>EV − AC</td><td>Negative means over budget</td></tr>
+<tr><td>Cost performance index (CPI)</td><td>EV ÷ AC</td><td>Below 1 means over budget</td></tr>
+<tr><td>Estimate at completion (EAC)</td><td>BAC ÷ CPI</td><td>Expected final cost at the current rate</td></tr>
+<tr><td>Estimate to complete (ETC)</td><td>EAC − AC</td><td>Money still needed to finish</td></tr>
+<tr><td>Variance at completion (VAC)</td><td>BAC − EAC</td><td>Negative means an expected overrun</td></tr>
+</tbody></table></div>
+
+<div class="task"><h3>Practice 3 (15 min): earned value in pairs</h3>
+<p>The building envelope (F) has a budget of $2.4 million over 8 weeks. Assume it started on time at week 23. At the end of week 29 it is 80% complete and $1.85 million has been spent.</p>
+<p>Calculate PV, EV, SV, SPI, CV, CPI, the forecast duration and EAC by hand. Then write two sentences for the owner. Check your work with the calculator.</p>
+<details><summary>Show the answer</summary>
+<p>Six of the 8 weeks have passed. PV = $2.4M × 6 ÷ 8 = $1.80M. EV = 80% × $2.4M = $1.92M.</p>
+<p>SV = $1.92M − $1.80M = +$0.12M. SPI = 1.92 ÷ 1.80 = 1.07. Ahead of schedule.</p>
+<p>CV = $1.92M − $1.85M = +$0.07M. CPI = 1.92 ÷ 1.85 = 1.04. Under budget.</p>
+<p>Forecast duration = 8 ÷ 1.07 = 7.5 weeks. EAC = $2.4M ÷ 1.04 = $2.31M.</p>
+<p><b>For the owner:</b> the envelope is slightly ahead of schedule and slightly under budget. At the current rate it will finish about half a week early, for about $2.31 million against a budget of $2.4 million.</p></details></div>
+
+<div class="task"><h3>Practice 4 (5 min): three quick ones</h3>
+<ol type="a"><li>EV = $840,000 and PV = $700,000. Find SV and SPI. Ahead or behind?</li>
+<li>An activity planned for 20 days has an SPI of 0.8. What is the forecast duration?</li>
+<li>PV = $300,000, EV = $300,000, AC = $360,000. What do SPI and CPI tell you?</li></ol>
+<details><summary>Show the answer</summary>
+<p>a) SV = +$140,000. SPI = 1.20. Ahead of schedule.</p>
+<p>b) 20 ÷ 0.8 = 25 days.</p>
+<p>c) SPI = 1.00, so the work is on schedule. CPI = 0.83, so it is over budget. Schedule and cost are two separate questions, and a project can be fine on one and in trouble on the other.</p></details></div>
+
+<div class="real"><h3>Read more, with real numbers</h3>
+<p><a href="https://www.procore.com/en-au/library/earned-value-in-construction">Earned value management in construction</a> (Procore) works through a $10 million office fit-out that is 40% complete when the plan says 50%, the same position as the Maple Court structure.</p>
+<p><a href="https://ecampusontario.pressbooks.pub/essentialsofprojectmanagement/chapter/10-5-earned-value-analysis/">Earned value analysis</a> (eCampusOntario open textbook, with short videos on SPI and CPI). <a href="https://www.pmi.org/blog/earned-value-management">Earned value management: a guide to reading the numbers</a> (Project Management Institute). <a href="https://docs.oracle.com/cd/F88966_01/p6help/en/43459.htm">How Primavera P6 reports SPI</a> (Oracle).</p></div>
+</div></section>
+
+<section class="band" id="change"><div class="wrap">
+<span class="time">2:10 to 2:40</span>
+<h2>Implementing change control procedures</h2>
+<p>A schedule change is any change to the approved baseline: a new finish date, a different duration, a new sequence. Change control is the process that decides which changes are accepted and keeps a record of every one.</p>
+<div class="cards">
+<div class="card"><h3>1. Request</h3><p>A written change request says what is proposed, why it is needed and who is asking. No form, no change.</p></div>
+<div class="card"><h3>2. Evaluate</h3><p>Check the effect on the critical path and finish date, cost, resources, quality, safety and scope. Use the same criteria for every request.</p></div>
+<div class="card"><h3>3. Decide</h3><p>A change control board (CCB) or a named authority approves, rejects, or asks for a modified proposal.</p></div>
+<div class="card"><h3>4. Record</h3><p>Enter it in the change log: number, date, description, decision, time and cost effect, status. The log is the audit trail.</p></div>
+<div class="card"><h3>5. Update</h3><p>Change the schedule, the budget and the resource plan, in every document and tool the team uses.</p></div>
+<div class="card"><h3>6. Communicate</h3><p>Tell everyone affected: trades, suppliers, the owner, the consultant. Say what changed, why, and the new dates. Keep them updated if it changes again.</p></div>
+</div>
+<div class="notes after">
+<div><h3>Who decides</h3>
+<p>A CCB usually has the project manager, team leads and people from finance, operations and quality. It can approve, reject or send a request back for changes. On a building project the contract names who has that authority: normally the owner and the consultant (architect or engineer), with the contractor pricing the change.</p></div>
+<div><h3>Change words in Ontario contracts</h3>
+<ul><li><b>Change order:</b> a written amendment signed by the owner and the contractor when they agree on the change to the contract price and contract time (CCDC 2, GC 6.2).</li>
+<li><b>Change directive:</b> a written instruction signed by the owner to go ahead with a change before price and time are agreed (GC 6.3).</li>
+<li>The contractor does not carry out a change without one of these.</li></ul></div>
+<div><h3>Keep changes in line with the project goals</h3>
+<p><b>Scope creep</b> is work growing without matching changes to time, budget or resources. For every schedule change ask: does this still deliver what the project set out to deliver? If the change adds scope, it needs a formal scope change with its own time and money.</p></div>
+</div>
+<p>Forms to look at in class: <a href="https://www.smartsheet.com/content/construction-change-order-forms">construction change order forms and a change order log</a> (Smartsheet, Word, PDF and Excel), <a href="https://www.levelset.com/blog/free-change-order-templates/">change order templates for contractors and subcontractors</a> (Levelset), and the Region of Durham's <a href="https://www.durham.ca/en/resources/Facilities-DCAM/Section-01-26-00---Contract-Modification-Procedures.docx">contract modification procedures</a> (a real Ontario specification section, Word file).</p>
+
+<h3>You are the change control board</h3>
+<p>It is week 17 at Maple Court. The structure is 3 weeks behind and the forecast finish is week 48. Six change requests will reach your board over the next 14 weeks. Read each evaluation, decide in your group, and watch the schedule and the change log.</p>
+<div class="stats" id="ccStats" aria-live="polite"></div>
+<div class="grid2 even">
+<div><div class="cr" id="ccCard" aria-live="polite"></div>
+<div class="row"><button id="ccReset">Start again</button></div></div>
+<div><h3 style="margin-top:0">Schedule: baseline and current forecast</h3><div id="ccGantt"></div>
+<div class="key"><span><i style="background:var(--or)"></i>Critical</span><span><i style="background:var(--st)"></i>Has float</span><span><i style="background:var(--base);height:6px;vertical-align:2px"></i>Original baseline</span></div></div>
+</div>
+<h3>Change log</h3>
+<div class="scroll"><table><thead><tr><th>No.</th><th>Request</th><th>Decision</th><th class="n">Finish date</th><th class="n">Cost</th><th>Record</th></tr></thead><tbody id="ccLog"></tbody></table></div>
+
+<div class="task"><h3>Debrief (5 min)</h3>
+<p>Compare your final finish week and added cost with another group. Requests 2, 3, 4 and 6 have more than one defensible answer, so explain your trade-off between time and money. Then answer: which request was scope creep in disguise, and which one tried to change the baseline for the wrong reason?</p></div>
+</div></section>
+
+<section class="band" id="cases"><div class="wrap">
+<span class="time">2:40 to 2:50</span>
+<h2>Case studies in groups</h2>
+<p>Two Ontario projects. Read one each, then answer the questions below.</p>
+<div class="cards">
+<div class="card"><h3>Eglinton Crosstown LRT, Toronto</h3>
+<p>The 19 km line was planned to open in 2020. It opened on 8 February 2026.</p>
+<ul><li>In 2018 Ontario's Auditor General reported that Metrolinx paid the builder $237 million to hold a September 2021 completion date.</li>
+<li>The same audit found about $436 million of extra and wasted costs across the region's light rail projects from 2009 to 2018, partly because governments changed decisions after work had begun.</li>
+<li>In 2023 the head of Metrolinx said about 260 quality problems were still open and there was no credible schedule to finish.</li></ul>
+<p><a href="https://www.auditor.on.ca/en/content/news/18_newsreleases/2018news_3.07.pdf">Auditor General news release, 2018 (PDF)</a><br><a href="https://www.cbc.ca/1.6824272">CBC News, 2023: 260 quality control issues</a><br><a href="https://www.toronto.ca/services-payments/streets-parking-transportation/transit-in-toronto/transit-expansion/eglinton-crosstown-and-proposed-extensions/">City of Toronto project page, with photos</a></p></div>
+<div class="card"><h3>Gordie Howe International Bridge, Windsor</h3>
+<p>The contract set completion for November 2024.</p>
+<ul><li>In January 2024 the bridge authority and the builder formally amended the contract: a new completion date of September 2025, new measures to protect that date, and a contract value raised from $5.7 billion to $6.4 billion.</li>
+<li>The reason given was disruption from the COVID-19 pandemic.</li>
+<li>The change was announced publicly on the day it was agreed.</li>
+<li>The bridge opened to traffic on 27 July 2026.</li></ul>
+<p><a href="https://gordiehoweinternationalbridge.com/gordie-howe-international-bridge-opening-planned-for-fall-2025/">Bridge authority announcement, January 2024</a><br><a href="https://www.cbc.ca/1.7074156">CBC News: the extra $700 million</a><br><a href="https://www.enr.com/articles/63375-44b-gordie-howe-bridge-opens-ending-political-standoff-over-border-crossing">Engineering News-Record: opening day, 2026</a></p></div>
+<div class="card"><h3>Questions for both groups</h3>
+<ol style="padding-left:1.2em;margin:0"><li>Which of today's four topics does your case show most clearly: baseline, tracking, earned value or change control?</li>
+<li>On Eglinton, what would a falling SPI in 2017 have told the owner, and what could they have done with that warning?</li>
+<li>On the bridge, time and price were changed together in one signed amendment. Why does that matter?</li>
+<li>Both projects opened later than their last announced date. What does that say about monitoring after a baseline is revised?</li></ol></div>
+</div>
+</div></section>
+
+<section class="band" id="wrap"><div class="wrap">
+<span class="time">2:50 to 3:00</span>
+<h2>Wrap-up</h2>
+<div class="notes">
+<div><h3>Five things to remember</h3>
+<ol><li>The baseline is the approved plan. Update progress against it. Change it only through an approved change.</li>
+<li>Track at regular intervals, from status updates, daily logs and the team.</li>
+<li>SV = EV − PV and SPI = EV ÷ PV. Negative SV or SPI below 1 means behind schedule.</li>
+<li>Forecast duration = planned duration ÷ SPI. ETC is money, not time.</li>
+<li>Every schedule change gets a request, an evaluation, a decision, a log entry, an updated plan and a message to everyone affected.</li></ol></div>
+<div><h3>Common mistakes</h3>
+<ul><li>Using AC in place of PV when calculating SPI.</li>
+<li>Reading a negative SV as "ahead".</li>
+<li>Treating ETC as time remaining.</li>
+<li>Moving the baseline to hide a delay.</li>
+<li>Skipping the change log because "it did not affect the finish".</li></ul></div>
+<div><h3>For next class</h3>
+<p>Write a one-page status report to the owner of Maple Court at week 17: milestones, an earned value table for the structure, the top three issues and your proposed actions. Lesson 6 covers risk management and project communication and will use this report.</p></div>
+</div>
+
+<div class="task"><h3>Exit ticket (3 min)</h3>
+<ol><li>EV = $500,000 and PV = $625,000. What is the SPI, and is the work ahead or behind?</li>
+<li>Give one reason not to overwrite the baseline when the schedule slips.</li>
+<li>What is the difference between EAC and ETC?</li></ol>
+<details><summary>Show the answers</summary>
+<p>1. SPI = 500,000 ÷ 625,000 = 0.80. Behind schedule.</p>
+<p>2. Any one of: the delay would disappear from the reports; there would be nothing left to measure variance against; the owner would lose the early warning; the record needed for claims and for estimating future jobs would be gone.</p>
+<p>3. EAC is the expected total cost when the work is finished. ETC is the money still needed from today. ETC = EAC − AC.</p></details></div>
+
+<h3>Knowledge check: 10 questions</h3>
+<p class="score" id="qScore" aria-live="polite"></p>
+<div class="quiz" id="quiz"></div>
+
+<h3>Templates and reading</h3>
+<ul class="links">
+<li><a href="https://support.microsoft.com/en-us/project/set-and-save-a-baseline">Set and save a baseline</a> (Microsoft Project)</li>
+<li><a href="https://support.microsoft.com/topic/ae6fc31e-3c9e-40f9-8fd9-16f59f3e4650">Create or update a baseline or an interim plan</a> (Microsoft Project desktop)</li>
+<li><a href="https://www2.yrdsb.ca/sites/default/files/2023-11/Supplementary-Conditions-CCDC2-2020.pdf">Supplementary conditions to CCDC 2, 2020</a> (York Region District School Board, PDF)</li>
+<li><a href="https://www.osler.com/en/insights/blogs/construction/introducing-ccdc-2-2020/">Introducing CCDC 2, 2020</a> (Osler)</li>
+<li><a href="https://www.smartsheet.com/content/daily-construction-log-templates">Daily construction log templates</a> (Smartsheet)</li>
+<li><a href="https://www.procore.com/en-gb/library/daily-log-construction-template">Construction daily log template and guide</a> (Procore)</li>
+<li><a href="https://www.smartsheet.com/content/construction-change-order-forms">Change order forms and change order log</a> (Smartsheet)</li>
+<li><a href="https://www.levelset.com/blog/free-change-order-templates/">Change order templates</a> (Levelset)</li>
+<li><a href="https://www.durham.ca/en/resources/Facilities-DCAM/Section-01-26-00---Contract-Modification-Procedures.docx">Contract modification procedures</a> (Region of Durham specification, Word)</li>
+<li><a href="https://ecampusontario.pressbooks.pub/essentialsofprojectmanagement/chapter/10-5-earned-value-analysis/">Earned value analysis</a> (eCampusOntario open textbook)</li>
+<li><a href="https://www.pmi.org/blog/earned-value-management">Earned value management: a guide to reading the numbers</a> (PMI)</li>
+<li><a href="https://www.procore.com/en-au/library/earned-value-in-construction">Earned value management in construction</a> (Procore)</li>
+<li><a href="https://www.pmi.org/learning/library/advances-earned-schedule-value-management-6217">Advances in earned schedule and earned value management</a> (PMI paper on the limits of SPI)</li>
+</ul>
+</div></section>
+
+<div class="band"><div class="wrap"><a class="home-link bottom" href="index.html">&larr; Back to course hub</a></div></div>
+
+<script>
+/*PURE-START*/
+const TASKS=[
+{id:'A',name:'Mobilization and site prep',sh:'Mobilization',dur:2,pre:[],bac:0.4},
+{id:'B',name:'Excavation and shoring',sh:'Excavation',dur:4,pre:['A'],bac:1.2},
+{id:'C',name:'Foundations',sh:'Foundations',dur:5,pre:['B'],bac:1.6},
+{id:'D',name:'Underground site services',sh:'Site services',dur:3,pre:['B'],bac:0.6},
+{id:'E',name:'Structure (6 storeys)',sh:'Structure',dur:12,pre:['C'],bac:3.6},
+{id:'F',name:'Building envelope',sh:'Envelope',dur:8,pre:['E'],bac:2.4},
+{id:'G',name:'MEP rough-in (mechanical, electrical, plumbing)',sh:'MEP rough-in',dur:10,pre:['E'],bac:3.4},
+{id:'H',name:'Interior finishes',sh:'Interior finishes',dur:9,pre:['F','G'],bac:3.6},
+{id:'I',name:'Landscaping and paving',sh:'Landscaping',dur:4,pre:['D'],bac:0.6},
+{id:'J',name:'Commissioning and occupancy',sh:'Commissioning',dur:3,pre:['H','I'],bac:0.6}];
+// Critical path method. Tasks are listed in a valid order. lead = weeks a task may start before its predecessors finish.
+function cpm(list){
+  const m={};list.forEach(t=>m[t.id]={...t});let fin=0;
+  list.forEach(x=>{const t=m[x.id];let es=0;t.pre.forEach(p=>{es=Math.max(es,m[p].ef-(t.lead||0))});t.es=es;t.ef=es+t.dur;fin=Math.max(fin,t.ef)});
+  [...list].reverse().forEach(x=>{const t=m[x.id];let lf=fin;list.forEach(s=>{if(s.pre.includes(t.id))lf=Math.min(lf,m[s.id].ls+(m[s.id].lead||0))});t.lf=lf;t.ls=lf-t.dur;t.fl=t.ls-t.es;t.crit=t.fl<1e-6});
+  return{fin,m,list:list.map(x=>m[x.id])};
+}
+function evm(bac,dur,el,pct,ac){
+  const pv=bac*Math.min(el/dur,1),ev=bac*pct/100,sv=ev-pv,spi=ev/pv,cv=ev-ac,cpi=ev/ac,fd=dur/spi,eac=bac/cpi;
+  return{pv,ev,sv,spi,cv,cpi,fd,eac,etc:eac-ac,vac:bac-eac};
+}
+// Week 17 status: structure started week 11, so 6 weeks have passed; site services started week 6.
+function track(pct,dfin){
+  const t=TASKS.map(x=>({...x}));const by={};t.forEach(x=>by[x.id]=x);
+  by.D.dur=dfin-6;by.E.dur=600/pct;return cpm(t);
+}
+function projectAtWeek17(){
+  const b=cpm(TASKS);let pv=0,ev=0;
+  b.list.forEach(t=>{pv+=t.bac*Math.max(0,Math.min(1,(17-t.es)/t.dur))});
+  ['A','B','C','D','I'].forEach(id=>ev+=b.m[id].bac);ev+=b.m.E.bac*0.4;
+  return{pv,ev,spi:ev/pv};
+}
+function spiSeries(){
+  const pvp=t=>Math.min(100,(t-11)/12*100);
+  const hist=[[12,8],[13,15],[14,22],[15,28],[16,34],[17,40]].map(([t,p])=>[t,p/pvp(t)]);
+  const none=[],crew=[];
+  for(let t=17;t<=26;t++)none.push([t,Math.min(100,40+(t-17)*60/9)/pvp(t)]);
+  for(let t=17;t<=24;t++)crew.push([t,Math.min(100,40+(t-17)*60/7)/pvp(t)]);
+  return{hist,none,crew};
+}
+const CRS=[
+{id:'CR-01',week:17,title:'Move the baseline',from:'Contractor\'s project manager',
+ ask:'"The structure is 3 weeks behind. Before the owner\'s meeting, move the baseline finish from week 45 to week 48 so the report shows no delay."',
+ ev:()=>'No change in scope and no instruction from the owner. The only effect is that the 3-week variance disappears from the report.',
+ opts:[
+ {t:'Approve the new baseline',s:'Baseline moved to week 48',v:'poor',rec:true,fx:{base:3},fb:'The delay is still real, but the report no longer shows it. The owner loses the early warning and the project loses its reference. A baseline changes when scope, time or price are formally changed, never to tidy a report.'},
+ {t:'Reject. Keep week 45 and report the 3-week variance with a recovery plan',s:'Rejected. Variance reported',v:'good',rec:true,fx:{},fb:'The baseline stays as the reference and the owner sees the real position. Now the board can look at ways to recover the time.'},
+ {t:'Wait a month and see if the crew catches up',s:'No decision',v:'poor',rec:false,fx:{},fb:'SPI has fallen six updates in a row. Waiting uses up the weeks when recovery is still cheap, and the request was never answered or recorded.'}]},
+{id:'CR-02',week:18,title:'Second forming crew',from:'Site superintendent',
+ ask:'"Add a second forming crew on the structure."',
+ ev:()=>'The structure is critical. A second crew recovers 2 weeks at $40,000 per week, $80,000 in total. Crane time and deck space are enough for two crews.',
+ opts:[
+ {t:'Approve in writing: recover 2 weeks for $80,000',s:'Approved',v:'trade',rec:true,fx:{dur:{E:-2},cost:80000},fb:'Time is bought with money. This is crashing from Lesson 4, applied to a critical activity, with the price and the dates agreed before the crew starts.'},
+ {t:'Reject. Keep one crew and accept the later finish',s:'Rejected',v:'trade',rec:true,fx:{},fb:'No extra cost, and the finish stays late. That can be the right call if a later finish costs the owner less than $80,000. Be ready to defend it.'},
+ {t:'Agree at the site meeting and sort out the paperwork later',s:'Verbal go-ahead',v:'poor',rec:false,fx:{dur:{E:-2},cost:80000},fb:'The crew starts, but nothing is signed: no agreed price, no agreed dates, no log entry. This is how payment disputes begin. Changed work needs a signed change order or change directive first.'}]},
+{id:'CR-03',week:19,title:'Start envelope and MEP rough-in early',from:'Contractor\'s scheduler',
+ ask:'"Start the building envelope and MEP rough-in on levels 1 to 3 two weeks before the structure tops out, and not wait for all six floors."',
+ ev:()=>'Recovers 2 weeks with no direct cost. Risks: trades would work below active forming and need overhead protection and a coordinated plan, and early work can be damaged and need redoing.',
+ opts:[
+ {t:'Approve with conditions: updated safety plan, protected work areas, weekly coordination meeting',s:'Approved with conditions',v:'good',rec:true,fx:{lead:{F:2,G:2}},fb:'This is fast-tracking from Lesson 4. The decision answers each risk the evaluation named, so the time is recovered with the risks managed.'},
+ {t:'Approve as requested',s:'Approved, no conditions',v:'poor',rec:true,fx:{lead:{F:2,G:2}},fb:'The schedule gains 2 weeks, but the evaluation named a safety risk and a rework risk and the decision ignored both. An approval should deal with what the evaluation found.'},
+ {t:'Reject. Keep the original sequence',s:'Rejected',v:'trade',rec:true,fx:{},fb:'No added risk and no time recovered. Reasonable if the site cannot protect the lower floors. Be ready to defend it.'}]},
+{id:'CR-04',week:27,title:'Switchgear is late',from:'MEP subcontractor',
+ ask:'"The main switchgear will arrive 2 weeks late. We need 2 more weeks for MEP rough-in."',
+ ev:()=>'MEP rough-in is on the critical path, so the finish moves 2 weeks unless time is recovered elsewhere. Recovery available: overtime on MEP rough-in (1 week, $25,000) and an extra crew on interior finishes (1 week, $30,000).',
+ opts:[
+ {t:'Accept 2 more weeks and move the forecast finish',s:'Accepted, finish moves',v:'trade',rec:true,fx:{dur:{G:2}},fb:'No extra cost. The schedule now shows the real dates, and every trade after MEP can plan around them.'},
+ {t:'Accept the delay and recover it: overtime plus an extra finishing crew, $55,000',s:'Accepted and recovered',v:'trade',rec:true,fx:{dur:{G:1,H:-1},cost:55000},fb:'The finish date is protected for $55,000. Both recovery steps are on the critical path, which is the only place where crashing shortens a project.'},
+ {t:'Reject the request and leave the schedule as it is',s:'Rejected, schedule unchanged',v:'poor',rec:false,fx:{dur:{G:2}},fb:'The switchgear is still 2 weeks late. The schedule now shows dates nobody can meet, and the trades after MEP will plan around the wrong dates.'}]},
+{id:'CR-05',week:29,title:'Windows are a week late',from:'Envelope subcontractor',
+ ask:'"The window supplier is 1 week late. We need 1 more week on the building envelope."',
+ ev:f=>'The envelope has '+f+' weeks of float, so 1 more week does not move the finish. Air freight would hold the original envelope dates for $20,000.',
+ opts:[
+ {t:'Approve 1 more week, record it and update the schedule',s:'Approved',v:'good',rec:true,fx:{dur:{F:1}},fb:'The float absorbs the delay, and the log shows that 1 week of float has been used. Everyone can see how much room is left.'},
+ {t:'Pay $20,000 for air freight to keep the envelope dates',s:'Air freight approved',v:'poor',rec:true,fx:{cost:20000},fb:'This spent $20,000 to protect dates that had float. The finish date did not move at all. Read the evaluation before spending.'},
+ {t:'No action. It does not affect the finish, so there is nothing to record',s:'No action',v:'poor',rec:false,fx:{dur:{F:1}},fb:'The finish is safe, but 1 week of float is gone and nobody wrote it down. The next envelope delay may hit the finish date and no one will know why.'}]},
+{id:'CR-06',week:31,title:'Owner wants upgraded finishes',from:'Owner',
+ ask:'"Upgrade the lobby and corridor finishes on every floor."',
+ ev:()=>'This is new scope. It adds 2 weeks to interior finishes, which are critical, and $150,000.',
+ opts:[
+ {t:'Approve as a formal change: 2 more weeks and $150,000 added to the contract, baseline updated',s:'Change order signed',v:'good',rec:true,fx:{dur:{H:2},cost:150000,base:2},fb:'Scope, time and price change together in one signed document. This is the right reason to revise a baseline: the owner asked for more and agreed to the time and cost.'},
+ {t:'Do it as a favour to the owner, with no change to time or budget',s:'Done informally',v:'poor',rec:false,fx:{dur:{H:2},cost:150000},fb:'This is scope creep. The work still takes 2 weeks and $150,000, but now it shows up as a delay and an overrun with no approval behind it.'},
+ {t:'Decline for now and offer it as separate work after occupancy',s:'Declined, offered later',v:'trade',rec:true,fx:{},fb:'The schedule and budget are protected and the owner still has a route to the upgrade. Reasonable if the occupancy date matters more than the finishes.'}]}
+];
+function replay(choices){
+  const t=TASKS.map(x=>({...x,lead:0}));const by={};t.forEach(x=>by[x.id]=x);by.E.dur=15;
+  let cost=0,base=45,moved=false;const fins=[cpm(t).fin],floats=[cpm(t).m.F.fl];
+  choices.forEach((c,i)=>{if(c==null)return;const fx=CRS[i].opts[c].fx;
+    for(const k in(fx.dur||{}))by[k].dur+=fx.dur[k];
+    for(const k in(fx.lead||{}))by[k].lead=fx.lead[k];
+    cost+=fx.cost||0;base+=fx.base||0;if(i===0&&fx.base)moved=true;
+    const r=cpm(t);fins.push(r.fin);floats.push(r.m.F.fl)});
+  return{res:cpm(t),cost,base,moved,fins,floats};
+}
+/*PURE-END*/
+
+const $=id=>document.getElementById(id);
+const wk=n=>{const r=Math.round(n*10)/10;return Number.isInteger(r)?String(r):r.toFixed(1)};
+const money=(v,ref)=>{const a=Math.abs(v),s=v<0?'−':'';if(a<0.5)return'$0';return(ref==null?a:Math.abs(ref))>=1e6?s+'$'+(a/1e6).toFixed(2)+'M':s+'$'+Math.round(a).toLocaleString('en-CA')};
+const sgn=(v,ref)=>(v>0.5?'+':'')+money(v,ref);
+const BASE=cpm(TASKS);
+
+function gantt(el,rows,o){
+  const W=o.W,pc=v=>(v/W*100).toFixed(3)+'%';
+  let h='<div class="gantt" style="--cw:'+(400/W).toFixed(4)+'%"><div class="lab"></div><div class="axis">';
+  for(let w=0;w<=W;w+=4)h+='<span style="left:'+pc(w)+'">'+w+'</span>';
+  h+='</div>';
+  rows.forEach(r=>{
+    h+='<div class="lab"><b>'+r.id+'</b> '+r.sh+'</div><div class="track">';
+    if(o.status!=null)h+='<i class="now" style="left:'+pc(o.status)+'"></i>';
+    if(r.base)h+='<i class="bl" style="left:'+pc(r.base[0])+';width:'+pc(r.base[1]-r.base[0])+'"></i>';
+    if(r.cur){h+='<div class="bar'+(r.crit?' c':'')+'" style="left:'+pc(r.cur[0])+';width:'+pc(r.cur[1]-r.cur[0])+'" title="'+r.sh+': week '+wk(r.cur[0])+' to '+wk(r.cur[1])+'">';
+      if(r.pct)h+='<i class="pg" style="width:'+r.pct+'%"></i>';
+      h+=(r.cur[1]-r.cur[0]>=5?'<span>'+wk(r.cur[0])+' to '+wk(r.cur[1])+'</span>':'')+'</div>'}
+    h+='</div>'});
+  if(o.ms){h+='<div class="lab">Milestones</div><div class="track">';o.ms.forEach((m,i)=>h+='<i class="ms" style="left:'+pc(m[0])+'" title="'+m[1]+', week '+m[0]+'"><em>'+(i+1)+'</em></i>');h+='</div>'}
+  h+='<div class="lab"></div><div class="axis" style="height:auto;position:static;text-align:right">weeks</div></div>';
+  el.innerHTML=h;
+}
+
+/* project table */
+$('ptab').innerHTML=BASE.list.map(t=>'<tr'+(t.crit?' class="crit"':'')+'><td><b>'+t.id+'</b> '+t.name+'</td><td>'+(t.pre.join(', ')||'Start')+'</td><td class="n">'+t.dur+'</td><td class="n">'+money(t.bac*1e6,1e6)+'</td></tr>').join('')
+ +'<tr><td><b>Total</b></td><td></td><td class="n"></td><td class="n"><b>'+money(TASKS.reduce((s,t)=>s+t.bac,0)*1e6)+'</b></td></tr>';
+
+/* baseline stepper */
+const MS=[[11,'Foundations complete'],[23,'Structure topped out'],[31,'Building closed in'],[45,'Occupancy']];
+const BSTEP=[
+ {b:'1 Tasks',h:'Step 1: identify the tasks',p:'<p>Ten summary activities from the work breakdown structure. Nothing is on the timeline yet. All you have is a list of work.</p>'},
+ {b:'2 Durations',h:'Step 2: determine durations',p:'<p>Each task gets a bar as long as its duration. Every bar starts at week 0 because nothing is linked yet.</p><p>Added together the bars are 60 weeks, but that is not the project length. The links decide that.</p>'},
+ {b:'3 Dependencies',h:'Step 3: establish dependencies',p:'<p>Each task moves to the earliest week its predecessors allow. The project takes <b>45 weeks</b>.</p><p>The orange bars are the critical path: A, B, C, E, G, H, J. The envelope (F) has 2 weeks of float. Site services (D) and landscaping (I) have 29 weeks.</p>'},
+ {b:'4 Milestones',h:'Step 4: set milestones and deadlines',p:'<ol><li>Foundations complete, week 11</li><li>Structure topped out, week 23</li><li>Building closed in, week 31</li><li>Occupancy, week 45</li></ol><p>These are the points the owner and the lender will watch.</p>'},
+ {b:'5 Approve',h:'Step 5: approval',p:'<p>The owner, the consultant and the contractor review and sign off. The schedule is saved as the baseline, shown as the grey bar under each task.</p><div class="stamp">Baseline approved: week 45</div><p>From now on progress is recorded on the coloured bars. The grey bars change only through an approved change.</p>'}];
+let bStep=4;
+function drawBase(){
+  $('bTabs').innerHTML=BSTEP.map((s,i)=>'<button type="button" aria-pressed="'+(i===bStep)+'" data-i="'+i+'">'+s.b+'</button>').join('');
+  const rows=BASE.list.map(t=>({id:t.id,sh:t.sh,crit:bStep>=2&&t.crit,cur:bStep===0?null:bStep===1?[0,t.dur]:[t.es,t.ef],base:bStep===4?[t.es,t.ef]:null}));
+  gantt($('bGantt'),rows,{W:52,ms:bStep>=3?MS:null});
+  $('bText').innerHTML='<h3 style="margin-top:0">'+BSTEP[bStep].h+'</h3>'+BSTEP[bStep].p;
+  $('bKey').innerHTML=bStep>=2?'<span><i style="background:var(--or)"></i>Critical task (no float)</span><span><i style="background:var(--st)"></i>Task with float</span>'+(bStep===4?'<span><i style="background:var(--base);height:6px;vertical-align:2px"></i>Saved baseline</span>':''):'';
+}
+$('bTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bStep=+b.dataset.i;drawBase();$('bTabs').children[bStep].focus()});
+drawBase();
+
+/* multiple choice */
+function mcq(el,qs,o){
+  let done=0,right=0;o=o||{};
+  el.innerHTML=qs.map((q,i)=>'<div class="q" data-i="'+i+'"><p><b>'+(i+1)+'.</b> '+q.q+'</p><div class="opts'+(o.col?' col':'')+'">'+q.a.map((a,j)=>'<button type="button" data-j="'+j+'">'+a+'</button>').join('')+'</div><div class="why" hidden></div></div>').join('');
+  const show=()=>{if(o.score)o.score.textContent=done===qs.length?'Score: '+right+' of '+qs.length:'Score: '+right+' correct, '+done+' of '+qs.length+' answered'};
+  show();
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const box=b.closest('.q'),q=qs[+box.dataset.i],j=+b.dataset.j;
+    if(box.dataset.done)return;box.dataset.done=1;done++;if(j===q.c)right++;
+    box.querySelectorAll('button').forEach((x,k)=>{x.disabled=true;if(k===q.c)x.classList.add('right');else if(k===j)x.classList.add('wrong')});
+    const w=box.querySelector('.why');w.hidden=false;w.innerHTML='<b>'+(j===q.c?'Correct.':'Not quite.')+'</b> '+q.w;show()});
+}
+const BA=['Progress update','Approved change to the baseline','Not allowed'];
+mcq($('bQuiz'),[
+ {q:'Excavation finishes 2 days early.',a:BA,c:0,w:'Record the actual dates on the live schedule. The baseline stays as it is, so the gain is visible.'},
+ {q:'The owner adds a rooftop terrace. Both sides sign a change order for 3 more weeks and a higher price.',a:BA,c:1,w:'Scope, time and price were changed formally, so the baseline is revised to match.'},
+ {q:'The scheduler shifts the baseline dates so last month\'s delay no longer shows.',a:BA,c:2,w:'This hides the variance that the baseline exists to show.'},
+ {q:'The structure is 40% complete when the plan says 50%.',a:BA,c:0,w:'Enter the progress. The gap between the live bar and the baseline bar is the information.'},
+ {q:'The City requires an extra fire-rated wall. The consultant issues a change order that adds 1 week.',a:BA,c:1,w:'An approved change with a time adjustment. The baseline is updated through the change process.'}]);
+
+/* week 17 tracker */
+function burn(el,pct,fin){
+  const X0=11,X1=Math.max(24,Math.ceil(fin)+1),L=40,R=12,T=12,B=42,Wd=440,Hd=262;
+  const x=w=>L+(w-X0)/(X1-X0)*(Wd-L-R),y=f=>T+(6-f)/6*(Hd-T-B);
+  let s='<svg viewBox="0 0 '+Wd+' '+Hd+'" role="img" aria-label="Burndown of floors left to build">';
+  for(let f=0;f<=6;f++)s+='<line class="gl" x1="'+L+'" x2="'+(Wd-R)+'" y1="'+y(f)+'" y2="'+y(f)+'"/><text x="'+(L-8)+'" y="'+(y(f)+4)+'" text-anchor="end">'+f+'</text>';
+  for(let w=X0;w<=X1;w+=(X1-X0>18?3:2))s+='<text x="'+x(w)+'" y="'+(Hd-24)+'" text-anchor="middle">'+w+'</text>';
+  s+='<line class="axl" x1="'+L+'" x2="'+(Wd-R)+'" y1="'+y(0)+'" y2="'+y(0)+'"/>';
+  s+='<line class="ink dash" stroke-width="1.5" x1="'+x(17)+'" x2="'+x(17)+'" y1="'+T+'" y2="'+y(0)+'"/><text class="lbl" x="'+(x(17)+6)+'" y="'+(T+10)+'">today</text>';
+  const left=6*(1-pct/100);
+  s+='<polyline class="ln pv" points="'+x(11)+','+y(6)+' '+x(23)+','+y(0)+'"/>';
+  s+='<polyline class="ln ev dash" points="'+x(17)+','+y(left)+' '+x(fin)+','+y(0)+'"/>';
+  s+='<polyline class="ln ev" points="'+x(11)+','+y(6)+' '+x(17)+','+y(left)+'"/>';
+  s+='<circle cx="'+x(17)+'" cy="'+y(left)+'" r="5" style="fill:var(--or)"/><circle cx="'+x(fin)+'" cy="'+y(0)+'" r="5" style="fill:var(--bg);stroke:var(--or);stroke-width:3"/>';
+  s+='<text x="'+(Wd-R)+'" y="'+(Hd-6)+'" text-anchor="end">week</text></svg>';
+  el.innerHTML=s;
+}
+function drawTrack(){
+  const pct=+$('tPct').value,dfin=+$('tD').value,r=track(pct,dfin),late=r.fin-45,ef=r.m.E.ef;
+  $('tPctV').textContent=pct;
+  const done={A:100,B:100,C:100,D:100,I:100,E:pct};
+  gantt($('tGantt'),r.list.map(t=>({id:t.id,sh:t.sh,crit:t.crit,cur:[t.es,t.ef],base:[BASE.m[t.id].es,BASE.m[t.id].ef],pct:done[t.id]||0})),{W:Math.max(52,Math.ceil((r.fin+2)/4)*4),status:17});
+  const cls=late>0.05?'bad':late<-0.05?'good':'';
+  $('tStats').innerHTML='<div class="stat '+cls+'"><b>Week '+wk(r.fin)+'</b><span>Forecast occupancy (baseline: week 45)</span></div>'
+   +'<div class="stat '+cls+'"><b>'+(Math.abs(late)<0.05?'On time':wk(Math.abs(late))+(late>0?' late':' early'))+'</b><span>'+(Math.abs(late)<0.05?'No variance':'Weeks against the baseline')+'</span></div>'
+   +'<div class="stat"><b>'+pct+'% / 50%</b><span>Structure: actual / planned</span></div>'
+   +'<div class="stat '+(pct<50?'bad':pct>50?'good':'')+'"><b>'+(pct/50).toFixed(2)+'</b><span>Structure SPI</span></div>';
+  burn($('tBurn'),pct,ef);
+  const dl=dfin-9,rep=[];
+  rep.push('<b>Milestones achieved:</b> foundations complete at week 11, on time.');
+  rep.push('<b>Completed:</b> site services finished at week '+dfin+(dl>0?', '+dl+' week'+(dl>1?'s':'')+' late. Absorbed by float, with no effect on the finish.':', on time.')+' Landscaping and paving complete.');
+  rep.push('<b>In progress:</b> structure '+pct+'% complete against 50% planned. Forecast to finish in week '+wk(ef)+' (baseline: week 23).');
+  rep.push('<b>Remaining:</b> envelope, MEP rough-in, interior finishes, commissioning.');
+  rep.push('<b>Forecast:</b> occupancy in week '+wk(r.fin)+', '+(Math.abs(late)<0.05?'on the baseline date.':wk(Math.abs(late))+' week'+(Math.abs(late)===1?'':'s')+(late>0?' later':' earlier')+' than the baseline.'));
+  rep.push('<b>Action:</b> '+(late>0.05?'recovery plan needed for the structure. Bring options to change control.':'none needed. Keep monitoring weekly.'));
+  $('tRep').innerHTML=rep.map(x=>'<li>'+x+'</li>').join('');
+}
+$('tPct').addEventListener('input',drawTrack);$('tD').addEventListener('change',drawTrack);
+$('tFill').addEventListener('click',()=>{$('tPct').value=40;$('tD').value=10;drawTrack()});
+$('tPlan').addEventListener('click',()=>{$('tPct').value=50;$('tD').value=9;drawTrack()});
+drawTrack();
+
+/* earned value calculator */
+let cUnit='weeks';
+function calcChart(el,bac,dur,elp,r,ac){
+  const fd=isFinite(r.fd)?r.fd:dur,XM=Math.ceil(Math.max(dur,fd,elp)*1.06),YM=Math.max(bac,ac)*1.1,L=68,R=14,T=16,B=44,Wd=600,Hd=340;
+  const x=v=>L+v/XM*(Wd-L-R),y=v=>T+(1-v/YM)*(Hd-T-B),step=XM<=14?1:XM<=28?2:XM<=70?5:10;
+  let s='<svg viewBox="0 0 '+Wd+' '+Hd+'" role="img" aria-label="Planned value, earned value and actual cost over time">';
+  [0,.25,.5,.75,1].forEach(f=>{s+='<line class="gl" x1="'+L+'" x2="'+(Wd-R)+'" y1="'+y(bac*f)+'" y2="'+y(bac*f)+'"/><text x="'+(L-8)+'" y="'+(y(bac*f)+4)+'" text-anchor="end">'+money(bac*f,bac)+'</text>'});
+  for(let v=0;v<=XM;v+=step)s+='<text x="'+x(v)+'" y="'+(Hd-26)+'" text-anchor="middle">'+v+'</text>';
+  s+='<text x="'+(Wd-R)+'" y="'+(Hd-7)+'" text-anchor="end">'+cUnit+'</text>';
+  s+='<line class="axl" x1="'+L+'" x2="'+(Wd-R)+'" y1="'+y(0)+'" y2="'+y(0)+'"/>';
+  s+='<line class="ink dash" stroke-width="1.5" x1="'+x(elp)+'" x2="'+x(elp)+'" y1="'+T+'" y2="'+y(0)+'"/><text class="lbl" x="'+(x(elp)-6)+'" y="'+(T+10)+'" text-anchor="end">today</text>';
+  s+='<polyline class="ln pv" points="'+x(0)+','+y(0)+' '+x(dur)+','+y(bac)+' '+x(XM)+','+y(bac)+'"/>';
+  s+='<polyline class="ln ac dash" stroke-width="2" points="'+x(0)+','+y(0)+' '+x(elp)+','+y(ac)+'"/>';
+  if(isFinite(r.fd))s+='<polyline class="ln ev dash" points="'+x(elp)+','+y(r.ev)+' '+x(fd)+','+y(bac)+'"/>';
+  s+='<polyline class="ln ev" points="'+x(0)+','+y(0)+' '+x(elp)+','+y(r.ev)+'"/>';
+  if(Math.abs(r.sv)>bac*0.004)s+='<line x1="'+x(elp)+'" x2="'+x(elp)+'" y1="'+y(r.ev)+'" y2="'+y(r.pv)+'" style="stroke:var(--'+(r.sv<0?'or':'ok')+');stroke-width:9;opacity:.4"/>';
+  s+='<circle cx="'+x(elp)+'" cy="'+y(r.pv)+'" r="5" style="fill:var(--st)"/><circle cx="'+x(elp)+'" cy="'+y(r.ev)+'" r="5" style="fill:var(--or)"/><circle cx="'+x(elp)+'" cy="'+y(ac)+'" r="4" style="fill:var(--mut)"/>';
+  el.innerHTML=s+'</svg>';
+}
+function drawCalc(){
+  const bac=+$('cBac').value,dur=+$('cDur').value,elp=+$('cEl').value,pct=+$('cPct').value,ac=+$('cAc').value;
+  document.querySelectorAll('.cu').forEach(e=>e.textContent=cUnit);
+  if(!(bac>0&&dur>0&&elp>0&&pct>0&&pct<=100&&ac>0)){$('cRes').innerHTML='<tr><td colspan="4">Enter a value above zero in every box. Percent complete must be between 1 and 100.</td></tr>';$('cSay').textContent='';return}
+  const r=evm(bac,dur,elp,pct,ac),t=x=>Math.abs(x)<bac*0.0005;
+  const sch=t(r.sv)?'On schedule':r.sv<0?'Behind schedule':'Ahead of schedule',cst=t(r.cv)?'On budget':r.cv<0?'Over budget':'Under budget',d=r.fd-dur;
+  const rows=[
+   ['Planned value (PV)','BAC × elapsed ÷ duration',money(r.pv,bac),'Work that should be done by today'],
+   ['Earned value (EV)','BAC × percent complete',money(r.ev,bac),'Work that is done'],
+   ['Schedule variance (SV)','EV − PV',sgn(r.sv,bac),sch],
+   ['Schedule performance index (SPI)','EV ÷ PV',r.spi.toFixed(2),'Progress is at '+Math.round(r.spi*100)+'% of the planned rate'],
+   ['Forecast duration','Duration ÷ SPI',wk(r.fd)+' '+cUnit,Math.abs(d)<0.05?'As planned':wk(Math.abs(d))+' '+cUnit+(d>0?' longer':' shorter')+' than planned'],
+   ['Cost variance (CV)','EV − AC',sgn(r.cv,bac),cst],
+   ['Cost performance index (CPI)','EV ÷ AC',r.cpi.toFixed(2),Math.round(r.cpi*100)+' cents of work for each dollar spent'],
+   ['Estimate at completion (EAC)','BAC ÷ CPI',money(r.eac,bac),'Expected final cost at the current rate'],
+   ['Estimate to complete (ETC)','EAC − AC',money(r.etc,bac),'Money still needed to finish'],
+   ['Variance at completion (VAC)','BAC − EAC',sgn(r.vac,bac),r.vac<-bac*0.0005?'Expected overrun':r.vac>bac*0.0005?'Expected saving':'On budget']];
+  $('cRes').innerHTML=rows.map(x=>'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td><td class="n">'+x[2]+'</td><td>'+x[3]+'</td></tr>').join('');
+  $('cSay').textContent=sch+' and '+cst.toLowerCase()+'. SPI '+r.spi.toFixed(2)+', CPI '+r.cpi.toFixed(2)+'.';
+  calcChart($('cChart'),bac,dur,elp,r,ac);
+}
+function preset(v,u){cUnit=u;['cBac','cDur','cEl','cPct','cAc'].forEach((id,i)=>$(id).value=v[i]);drawCalc()}
+$('cP1').addEventListener('click',()=>preset([20000,10,4,30,7000],'days'));
+$('cP2').addEventListener('click',()=>preset([3600000,12,6,40,1600000],'weeks'));
+['cBac','cDur','cEl','cPct','cAc'].forEach(id=>$(id).addEventListener('input',drawCalc));
+preset([3600000,12,6,40,1600000],'weeks');
+
+/* project level note */
+(()=>{const p=projectAtWeek17();$('pPv').textContent=money(p.pv*1e6);$('pEv').textContent=money(p.ev*1e6);$('pSpi').textContent=p.spi.toFixed(2)})();
+
+/* SPI trend */
+(()=>{const d=spiSeries(),L=44,R=16,T=14,B=44,Wd=640,Hd=330,X0=11,X1=29,Y0=.7,Y1=1.1;
+  const x=w=>L+(w-X0)/(X1-X0)*(Wd-L-R),y=v=>T+(Y1-v)/(Y1-Y0)*(Hd-T-B),pts=a=>a.map(p=>x(p[0])+','+y(p[1])).join(' ');
+  let s='<svg viewBox="0 0 '+Wd+' '+Hd+'" role="img" aria-label="SPI of the structure from week 12 to week 26">';
+  [.7,.8,.9,1,1.1].forEach(v=>{s+='<line class="'+(v===1?'axl':'gl')+'" x1="'+L+'" x2="'+(Wd-R)+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v.toFixed(2)+'</text>'});
+  for(let w=12;w<=28;w++)s+='<text x="'+x(w)+'" y="'+(Hd-26)+'" text-anchor="middle">'+w+'</text>';
+  s+='<text x="'+(Wd-R)+'" y="'+(Hd-7)+'" text-anchor="end">week</text><text class="lbl" x="'+(L+6)+'" y="'+(y(1)-7)+'">1.00 = on plan</text>';
+  s+='<line class="ink dash" stroke-width="1.5" x1="'+x(23)+'" x2="'+x(23)+'" y1="'+y(1.06)+'" y2="'+y(.7)+'"/><text x="'+(x(23)-6)+'" y="'+(y(.7)-8)+'" text-anchor="end">planned finish, week 23</text>';
+  s+='<polyline class="ln ev" points="'+pts(d.none)+'"/><polyline class="ln pv" points="'+pts(d.crew)+'"/><polyline class="ln ink" points="'+pts(d.hist)+'"/>';
+  d.hist.forEach(p=>s+='<circle cx="'+x(p[0])+'" cy="'+y(p[1])+'" r="4" style="fill:var(--ink)"/>');
+  s+='<circle cx="'+x(24)+'" cy="'+y(1)+'" r="6" style="fill:var(--st)"/><circle cx="'+x(26)+'" cy="'+y(1)+'" r="6" style="fill:var(--or)"/>';
+  s+='<text class="lbl" x="'+(x(24)+10)+'" y="'+(y(1)-12)+'">done wk 24</text><text class="lbl" x="'+(x(26)+12)+'" y="'+(y(1)+19)+'">done wk 26</text>';
+  s+='<text class="lbl" x="'+(x(17)-8)+'" y="'+(y(.8)+18)+'" text-anchor="end">0.80 at week 17</text>';
+  $('sChart').innerHTML=s+'</svg>'})();
+
+/* change control board */
+let choices=[];
+const VL={good:'Sound decision',trade:'Fair trade-off',poor:'Weak decision'};
+function drawCC(){
+  const st=replay(choices),r=st.res,n=choices.length,vr=r.fin-st.base;
+  const ok=choices.filter((c,i)=>CRS[i].opts[c].v!=='poor').length;
+  $('ccStats').innerHTML='<div class="stat '+(vr>0.05?'bad':vr<-0.05?'good':'')+'"><b>Week '+wk(r.fin)+'</b><span>Forecast occupancy</span></div>'
+   +'<div class="stat"><b>Week '+st.base+'</b><span>Baseline finish'+(st.moved?' (moved with no approved reason)':st.base!==45?' (revised by change order)':'')+'</span></div>'
+   +'<div class="stat '+(vr>0.05?'bad':vr<-0.05?'good':'')+'"><b>'+(Math.abs(vr)<0.05?'On time':wk(Math.abs(vr))+(vr>0?' late':' early'))+'</b><span>Against the baseline</span></div>'
+   +'<div class="stat"><b>'+money(st.cost)+'</b><span>Added cost</span></div>'
+   +'<div class="stat"><b>'+ok+'</b><span>Sound decisions ('+n+' of 6 requests decided)</span></div>';
+  gantt($('ccGantt'),r.list.map(t=>({id:t.id,sh:t.sh,crit:t.crit,cur:[t.es,t.ef],base:[BASE.m[t.id].es,BASE.m[t.id].ef]})),{W:Math.max(52,Math.ceil((r.fin+2)/4)*4)});
+  $('ccLog').innerHTML=n?choices.map((c,i)=>{const o=CRS[i].opts[c],d=st.fins[i+1]-st.fins[i];
+    return'<tr><td>'+CRS[i].id+'</td><td>'+CRS[i].title+'</td><td>'+o.s+' <span class="pill '+o.v+'">'+VL[o.v]+'</span></td><td class="n">'+(Math.abs(d)<0.05?'No change':(d>0?'+':'−')+wk(Math.abs(d))+' wk')+'</td><td class="n">'+(o.fx.cost?'+'+money(o.fx.cost):'$0')+'</td><td>'+(o.rec?'In the log':'<b style="color:var(--or)">No written record</b>')+'</td></tr>'}).join('')
+   :'<tr><td colspan="6" style="color:var(--mut)">No decisions yet. The log fills in as your board decides.</td></tr>';
+  const card=$('ccCard');
+  if(n>=CRS.length&&card.dataset.fb!=='1'){
+    card.innerHTML='<span class="pill">All six requests decided</span><h3>Your project at week 31</h3><p>Forecast occupancy is <b>week '+wk(r.fin)+'</b> against a baseline of <b>week '+st.base+'</b>. Your decisions added <b>'+money(st.cost)+'</b>. '+ok+' of 6 decisions followed a sound process.</p>'
+     +(choices.some((c,i)=>!CRS[i].opts[c].rec)?'<p>Rows marked "No written record" are changes that happened on site with nothing in the log. Each one is a future dispute about time or money.</p>':'<p>Every change is in the log, so anyone can trace how the finish date and the cost got to where they are.</p>')
+     +'<p>Use "Start again" to try a different strategy, then go to the debrief.</p>';return}
+  const i=card.dataset.fb==='1'?n-1:n,cr=CRS[i],fl=wk(st.floats[i]);
+  let h='<span class="pill">'+cr.id+', week '+cr.week+' site meeting, request '+(i+1)+' of 6</span><h3>'+cr.title+'</h3><dl><dt>From</dt><dd>'+cr.from+'</dd><dt>Request</dt><dd>'+cr.ask+'</dd><dt>Impact evaluation</dt><dd>'+cr.ev(fl)+'</dd></dl><div class="opts">';
+  cr.opts.forEach((o,j)=>h+='<button type="button" data-j="'+j+'"'+(card.dataset.fb==='1'?' disabled':'')+(card.dataset.fb==='1'&&choices[i]===j?' class="chosen"':'')+'>'+o.t+'</button>');
+  h+='</div>';
+  if(card.dataset.fb==='1'){const o=cr.opts[choices[i]];
+    h+='<p style="margin:14px 0 6px"><span class="pill '+o.v+'">'+VL[o.v]+'</span></p><p style="margin:0 0 6px">'+o.fb+'</p><p style="margin:0 0 12px"><b>Forecast occupancy: week '+wk(st.fins[i+1])+'</b> (before this decision: week '+wk(st.fins[i])+').</p><button type="button" class="pri" id="ccNext">'+(i+1<CRS.length?'Next request':'See the result')+'</button>'}
+  card.innerHTML=h;
+}
+$('ccCard').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const card=$('ccCard');
+  if(b.id==='ccNext'){card.dataset.fb='';drawCC();return}
+  if(card.dataset.fb==='1'||b.dataset.j==null)return;
+  choices.push(+b.dataset.j);card.dataset.fb='1';drawCC();const nx=$('ccNext');if(nx)nx.focus({preventScroll:true})});
+$('ccReset').addEventListener('click',()=>{choices=[];$('ccCard').dataset.fb='';drawCC()});
+drawCC();
+
+/* knowledge check */
+mcq($('quiz'),[
+ {q:'A baseline schedule is:',a:['The most recently updated schedule','The approved plan that progress is measured against','The contractor\'s first rough draft','A list of the delays so far'],c:1,w:'The baseline is the approved reference. Updates are compared with it.'},
+ {q:'Underground services finish 2 weeks late. They have 29 weeks of float. The project finish date:',a:['Moves 2 weeks later','Does not change','Moves 29 weeks later','Moves 2 weeks earlier'],c:1,w:'The delay is smaller than the float, so the finish date holds. It should still be recorded.'},
+ {q:'EV = $900,000 and PV = $1,000,000. What is the SPI?',a:['0.90','1.11','−$100,000','0.10'],c:0,w:'SPI = EV ÷ PV = 900,000 ÷ 1,000,000 = 0.90. The −$100,000 is the schedule variance.'},
+ {q:'A schedule variance of +$50,000 means the work is:',a:['Ahead of schedule','Behind schedule','Over budget','Under budget'],c:0,w:'SV = EV − PV. Positive means more work is done than planned. Budget questions use CV.'},
+ {q:'An activity is planned for 20 weeks and its SPI is 0.80. The forecast duration is:',a:['16 weeks','20 weeks','24 weeks','25 weeks'],c:3,w:'Forecast duration = planned duration ÷ SPI = 20 ÷ 0.80 = 25 weeks.'},
+ {q:'Estimate to complete (ETC) tells you:',a:['The weeks left until the finish','The money still needed to finish','The percent of work complete','The float left on the critical path'],c:1,w:'ETC is a cost figure: EAC − AC. Time forecasts come from the SPI.'},
+ {q:'A subcontractor asks for two more weeks. What comes first?',a:['Update the baseline straight away','Tell the crew to work faster','A written change request and an impact evaluation','Wait and see if the time is really needed'],c:2,w:'Request, evaluate, decide, record, update, communicate. The baseline is touched only after approval.'},
+ {q:'Scope creep is:',a:['A slow excavation','Work growing without approved changes to time, budget or resources','A late material delivery','Adding a second crew to a critical task'],c:1,w:'Extra work that slips in without a formal change shows up later as delay and overrun.'},
+ {q:'Under CCDC 2, the owner and contractor agree on the price and time for a change and both sign. This document is a:',a:['Change directive','Daily log','Change order','Baseline'],c:2,w:'A change order records the agreement. A change directive is used to proceed before price and time are agreed.'},
+ {q:'Why is SPI alone not enough late in an activity?',a:['It turns negative','It only measures cost','It returns to 1.00 when the work is complete, even if it finished late','It can no longer be calculated'],c:2,w:'At completion EV equals PV, so SPI is 1.00 for late work too. Check the dates on the critical path as well.'}
+],{col:true,score:$('qScore')});
+</script>
+</body>
+</html>

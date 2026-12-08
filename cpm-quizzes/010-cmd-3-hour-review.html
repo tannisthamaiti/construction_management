@@ -1,0 +1,2555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>010-CMD 3-Hour Review Session</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#071633;
+  --field:#0D2350;
+  --sky:#9FCCE8;
+  --sky-deep:#4E8FBF;
+  --sky-soft:#E7F0F8;
+  --paper:#F5F7FA;
+  --card:#FFFFFF;
+  --rule:#D6DEE8;
+  --muted:#5B6B84;
+  --bad:#C2453A;
+  --good:#1F7A5C;
+  --warn:#C8871A;
+  --warn-soft:#FBF2E0;
+  --hiviz:#D98B0B;
+  --shadow:0 1px 2px rgba(7,22,51,.06),0 8px 24px rgba(7,22,51,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:'Oswald',system-ui,sans-serif;font-weight:700;letter-spacing:.01em;margin:0;line-height:1.1}
+.mono{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+a{color:var(--sky-deep)}
+
+/* ---------- hero ---------- */
+.hero{background:var(--ink);color:#fff;padding:44px 0 38px;border-bottom:6px solid var(--hiviz)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+.home-link{display:inline-block;font-family:'Oswald',system-ui,sans-serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);text-decoration:none;border:1px solid rgba(159,204,232,.45);border-radius:2px;padding:6px 13px;margin-bottom:22px;transition:background .15s,color .15s}
+.home-link:hover{background:var(--sky);color:var(--ink)}
+.home-link.on-paper{color:var(--sky-deep);border-color:var(--rule);margin-bottom:0}
+.home-link.on-paper:hover{background:var(--field);border-color:var(--field);color:#fff}
+.eyebrow{font-family:'Oswald',sans-serif;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--sky);font-weight:600}
+.hero h1{font-size:clamp(30px,5vw,50px);text-transform:uppercase;margin:12px 0 0}
+.hero h1 span{display:block;color:var(--hiviz)}
+.hero p{max-width:66ch;color:#C8D7E6;margin:16px 0 0;font-size:16px}
+.hero .paper-map{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero .pm{border:1px solid rgba(159,204,232,.35);border-radius:2px;padding:9px 14px;min-width:132px}
+.hero .pm .k{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
+.hero .pm .v{font-family:'IBM Plex Mono',monospace;font-size:19px;font-weight:600;margin-top:2px}
+.hero .pm .n{font-size:12px;color:#A9BDD4;margin-top:1px}
+
+/* ---------- timer ---------- */
+.timerbar{position:sticky;top:0;z-index:50;background:var(--field);color:#fff;box-shadow:0 6px 18px rgba(7,22,51,.18)}
+.timerbar-inner{max-width:1000px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.clock{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;font-size:26px;font-weight:600;color:var(--sky);min-width:106px}
+.now{flex:1;min-width:210px;font-size:13px;line-height:1.35}
+.now b{display:block;font-size:14px;font-weight:600}
+.now span{color:#A9BDD4;font-size:12px}
+.timerbar button{
+  font-family:'Oswald',sans-serif;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--sky);background:var(--sky);color:var(--ink);
+  padding:7px 15px;border-radius:2px;cursor:pointer;transition:background .15s,color .15s;
+}
+.timerbar button.secondary{background:transparent;color:var(--sky)}
+.timerbar button.secondary:hover{background:rgba(159,204,232,.18)}
+.progress{height:5px;background:rgba(255,255,255,.16)}
+.progress span{display:block;height:100%;width:0;background:var(--hiviz);transition:width .5s linear}
+
+/* ---------- agenda ---------- */
+.shell{max-width:1000px;margin:0 auto;padding:26px 24px 40px}
+.agenda{background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:22px 24px;margin-bottom:24px;box-shadow:var(--shadow)}
+.agenda h2{font-size:20px;text-transform:uppercase;letter-spacing:.04em}
+.agenda .lede{font-size:14.5px;color:var(--muted);margin:8px 0 16px;max-width:74ch}
+.agenda ol{margin:0;padding:0;list-style:none}
+.agenda li{display:flex;gap:14px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14.5px}
+.agenda li:last-child{border-bottom:none}
+.agenda .t{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;font-weight:600;color:var(--sky-deep);min-width:118px;flex-shrink:0;font-size:13px}
+.agenda .d{color:var(--muted);font-size:12.5px;margin-left:auto;flex-shrink:0}
+.agenda a{color:inherit;text-decoration:none}
+.agenda a:hover{color:var(--sky-deep);text-decoration:underline}
+
+/* ---------- segments ---------- */
+.seg{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--sky-deep);border-radius:3px;padding:22px 26px;margin-bottom:20px;scroll-margin-top:104px;box-shadow:var(--shadow)}
+.seg.active{border-left-color:var(--hiviz);box-shadow:0 0 0 3px var(--sky-soft),var(--shadow)}
+.seg.break{border-left-color:var(--warn);background:var(--warn-soft)}
+.seg-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.seg-time{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;font-weight:600;font-size:12px;background:var(--sky-soft);color:var(--sky-deep);padding:3px 10px;border-radius:2px}
+.seg.break .seg-time{background:#F3E4C6;color:var(--warn)}
+.seg-dur{font-size:12.5px;color:var(--muted)}
+.seg h2{font-size:23px;text-transform:uppercase;letter-spacing:.02em}
+.seg .source{font-size:12.5px;color:var(--muted);margin:5px 0 4px;font-style:italic}
+.seg .exam{display:inline-block;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:#fff;padding:3px 9px;border-radius:2px;margin-top:6px}
+
+.block{margin:20px 0 0}
+.block-label{font-family:'Oswald',sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sky-deep);padding-bottom:5px;border-bottom:1px solid var(--rule);margin-bottom:10px}
+.block ul{margin:0;padding-left:20px;font-size:15px}
+.block ol{margin:0;padding-left:22px;font-size:15px}
+.block li{margin-bottom:7px}
+.block p{font-size:15px;margin:0 0 10px}
+.keyterm{background:var(--sky-soft);border-radius:2px;padding:1px 5px;font-weight:600;color:var(--field)}
+
+table.grid{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
+table.grid th,table.grid td{border:1px solid var(--rule);padding:8px 11px;text-align:left;vertical-align:top}
+table.grid th{background:var(--field);color:#fff;font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+table.grid tr:nth-child(even) td{background:#FAFCFD}
+.tbl-wrap{overflow-x:auto}
+
+/* ---------- discussion prompt ---------- */
+.discuss{margin-top:20px;border:1px solid var(--rule);border-left:4px solid var(--hiviz);background:#FFFCF5;border-radius:3px;padding:14px 17px}
+.discuss .dl{font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--hiviz);font-weight:700;margin-bottom:7px}
+.discuss ul{margin:0;padding-left:19px;font-size:14.5px}
+.discuss li{margin-bottom:6px}
+.discuss .how{font-size:12.5px;color:var(--muted);margin-top:9px;font-style:italic}
+
+/* ---------- fact strip ---------- */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:4px}
+.fx{background:var(--card);padding:11px 13px}
+.fx .k{font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fx .v{font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600;color:var(--field);margin-top:2px}
+.fx .n{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+
+/* ---------- interactive panels ---------- */
+.calc{background:var(--field);color:#fff;border-radius:3px;padding:18px 20px;margin-top:4px}
+.calc h3{font-size:15px;text-transform:uppercase;letter-spacing:.1em;color:var(--sky);font-weight:500}
+.calc .hint{font-size:12.5px;color:#A9BDD4;margin:5px 0 14px}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.inputs label{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#A9BDD4;margin-bottom:4px;font-family:'Oswald',sans-serif}
+.inputs input,.inputs select{
+  width:100%;font-family:'IBM Plex Mono',monospace;font-size:14px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(159,204,232,.4);color:#fff;
+  padding:7px 9px;border-radius:2px;
+}
+.inputs select option{background:var(--field);color:#fff}
+.inputs input:focus,.inputs select:focus{outline:2px solid var(--sky);outline-offset:-1px}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(159,204,232,.3)}
+.out{border-left:2px solid rgba(159,204,232,.45);padding-left:9px}
+.out .k{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#A9BDD4}
+.out .v{font-family:'IBM Plex Mono',monospace;font-size:17px;font-weight:600;margin-top:1px}
+.out .v.bad{color:#FF9E95}.out .v.good{color:#7FE0BC}.out .v.warn{color:#F3C572}
+.verdict{margin-top:14px;font-size:13.5px;color:#DCE7F2;border-left:3px solid var(--sky);padding-left:11px;min-height:1.4em}
+
+/* risk matrix */
+.matrix{margin-top:16px;overflow-x:auto}
+.matrix table{border-collapse:collapse;font-size:12px;font-family:'IBM Plex Mono',monospace;width:100%;min-width:430px}
+.matrix td,.matrix th{border:1px solid rgba(159,204,232,.3);padding:7px 4px;text-align:center}
+.matrix th{font-family:'Oswald',sans-serif;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#A9BDD4;font-weight:500}
+.matrix td.cell{color:#07122B;font-weight:600;cursor:default}
+.matrix td.b1{background:#8FD3B4}.matrix td.b2{background:#F2DC9B}
+.matrix td.b3{background:#F0B07E}.matrix td.b4{background:#E08A82}
+.matrix td.cell.on{outline:3px solid #fff;outline-offset:-3px}
+
+/* hierarchy ladder */
+.ladder{margin-top:4px;border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+.rung{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border-bottom:1px solid var(--rule);font-size:14.5px}
+.rung:last-child{border-bottom:none}
+.rung .n{font-family:'Oswald',sans-serif;font-size:13px;font-weight:700;color:#fff;background:var(--sky-deep);width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rung.r1{background:#EAF6F0}.rung.r1 .n{background:#1F7A5C}
+.rung.r2{background:#F1F8F3}.rung.r2 .n{background:#3C8F68}
+.rung.r3{background:#F7F9F6}.rung.r3 .n{background:#6D9A5A}
+.rung.r4{background:#FDF8EC}.rung.r4 .n{background:var(--warn)}
+.rung.r5{background:#FCF1EF}.rung.r5 .n{background:var(--bad)}
+.rung b{display:block}
+.rung small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;line-height:1.45}
+
+/* sorter drill */
+.sorter{margin-top:4px}
+.sorter .item{border:1px solid var(--rule);border-radius:3px;background:#FBFCFD;padding:11px 14px;margin-bottom:8px}
+.sorter .stem{font-size:14.5px;font-weight:600}
+.sorter .opts{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.sorter .opts button{
+  font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  border:1px solid var(--rule);background:#fff;color:var(--muted);padding:5px 10px;border-radius:2px;cursor:pointer;
+}
+.sorter .opts button:hover{border-color:var(--sky-deep);color:var(--sky-deep)}
+.sorter .opts button.right{background:#E3F3EC;border-color:var(--good);color:var(--good);font-weight:700}
+.sorter .opts button.wrong{background:#FBEAE8;border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.sorter .fb{display:none;margin-top:9px;padding-top:9px;border-top:1px dashed var(--rule);font-size:13.5px;color:var(--muted)}
+.sorter .item.done .fb{display:block}
+.score{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted);margin-bottom:10px}
+
+/* ---------- check yourself ---------- */
+.ask{margin-top:22px}
+.qa{border:1px solid var(--rule);border-radius:3px;padding:12px 15px;margin-bottom:9px;background:#FBFCFD}
+.qa .q{font-weight:600;font-size:14.5px}
+.qa .a{display:none;margin-top:9px;padding-top:9px;border-top:1px dashed var(--rule);font-size:14px;color:var(--good)}
+.qa.open .a{display:block}
+.qa button{
+  margin-top:9px;font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--sky-deep);background:#fff;color:var(--sky-deep);
+  padding:5px 12px;border-radius:2px;cursor:pointer;
+}
+.qa button:hover{background:var(--sky-soft)}
+.revealall{margin-bottom:12px}
+.revealall button{
+  font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--rule);background:#fff;color:var(--muted);padding:5px 12px;border-radius:2px;cursor:pointer;
+}
+.revealall button:hover{border-color:var(--sky-deep);color:var(--sky-deep)}
+
+/* ---------- model answer cards ---------- */
+.model{border:1px solid var(--rule);border-left:3px solid var(--good);border-radius:3px;background:#FBFDFC;padding:13px 16px;margin-bottom:11px}
+.model .mh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.model .mq{font-weight:600;font-size:14.5px;flex:1;min-width:220px}
+.model .mk{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;background:var(--ink);color:#fff;padding:2px 8px;border-radius:2px;flex-shrink:0}
+.model .ml{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:9px 0 5px}
+.model ul,.model ol{margin:0;padding-left:19px;font-size:14px}
+.model li{margin-bottom:5px}
+.model .plan{display:none;margin-top:9px;padding-top:9px;border-top:1px dashed var(--rule)}
+.model.open .plan{display:block}
+.model button{
+  margin-top:9px;font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--good);background:#fff;color:var(--good);padding:5px 12px;border-radius:2px;cursor:pointer;
+}
+.model button:hover{background:#E9F5F0}
+
+.linkrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.linkrow a{font-size:13px;text-decoration:none;border:1px solid var(--sky-deep);color:var(--sky-deep);padding:6px 13px;border-radius:2px}
+.linkrow a:hover{background:var(--sky-soft)}
+
+.bottom-nav{max-width:1000px;margin:0 auto;padding:6px 24px 30px}
+footer{background:var(--ink);color:#A9BDD4;padding:30px 0;font-size:13px;border-top:6px solid var(--hiviz)}
+footer b{color:#fff}
+
+@media print{
+  .timerbar,.progress,.qa button,.model button,.revealall,.linkrow,.home-link,.calc,.sorter .opts{display:none}
+  .qa .a,.model .plan,.sorter .fb{display:block}
+  .seg{page-break-inside:avoid;box-shadow:none}
+  body{background:#fff}
+}
+@media (max-width:640px){
+  .seg{padding:18px 16px}
+  .clock{font-size:22px;min-width:88px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="home-link" href="index.html">&larr; Back to course hub</a>
+    <div class="eyebrow">010-CMD &nbsp;/&nbsp; Lessons 1&ndash;9</div>
+    <h1>Construction<span>Health &amp; Safety</span></h1>
+    <p><b>Three-hour review session, built around the 010-CMD test paper.</b> Fifteen timed blocks walk every
+    lesson document in order, then turn to the paper itself &mdash; the twenty-five multiple-choice questions and
+    all ten short questions, with the mark split, a model answer skeleton for each, and discussion prompts to
+    run with a class. Start the timer and work down the page.</p>
+    <div class="paper-map">
+      <div class="pm"><div class="k">Section A</div><div class="v">25</div><div class="n">Multiple choice &middot; 25 marks</div></div>
+      <div class="pm"><div class="k">Section B</div><div class="v">10</div><div class="n">Short questions &middot; 55 marks</div></div>
+      <div class="pm"><div class="k">Paper total</div><div class="v">80</div><div class="n">Scaled to 100%</div></div>
+      <div class="pm"><div class="k">Time allowed</div><div class="v">120</div><div class="n">Minutes in the exam room</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="timerbar">
+  <div class="timerbar-inner">
+    <div class="clock mono" id="clock">0:00:00</div>
+    <div class="now">
+      <b id="now-title">Not started &mdash; press Start when the session begins</b>
+      <span id="now-sub">180 minutes total &middot; 15 blocks</span>
+    </div>
+    <button id="btn-start" onclick="toggleTimer()">Start</button>
+    <button class="secondary" onclick="resetTimer()">Reset</button>
+    <button class="secondary" onclick="jumpToActive()">Jump to now</button>
+  </div>
+  <div class="progress"><span id="bar"></span></div>
+</div>
+
+<div class="shell">
+
+  <div class="agenda">
+    <h2>Session plan &mdash; 3 hours</h2>
+    <p class="lede">Nine lesson blocks, two breaks, then a clinic on each half of the paper. Every block carries the
+    lesson content, a <b>Check yourself</b> set you answer before revealing, and a <b>Discussion</b> box for the room.
+    Timings are a guide &mdash; the bar above tracks where you should be, and <b>Jump to now</b> scrolls to the block
+    you are meant to be in.</p>
+    <ol id="agenda-list"></ol>
+    <div class="linkrow">
+      <a href="010-cmd-lessons-1-9-quiz.html">90-question quiz</a>
+      <a href="index.html">&larr; Course hub</a>
+    </div>
+  </div>
+
+  <!-- ============ 0. OPENING ============ -->
+  <section class="seg" id="seg-0">
+    <div class="seg-head"><span class="seg-time">0:00 &ndash; 0:06</span><span class="seg-dur">6 min</span></div>
+    <h2>Opening &mdash; how the paper is built</h2>
+    <p class="source">Framing for Lessons 1&ndash;9 and the 010-CMD test</p>
+
+    <div class="block">
+      <div class="block-label">Where the marks actually are</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:22%">Section</th><th style="width:16%">Marks</th><th style="width:20%">Share of paper</th><th>What it rewards</th></tr>
+          <tr><td><b>A</b> &mdash; 25 multiple choice</td><td>25</td><td>31%</td><td>Recognition. One mark each, no partial credit, and the distractors are mostly obvious. This is the section you finish fast to buy time for B.</td></tr>
+          <tr><td><b>B</b> &mdash; 10 short questions</td><td>55</td><td>69%</td><td>Recall of <i>lists</i> and the ability to explain each item. Marks are allocated per point, so the number in brackets tells you how many distinct points to make.</td></tr>
+          <tr><td><b>Total</b></td><td><b>80</b></td><td>100%</td><td>Scaled to a percentage. 120 minutes allowed.</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">The one structural insight for Section B</div>
+      <ul>
+        <li>Every short question is answered by a <b>list from one lesson</b>, and the bracketed mark total tells you
+            how long that list needs to be. A <b>(5)</b> wants five distinct points; a <b>(6)</b> on
+            "three hazards and mitigation" wants three hazards at two marks each &mdash; name it, then mitigate it.</li>
+        <li>So the revision target is not understanding in the abstract. It is <span class="keyterm">the short lists</span>:
+            the five tiers of the hierarchy of controls, the seven SMS components, the eight steps of a safety plan,
+            the six key safety documents, the three root-cause tools, the six elements of an emergency response plan.</li>
+        <li>A point scores when it is <b>named and explained</b>. "Training" alone is half a mark; "training &mdash;
+            so workers can recognise hazards and operate equipment safely before they are exposed to it" is the mark.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">The nine lessons as one argument</div>
+      <ul>
+        <li><b>Lesson 1</b> says what construction safety is for and how it got here. <b>Lesson 2</b> finds the hazards
+            and ranks them. <b>Lesson 3</b> turns that ranking into a written plan, a permit trail and a record.
+            <b>Lesson 4</b> wraps the whole thing in a management system. <b>Lesson 5</b> makes people actually use it.</li>
+        <li><b>Lesson 6</b> tests it against real incidents. <b>Lesson 7</b> states who is legally on the hook.
+            <b>Lesson 8</b> bolts it onto the project management lifecycle. <b>Lesson 9</b> plans for the day it fails
+            anyway, and investigates afterwards.</li>
+        <li>Three threads run through all nine and are the safest things to memorise: the
+            <span class="keyterm">hierarchy of controls</span>, the <span class="keyterm">plan &rarr; do &rarr; check &rarr; act</span>
+            loop that appears as monitoring and continuous improvement in Lessons 3, 4, 8 and 9, and the
+            <span class="keyterm">duty-of-care chain</span> &mdash; employer, contractor, worker.</li>
+        <li>Watch the direction of travel. Hazard identification and planning are <i>proactive and before</i>; monitoring
+            and auditing are <i>continuous and during</i>; incident investigation and lessons learned are <i>retrospective
+            and after</i>, and they feed the next project. Several MCQs turn on that alone.</li>
+      </ul>
+    </div>
+
+    <div class="calc">
+      <h3>Exam time budget</h3>
+      <p class="hint">120 minutes, 80 marks. Set how long you want to spend on Section A and this works out what the
+      remaining minutes are worth per mark in Section B &mdash; where 69% of the paper lives.</p>
+      <div class="inputs">
+        <div><label for="tbTotal">Minutes allowed</label><input id="tbTotal" type="number" value="120" min="30" max="240"></div>
+        <div><label for="tbA">Minutes on Section A</label><input id="tbA" type="number" value="25" min="5" max="90"></div>
+        <div><label for="tbRead">Reading + checking</label><input id="tbRead" type="number" value="10" min="0" max="40"></div>
+      </div>
+      <div class="outs">
+        <div class="out"><div class="k">Per MCQ</div><div class="v" id="oMcq">&ndash;</div></div>
+        <div class="out"><div class="k">Left for B</div><div class="v" id="oBmin">&ndash;</div></div>
+        <div class="out"><div class="k">Per mark in B</div><div class="v" id="oPerMark">&ndash;</div></div>
+        <div class="out"><div class="k">On the 10-marker</div><div class="v" id="oQ9">&ndash;</div></div>
+      </div>
+      <div class="verdict" id="tbV"></div>
+    </div>
+
+    <div class="discuss">
+      <div class="dl">Discussion &mdash; open the session with this</div>
+      <ul>
+        <li>Go round the room: name one hazard you have personally seen on a site or in a workplace that was
+            <i>tolerated</i> rather than controlled. What made it tolerable to the people there?</li>
+        <li>The paper asks nine separate times, in different words, for a <i>proactive</i> rather than <i>reactive</i>
+            answer. Why does an industry that knows this still produce reactive safety programmes?</li>
+      </ul>
+      <p class="how">Five minutes, no notes. The point is to surface the production-versus-safety tension early &mdash;
+      it is the spine of Lessons 5 and 8 and it will come back at 1:54.</p>
+    </div>
+  </section>
+
+  <!-- ============ 1. LESSON 1 ============ -->
+  <section class="seg" id="seg-1">
+    <div class="seg-head"><span class="seg-time">0:06 &ndash; 0:20</span><span class="seg-dur">14 min</span></div>
+    <h2>Lesson 1 &mdash; Introduction to construction health &amp; safety</h2>
+    <p class="source">Overview and key objectives &middot; historical perspective and evolution &middot; regulatory framework and industry standards</p>
+    <span class="exam">Section A Q2, Q7, Q13, Q17, Q24 &middot; Section B Q4</span>
+
+    <div class="block">
+      <div class="block-label">Three key objectives &mdash; the opening definition</div>
+      <div class="facts">
+        <div class="fx"><div class="k">Worker protection</div><div class="v">Safeguard</div><div class="n">Protect workers from injuries, illnesses and fatalities by implementing effective safety measures.</div></div>
+        <div class="fx"><div class="k">Accident prevention</div><div class="v">Proactive</div><div class="n">Identify and address potential hazards <i>before</i> incidents &mdash; falls, machinery injuries, chemical exposures.</div></div>
+        <div class="fx"><div class="k">Risk management</div><div class="v">Systematic</div><div class="n">Evaluate, control and mitigate risks associated with construction activities.</div></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Five core elements &mdash; learn the headings, they recur in Lessons 3 and 4</div>
+      <ol>
+        <li><b>Hazard identification and control.</b> Common hazards: falls from heights, slips and trips,
+            machinery-related accidents, electrical shocks, exposure to asbestos or silica dust. Controls come in
+            three families &mdash; <b>engineering</b> (guardrails, scaffolding), <b>administrative</b> (scheduling
+            hazardous tasks during low-activity hours) and <b>PPE</b>.</li>
+        <li><b>Safety training and education.</b> Regular sessions on recognising risks, operating machinery safely
+            and responding to emergencies &mdash; and promoting a culture where workers feel <i>empowered to report</i>
+            unsafe conditions.</li>
+        <li><b>Risk assessments.</b> Comprehensive site inspections <i>before work begins</i>, reviewed and updated as
+            site conditions change.</li>
+        <li><b>Emergency preparedness.</b> Established and <i>practised</i> response plans for fires, collapses and
+            chemical spills; accessible first aid kits, fire extinguishers and emergency exits.</li>
+        <li><b>Regulatory compliance.</b> Local, national and international standards &mdash; OSHA, or Canadian
+            legislation such as the Occupational Health and Safety Act &mdash; with regular audits.</li>
+      </ol>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Three broader benefits &mdash; the business case</div>
+      <ul>
+        <li><b>Enhanced productivity</b> &mdash; a safer environment reduces absenteeism from injuries and illnesses.</li>
+        <li><b>Cost reduction</b> &mdash; preventing accidents avoids medical expenses, legal liabilities and project delays.</li>
+        <li><b>Reputation building</b> &mdash; commitment to safety builds trust with clients, stakeholders and employees.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">The evolution &mdash; a four-stage story, and the examiner's favourite answer</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:21%">Era</th><th>What characterised it</th></tr>
+          <tr><td><b>19th &ndash; early 20th c.</b><br>Early practices</td>
+              <td>Sites largely unregulated; high fatality and injury rates during the Industrial Revolution and on
+              railways, bridges and skyscrapers. Three features: <b>lack of safety awareness and education</b>,
+              <b>economic pressure outweighing worker protection</b>, and safety measures that were
+              <b>reactive</b> &mdash; addressing issues only after accidents occurred.</td></tr>
+          <tr><td><b>Late 19th &ndash; early 20th c.</b><br>Key milestones</td>
+              <td><b>Labour laws and unions</b> &mdash; worker compensation laws, organised strikes and negotiations, basic
+              statutory safety standards. <b>Introduction of PPE</b> &mdash; helmets, gloves, goggles, as employers
+              recognised the cost savings. <b>Basic safety protocols</b> &mdash; signage, barricades, designated safety
+              zones, with government oversight and inspections.</td></tr>
+          <tr><td><b>Mid&ndash;late 20th c.</b><br>Formalisation</td>
+              <td><b>Safety management systems</b> became a cornerstone of site planning, integrating safety from design
+              to completion: detailed risk assessments, preventive measures, systematic reporting and review of incidents.</td></tr>
+          <tr><td><b>21st c.</b><br>Modern developments</td>
+              <td><b>Technology</b> &mdash; wearables (smart helmets and vests monitoring fatigue and environmental hazards),
+              <b>drones</b> for inspections instead of sending people into hazardous areas, <b>AI</b> predicting risk, and
+              <b>BIM</b> simulating hazards in the design before construction starts. Plus a new focus on
+              <b>mental health and well-being</b> &mdash; stress and fatigue treated as safety factors.</td></tr>
+        </table>
+      </div>
+      <p style="font-size:14.5px;margin-top:10px">The exam phrasing for this is Q17: the correct answer is that
+      <b>safety practices have evolved over time to address industry needs</b> &mdash; not that safety was always a
+      priority, and not that it is recent.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Regulatory framework &mdash; the named bodies and standards</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:24%">Name</th><th>What the lesson says it does</th></tr>
+          <tr><td><b>OSHA</b><br>(United States)</td><td>Occupational Safety and Health Administration. Enforces workplace
+              safety standards and mandates hazard communication, training and reporting.</td></tr>
+          <tr><td><b>CCOHS</b><br>(Canada)</td><td>Canadian Centre for Occupational Health and Safety. Offers resources and
+              guidelines tailored to Canadian labour laws, promoting safety awareness and compliance.</td></tr>
+          <tr><td><b>ISO 45001</b><br>(International)</td><td>International standard for <b>Occupational Health and Safety
+              management systems</b>. Emphasises a <i>proactive</i> approach, integrates risk management into organisational
+              processes, requires continuous improvement, and certification demonstrates commitment to global standards.</td></tr>
+          <tr><td><b>CII</b><br>(Industry body)</td><td>Construction Industry Institute. Research-based guidelines on equipment
+              usage and maintenance, worker engagement in safety programmes, and innovations in hazard detection.</td></tr>
+        </table>
+      </div>
+      <ul style="margin-top:11px">
+        <li><b>Site-specific risk regulations</b> get their own rules: <b>scaffolding safety</b> (safe design, construction
+            and use), <b>excavation</b> (cave-in prevention, protective systems, underground utility safety), and
+            <b>working at heights</b> (fall protection systems, training and <i>rescue plans</i>).</li>
+        <li><b>Training, reporting and accountability</b> are mandated together: adequate training for the hazards of the
+            task, incident logs <i>and near-miss reports</i>, then accountability through inspections, audits and penalties.</li>
+        <li><b>Collaboration with unions</b> produces sector-specific training materials, health monitoring systems for
+            high-risk workers, and joint awareness campaigns on emerging issues such as <b>psychosocial risks</b> and
+            <b>ergonomic challenges</b>.</li>
+      </ul>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself</div>
+      <div class="revealall"><button onclick="revealAll(this)">Reveal all answers in this block</button></div>
+      <div class="qa">
+        <div class="q">Name the three key objectives of construction health and safety, in the lesson's own terms.</div>
+        <div class="a"><b>Worker protection</b> (safeguarding from injuries, illnesses and fatalities),
+        <b>accident prevention</b> (proactively identifying and addressing hazards) and <b>risk management</b>
+        (systematically evaluating, controlling and mitigating risks).</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">What were the three characteristics of early construction safety practice?</div>
+        <div class="a">A general <b>lack of safety awareness and education</b>; <b>economic pressure outweighing</b> the
+        need for worker protection; and safety measures that were <b>reactive</b> &mdash; addressing issues only after
+        accidents had already happened.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">What does ISO 45001 cover, and what is its defining emphasis?</div>
+        <div class="a">Requirements for <b>Occupational Health and Safety management systems</b>. Its emphasis is a
+        <b>proactive approach to preventing workplace injuries and illnesses</b> &mdash; it integrates risk management
+        into organisational processes and requires continuous improvement.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Which four technologies does Lesson 1 name as 21st-century developments?</div>
+        <div class="a"><b>Wearable devices</b> (smart helmets and vests monitoring fatigue and detecting environmental
+        hazards), <b>drones</b> for site inspections, <b>artificial intelligence</b> predicting risks, and
+        <b>Building Information Modeling</b> for virtual hazard identification in the design.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Section A Q2 asks which is NOT a common construction hazard: falls, electrical hazards, noise
+        pollution, hazardous substances. Why is the keyed answer awkward?</div>
+        <div class="a">The keyed answer is <b>(c) noise pollution</b>, because the lesson's named hazard list is falls,
+        slips and trips, machinery accidents, electrical shocks and harmful substances &mdash; noise is not on it.
+        Note, though, that Lesson 2 does mention replacing noisy machinery "to mitigate hearing damage" under
+        substitution. Answer from the <i>named list</i>, not from first principles &mdash; that is how the paper is keyed.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+
+    <div class="discuss">
+      <div class="dl">Discussion</div>
+      <ul>
+        <li>The lesson's business case is productivity, cost and reputation. If a safety measure can be shown to cost
+            more than the accidents it prevents, does the argument collapse? What does that tell you about <i>why</i>
+            the legal duty in Lesson 7 exists at all?</li>
+        <li>Wearables, drones and AI all move the hazard away from the worker or predict it earlier. Which tier of the
+            hierarchy of controls is each one really operating at &mdash; and is "elimination" an honest label for a
+            drone inspection?</li>
+      </ul>
+      <p class="how">Pairs, four minutes, then two pairs report. Park the hierarchy answer &mdash; you settle it at 0:20.</p>
+    </div>
+  </section>
+
+  <!-- ============ 2. LESSON 2 ============ -->
+  <section class="seg" id="seg-2">
+    <div class="seg-head"><span class="seg-time">0:20 &ndash; 0:36</span><span class="seg-dur">16 min</span></div>
+    <h2>Lesson 2 &mdash; Hazard identification &amp; risk assessment</h2>
+    <p class="source">Principles of hazard identification and risk assessment &middot; common hazards in construction &middot; risk management strategies and controls</p>
+    <span class="exam">Section A Q1, Q2, Q15 &middot; Section B Q1 (6), Q5 (5)</span>
+
+    <div class="block">
+      <div class="block-label">Hazard identification &mdash; five elements of the process</div>
+      <ol>
+        <li><b>Systematic approach.</b> A structured process so no hazard is overlooked, covering all five sources:
+            <span class="keyterm">physical, chemical, biological, ergonomic and psychosocial</span>. Memorise those five &mdash;
+            they are the cleanest way to open Section B Q5.</li>
+        <li><b>Observation and inspection.</b> Detailed observation of work environments, inspection of equipment,
+            materials and procedures &mdash; with attention to <b>historical data</b>: previous incidents and near misses.</li>
+        <li><b>Analysis of work processes.</b> Following the flow of work to find hazards in <b>routine and non-routine</b>
+            tasks, and in the interactions between workers, tools and machinery.</li>
+        <li><b>Engagement of workers.</b> Workers hold firsthand knowledge of the process; gather it through surveys,
+            interviews or safety committees.</li>
+        <li><b>Tools and techniques.</b> Workplace walkthroughs, <b>checklists</b>, incident reports and audits, and
+            <b>Job Hazard Analysis (JHA)</b> &mdash; breaking a task into steps and finding the risk at each step.</li>
+      </ol>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Risk assessment &mdash; the five stages that follow</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:24%">Stage</th><th>Content</th></tr>
+          <tr><td><b>Evaluation of risks</b></td><td>Three variables, and the paper likes all three named:
+              <b>probability</b> (how likely under current conditions), <b>severity</b> (physical harm, financial loss
+              or environmental damage) and <b>exposure</b> (frequency and duration of contact with the hazard).</td></tr>
+          <tr><td><b>Risk prioritisation</b></td><td>Rank by likelihood and severity so the most critical hazards are
+              addressed first; use a <b>risk matrix</b> to visualise. The lesson's own worked rule:
+              <i>high likelihood + severe consequence = high priority; low likelihood + minor consequence = lower priority.</i></td></tr>
+          <tr><td><b>Techniques and tools</b></td><td><b>Quantitative</b> &mdash; statistical models assigning numerical values.
+              <b>Qualitative</b> &mdash; expert judgment classifying low / medium / high. <b>Combination</b> &mdash; both,
+              for a balanced evaluation.</td></tr>
+          <tr><td><b>Documentation</b></td><td>All findings recorded, forming the basis for action plans; ensures
+              accountability and gives a reference for future assessments.</td></tr>
+          <tr><td><b>Dynamic review</b></td><td>Not a one-time process. Reviewed and updated regularly, and specifically
+              when something changes &mdash; new machinery, new procedures, or an incident.</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="calc">
+      <h3>Risk matrix &mdash; likelihood &times; severity</h3>
+      <p class="hint">Set the two axes and read off the rating and the action it demands. The lesson gives the principle
+      (high + severe = high priority); the 5&times;5 banding below is the common industry convention used to apply it.</p>
+      <div class="inputs">
+        <div><label for="rmL">Likelihood</label>
+          <select id="rmL">
+            <option value="1">1 — Rare</option>
+            <option value="2">2 — Unlikely</option>
+            <option value="3" selected>3 — Possible</option>
+            <option value="4">4 — Likely</option>
+            <option value="5">5 — Almost certain</option>
+          </select></div>
+        <div><label for="rmS">Severity</label>
+          <select id="rmS">
+            <option value="1">1 — Negligible</option>
+            <option value="2">2 — Minor (first aid)</option>
+            <option value="3" selected>3 — Moderate (lost time)</option>
+            <option value="4">4 — Major (serious injury)</option>
+            <option value="5">5 — Catastrophic (fatality)</option>
+          </select></div>
+        <div><label for="rmE">Exposure</label>
+          <select id="rmE">
+            <option value="0.5">Occasional — weekly or less</option>
+            <option value="1" selected>Regular — daily task</option>
+            <option value="1.5">Continuous — all shift</option>
+          </select></div>
+      </div>
+      <div class="outs">
+        <div class="out"><div class="k">Raw score</div><div class="v" id="oRm">&ndash;</div></div>
+        <div class="out"><div class="k">Band</div><div class="v" id="oBand">&ndash;</div></div>
+        <div class="out"><div class="k">Exposure-weighted</div><div class="v" id="oWt">&ndash;</div></div>
+        <div class="out"><div class="k">Priority</div><div class="v" id="oPri">&ndash;</div></div>
+      </div>
+      <div class="verdict" id="rmV"></div>
+      <div class="matrix">
+        <table id="rmTable">
+          <tr><th></th><th colspan="5">Severity &rarr;</th></tr>
+          <tr><th>Likelihood &darr;</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">The three hazard families &mdash; this is Section B Q1, worth 6 marks</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:17%">Hazard</th><th style="width:42%">Why it happens (the lesson's four causes)</th><th>Mitigation</th></tr>
+          <tr><td><b>Falls</b><br><i>the leading cause of injuries and fatalities</i></td>
+              <td><b>Working at heights</b> &mdash; ladders, roofs, scaffolding, elevated platforms.
+              <b>Unprotected edges</b> &mdash; open edges without guardrails, safety nets or hole covers.
+              <b>Improper scaffolding</b> &mdash; poorly constructed, inadequately secured or overloaded.
+              <b>Inadequate fall protection</b> &mdash; no personal fall arrest system, harness, lanyard or anchor point.</td>
+              <td>Guardrails, safety nets and covers at every open edge; personal fall arrest systems with anchor points;
+              certified scaffold erection and inspection; training in working at heights, with a rescue plan.</td></tr>
+          <tr><td><b>Electrical hazards</b><br><i>electrocution, burns, fires</i></td>
+              <td><b>Contact with live wires</b> during installation or repair.
+              <b>Faulty equipment</b> &mdash; damaged or poorly maintained tools causing short circuits or shocks.
+              <b>Improper use of tools</b> &mdash; wrong tool for the task, or operating near water.
+              <b>Lack of grounding</b> &mdash; ungrounded systems give lethal shocks when insulation fails.</td>
+              <td>Lockout/tagout before work on circuits; equipment grounding and GFCIs; inspect and remove damaged
+              tools from service; train workers to recognise electrical hazards; keep tools clear of water.</td></tr>
+          <tr><td><b>Hazardous substances</b><br><i>immediate and long-term health effects</i></td>
+              <td><b>Asbestos</b> (older buildings &rarr; asbestosis, lung cancer, mesothelioma).
+              <b>Lead</b> (old paint and plumbing &rarr; neurological and kidney damage).
+              <b>Silica dust</b> (cutting, drilling, grinding concrete and stone &rarr; silicosis, incurable, and lung cancer).
+              <b>VOCs</b> (adhesives, paints, solvents &rarr; respiratory irritation, headaches, organ damage).
+              <b>Improper storage and handling</b> &rarr; spills, leaks, accidental exposure.</td>
+              <td>Substitute with water-based or low-VOC products; wet-cutting and local exhaust ventilation for silica;
+              respirators and correct PPE; WHMIS labels, Safety Data Sheets and training; controlled storage and spill
+              procedures; licensed abatement for asbestos and lead.</td></tr>
+        </table>
+      </div>
+      <p style="font-size:14.5px;margin-top:10px">The lesson then gives <b>five mitigation measures</b> that apply across
+      all three: <b>training</b> in hazard recognition and prevention, <b>protective equipment</b> properly used,
+      <b>worksite inspections</b>, <b>compliance with regulations</b> (OSHA or provincial guidelines), and
+      <b>emergency planning</b> &mdash; clear protocols for responding to accidents or exposure.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">The hierarchy of controls &mdash; the single most reusable list in the module</div>
+      <div class="ladder">
+        <div class="rung r1"><span class="n">1</span><span><b>Elimination &mdash; most effective</b>
+          <small>Remove the hazard completely, so there is no risk to control. Replace a hazardous chemical with a
+          non-toxic one; redesign equipment so a task can be done from the ground instead of at height; automate a
+          dangerous manual task.</small></span></div>
+        <div class="rung r2"><span class="n">2</span><span><b>Substitution</b>
+          <small>Replace the hazardous element with a less dangerous one &mdash; and evaluate the substitute to be sure
+          it is safer overall. Water-based rather than solvent-based paints; modern quieter machinery to prevent hearing
+          damage; less flammable materials.</small></span></div>
+        <div class="rung r3"><span class="n">3</span><span><b>Engineering controls</b>
+          <small>Physical changes that isolate people from the hazard: barriers, guardrails, ventilation systems,
+          machine guarding. Lesson 3 lists these as the third tier; Lesson 2 folds them in with the others.</small></span></div>
+        <div class="rung r4"><span class="n">4</span><span><b>Administrative controls</b>
+          <small>Procedures and policies that reduce <i>exposure</i> without removing the hazard: job rotation against
+          repetitive strain or overexposure, clear signage ("Caution: Wet Floor", "Danger: High Voltage"), training
+          programmes, emergency response procedures, access controls on high-risk areas.</small></span></div>
+        <div class="rung r5"><span class="n">5</span><span><b>PPE &mdash; the last line of defence</b>
+          <small>Used when the hazard cannot be eliminated, substituted or adequately controlled, and only as effective
+          as its use and maintenance. Hard hats, safety harnesses, gloves, respirators, goggles and face shields.</small></span></div>
+      </div>
+      <p style="font-size:14.5px;margin-top:11px"><b>Then: monitoring and review.</b> Risk management is ongoing &mdash;
+      safety audits to find lapses, hazard reviews after incidents or when introducing new processes, materials or
+      equipment, updated inspection records to spot trends, employee feedback, and policies revised in response to
+      changes in regulation, technology or operations.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Drill &mdash; place each control on the hierarchy</div>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:12px">The most common Section B error is calling an
+      administrative control an engineering one, or treating PPE as a primary measure. Click the tier you think each
+      belongs to.</p>
+      <div class="sorter" id="sortCtl">
+        <div class="score" id="sortScore">0 of 8 answered</div>
+      </div>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself</div>
+      <div class="revealall"><button onclick="revealAll(this)">Reveal all answers in this block</button></div>
+      <div class="qa">
+        <div class="q">Three variables are evaluated for each risk. Name them.</div>
+        <div class="a"><b>Probability</b> &mdash; how likely the hazard is to occur under current conditions.
+        <b>Severity</b> &mdash; the potential impact, including physical harm, financial loss or environmental damage.
+        <b>Exposure</b> &mdash; the frequency and duration of exposure to the hazard.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">What is Job Hazard Analysis and which part of the process does it belong to?</div>
+        <div class="a">Breaking a specific task down into its steps to identify the potential risks at each step. It is a
+        <b>hazard identification</b> tool &mdash; one of the five listed alongside walkthroughs, checklists, and incident
+        reports and audits. Lesson 4 lists it again as a risk <i>analysis</i> tool next to FMEA and risk matrices.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Why is elimination described as the most effective control?</div>
+        <div class="a">Because it <b>completely removes the hazard</b> &mdash; by eliminating the source of danger, there
+        is no risk left to control. Every tier below it only reduces exposure to a hazard that is still present.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Why is PPE called the last line of defence, and what qualification does the lesson attach to it?</div>
+        <div class="a">It is used only when the hazard cannot be eliminated, substituted or adequately controlled by
+        engineering or administrative measures. The qualification: <b>its effectiveness relies entirely on proper usage
+        and maintenance</b> &mdash; a harness nobody clips on controls nothing.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">When, specifically, must a risk assessment be reviewed?</div>
+        <div class="a">Regularly as a matter of routine, and specifically <b>when changes occur in the workplace</b> &mdash;
+        new machinery, new procedures, or after an incident. The lesson's term for this is <b>dynamic review</b>.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+
+    <div class="discuss">
+      <div class="dl">Discussion</div>
+      <ul>
+        <li>Run a live hazard identification on the room you are in, using the five sources &mdash; physical, chemical,
+            biological, ergonomic, psychosocial. Which source does everyone forget? Why is that one the hardest to
+            put on a risk matrix?</li>
+        <li>Silica dust causes an incurable disease but produces no incident on the day. A risk matrix scores on
+            likelihood and severity of an <i>event</i>. How should a chronic, cumulative exposure be scored &mdash; and
+            does the matrix systematically under-rate health hazards compared with safety hazards?</li>
+        <li>Most sites' control measures cluster at tiers 4 and 5 because they are cheap and visible. Name a task on a
+            site you know and push it up two tiers. What would have to change &mdash; and who would have to pay?</li>
+      </ul>
+      <p class="how">Three groups, one prompt each, six minutes, two minutes to report back.</p>
+    </div>
+  </section>
+
+  <!-- ============ 3. LESSON 3 ============ -->
+  <section class="seg" id="seg-3">
+    <div class="seg-head"><span class="seg-time">0:36 &ndash; 0:50</span><span class="seg-dur">14 min</span></div>
+    <h2>Lesson 3 &mdash; Safety planning &amp; compliance</h2>
+    <p class="source">Developing a safety plan &middot; compliance with regulatory requirements &middot; safety documentation and record-keeping</p>
+    <span class="exam">Section A Q3, Q11, Q13, Q16 &middot; Section B Q2 (5)</span>
+
+    <div class="block">
+      <div class="block-label">The eight steps of a safety plan &mdash; Section B Q2 wants five of these, in order</div>
+      <ol>
+        <li><b>Identify hazards.</b> Initial <i>and ongoing</i> site assessments &mdash; falling objects from heights or
+            scaffolding, machinery accidents such as entanglements or rollovers, electrical hazards like exposed wires
+            or overloaded circuits, slips and trips from uneven surfaces or poor housekeeping, exposure to asbestos or
+            silica dust. <b>Engage workers and supervisors</b>, who have firsthand knowledge of the risks.</li>
+        <li><b>Set objectives.</b> Clear and <b>measurable</b>, creating a shared vision: zero fatalities for the project,
+            a specified percentage reduction in recordable incidents, 100% PPE compliance on site. Aligned with legal and
+            organisational standards. If an exam answer says "improve safety", it has not set an objective.</li>
+        <li><b>Risk assessment.</b> Use a <b>risk matrix</b> on severity and likelihood; categorise as low, medium or
+            high; address high-priority risks first; document all findings for transparency and accountability.</li>
+        <li><b>Control measures.</b> The <b>hierarchy of controls</b> in Lesson 3's explicit five-tier form:
+            elimination, substitution, <b>engineering controls</b>, administrative controls, PPE.</li>
+        <li><b>Emergency preparedness.</b> A site-specific <b>Emergency Response Plan</b> &mdash; evacuation procedures
+            (marked exits, assembly points, communication protocols), incident response for fires, falls, chemical spills
+            and medical emergencies, first aid readiness with trained responders and accessible kits, and <b>regular drills</b>.</li>
+        <li><b>Training and awareness.</b> Site-specific risks and procedures, correct use and maintenance of PPE and
+            tools, safe equipment operation and handling of hazardous materials &mdash; <b>extended to subcontractors</b>,
+            reinforced with signage and visual aids.</li>
+        <li><b>Assign responsibilities.</b> Designate a <b>Safety Officer</b> or team to oversee development,
+            implementation and enforcement, act as the point of contact for concerns and incidents, and monitor
+            compliance and document activities. Supervisors and team leads must understand their own role.</li>
+        <li><b>Continuous monitoring.</b> Scheduled inspections and audits; an incident reporting system covering
+            <b>near-misses</b> as well as incidents, with trend analysis; feedback loops inviting worker suggestions;
+            and findings fed back to <b>update the plan</b>.</li>
+      </ol>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Compliance &mdash; five obligations</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:23%">Obligation</th><th>What it requires</th></tr>
+          <tr><td><b>Understand local regulations</b></td><td>OSHA in the US; in Canada <b>each province or territory has its
+              own OHS regulations</b> &mdash; the Occupational Health and Safety Act in Ontario, the Workers' Compensation Act
+              in British Columbia. They cover hazard identification, equipment usage, PPE and safe work practices.</td></tr>
+          <tr><td><b>Permit acquisition</b></td><td>Building permits, electrical permits, environmental impact assessments,
+              and specialised permits for working at heights or with hazardous materials &mdash; obtained <i>before</i> work
+              starts. Failure means fines or project shutdowns.</td></tr>
+          <tr><td><b>Safety certifications</b></td><td>Fall protection, scaffold safety, heavy equipment operation.
+              Employers must <b>track certifications and verify they are valid</b> before assigning work. Issued by bodies
+              such as the CCA, ANSI or trade organisations.</td></tr>
+          <tr><td><b>Regular updates</b></td><td>Legislation changes with government policy, new research and evolving
+              standards. Stay current through industry associations, government websites and professional networks, and
+              revise protocols accordingly.</td></tr>
+          <tr><td><b>Enforcement</b></td><td>Awareness is not enough. Safety audits, on-site inspections and regular
+              meetings &mdash; with <b>clearly outlined disciplinary actions</b> from verbal warnings to suspension or
+              termination, scaled to the severity of non-compliance.</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Six key safety documents &mdash; and the two things the examiner wants about each</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:20%">Document</th><th style="width:44%">What it records</th><th>Why it matters</th></tr>
+          <tr><td><b>Incident reports</b></td><td>Accidents, <b>near-misses</b>, injuries and hazardous conditions &mdash;
+              nature, people involved, location, time, immediate response, severity, and the <b>corrective actions</b> taken.</td>
+              <td>Identify trends and serve as evidence that corrective action was taken.</td></tr>
+          <tr><td><b>Inspection logs</b></td><td>Date, inspector, areas or equipment checked, hazards identified, corrective
+              action taken or planned. Covers hazard assessments, equipment checks, fire safety and housekeeping.</td>
+              <td>Demonstrate <b>proactive</b> hazard identification and mitigation.</td></tr>
+          <tr><td><b>Training records</b></td><td>Date, attendees, content, instructor, certifications earned.</td>
+              <td>Prove workers have the knowledge and skills to work safely, and that regulatory requirements are met.</td></tr>
+          <tr><td><b>Equipment maintenance records</b></td><td>Equipment ID, inspection dates, issues found, repairs made,
+              technician. Fire extinguishers, heavy machinery, electrical systems, vehicles.</td>
+              <td>Prevent accidents caused by faulty equipment.</td></tr>
+          <tr><td><b>Compliance records</b></td><td>Permits, environmental licences, safety certifications, inspection
+              reports, audit findings.</td>
+              <td>Reduce the risk of penalties, lawsuits and operational disruption.</td></tr>
+          <tr><td><b>Emergency response plans</b></td><td>Evacuation routes, emergency contacts, roles and responsibilities
+              during an emergency, first aid procedures.</td>
+              <td>Ensure employees know what to do, improving safety and minimising harm.</td></tr>
+        </table>
+      </div>
+      <ul style="margin-top:11px">
+        <li><b>Retention policy</b> &mdash; the seventh item, easily dropped. It specifies <b>how long each record is kept</b>
+            and when it may be disposed of, set by legal requirement or industry standard. Incident reports may need
+            several years; training records may have a shorter period. It keeps the organisation compliant with data
+            protection law and stops it holding outdated documents.</li>
+        <li><b>Four benefits of proper documentation</b>, which is how Section A Q16 is keyed:
+            <b>legal protection</b> (documentation to defend against claims or regulatory inquiry),
+            <b>improved safety culture</b> (trends identified from incidents, inspections and training),
+            <b>compliance with regulations</b> (many require records for specified periods), and
+            <b>continuous improvement</b> (data on past incidents informs better practice).</li>
+      </ul>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself</div>
+      <div class="revealall"><button onclick="revealAll(this)">Reveal all answers in this block</button></div>
+      <div class="qa">
+        <div class="q">Give three measurable safety objectives of the kind Lesson 3 asks for.</div>
+        <div class="a">Achieving <b>zero fatalities</b> throughout the project; reducing recordable incidents by a
+        <b>specified percentage</b>; ensuring <b>100% compliance with PPE requirements</b> on site. Each is countable,
+        which is what makes it an objective rather than an aspiration.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">What are the three duties of the designated Safety Officer?</div>
+        <div class="a">Oversee the <b>development, implementation and enforcement</b> of safety protocols; serve as the
+        <b>point of contact</b> for safety concerns or incidents; and <b>monitor compliance and document</b> safety
+        activities.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Section A Q3 asks for a key element of safety documentation. Why is "regularly updating safety
+        procedures" the keyed answer rather than the others?</div>
+        <div class="a">Because the other three options are all stated negatives from the lesson &mdash; keeping records
+        only for major incidents, ignoring training records, and not documenting near misses are each explicitly wrong.
+        The lesson's documentation section is built on <b>ongoing review and update</b>, so (b) is the only positive.
+        Spotting that three options are negations is the fastest route through Section A.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">What does a retention policy specify, and why does it matter?</div>
+        <div class="a">How long each type of safety record must be kept and when it can be disposed of, based on legal
+        requirements or industry standards. It ensures compliance with data protection and legal requirements and
+        prevents the organisation holding unnecessary or outdated documents.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+
+    <div class="discuss">
+      <div class="dl">Discussion</div>
+      <ul>
+        <li>A safety plan that is written, filed and never read still satisfies an auditor. What in Lesson 3's eight
+            steps is designed to stop that &mdash; and does it actually work?</li>
+        <li>Enforcement runs from verbal warning to termination. Lesson 5 says reporting must be <b>no-blame</b>.
+            Hold both at once: where is the line between a disciplinable breach and a reportable mistake, and who on
+            a site should decide which one just happened?</li>
+      </ul>
+      <p class="how">Whole room, five minutes. The second prompt is the hinge of the whole module &mdash; write the
+      room's answer on the board and come back to it in Lesson 9.</p>
+    </div>
+  </section>
+
+  <!-- ============ 4. BREAK ============ -->
+  <section class="seg break" id="seg-4">
+    <div class="seg-head"><span class="seg-time">0:50 &ndash; 0:56</span><span class="seg-dur">6 min</span></div>
+    <h2>Break</h2>
+    <div class="block">
+      <p>Six minutes. Before you stand up, write down from memory, with the page closed:</p>
+      <ul>
+        <li>The five tiers of the hierarchy of controls, in order.</li>
+        <li>The five sources of hazard &mdash; physical, chemical, and three more.</li>
+        <li>The eight steps of a safety plan.</li>
+      </ul>
+      <p>Whatever you could not produce is what the second half should fix. Three lists, three marks a piece in
+      Section B.</p>
+    </div>
+  </section>
+
+  <!-- ============ 5. LESSON 4 ============ -->
+  <section class="seg" id="seg-5">
+    <div class="seg-head"><span class="seg-time">0:56 &ndash; 1:10</span><span class="seg-dur">14 min</span></div>
+    <h2>Lesson 4 &mdash; Safety management systems</h2>
+    <p class="source">Introduction to SMS &middot; implementing SMS in construction projects &middot; continuous improvement and monitoring of safety performance</p>
+    <span class="exam">Section A Q4, Q10, Q19 &middot; Section B Q3 (4), Q8 (5)</span>
+
+    <div class="block">
+      <div class="block-label">SMS &mdash; Safety Management Systems. Seven components</div>
+      <ol>
+        <li><b>Policies and objectives.</b> Clearly defined safety policies and objectives aligned with organisational
+            goals. They set the foundation and signal commitment. <i>Everything else hangs off this.</i></li>
+        <li><b>Hazard identification and risk assessment (HIRA).</b> The core element &mdash; systematically assessing
+            risks so effort can be prioritised toward eliminating or mitigating the biggest threats.</li>
+        <li><b>Safety planning and controls.</b> Specific controls and preventive measures derived from the risk
+            assessment: engineering controls, administrative measures, PPE.</li>
+        <li><b>Safety training and competence development.</b> Regular programmes enhancing the ability to recognise
+            and respond to hazards.</li>
+        <li><b>Communication and reporting mechanisms.</b> Transparent communication so policies are understood by all
+            stakeholders, plus incident reporting systems that capture <b>near-misses</b> as well as accidents, for
+            analysis and corrective action.</li>
+        <li><b>Monitoring, auditing and evaluation.</b> Regular monitoring to find gaps; audits and performance reviews
+            to keep the SMS effective and relevant.</li>
+        <li><b>Safety culture and leadership.</b> Safety as a <b>shared responsibility</b>, with leadership demonstrating
+            commitment and prioritising safety in decision-making.</li>
+      </ol>
+      <p style="font-size:14.5px;margin-top:10px"><b>Section B Q3 asks for two of these and why they matter &mdash; 4 marks,
+      so two marks each: name and explain.</b> The two safest to take are <b>HIRA</b> (without it, controls are guesses and
+      resources go to the wrong risks) and <b>monitoring, auditing and evaluation</b> (without it, the system cannot tell
+      whether it is working and drifts out of date). Both are easy to justify in a sentence.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Six benefits of implementing an SMS</div>
+      <div class="facts">
+        <div class="fx"><div class="k">Regulatory compliance</div><div class="v">Legal</div><div class="n">Meets legal and industry-specific requirements, reducing penalties and liabilities.</div></div>
+        <div class="fx"><div class="k">Enhanced safety culture</div><div class="v">Cultural</div><div class="n">Embeds safety as a core value rather than a checklist.</div></div>
+        <div class="fx"><div class="k">Fewer incidents</div><div class="v">Operational</div><div class="n">Proactive identification and mitigation minimises accidents.</div></div>
+        <div class="fx"><div class="k">Cost savings</div><div class="v">Financial</div><div class="n">Lower medical costs, compensation claims and downtime.</div></div>
+        <div class="fx"><div class="k">Productivity</div><div class="v">Human</div><div class="n">Better morale, reduced absenteeism, more productive workforce.</div></div>
+        <div class="fx"><div class="k">Reputation and trust</div><div class="v">External</div><div class="n">Builds trust with employees, customers and stakeholders.</div></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Implementing SMS on a construction project &mdash; six workstreams</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:20%">Workstream</th><th>Named content</th></tr>
+          <tr><td><b>Planning</b></td><td><b>Safety objectives</b> that are measurable (reducing incident rates by a
+              percentage, zero lost-time injuries); a <b>safety management plan</b> tailored to the project's scope and
+              unique risks, with roles, responsibilities, policies and communication protocols; and a
+              <b>pre-construction safety review</b> during design and planning, so safety is built in from the outset.</td></tr>
+          <tr><td><b>Risk assessment</b></td><td><b>Hazard identification</b> across equipment, materials, site conditions
+              and project-specific activities such as excavation, scaffolding or electrical work. <b>Risk analysis</b> using
+              <b>JHA</b>, <b>FMEA</b> (Failure Modes and Effects Analysis) or <b>risk matrices</b>. <b>Mitigation</b> via the
+              hierarchy of controls.</td></tr>
+          <tr><td><b>Training and communication</b></td><td>Targeted training (fall protection, equipment operation, fire
+              safety, first aid) tailored to roles; <b>onboarding</b> &mdash; safety orientation for every new hire,
+              contractor <i>and visitor</i> before entering site; <b>regular toolbox talks</b>; and communication channels
+              using clear signage, <b>multilingual instructions</b> and digital platforms.</td></tr>
+          <tr><td><b>Equipment and protocols</b></td><td><b>PPE compliance</b> &mdash; distributed and enforced.
+              <b>Emergency preparedness</b> &mdash; plans established and <i>regularly tested</i>. <b>Safety signage</b> &mdash;
+              visible and durable. <b>Safety technology</b> &mdash; wearables, drone site monitoring, real-time hazard alerts.</td></tr>
+          <tr><td><b>Documentation</b></td><td>Inspection records; incident reports with thorough investigation and
+              <b>root-cause analysis</b>; <b>safety audits</b> on a schedule; and <b>corrective action plans</b> that assign
+              responsibilities and deadlines so actions are actually closed out.</td></tr>
+          <tr><td><b>Compliance</b></td><td><b>Legal alignment</b> with OSHA or local OHS law. <b>Permit-to-work systems</b>
+              for high-risk activities &mdash; confined space entry, hot work, heavy lifting. <b>Third-party inspections</b>
+              for an unbiased view. <b>Industry best practice</b> such as <b>ISO 45001</b>.</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Continuous improvement &mdash; six mechanisms, and this is Section B Q8</div>
+      <ol>
+        <li><b>Monitoring.</b> Regular inspections (frequent walkthroughs), <b>audits</b> measuring systems against
+            regulatory and organisational benchmarks, and <b>behaviour-based safety observations</b> assessing how
+            protocols are actually followed during routine tasks.</li>
+        <li><b>Feedback mechanisms.</b> Encouraging reporting so workers feel safe and <i>valued</i> when they report;
+            suggestion systems including anonymous forms and digital tools; and <b>recognition</b> that rewards
+            proactive safety contributions.</li>
+        <li><b>Data analysis.</b> <b>Incident tracking</b> covering injuries, near-misses and equipment malfunctions to
+            find patterns; <b>safety metrics</b> &mdash; KPIs such as accident rates, inspection frequency and compliance
+            scores; and <b>trend analysis</b> using historical data to predict risk and act pre-emptively.</li>
+        <li><b>Review and adjust.</b> Policy reviews for relevance and effectiveness; incorporating innovations such as
+            wearables and advanced monitoring; updating practice when safety law or industry standards change.</li>
+        <li><b>Training updates.</b> Refresher courses on evolving risks and revised procedures; <b>customised training</b>
+            addressing challenges that audits or feedback identified; skill reinforcement through drills and simulations.</li>
+        <li><b>Leadership engagement.</b> <b>Visible commitment</b> &mdash; managers attending training and leading safety
+            meetings; <b>safety advocacy</b>; and <b>resource allocation</b> &mdash; staffing, funding and equipment.</li>
+      </ol>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself</div>
+      <div class="revealall"><button onclick="revealAll(this)">Reveal all answers in this block</button></div>
+      <div class="qa">
+        <div class="q">What does SMS stand for? (Section A Q4 &mdash; and three of the four options are plausible.)</div>
+        <div class="a"><b>Safety Management Systems.</b> Not Safety Management Standards, not Security Management
+        Systems, not Safety Monitoring Strategies. A free mark if you have read the question; a lost mark if you skim.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">What is HIRA, and where does it sit in the SMS?</div>
+        <div class="a"><b>Hazard Identification and Risk Assessment</b> &mdash; described as a <b>core element</b> of the SMS
+        and its second component. It is what lets the organisation prioritise effort toward eliminating or mitigating the
+        most significant threats, so every control downstream depends on it.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Name the three risk analysis tools Lesson 4 lists.</div>
+        <div class="a"><b>Job Hazard Analysis (JHA)</b>, <b>Failure Modes and Effects Analysis (FMEA)</b> and
+        <b>risk matrices</b> &mdash; used to quantify and prioritise risks.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Which three activities require a permit-to-work?</div>
+        <div class="a"><b>Confined space entry</b>, <b>hot work</b> and <b>heavy lifting</b> &mdash; the lesson's three named
+        high-risk activities.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Section A Q19 asks what the primary focus of an SMS should be. What is the keyed answer, and
+        what makes it the right shape?</div>
+        <div class="a">To <b>ensure ongoing safety and continuous improvement</b>. The lesson closes its implementation
+        section with exactly that claim &mdash; "an effective SMS is dynamic and evolves with project needs" &mdash; and
+        Section 3 is devoted to it. Any answer that frames the SMS as a fixed, one-time compliance exercise is wrong by
+        construction.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+
+    <div class="discuss">
+      <div class="dl">Discussion</div>
+      <ul>
+        <li>Behaviour-based safety observation watches what workers do. Critics say it pushes responsibility down to the
+            individual and away from the system that designed the task. Using the hierarchy of controls, make the case
+            for each side.</li>
+        <li>The KPIs listed &mdash; accident rates, inspection frequency, compliance scores &mdash; are all
+            <i>lagging</i> or <i>activity</i> measures. What would a genuinely <i>leading</i> safety indicator look like,
+            and why do so few organisations use one?</li>
+      </ul>
+      <p class="how">Pairs, five minutes. The second prompt is good Section B Q8 material &mdash; "evaluate the
+      effectiveness" invites exactly this kind of critique.</p>
+    </div>
+  </section>
+
+  <!-- ============ 6. LESSON 5 ============ -->
+  <section class="seg" id="seg-6">
+    <div class="seg-head"><span class="seg-time">1:10 &ndash; 1:22</span><span class="seg-dur">12 min</span></div>
+    <h2>Lesson 5 &mdash; Safety leadership &amp; communication</h2>
+    <p class="source">Role of leadership in promoting a safety culture &middot; effective communication strategies &middot; training and empowering construction teams</p>
+    <span class="exam">Section A Q5, Q14, Q18, Q22 &middot; Section B Q7 (5)</span>
+
+    <div class="block">
+      <div class="block-label">Leadership &mdash; six behaviours</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:24%">Behaviour</th><th>What it looks like</th></tr>
+          <tr><td><b>Setting expectations</b></td><td>Measurable safety goals; stating clearly that <b>safety takes
+              precedence over production deadlines or cost-cutting</b>; embedding safety in operational policy and
+              decision-making.</td></tr>
+          <tr><td><b>Leading by example</b></td><td>Consistently following protocols; <b>wearing PPE</b>, joining safety
+              drills, raising concerns openly; participating in hazard assessments and toolbox talks. This is the answer
+              to Section A Q5 and Q18 &mdash; "set a positive example and prioritise safety".</td></tr>
+          <tr><td><b>Allocating resources</b></td><td>Quality PPE suited to the task; ongoing training programmes;
+              investment in safety technology; and <b>allocating time</b> for inspections, audits and team discussions.
+              Time is the resource people forget to name.</td></tr>
+          <tr><td><b>Encouraging reporting</b></td><td>A transparent, <b>no-blame</b> system for reporting hazards,
+              near-misses and unsafe practices <i>without fear of retribution</i>; visibly acting on what is reported;
+              multiple channels including anonymous reporting and safety hotlines.</td></tr>
+          <tr><td><b>Recognising and rewarding</b></td><td>Formal programmes such as "Safety Champion of the Month";
+              celebrating workers who identify hazards or suggest improvements; tangible rewards &mdash; bonuses, time off,
+              public acknowledgement.</td></tr>
+          <tr><td><b>Continuous improvement</b></td><td>Reviewing and updating policies against emerging risks; analysing
+              incident reports for <b>root causes</b>; cross-department collaboration to share best practice.</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Communication &mdash; eight strategies</div>
+      <ol>
+        <li><b>Regular safety meetings</b> &mdash; three distinct formats: <b>toolbox talks</b> (short, focused, before a
+            shift, on key issues and recent incidents), <b>safety briefings</b> (scheduled, deeper, on site-specific
+            protocols, upcoming tasks and risk assessments) and <b>daily huddles</b> (quick, informal, immediate risks and
+            responsibilities).</li>
+        <li><b>Clear messaging</b> &mdash; <b>simplified language</b> free of jargon, <b>consistency</b> of terminology
+            across materials, and <b>actionable instructions</b> giving step-by-step guidance rather than general advice.</li>
+        <li><b>Visual aids</b> &mdash; site-specific signage placed where the hazard is, infographics for complex
+            procedures, and <b>interactive displays</b> such as QR codes linking to safety videos.</li>
+        <li><b>Feedback mechanisms</b> &mdash; suggestion boxes physical or virtual, mobile apps for real-time hazard
+            reporting, and open forums.</li>
+        <li><b>Multilingual communication</b> &mdash; translated materials, interpreters or bilingual team members at
+            safety meetings, and <b>pictograms</b> where language barriers exist.</li>
+        <li><b>Interactive training</b> &mdash; role-playing, simulations, hands-on demonstrations, and gamification such
+            as quizzes and rewards to boost participation and retention.</li>
+        <li><b>Leadership visibility</b> &mdash; supervisors and managers modelling safe practice and taking part in
+            safety communications.</li>
+        <li><b>Continuous monitoring and improvement</b> &mdash; analysing feedback and incident reports to find
+            communication gaps, and updating materials for new hazards, protocols or workforce demographics.</li>
+      </ol>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Training and empowerment &mdash; five mechanisms</div>
+      <ul>
+        <li><b>Comprehensive training programmes</b> &mdash; equipment use with hands-on practice, hazard recognition,
+            <b>first aid and emergency procedures</b> (CPR, fire extinguishers, evacuation), and site-specific practices.</li>
+        <li><b>Ongoing skill development</b> &mdash; training is not a one-time event. Refresher courses on updated
+            regulations, advanced tools and techniques, and interactive learning including <b>virtual reality</b>.</li>
+        <li><b>Empowerment through ownership</b> &mdash; assigning roles such as <b>Safety Officer</b> and
+            <b>Emergency Response Leader</b> builds accountability and personal investment.</li>
+        <li><b>Peer-to-peer education</b> &mdash; <b>mentorship programmes</b> pairing experienced workers with new hires,
+            and worker-led toolbox talks. Builds trust and collective responsibility.</li>
+        <li><b>Promoting proactivity</b> &mdash; <b>stop-work authority</b> letting any worker pause an unsafe process
+            without fear of punishment or retaliation, open reporting channels, and recognition for those who intervene.</li>
+      </ul>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself</div>
+      <div class="revealall"><button onclick="revealAll(this)">Reveal all answers in this block</button></div>
+      <div class="qa">
+        <div class="q">Distinguish a toolbox talk, a safety briefing and a daily huddle.</div>
+        <div class="a"><b>Toolbox talk</b> &mdash; short, focused, held before a work shift to highlight key safety issues
+        and review recent incidents or hazards. <b>Safety briefing</b> &mdash; a regularly scheduled meeting that goes
+        deeper into site-specific protocols, upcoming tasks and risk assessments. <b>Daily huddle</b> &mdash; a quick,
+        informal gathering to review immediate risks, assign responsibilities and reinforce vigilance.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">What is stop-work authority and what makes it real rather than nominal?</div>
+        <div class="a">The authority for any worker to <b>pause unsafe practices or processes</b>. What makes it real is
+        the second half of the lesson's phrasing &mdash; <b>without fear of punishment or retaliation</b>. Without that
+        protection it is a policy nobody uses.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Name the three components of "clear messaging".</div>
+        <div class="a"><b>Simplified language</b> free from technical jargon; <b>consistency</b> of terminology across all
+        communication materials; and <b>actionable instructions</b> &mdash; step-by-step guidance rather than general advice.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Three tools address language barriers. What are they?</div>
+        <div class="a"><b>Translated materials</b> (manuals, posters and digital content in workers' native languages),
+        <b>interpretation services</b> (interpreters or bilingual team members at safety meetings), and
+        <b>pictograms</b> &mdash; universally understood symbols.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+
+    <div class="discuss">
+      <div class="dl">Discussion</div>
+      <ul>
+        <li>"Safety takes precedence over production deadlines" is stated as a leadership expectation. Has anyone in
+            the room worked somewhere that was true <i>on the day a deadline was at risk</i>? What specifically made the
+            difference &mdash; or what made it collapse?</li>
+        <li>Recognition programmes reward safety performance. A programme that rewards low reported-incident numbers
+            can suppress reporting instead. Design a recognition scheme that cannot be gamed that way.</li>
+        <li>A multilingual workforce, a toolbox talk, and five minutes before the shift. Draft the talk for one specific
+            hazard &mdash; silica dust, say. Read it aloud. Would it survive a site with three first languages?</li>
+      </ul>
+      <p class="how">Third prompt as an exercise: groups draft, one group delivers, room critiques against the eight
+      communication strategies.</p>
+    </div>
+  </section>
+
+  <!-- ============ 7. LESSON 6 ============ -->
+  <section class="seg" id="seg-7">
+    <div class="seg-head"><span class="seg-time">1:22 &ndash; 1:32</span><span class="seg-dur">10 min</span></div>
+    <h2>Lesson 6 &mdash; Case studies &amp; best practices</h2>
+    <p class="source">Analysis of real-world case studies &middot; best practices for specific safety challenges &middot; lessons learned and opportunities for improvement</p>
+    <span class="exam">Section A Q6, Q25 &middot; Section B Q9 (10) &mdash; the single biggest question on the paper</span>
+
+    <div class="block">
+      <div class="block-label">The case &mdash; learn its three-part shape, not just its facts</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:17%">Part</th><th>The lesson's example</th></tr>
+          <tr><td><b>Incident</b></td><td>A <b>scaffolding collapse</b> on a high-rise construction site.</td></tr>
+          <tr><td><b>Findings</b></td><td>Three root causes: <b>lack of proper inspections</b>, <b>use of substandard
+              materials</b>, and <b>inadequate training</b>.</td></tr>
+          <tr><td><b>Outcome</b></td><td>Three corrective actions, each answering one finding: <b>enhanced inspection
+              protocols</b>, <b>mandatory use of certified materials</b>, and <b>comprehensive worker training programmes</b>.</td></tr>
+        </table>
+      </div>
+      <p style="font-size:14.5px;margin-top:10px">The stated <b>purpose</b> of analysing case studies is "to examine real
+      incidents in construction projects to <b>identify root causes</b> of accidents or hazards" &mdash; and the exam
+      phrasing (Q6) is "to <b>learn from past incidents and improve safety measures</b>". Note the discipline on display:
+      every finding gets a matching corrective action. Reproduce that one-to-one pairing in Q9 and the structure marks
+      look after themselves.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Best practices for three specific challenges</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:22%">Challenge</th><th>Three named practices</th></tr>
+          <tr><td><b>Falls from heights</b></td><td>Proper PPE <b>including harnesses</b>; installation of
+              <b>guardrails and fall arrest systems</b>; regular inspection and maintenance of ladders and scaffolding.</td></tr>
+          <tr><td><b>Electrical safety</b></td><td><b>Lockout/tagout (LOTO)</b> procedures; equipment <b>grounding</b> and
+              <b>GFCIs</b> (Ground Fault Circuit Interrupters); training workers to recognise electrical hazards.</td></tr>
+          <tr><td><b>Heavy machinery operation</b></td><td><b>Operator certification</b> and continuous skills assessment;
+              <b>spotters</b> to assist navigation in tight spaces; clear <b>communication protocols</b> on site.</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Lessons learned &mdash; three pairs, each a lesson and the opportunity it opens</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:20%">Theme</th><th style="width:40%">Lesson</th><th>Opportunity</th></tr>
+          <tr><td><b>Proactive safety culture</b></td><td>Sites that emphasise <b>preemptive</b> safety measures
+              experience fewer incidents.</td><td>Regular safety training and <b>leadership engagement</b> to foster a
+              safety-first mindset.</td></tr>
+          <tr><td><b>Communication gaps</b></td><td><b>Miscommunication often leads to avoidable accidents.</b></td>
+              <td><b>Multilingual signage</b> and mobile communication apps for effective information dissemination.</td></tr>
+          <tr><td><b>Technology utilisation</b></td><td>Lack of modern technology <b>delays hazard identification</b>.</td>
+              <td><b>Drones</b> for site monitoring, <b>wearable safety devices</b>, and <b>predictive analytics</b> software.</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="discuss">
+      <div class="dl">Discussion &mdash; run the case cold</div>
+      <ul>
+        <li>Take the scaffold collapse. Before reading the findings again: as a group, list every plausible root cause
+            you can in three minutes. Then compare with the lesson's three. What did you add that the lesson omits &mdash;
+            scheduling pressure? subcontractor coordination? Who would have had to act to prevent it?</li>
+        <li>All three findings are failures of something that was <i>supposed</i> to be in place. Map each one onto the
+            SMS component from Lesson 4 that failed. That mapping is the strongest possible Q9 answer.</li>
+        <li>Now rewrite the incident as a <b>near miss</b> &mdash; the scaffold sways, nobody is hurt, work continues.
+            Which of the three findings would ever have been discovered?</li>
+      </ul>
+      <p class="how">Ten-mark question rehearsal. Groups of four, eight minutes, one group presents its finding-to-action
+      mapping on the board.</p>
+    </div>
+  </section>
+
+  <!-- ============ 8. LESSON 7 ============ -->
+  <section class="seg" id="seg-8">
+    <div class="seg-head"><span class="seg-time">1:32 &ndash; 1:46</span><span class="seg-dur">14 min</span></div>
+    <h2>Lesson 7 &mdash; Legal &amp; regulatory compliance</h2>
+    <p class="source">Overview of legal responsibilities &middot; understanding relevant legislation and regulations &middot; managing legal risks and liabilities</p>
+    <span class="exam">Section A Q7, Q13, Q24 &middot; Section B Q4 (5)</span>
+
+    <div class="block">
+      <div class="block-label">Duty of care &mdash; the three-party chain</div>
+      <p>The foundational principle: employers, contractors and workers are <b>legally required to protect the health,
+      safety and welfare of others in the workplace</b> &mdash; extending beyond employees to subcontractors, visitors and
+      anyone affected by the work.</p>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:17%">Party</th><th>Legal responsibilities</th></tr>
+          <tr><td><b>Employer</b><br><i>primary responsibility</i></td>
+              <td><b>Implement health and safety policies</b> &mdash; written, covering risk assessments, safe work
+              practices, emergency procedures and handling of hazardous materials.
+              <b>Provide training</b> on protocols, equipment and hazard identification.
+              <b>Ensure compliance with standards</b> &mdash; OHS, CCOHS, and industry standards such as <b>CSA</b> and
+              <b>WSIB</b> requirements.
+              <b>Maintain equipment and site conditions</b> &mdash; machinery in good order and safety measures such as
+              guardrails and scaffolding properly maintained.</td></tr>
+          <tr><td><b>Worker</b></td>
+              <td><b>Follow safety protocols</b> including the use of PPE. <b>Use protective equipment</b> provided &mdash;
+              a legal obligation, not a preference. <b>Report hazards</b> to a supervisor or health and safety
+              representative <i>immediately</i>. <b>Cooperate</b> with safety audits, inspections and assessments.</td></tr>
+          <tr><td><b>Contractor</b></td>
+              <td><b>Coordinate health and safety efforts</b> across all teams on site. <b>Ensure subcontractor
+              compliance</b> &mdash; verifying their measures align with the project safety plan. <b>Monitor adherence to
+              safety plans</b>, run inspections, drills and training, and keep reports current. <b>Provide safety
+              coordination</b> &mdash; on multi-contractor projects the general contractor coordinates across all
+              subcontractors so there is <b>no gap between overlapping responsibilities</b>.</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Five penalties for non-compliance &mdash; escalating</div>
+      <div class="facts">
+        <div class="fx"><div class="k">1</div><div class="v">Fines</div><div class="n">Scaled to the severity of the violation and whether it caused harm.</div></div>
+        <div class="fx"><div class="k">2</div><div class="v">Project delays</div><div class="n">Work stoppages, timeline slippage, costs of rework and mitigation.</div></div>
+        <div class="fx"><div class="k">3</div><div class="v">Licence revocation</div><div class="n">For repeat violations or failure to demonstrate commitment to safety.</div></div>
+        <div class="fx"><div class="k">4</div><div class="v">Legal actions</div><div class="n">Wrongful death or personal injury claims; financial liability and reputational damage.</div></div>
+        <div class="fx"><div class="k">5</div><div class="v">Criminal charges</div><div class="n">In extreme cases of gross negligence causing fatalities — manslaughter or criminal negligence.</div></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Six legislative frameworks &mdash; the whole of Section B Q4</div>
+      <ol>
+        <li><b>Occupational Health and Safety Act (OHSA)</b> &mdash; the foundational legislation. Four objectives:
+            the <b>employer's duty</b> to provide a safe workplace and prevent injuries and illnesses; <b>workers' rights</b>,
+            specifically the <b>right to refuse unsafe work</b> and to be informed about hazards; <b>safety
+            representatives</b>, requiring safety officers or joint health and safety committees; and mandated
+            <b>workplace inspections</b>.</li>
+        <li><b>Construction safety standards</b> for high-risk activities: <b>fall protection</b> (guardrails, safety nets
+            or personal fall arrest systems), <b>excavation and trenching</b> (shoring and shielding to prevent cave-ins),
+            and <b>demolition</b> (controlled practice and PPE against collapse and flying debris).</li>
+        <li><b>Building codes</b> &mdash; structural integrity against wind, snow and seismic loads; <b>fire safety</b>
+            (fire-resistant materials, exits, alarms, sprinklers); <b>electrical safety</b> standards for wiring and
+            installations; and <b>accessibility</b>. They protect both the workers building and the future occupants.</li>
+        <li><b>Environmental regulations</b> &mdash; <b>hazardous material disposal</b> (chemicals, asbestos, lead),
+            <b>emissions control</b> (dust, fumes, gases), and <b>site contamination</b> prevention through proper
+            storage, spill management and decontamination.</li>
+        <li><b>WHMIS</b> &mdash; the Workplace Hazardous Materials Information System, Canada's national hazard
+            communication standard. Three parts: <b>labels</b> indicating risks such as flammability and toxicity;
+            <b>Safety Data Sheets (SDS)</b> giving properties, safe handling, first aid and emergency procedures; and
+            <b>worker training</b> so that labels and SDS are understood.</li>
+        <li><b>Inspections and reporting</b> &mdash; regular site inspections by the employer; a clear process for workers
+            to <b>report hazards and near misses</b>; and <b>documentation</b> of inspections, hazard reports and audits,
+            which serves as legal evidence of compliance and reveals trends.</li>
+      </ol>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Managing legal risks &mdash; six defences</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:21%">Measure</th><th>Legal function</th></tr>
+          <tr><td><b>Risk assessments</b></td><td>Site-specific, covering physical, chemical, biological, ergonomic and
+              psychological hazards. Failure to conduct them, or to act on what they find, results in fines, legal action
+              and reputational loss.</td></tr>
+          <tr><td><b>Documentation</b></td><td>Training records, inspection checklists, maintenance logs, incident reports
+              and audits. In litigation these are the evidence of <b>due diligence</b> &mdash; proof the company took
+              reasonable steps.</td></tr>
+          <tr><td><b>Contracts</b></td><td>Clauses holding subcontractors accountable for safety standards and their own
+              liability insurance, and specifying consequences of non-compliance. Removes ambiguity and prevents the
+              business being held liable for a third party's negligence.</td></tr>
+          <tr><td><b>Training programmes</b></td><td>General and role-specific safety, emergency procedures and legal
+              compliance. A trained workforce is itself a <b>legal defence</b> &mdash; evidence the business took
+              reasonable steps to prevent harm.</td></tr>
+          <tr><td><b>Insurance coverage</b></td><td><b>Liability insurance</b> for property damage, personal injury and
+              negligence claims; <b>workers' compensation insurance</b> for work-related injuries and illnesses. Often a
+              statutory requirement in its own right.</td></tr>
+          <tr><td><b>Legal counsel</b></td><td>Compliance advice interpreting complex law, dispute resolution, and risk
+              management strategy &mdash; revising contracts and revisiting risk assessments.</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself</div>
+      <div class="revealall"><button onclick="revealAll(this)">Reveal all answers in this block</button></div>
+      <div class="qa">
+        <div class="q">Who is covered by the duty of care &mdash; and who holds it?</div>
+        <div class="a">It is held by <b>employers, contractors and workers</b> alike. It covers not only employees but
+        <b>subcontractors, visitors, and anyone who may be affected by the work on site</b>. Employers carry the
+        <b>primary</b> responsibility.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">What two rights does OHSA give workers?</div>
+        <div class="a">The <b>right to refuse unsafe work</b> and the right <b>to be informed about potential hazards</b>.
+        They come with duties: to cooperate with safety protocols and report hazards to the employer.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">What are the three components of WHMIS?</div>
+        <div class="a"><b>Labels</b> on hazardous materials indicating the risks they pose; <b>Safety Data Sheets (SDS)</b>
+        giving detailed properties, safe handling, first aid measures and emergency procedures; and <b>worker training</b>
+        so that labels and SDS are understood and used.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">In a multi-contractor project, what specific risk does the general contractor's safety
+        coordination role exist to close?</div>
+        <div class="a">An <b>overlap of responsibilities that leads to safety gaps</b> &mdash; the hazard that each
+        contractor assumes another is handling a given risk, so nobody does. Coordination assigns it unambiguously.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Section A Q24 asks how legal and regulatory compliance benefits construction projects.
+        Why is the cost-increase option wrong?</div>
+        <div class="a">Because the lesson frames compliance as <b>ensuring a safe work environment and reducing risks</b> &mdash;
+        and Lesson 1's business case makes cost <i>reduction</i>, not increase, the consequence: preventing accidents
+        avoids medical expenses, legal liabilities and project delays. Compliance costs are set against far larger
+        avoided costs.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+
+    <div class="discuss">
+      <div class="dl">Discussion</div>
+      <ul>
+        <li>Workers have a legal right to refuse unsafe work. On a site with piece-rate pay, short-term contracts, or
+            a tight programme, what makes that right usable in practice? List the conditions &mdash; then check them
+            against the leadership behaviours in Lesson 5.</li>
+        <li>Documentation is described as both a safety tool and a legal defence. When those two purposes pull in
+            different directions &mdash; a candid incident report that is also disclosable evidence &mdash; which wins?
+            What does that do to the quality of the record?</li>
+        <li>Criminal charges for gross negligence sit at the top of the penalty list and are almost never used.
+            Does the threat of them change behaviour on a site, or is it the fine and the stop-work order that does
+            the work?</li>
+      </ul>
+      <p class="how">Whole room, six minutes. The second prompt is the one worth writing down &mdash; it connects
+      Lesson 3's record-keeping to Lesson 9's investigation.</p>
+    </div>
+  </section>
+
+  <!-- ============ 9. BREAK ============ -->
+  <section class="seg break" id="seg-9">
+    <div class="seg-head"><span class="seg-time">1:46 &ndash; 1:54</span><span class="seg-dur">8 min</span></div>
+    <h2>Break</h2>
+    <div class="block">
+      <p>Eight minutes. Two lessons and the two exam clinics remain. Before you go, write out:</p>
+      <ul>
+        <li>The duty-of-care chain and one duty for each of the three parties.</li>
+        <li>The six legislative frameworks from Lesson 7 &mdash; OHSA and five more.</li>
+        <li>The seven SMS components. If you can only get five, note which two keep escaping.</li>
+      </ul>
+      <p>Those three lists alone carry Section B questions 3, 4 and 8 &mdash; fourteen of the fifty-five marks.</p>
+    </div>
+  </section>
+
+  <!-- ============ 10. LESSON 8 ============ -->
+  <section class="seg" id="seg-10">
+    <div class="seg-head"><span class="seg-time">1:54 &ndash; 2:06</span><span class="seg-dur">12 min</span></div>
+    <h2>Lesson 8 &mdash; Project management integration</h2>
+    <p class="source">Integrating health and safety into project management processes &middot; collaboration between safety professionals and project managers &middot; balancing safety with deadlines and budgets</p>
+    <span class="exam">Section A Q8, Q20 &middot; Section B Q6 (5)</span>
+
+    <div class="block">
+      <div class="block-label">Safety across the four project phases &mdash; this is Section B Q6, and the phases <i>are</i> the answer</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:20%">Phase</th><th>Three activities each</th></tr>
+          <tr><td><b>Planning</b><br><i>risk assessment and protocol development</i></td>
+              <td><b>Risk identification</b> &mdash; environmental risks, site-specific risks, activity risks (construction,
+              machinery, hazardous materials) and <b>worker-related risks such as fatigue and training deficiencies</b>.
+              <b>Health and safety objectives</b> aligned with overall project goals and communicated to the team.
+              <b>Safety protocol development</b> &mdash; protocols and SOPs derived from the identified risks.</td></tr>
+          <tr><td><b>Execution</b><br><i>implementing safety measures</i></td>
+              <td><b>Safety training and awareness</b> for all team members, subcontractors <i>and vendors</i>, reinforced
+              by toolbox talks. <b>Compliance monitoring</b> through regular site inspections, audits and checks.
+              <b>Emergency procedures</b> &mdash; evacuation routes, designated personnel, first aid kits, communication
+              systems, and regular drills.</td></tr>
+          <tr><td><b>Monitoring and controlling</b><br><i>continuous oversight</i></td>
+              <td><b>Ongoing risk assessment</b> &mdash; new risks emerge and existing ones evolve, so reassess and take
+              corrective action: altering schedules, reassigning tasks, adding protective measures.
+              <b>Incident reporting and investigation</b> using <b>root cause analysis</b>.
+              <b>Safety performance metrics</b> &mdash; accident rates, safety audits, near-miss reports.</td></tr>
+          <tr><td><b>Closing</b><br><i>post-project review</i></td>
+              <td><b>Safety review and documentation</b> &mdash; assess overall safety performance, evaluate whether the
+              goals were met, record it in the <b>project closure report</b>.
+              <b>Lessons learned</b> &mdash; what worked, what was difficult, what was done about it, shared across the
+              organisation. <b>Safety records archived</b> for regulatory purposes and future audits.</td></tr>
+        </table>
+      </div>
+      <p style="font-size:14.5px;margin-top:10px"><b>The fifth point, and the one that completes the answer:</b> the
+      <b>continuous improvement feedback loop</b>. Integration does not end at project closure &mdash; the lessons from
+      each project refine protocols for the next, adapting to new challenges, evolving regulations and emerging risks.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Five benefits of integrating safety into project management</div>
+      <ul>
+        <li><b>Reduced accidents and injuries</b> &mdash; proactive treatment of risk lowers the likelihood of incidents.</li>
+        <li><b>Regulatory compliance</b> &mdash; alignment with local, regional and national regulation prevents legal
+            issues and costly fines.</li>
+        <li><b>Cost efficiency</b> &mdash; avoiding both the <b>direct</b> costs (medical expenses, workers' compensation,
+            insurance premiums) and the <b>indirect</b> costs (lost productivity, project delays).</li>
+        <li><b>Enhanced project reputation</b> &mdash; a strong safety record attracts talent, secures future projects and
+            builds trust with stakeholders, clients and regulators.</li>
+        <li><b>Boosted morale and productivity</b> &mdash; workers who feel safe are more engaged and productive.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Collaboration &mdash; seven aspects, and who brings what</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:26%">Aspect</th><th style="width:37%">Safety professional brings</th><th>Project manager brings</th></tr>
+          <tr><td><b>Aligning safety standards with project goals</b></td><td>Expertise in identifying hazards, assessing
+              risks and tailoring safety strategy to the project.</td><td>Integration of those measures into the timeline,
+              budget and resource allocation, so safety is not an afterthought.</td></tr>
+          <tr><td><b>Identifying and mitigating hazards</b></td><td>Understanding of workplace hazards &mdash; machinery,
+              processes, environment, human behaviour.</td><td>Planning and execution within time and budget, so
+              preventative action avoids costly delays.</td></tr>
+          <tr><td><b>Incorporating safety into planning</b></td><td>Recommended design adjustments and operational
+              changes that minimise hazards.</td><td>Assessment of how those recommendations affect schedule and
+              resources &mdash; preventing costly rework later.</td></tr>
+          <tr><td><b>Resource allocation</b></td><td>Determining what is needed: equipment, safety officers, training.</td>
+              <td>Ensuring adequate <b>budget and time</b> are set aside for training, inspections and equipment.</td></tr>
+          <tr><td><b>Monitoring and reporting</b></td><td>Audits and inspections, incident investigation, root causes,
+              corrective actions.</td><td>Keeping the project on track and ensuring safety issues do not become delays &mdash;
+              through regular, two-way communication.</td></tr>
+          <tr><td><b>Training and awareness</b></td><td>Delivering the training on hazard recognition, emergency response
+              and procedures.</td><td>Allocating the time and resources for it, and sustaining awareness campaigns as the
+              project evolves.</td></tr>
+          <tr><td><b>Crisis management and emergency response</b></td><td>Emergency procedures and the technical response.</td>
+              <td>Clear communication lines, predefined roles and quick decision-making to minimise harm and delay.</td></tr>
+        </table>
+      </div>
+      <p style="font-size:14.5px;margin-top:10px"><b>Five benefits of the collaboration:</b> enhanced safety compliance,
+      increased efficiency and productivity, reduced costs, improved worker morale, and <b>better decision-making</b> &mdash;
+      safety measures that are practical and realistic because both perspectives shaped them.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Balancing safety against deadlines and budgets &mdash; six strategies</div>
+      <ol>
+        <li><b>Strategic planning for safety integration.</b> <b>Early safety planning</b> during design, avoiding
+            expensive retrofitted solutions; <b>proactive safety protocols</b> for risks identified early;
+            <b>safety milestones</b> set alongside project timelines so safety checks and audits are scheduled rather
+            than squeezed.</li>
+        <li><b>Cost-effective safety solutions.</b> <b>Prioritise high-risk areas</b> &mdash; some measures are
+            non-negotiable (structural integrity, fire safety) while less critical ones allow flexibility;
+            <b>use technology</b> &mdash; monitoring devices, drones, automated systems, cost-effective in the long run;
+            <b>innovative materials</b> &mdash; pre-assembled components that meet standards reduce on-site time and
+            improve safety at once.</li>
+        <li><b>Effective risk management.</b> Thorough risk assessment anticipating equipment failure, labour strikes
+            and weather delays; mitigation through <b>contingency planning, schedule buffers</b> and diversified
+            suppliers; and continuous monitoring to catch problems early.</li>
+        <li><b>Effective communication.</b> Clear communication of safety expectations to every stakeholder;
+            <b>stakeholder buy-in</b> through explaining the long-term benefit; and <b>managing competing priorities</b>
+            &mdash; including <b>negotiating timeline adjustments</b> when a safety measure genuinely requires it.</li>
+        <li><b>Leveraging experience.</b> Lessons from previous projects where safety was compromised for speed or cost,
+            plus ongoing training that reduces accidents and so protects the budget and schedule.</li>
+        <li><b>A safety-first culture, and flexibility with accountability.</b> Safety as a <b>core value</b> and shared
+            responsibility rather than a regulatory checkbox; <b>incentivising safety</b> where appropriate;
+            <b>flexible scheduling</b> when safety requires it; and <b>accountability</b> &mdash; regular reporting and
+            performance review on safety.</li>
+      </ol>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself</div>
+      <div class="revealall"><button onclick="revealAll(this)">Reveal all answers in this block</button></div>
+      <div class="qa">
+        <div class="q">Section A Q20 asks how project managers balance safety against deadlines and budgets. Two of the
+        options look defensible. Which is keyed, and why is the other wrong?</div>
+        <div class="a">Keyed: <b>by collaborating with safety professionals and considering safety in project planning</b>.
+        The tempting wrong answer is "prioritising safety over deadlines and budgets" &mdash; wrong because the question
+        asks about <b>balancing</b>, and Lesson 8's whole argument is that early integration and collaboration dissolve
+        the trade-off rather than resolving it by fiat. Watch for this pattern: the extreme-sounding option loses to the
+        collaborative one.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Name the four project phases and the one safety activity that defines each.</div>
+        <div class="a"><b>Planning</b> &mdash; risk assessment and safety protocol development. <b>Execution</b> &mdash;
+        implementing safety measures, training and compliance monitoring. <b>Monitoring and controlling</b> &mdash; ongoing
+        risk assessment, incident investigation and safety performance metrics. <b>Closing</b> &mdash; post-project safety
+        review, lessons learned and archived records. Then the <b>feedback loop</b> back into the next project.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Distinguish the direct and indirect costs of a workplace accident.</div>
+        <div class="a"><b>Direct</b> &mdash; medical expenses, workers' compensation, insurance premiums.
+        <b>Indirect</b> &mdash; lost productivity and project delays. Naming both halves is what turns a half-answer into
+        a full one on cost-efficiency points.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">What is a "safety milestone" and what problem does it solve?</div>
+        <div class="a">A safety objective scheduled <b>alongside the project timeline</b> &mdash; safety checks and audits
+        placed in the programme at defined points. It solves the problem of safety activity being the first thing
+        squeezed when the schedule tightens, because it is now a dated deliverable like any other.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+
+    <div class="discuss">
+      <div class="dl">Discussion &mdash; return to the opening question</div>
+      <ul>
+        <li>At 0:00 the room named hazards that were tolerated. Take one. Walk it through the four phases: at which
+            phase could it have been designed out, and what did it cost to leave it until execution?</li>
+        <li>Lesson 8 claims early integration makes safety cheaper, not more expensive. Is that always true, or only
+            true <i>on average across many projects</i>? What does a project manager with one project and a fixed price
+            actually experience?</li>
+      </ul>
+      <p class="how">Five minutes. The second prompt is the honest version of Q20 &mdash; worth saying out loud even
+      though the exam wants the collaborative answer.</p>
+    </div>
+  </section>
+
+  <!-- ============ 11. LESSON 9 ============ -->
+  <section class="seg" id="seg-11">
+    <div class="seg-head"><span class="seg-time">2:06 &ndash; 2:20</span><span class="seg-dur">14 min</span></div>
+    <h2>Lesson 9 &mdash; Emergency preparedness &amp; incident investigation</h2>
+    <p class="source">Developing emergency response plans &middot; training workers for emergency situations &middot; incident investigation and analysis</p>
+    <span class="exam">Section A Q9, Q12, Q21, Q23 &middot; Section B Q10 (5)</span>
+
+    <div class="block">
+      <div class="block-label">The Emergency Response Plan &mdash; six elements. This is Section B Q10 outright</div>
+      <ol>
+        <li><b>Risk assessment.</b> Identify the emergencies specific to this site. Five named:
+            <b>fires</b> (welding, hot work, flammable materials &mdash; and the risk changes at each stage of
+            construction), <b>electrical accidents</b> (live wires, faulty equipment, temporary power setups),
+            <b>structural failures</b> (scaffolding or building elements collapsing, incomplete structures),
+            <b>hazardous material spills</b> (requiring containment and decontamination), and <b>medical emergencies</b>
+            (falls, cuts, heat stroke, and pre-existing conditions triggered by physical demands).</li>
+        <li><b>Site-specific plans.</b> Shaped by <b>site layout</b> (size and complexity may need multiple routes,
+            especially in high-rise or expansive sites), <b>hazardous zones</b> (storage areas, trenches, scaffolding),
+            <b>worker density</b> (more people needs more resources and accounts for mass movement during evacuation),
+            and <b>access points</b> &mdash; can emergency services actually get in, given roadways, gates and entry points.</li>
+        <li><b>Evacuation procedures.</b> <b>Multiple evacuation routes</b> checked regularly for obstruction;
+            <b>assembly points</b> away from the site, large enough for everyone and safe from secondary hazards such as
+            fire or debris; and <b>roles and responsibilities</b> &mdash; including someone assigned to check restrooms,
+            break areas and other non-obvious locations, so everyone is accounted for.</li>
+        <li><b>Communication protocols.</b> <b>Emergency numbers</b> displayed prominently; a <b>designated coordinator</b>
+            managing communication and the flow of information to emergency services; and <b>two-way communication</b> &mdash;
+            walkie-talkies or phones for workers, loudspeakers or alarms for site-wide announcement.</li>
+        <li><b>First aid and medical support.</b> <b>First aid kits</b> accessible in multiple locations and stocked for
+            the likely injuries; <b>trained personnel</b> in first aid and CPR, with on-site responders for large or
+            remote projects; and <b>access to medical facilities</b> &mdash; nearest hospital identified, transport
+            arranged where the site is remote.</li>
+        <li><b>Regular review and updates.</b> The plan is not static: <b>regular reviews and drills</b> to test it,
+            <b>ongoing training</b> with new workers oriented during onboarding, and <b>adaptation to change</b> &mdash;
+            as more floors are built, the plan must account for <b>vertical evacuation</b> and equipment at higher levels.</li>
+      </ol>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Training for emergencies &mdash; five mechanisms</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:22%">Mechanism</th><th>Content</th></tr>
+          <tr><td><b>Simulation drills</b></td><td>Immerse workers in realistic scenarios without the risk. Types: fire,
+              medical, evacuation, natural disaster, chemical spill. <b>Frequency</b>: regularly &mdash; quarterly or
+              bi-annually &mdash; involving different teams. <b>Post-drill review</b> to identify what to improve.</td></tr>
+          <tr><td><b>Specific training</b></td><td><b>First aid and CPR</b> (chest compressions, choking, burns, cuts,
+              sprains); <b>fire safety</b> (extinguishers, alarms, sprinklers, safe evacuation including for workers with
+              mobility challenges); <b>evacuation procedures</b> for various scenarios; <b>hazardous materials handling</b>
+              aligned to <b>WHMIS</b>; and <b>crisis communication</b> &mdash; what to say to colleagues, responders and
+              authorities.</td></tr>
+          <tr><td><b>Role assignments</b></td><td>Four named roles: <b>Fire Warden</b> (leads fire evacuation, clears
+              areas, checks exits), <b>First-Aid Responder</b> (immediate medical assistance, manages the first-aid
+              station), <b>Evacuation Leader</b> (leads the movement to assembly areas), <b>Emergency Liaison</b> (point
+              of contact for emergency services). <b>Roles are rotated</b> so people can cover more than one.</td></tr>
+          <tr><td><b>Equipment familiarisation</b></td><td>Fire extinguishers &mdash; location, operation, and
+              <b>which type suits which fire</b> (electrical, grease, chemical); first-aid kits; emergency alarms and
+              communication systems; emergency lighting and exit signs for power failure; and emergency PPE.</td></tr>
+          <tr><td><b>Ongoing education</b></td><td>Refresher courses; <b>learning from experience</b> where a real
+              emergency exposed gaps; behavioural reinforcement making preparedness part of the culture; and updates on
+              legislation and best practice.</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Incident investigation &mdash; six stages</div>
+      <ol>
+        <li><b>Initial response.</b> <b>Secure the site</b> &mdash; stop machinery, clear bystanders, control remaining
+            hazards, administer first aid. <b>Preserve evidence</b> &mdash; photographs, secured equipment, witness
+            statements; nothing altered, moved or destroyed unless needed to prevent further risk.</li>
+        <li><b>Incident reporting.</b> Everyone knows the procedure, including for <b>near-misses</b>, and feels able to
+            report <b>without fear of reprisal</b>. Reports capture time, location, people involved and immediate actions.</li>
+        <li><b>Root cause analysis.</b> Goes beyond <i>what happened</i> to <i>why</i>, recognising that incidents usually
+            have <b>multiple contributing factors</b>. Three named tools:
+            <b>the Five Whys</b> (ask "why" five times or more, each answer leading to the next question),
+            <b>Fault Tree Analysis</b> (a diagram mapping how different factors could have combined), and
+            <b>the Fishbone / Ishikawa diagram</b> (categories of contributing factor &mdash; people, processes,
+            equipment, environment).</li>
+        <li><b>Corrective actions.</b> Four types addressing the root cause: <b>equipment maintenance</b>,
+            <b>training updates</b> where human error or lack of knowledge contributed, <b>process changes</b> (workflow
+            modification, new safety checks, new technology), and <b>policy revisions</b>.</li>
+        <li><b>Documentation and reporting.</b> Records of the incident, investigation and corrective actions for
+            regulatory compliance and future reference. A comprehensive report includes a <b>timeline of events</b>, a
+            summary of the investigation, the identified root causes, the corrective actions and recommendations &mdash;
+            clear, factual and accessible to safety officers, management and regulators.</li>
+        <li><b>Continuous improvement.</b> Findings feed into <b>refining emergency response plans</b>,
+            <b>enhancing safety measures</b>, <b>training and awareness</b> using real examples, and
+            <b>monitoring trends</b> over time to target recurring issues.</li>
+      </ol>
+    </div>
+
+    <div class="calc">
+      <h3>Five Whys &mdash; work one incident down to its root</h3>
+      <p class="hint">Type an incident, then answer "why" at each level. The point of the exercise is the shift that
+      happens around the third or fourth why &mdash; from what a <i>person</i> did to what the <i>system</i> allowed.</p>
+      <div class="inputs" style="grid-template-columns:1fr">
+        <div><label for="w0">The incident</label><input id="w0" type="text" value="A worker fell from the second lift of a scaffold."></div>
+      </div>
+      <div class="inputs" style="grid-template-columns:1fr;margin-top:12px">
+        <div><label for="w1">Why 1</label><input id="w1" type="text" value="He was not tied off."></div>
+        <div><label for="w2">Why 2</label><input id="w2" type="text" value="There was no anchor point within reach."></div>
+        <div><label for="w3">Why 3</label><input id="w3" type="text" value="The scaffold was erected without anchor points for that lift."></div>
+        <div><label for="w4">Why 4</label><input id="w4" type="text" value="No one inspected the scaffold before it was handed over for use."></div>
+        <div><label for="w5">Why 5</label><input id="w5" type="text" value="The inspection step is not in the handover procedure and nobody owns it."></div>
+      </div>
+      <div class="outs">
+        <div class="out"><div class="k">Levels answered</div><div class="v" id="oWn">&ndash;</div></div>
+        <div class="out"><div class="k">Root cause type</div><div class="v" id="oWt2">&ndash;</div></div>
+        <div class="out"><div class="k">Corrective action</div><div class="v" id="oWc">&ndash;</div></div>
+      </div>
+      <div class="verdict" id="wV"></div>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself</div>
+      <div class="revealall"><button onclick="revealAll(this)">Reveal all answers in this block</button></div>
+      <div class="qa">
+        <div class="q">Name the three root cause analysis tools and say what distinguishes each.</div>
+        <div class="a"><b>The Five Whys</b> &mdash; iterative questioning, each answer leading to the next why, uncovering
+        layers of cause. <b>Fault Tree Analysis</b> &mdash; a structured diagram mapping how different factors could have
+        combined to produce the incident. <b>Fishbone (Ishikawa) diagram</b> &mdash; sorts contributing factors into
+        categories such as people, processes, equipment and environment.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">What are the two parts of the initial response to an incident?</div>
+        <div class="a"><b>Securing the site</b> &mdash; stopping machinery, clearing bystanders, controlling hazards and
+        giving first aid, so no further harm occurs. <b>Preserving evidence</b> &mdash; photographs, secured equipment and
+        witness statements, with nothing altered, moved or destroyed unless necessary to prevent further risk.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Four emergency roles are named. What are they?</div>
+        <div class="a"><b>Fire Warden</b>, <b>First-Aid Responder</b>, <b>Evacuation Leader</b> and <b>Emergency Liaison</b>.
+        The lesson adds that roles should be <b>rotated</b> so workers are familiar with more than one responsibility.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Why must an ERP be revised as a high-rise build progresses?</div>
+        <div class="a">Because the plan must adapt to changes on site. The lesson's own example: as more floors are
+        constructed, the plan has to account for <b>vertical evacuation</b> and for emergency equipment positioned at
+        higher levels. A plan written for a two-storey frame does not evacuate a twelfth floor.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Section A Q12 and Q21 both concern incidents. What is the single idea they both test?</div>
+        <div class="a">That the response to an incident is a <b>thorough investigation and analysis</b> whose purpose is
+        <b>to identify causes and prevent similar incidents in future</b> &mdash; not to assign blame to workers and not to
+        conceal it. Every distractor on both questions is a form of blaming or hiding.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+
+    <div class="discuss">
+      <div class="dl">Discussion &mdash; the question written on the board at 0:50</div>
+      <ul>
+        <li>Return to it: where is the line between a disciplinable breach and a reportable mistake? Now that you have
+            Lesson 9's "without fear of reprisal" and Lesson 3's disciplinary ladder in front of you, write the rule
+            your organisation would actually publish. One sentence.</li>
+        <li>The Five Whys exercise above ends at a procedure with no owner. Most real investigations stop at why 2 &mdash;
+            "he was not tied off" &mdash; and the corrective action is retraining. Why do investigations stop early, and
+            what would make them go further?</li>
+        <li>Near-miss reporting is required by Lessons 1, 3, 4, 5 and 9. Yet on most sites it is the first thing to
+            lapse. What is the actual cost to a worker of filing one?</li>
+      </ul>
+      <p class="how">Eight minutes, whole room. This is the richest discussion of the session &mdash; it ties the whole
+      module together and it is exactly what Section B Q9 rewards.</p>
+    </div>
+  </section>
+
+  <!-- ============ 12. SECTION A CLINIC ============ -->
+  <section class="seg" id="seg-12">
+    <div class="seg-head"><span class="seg-time">2:20 &ndash; 2:34</span><span class="seg-dur">14 min</span></div>
+    <h2>Section A clinic &mdash; the 25 multiple choice questions</h2>
+    <p class="source">25 marks &middot; 31% of the paper &middot; one mark each, no partial credit</p>
+
+    <div class="block">
+      <div class="block-label">The distractor pattern &mdash; read this once and Section A takes 20 minutes</div>
+      <p>Across all twenty-five questions the wrong options are built from a small set of moves. Learn them and you can
+      eliminate three options before you have finished reading the stem.</p>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:24%">Distractor type</th><th style="width:38%">What it looks like</th><th>Appears in</th></tr>
+          <tr><td><b>The explicit negation</b></td><td>"To ignore safety regulations", "not documenting near misses",
+              "avoiding safety inspections", "by excluding safety professionals".</td>
+              <td>Nearly every question. Usually two of the four options.</td></tr>
+          <tr><td><b>Blame the workers</b></td><td>"To blame workers for accidents."</td>
+              <td>Q1, Q6, Q10, Q15, Q18, Q21 &mdash; always wrong, in every context.</td></tr>
+          <tr><td><b>Cost or delay framing</b></td><td>"To increase project costs", "it delays project completion",
+              "training increases project costs".</td>
+              <td>Q1, Q13, Q15, Q22, Q24 &mdash; always wrong. The module's position is that safety <i>reduces</i> cost.</td></tr>
+          <tr><td><b>The over-extreme true-sounding option</b></td><td>"By prioritising safety over project deadlines and
+              budgets" &mdash; defensible, but not what the question asks.</td>
+              <td>Q20. The collaborative option wins over the absolutist one.</td></tr>
+          <tr><td><b>The narrow-scope option</b></td><td>"Keeping records only for major incidents", "to comply with
+              regulatory requirements" where a broader purpose is wanted.</td>
+              <td>Q3, Q11. Compliance is a <i>reason</i>, not the <i>primary goal</i>.</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">The twenty-five questions mapped to their lesson</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:9%">Q</th><th style="width:40%">Topic</th><th style="width:16%">Lesson</th><th>The idea being tested</th></tr>
+          <tr><td>1</td><td>Purpose of hazard identification and risk assessment</td><td>L2</td><td>Identify dangers, assess likelihood and severity.</td></tr>
+          <tr><td>2</td><td>Which is NOT a common hazard</td><td>L1, L2</td><td>The named hazard list: falls, electrical, hazardous substances.</td></tr>
+          <tr><td>3</td><td>Key element of safety documentation</td><td>L3</td><td>Regularly updating safety procedures.</td></tr>
+          <tr><td>4</td><td>What SMS stands for</td><td>L4</td><td>Safety Management Systems.</td></tr>
+          <tr><td>5</td><td>Leadership and safety culture</td><td>L5</td><td>Set a positive example and prioritise safety.</td></tr>
+          <tr><td>6</td><td>Purpose of case study analysis</td><td>L6</td><td>Learn from past incidents, improve measures.</td></tr>
+          <tr><td>7</td><td>Essential aspect of legal compliance</td><td>L7</td><td>Understanding relevant legislation and regulations.</td></tr>
+          <tr><td>8</td><td>Integrating H&amp;S into project management</td><td>L8</td><td>Collaboration between safety professionals and PMs.</td></tr>
+          <tr><td>9</td><td>Crucial aspect of emergency preparedness</td><td>L9</td><td>Training workers for emergency situations.</td></tr>
+          <tr><td>10</td><td>Purpose of continuous improvement and monitoring</td><td>L4</td><td>Identify areas for improvement, ensure ongoing safety.</td></tr>
+          <tr><td>11</td><td>Primary goal of a safety plan</td><td>L3</td><td>Compliance with regulatory requirements (as keyed).</td></tr>
+          <tr><td>12</td><td>What to do after an incident</td><td>L9</td><td>Thorough investigation and analysis.</td></tr>
+          <tr><td>13</td><td>Role of regulatory compliance</td><td>L1, L7</td><td>Helps ensure a safe work environment.</td></tr>
+          <tr><td>14</td><td>Communication and safety awareness</td><td>L5</td><td>Clear instructions and information about procedures.</td></tr>
+          <tr><td>15</td><td>Purpose of risk management strategies</td><td>L2</td><td>Identify, assess and mitigate potential risks.</td></tr>
+          <tr><td>16</td><td>Benefit of documentation and record-keeping</td><td>L3</td><td>Provides a record of procedures and incidents.</td></tr>
+          <tr><td>17</td><td>Historical perspective on safety management</td><td>L1</td><td>Practices evolved over time to address industry needs.</td></tr>
+          <tr><td>18</td><td>Role of safety leadership</td><td>L5</td><td>Set a positive example and prioritise safety.</td></tr>
+          <tr><td>19</td><td>Primary focus of an SMS</td><td>L4</td><td>Ongoing safety and continuous improvement.</td></tr>
+          <tr><td>20</td><td>Balancing safety with deadlines and budgets</td><td>L8</td><td>Collaborate and consider safety in planning.</td></tr>
+          <tr><td>21</td><td>Purpose of incident investigation</td><td>L9</td><td>Identify causes, prevent recurrence.</td></tr>
+          <tr><td>22</td><td>Role of training in safety awareness</td><td>L5</td><td>Educates workers on procedures and best practice.</td></tr>
+          <tr><td>23</td><td>Importance of emergency response plans</td><td>L9</td><td>Preparedness and quick response.</td></tr>
+          <tr><td>24</td><td>Benefit of legal and regulatory compliance</td><td>L7</td><td>Safe work environment, reduced risks.</td></tr>
+          <tr><td>25</td><td>Purpose of analysing best practices</td><td>L6</td><td>Learn from successful approaches, improve measures.</td></tr>
+        </table>
+      </div>
+      <p style="font-size:14.5px;margin-top:10px"><b>Note Q11.</b> It asks the "primary goal of developing a safety plan"
+      and offers "to minimise safety concerns" and "to comply with regulatory requirements". Lesson 3's plan is built to
+      do both &mdash; it sets measurable objectives <i>and</i> aligns them with legal standards &mdash; but the keyed answer
+      is <b>compliance</b>. Where two options are both defensible, pick the one stated in the lesson's own words.</p>
+    </div>
+
+    <div class="discuss">
+      <div class="dl">Discussion &mdash; and a drill</div>
+      <ul>
+        <li>Cover the right-hand column of the table above. Go round the room: each person takes a question number,
+            states the lesson it comes from and the answer, in under ten seconds. Anyone who hesitates passes to the
+            next person and the room says which lesson to reread.</li>
+        <li>Four questions (5 and 18, 6 and 25) are near-duplicates with the same answer. What does that tell you about
+            what the examiner thinks the module's central claims are?</li>
+      </ul>
+      <p class="how">Rapid fire. Ten minutes covers all twenty-five with discussion.</p>
+    </div>
+  </section>
+
+  <!-- ============ 13. SECTION B CLINIC ============ -->
+  <section class="seg" id="seg-13">
+    <div class="seg-head"><span class="seg-time">2:34 &ndash; 2:58</span><span class="seg-dur">24 min</span></div>
+    <h2>Section B clinic &mdash; all ten short questions</h2>
+    <p class="source">55 marks &middot; 69% of the paper &middot; marks allocated per point</p>
+
+    <div class="block">
+      <div class="block-label">How to read a mark allocation</div>
+      <ul>
+        <li><b>The bracketed number is an instruction.</b> A (5) wants five distinct points. Writing three beautifully
+            caps you at three marks; writing eight hurriedly wastes the minutes you need for the (10).</li>
+        <li><b>Where the question names a count, the marks divide by it.</b> Q1 says "three common hazards and
+            strategies for mitigating each" for (6) &mdash; that is 2 marks per hazard: one for naming, one for mitigating.
+            Q3 says "two key components" for (4) &mdash; 2 marks each: name and explain the importance.</li>
+        <li><b>Verbs matter.</b> <i>Identify</i> wants a list. <i>Describe</i> and <i>explain</i> want a sentence each.
+            <i>Evaluate</i> (Q4, Q8) wants a judgement &mdash; say what the framework or system does well <i>and</i> where it
+            falls short. <i>Analyse</i> and <i>propose</i> (Q9) wants causes <i>and</i> matched actions.</li>
+        <li><b>Q5 and Q1 overlap deliberately.</b> Q1 wants three hazards with mitigation (6); Q5 wants common hazards
+            and risks identified (5). Do not write the same answer twice &mdash; use Q5 for <b>breadth</b> (the five
+            hazard sources and the full named list) and Q1 for <b>depth</b> on three.</li>
+      </ul>
+      <p style="margin-top:12px;font-size:14.5px">Each card below gives the question, its marks, the number of points to
+      make, and a skeleton. Try the answer first, then open the skeleton.</p>
+      <div class="revealall"><button onclick="revealAllModels(this)">Reveal every answer skeleton</button></div>
+    </div>
+
+    <div class="model">
+      <div class="mh"><div class="mq">1. Identify three common hazards in construction projects and explain strategies for mitigating each hazard.</div><div class="mk">6 marks</div></div>
+      <div class="ml">Structure &mdash; 3 hazards &times; 2 marks (name + mitigate)</div>
+      <div class="plan">
+        <ol>
+          <li><b>Falls from heights</b> &mdash; the leading cause of construction injuries and fatalities; caused by work
+              on ladders, roofs and scaffolds, unprotected edges, improper scaffolding and inadequate fall protection.
+              <i>Mitigate:</i> guardrails, safety nets and hole covers at every open edge; personal fall arrest systems
+              with harness, lanyard and anchor point; certified scaffold erection and regular inspection; working-at-heights
+              training with a rescue plan.</li>
+          <li><b>Electrical hazards</b> &mdash; risk of electrocution, burns and fire from contact with live wires, faulty
+              or poorly maintained equipment, improper tool use near water, and lack of grounding.
+              <i>Mitigate:</i> lockout/tagout before work on circuits; equipment grounding and GFCIs; inspection and
+              removal of damaged tools; training in hazard recognition.</li>
+          <li><b>Hazardous substances</b> &mdash; asbestos (asbestosis, lung cancer, mesothelioma), lead, silica dust
+              (silicosis, incurable), VOCs, and improper storage causing spills and exposure.
+              <i>Mitigate:</i> substitution with water-based or low-VOC products; wet cutting and local exhaust
+              ventilation for silica; respirators and correct PPE; WHMIS labelling, Safety Data Sheets and training;
+              controlled storage and spill procedures.</li>
+        </ol>
+        <p style="font-size:13.5px;color:var(--muted);margin-top:8px"><b>Trap:</b> naming three hazards and then giving
+        one generic mitigation paragraph. The marks are paired &mdash; each hazard needs its own control.</p>
+      </div>
+      <button onclick="toggleModel(this)">Show skeleton</button>
+    </div>
+
+    <div class="model">
+      <div class="mh"><div class="mq">2. Explain the steps involved in developing a safety plan for a construction project.</div><div class="mk">5 marks</div></div>
+      <div class="ml">Structure &mdash; 5 steps, each named and explained in a sentence</div>
+      <div class="plan">
+        <ol>
+          <li><b>Identify hazards</b> &mdash; initial and ongoing site assessments covering falling objects, machinery,
+              electrical hazards, slips and trips and hazardous substances, engaging workers and supervisors who have
+              firsthand knowledge.</li>
+          <li><b>Set measurable objectives</b> &mdash; zero fatalities, a target reduction in recordable incidents, 100%
+              PPE compliance; aligned with legal and organisational standards.</li>
+          <li><b>Assess and prioritise risk</b> &mdash; a risk matrix on severity and likelihood, categorising hazards as
+              low, medium or high, addressing high-priority risks first, documenting all findings.</li>
+          <li><b>Select control measures</b> &mdash; applying the hierarchy of controls: elimination, substitution,
+              engineering controls, administrative controls, PPE.</li>
+          <li><b>Prepare for emergencies, train, assign responsibility and monitor</b> &mdash; a site-specific emergency
+              response plan with drills; training extended to subcontractors; a designated Safety Officer; and
+              continuous inspections, audits, incident and near-miss reporting that feed back into updating the plan.</li>
+        </ol>
+        <p style="font-size:13.5px;color:var(--muted);margin-top:8px">The lesson gives eight steps. With five marks,
+        give five, keeping the last four compressed as above &mdash; or give all eight briefly, which also scores. Never
+        give fewer than five.</p>
+      </div>
+      <button onclick="toggleModel(this)">Show skeleton</button>
+    </div>
+
+    <div class="model">
+      <div class="mh"><div class="mq">3. Describe two key components of a safety management system (SMS) and explain their importance in ensuring construction site safety.</div><div class="mk">4 marks</div></div>
+      <div class="ml">Structure &mdash; 2 components &times; 2 marks (describe + justify)</div>
+      <div class="plan">
+        <ul>
+          <li><b>Hazard Identification and Risk Assessment (HIRA).</b> The systematic identification of workplace hazards
+              and assessment of their risks, using tools such as JHA, FMEA and risk matrices.
+              <i>Importance:</i> it is the core element on which every control depends &mdash; without it, safety effort is
+              allocated by guesswork and the most serious risks may go untreated. It is what lets an organisation
+              <b>prioritise</b> elimination and mitigation.</li>
+          <li><b>Monitoring, auditing and evaluation.</b> Regular inspections, behaviour-based observations, scheduled
+              audits and performance review against regulatory and organisational benchmarks.
+              <i>Importance:</i> it is the only mechanism that tells the organisation whether its controls are actually
+              working; it finds gaps before an incident does, and keeps the SMS relevant as the site, the workforce and
+              the regulations change.</li>
+        </ul>
+        <p style="font-size:13.5px;color:var(--muted);margin-top:8px">Any two of the seven work &mdash; policies and
+        objectives, HIRA, safety planning and controls, training and competence, communication and reporting, monitoring
+        and auditing, safety culture and leadership. Pick the two you can justify in a sentence.</p>
+      </div>
+      <button onclick="toggleModel(this)">Show skeleton</button>
+    </div>
+
+    <div class="model">
+      <div class="mh"><div class="mq">4. Evaluate the legal and regulatory frameworks governing health and safety in construction.</div><div class="mk">5 marks</div></div>
+      <div class="ml">Structure &mdash; name the frameworks, then <i>evaluate</i>: what they achieve and where they fall short</div>
+      <div class="plan">
+        <ol>
+          <li><b>OHSA</b> &mdash; the foundational statute. Establishes the employer's duty to provide a safe workplace,
+              workers' rights to refuse unsafe work and to be informed of hazards, the requirement for safety
+              representatives or joint committees, and mandated workplace inspections.</li>
+          <li><b>Construction-specific standards</b> &mdash; fall protection, excavation and trenching (shoring and
+              shielding against cave-ins), and demolition. These target the activities that produce most fatalities.</li>
+          <li><b>Building codes and environmental regulation</b> &mdash; structural integrity, fire safety, electrical
+              safety and accessibility; plus hazardous material disposal, emissions control and site contamination.
+              They protect future occupants and the surrounding community, not only the workforce.</li>
+          <li><b>WHMIS</b> &mdash; labels, Safety Data Sheets and worker training, giving a national standard for hazard
+              communication on chemicals.</li>
+          <li><b>Evaluation.</b> Strengths: the framework is comprehensive, it assigns duties across employer, contractor
+              and worker, and it is enforceable &mdash; penalties escalate from fines and stop-work orders to licence
+              revocation and criminal charges, which gives it real weight. Limitations: regulation is <b>jurisdictionally
+              fragmented</b> (in Canada each province has its own OHS Act), it sets a <b>minimum standard</b> rather than
+              best practice, it is enforced <b>after the fact</b> by inspection, and compliance on paper can diverge from
+              practice on site &mdash; which is why voluntary systems such as <b>ISO 45001</b> and an internal SMS exist on
+              top of it.</li>
+        </ol>
+        <p style="font-size:13.5px;color:var(--muted);margin-top:8px"><b>This is where "evaluate" earns its marks.</b>
+        A list of five statutes with no judgement is a 3. The fifth point &mdash; strengths against limitations &mdash; is
+        what takes it to 5.</p>
+      </div>
+      <button onclick="toggleModel(this)">Show skeleton</button>
+    </div>
+
+    <div class="model">
+      <div class="mh"><div class="mq">5. Identify common hazards and risks in construction projects.</div><div class="mk">5 marks</div></div>
+      <div class="ml">Structure &mdash; breadth, not depth. Five distinct hazards, or the five sources plus examples</div>
+      <div class="plan">
+        <p>Open with the framework, then the list &mdash; this distinguishes it from Q1:</p>
+        <ul>
+          <li><b>The five sources of hazard</b>: physical, chemical, biological, ergonomic and psychosocial.</li>
+          <li><b>Falls</b> &mdash; from heights, unprotected edges, improper scaffolding; the leading cause of injuries
+              and fatalities.</li>
+          <li><b>Electrical hazards</b> &mdash; live wires, faulty equipment, improper tool use, lack of grounding.</li>
+          <li><b>Hazardous substances</b> &mdash; asbestos, lead, silica dust, VOCs; both acute and chronic health effects.</li>
+          <li><b>Machinery and equipment</b> &mdash; entanglements, rollovers, struck-by injuries, falling objects.</li>
+          <li><b>Slips and trips</b> &mdash; uneven surfaces and poor housekeeping; plus noise and ergonomic strain, and
+              the psychosocial risks of fatigue and stress now recognised as safety factors.</li>
+        </ul>
+        <p style="font-size:13.5px;color:var(--muted);margin-top:8px">Six items for five marks gives you a margin. Keep
+        each to one line &mdash; the mark is for identification, not explanation. Save the detail for Q1.</p>
+      </div>
+      <button onclick="toggleModel(this)">Show skeleton</button>
+    </div>
+
+    <div class="model">
+      <div class="mh"><div class="mq">6. Develop strategies for integrating health and safety into construction project management processes.</div><div class="mk">5 marks</div></div>
+      <div class="ml">Structure &mdash; the four project phases, plus the feedback loop. Five points, perfectly</div>
+      <div class="plan">
+        <ol>
+          <li><b>Planning</b> &mdash; conduct risk assessment covering environmental, site-specific, activity and
+              worker-related risks; set health and safety objectives aligned with project goals; develop safety protocols
+              and SOPs from the identified risks; and hold a pre-construction safety review during design.</li>
+          <li><b>Execution</b> &mdash; deliver safety training to all team members, subcontractors and vendors with
+              regular toolbox talks; monitor compliance through inspections and audits; and put emergency procedures in
+              place and drill them.</li>
+          <li><b>Monitoring and controlling</b> &mdash; reassess risk continuously as new hazards emerge; operate incident
+              reporting with root cause analysis; and track safety performance metrics such as accident rates and
+              near-miss reports.</li>
+          <li><b>Closing</b> &mdash; conduct a post-project safety review against the objectives, record it in the closure
+              report, capture lessons learned, and archive safety records.</li>
+          <li><b>Continuous improvement</b> &mdash; feed those lessons into the protocols of the next project, with
+              resources, budget and time for safety allocated in the plan from the outset, and the safety professional
+              and project manager collaborating at every phase rather than consulting at the end.</li>
+        </ol>
+      </div>
+      <button onclick="toggleModel(this)">Show skeleton</button>
+    </div>
+
+    <div class="model">
+      <div class="mh"><div class="mq">7. Demonstrate effective communication and leadership skills in promoting a culture of safety.</div><div class="mk">5 marks</div></div>
+      <div class="ml">Structure &mdash; split the question: leadership behaviours and communication strategies</div>
+      <div class="plan">
+        <p><b>Leadership (two to three points):</b></p>
+        <ul>
+          <li><b>Set clear expectations</b> &mdash; measurable safety goals, and an explicit statement that safety takes
+              precedence over production deadlines and cost-cutting.</li>
+          <li><b>Lead by example</b> &mdash; wear PPE, follow protocols, attend drills and toolbox talks; visible
+              commitment is what makes safety credible to the workforce.</li>
+          <li><b>Allocate resources and recognise contribution</b> &mdash; quality PPE, training, safety technology and
+              <i>time</i> for inspections; formal recognition for workers who identify hazards or intervene.</li>
+        </ul>
+        <p><b>Communication (two to three points):</b></p>
+        <ul>
+          <li><b>Regular structured communication</b> &mdash; toolbox talks before shifts, scheduled safety briefings,
+              daily huddles on immediate risks.</li>
+          <li><b>Clear, actionable, consistent messaging</b> &mdash; plain language, uniform terminology, step-by-step
+              instructions rather than general advice; reinforced with site-specific signage, infographics and
+              multilingual materials or pictograms.</li>
+          <li><b>Two-way channels</b> &mdash; a no-blame reporting system with anonymous options, suggestion schemes and
+              mobile reporting, with visible action on what is reported so workers see their input matters; plus
+              <b>stop-work authority</b> so any worker can halt an unsafe process without fear of reprisal.</li>
+        </ul>
+      </div>
+      <button onclick="toggleModel(this)">Show skeleton</button>
+    </div>
+
+    <div class="model">
+      <div class="mh"><div class="mq">8. Evaluate the effectiveness of safety management systems and procedures in construction projects.</div><div class="mk">5 marks</div></div>
+      <div class="ml">Structure &mdash; how effectiveness is measured, then a judgement on what works and what limits it</div>
+      <div class="plan">
+        <ol>
+          <li><b>How effectiveness is monitored</b> &mdash; regular inspections and walkthroughs, formal audits against
+              regulatory and organisational benchmarks, and behaviour-based safety observations of how protocols are
+              followed in practice.</li>
+          <li><b>How it is measured</b> &mdash; safety KPIs such as accident rates, frequency of inspections and compliance
+              scores; incident tracking covering injuries, near-misses and equipment malfunctions; and trend analysis
+              using historical data to predict and pre-empt risk.</li>
+          <li><b>Evidence that SMS works</b> &mdash; documented benefits are regulatory compliance, fewer incidents,
+              cost savings on medical expenses, compensation and downtime, improved productivity and morale, and
+              enhanced reputation and stakeholder trust.</li>
+          <li><b>What limits effectiveness</b> &mdash; an SMS is only as good as its use: a system documented but not
+              enforced changes nothing; KPIs are mostly <b>lagging</b> indicators that report failure after it happens;
+              incident-rate targets can <b>suppress reporting</b> rather than improve safety; and without visible
+              leadership commitment and resource allocation, compliance becomes a paper exercise.</li>
+          <li><b>What makes it effective</b> &mdash; it must be <b>dynamic</b>: feedback mechanisms that workers trust,
+              corrective actions with assigned owners and deadlines, policy review in response to incidents and
+              regulatory change, refresher and customised training, and leadership that participates visibly.</li>
+        </ol>
+      </div>
+      <button onclick="toggleModel(this)">Show skeleton</button>
+    </div>
+
+    <div class="model">
+      <div class="mh"><div class="mq">9. Analyze a real-world case study involving health and safety challenges in construction, and propose effective strategies for addressing those challenges.</div><div class="mk">10 marks</div></div>
+      <div class="ml">Structure &mdash; the biggest question on the paper. Roughly 5 marks analysis, 5 marks proposals</div>
+      <div class="plan">
+        <p><b>Use the lesson's own case &mdash; the scaffolding collapse &mdash; and give it the three-part shape, then go beyond it.</b></p>
+        <p><b>Part 1: the incident and its analysis (about 5 marks)</b></p>
+        <ol>
+          <li><b>Incident.</b> A scaffolding collapse on a high-rise construction site, with workers at height.</li>
+          <li><b>Immediate findings.</b> Three root causes: <b>lack of proper inspections</b> &mdash; the scaffold was not
+              checked before or during use; <b>use of substandard materials</b> &mdash; components that did not meet the
+              required specification; and <b>inadequate training</b> &mdash; erectors and users not competent in safe
+              scaffold practice.</li>
+          <li><b>Root cause analysis.</b> Apply the Five Whys or a fishbone diagram to show these are system failures,
+              not individual error: no inspection step owned in the handover procedure (process), no material
+              certification requirement in the subcontract (procurement), no competence verification at onboarding
+              (people), and schedule pressure discouraging a pre-use check (environment).</li>
+          <li><b>Map each failure to the system that should have caught it</b> &mdash; HIRA failed to flag scaffold
+              integrity; safety planning and controls failed to specify certified materials; training and competence
+              development failed; and monitoring and auditing failed to detect any of the three.</li>
+          <li><b>Consequences.</b> Injury or fatality; regulatory investigation with fines and a stop-work order;
+              project delay and rework cost; potential licence or liability exposure under the duty of care owed by
+              employer and contractor alike.</li>
+        </ol>
+        <p><b>Part 2: proposed strategies (about 5 marks) &mdash; one per finding, plus systemic</b></p>
+        <ol>
+          <li><b>Enhanced inspection protocols</b> &mdash; mandatory pre-use and periodic scaffold inspection by a
+              competent person, tagged and logged, with a named owner in the handover procedure.</li>
+          <li><b>Mandatory certified materials</b> &mdash; specification and verification of scaffold components written
+              into subcontract terms, with supplier certification checked on delivery.</li>
+          <li><b>Comprehensive worker training</b> &mdash; competence-based training and certification for scaffold
+              erection and for working at heights, verified at onboarding and refreshed, extended to subcontractors.</li>
+          <li><b>Strengthen the control hierarchy</b> &mdash; where possible eliminate the exposure (prefabricated or
+              ground-assembled components, mobile elevating work platforms instead of scaffold), then engineering
+              controls (guardrails, nets), then fall arrest as the last line.</li>
+          <li><b>Culture and reporting</b> &mdash; stop-work authority so any worker can halt use of a suspect scaffold
+              without reprisal, near-miss reporting to catch the sway before the collapse, and visible leadership
+              engagement, since sites with preemptive safety cultures experience fewer incidents.</li>
+        </ol>
+        <p style="font-size:13.5px;color:var(--muted);margin-top:8px"><b>The structural mark:</b> every proposal must
+        answer a finding you identified. A list of generic good practice unconnected to the analysis loses half the
+        question. Pair them explicitly &mdash; "because inspections were not carried out, I propose&hellip;".</p>
+      </div>
+      <button onclick="toggleModel(this)">Show skeleton</button>
+    </div>
+
+    <div class="model">
+      <div class="mh"><div class="mq">10. Discuss the importance of emergency preparedness and response in construction projects, and outline key elements of an effective emergency response plan.</div><div class="mk">5 marks</div></div>
+      <div class="ml">Structure &mdash; two halves. Importance first (1&ndash;2 marks), then the elements (3&ndash;4 marks)</div>
+      <div class="plan">
+        <p><b>Importance:</b> construction sites carry unavoidable residual risk &mdash; fire, electrical accidents,
+        structural failure, hazardous spills and medical emergencies &mdash; and the site itself changes daily. Preparedness
+        ensures a quick, coordinated response that minimises harm, limits damage and delay, satisfies the legal duty of
+        care, and prevents confusion when minutes matter. It is also a regulatory requirement and part of every SMS.</p>
+        <p><b>Key elements:</b></p>
+        <ol>
+          <li><b>Site-specific risk assessment</b> &mdash; identifying the emergencies this site can produce: fires from
+              hot work, electrical accidents, structural collapse, chemical spills, medical emergencies.</li>
+          <li><b>Evacuation procedures</b> &mdash; multiple routes kept clear, assembly points away from secondary hazards
+              and large enough for everyone, and assigned roles including someone to sweep non-obvious locations so all
+              are accounted for.</li>
+          <li><b>Communication protocols</b> &mdash; emergency numbers displayed, a designated coordinator managing
+              information flow to emergency services, and two-way communication by radio or phone plus site-wide alarms.</li>
+          <li><b>First aid and medical support</b> &mdash; accessible stocked kits in multiple locations, trained first aid
+              and CPR responders, and identified access to the nearest medical facility with transport arranged for
+              remote sites.</li>
+          <li><b>Training, drills and review</b> &mdash; simulation drills run regularly with post-drill review, emergency
+              roles assigned and rotated (fire warden, first-aid responder, evacuation leader, emergency liaison),
+              new workers oriented at onboarding, and the plan updated as the site changes &mdash; including vertical
+              evacuation as the building rises.</li>
+        </ol>
+      </div>
+      <button onclick="toggleModel(this)">Show skeleton</button>
+    </div>
+
+    <div class="discuss">
+      <div class="dl">Discussion &mdash; peer marking</div>
+      <ul>
+        <li>Pick question 4 or question 8 &mdash; the two "evaluate" questions. Everyone writes an answer in eight
+            minutes, closed book. Swap and mark against the skeleton, awarding a mark per distinct point.</li>
+        <li>Then the useful part: for every answer that scored 3 rather than 5, name what was missing. In almost every
+            case it will be the same thing &mdash; <b>the judgement</b>. Listing is not evaluating.</li>
+      </ul>
+      <p class="how">Twelve minutes including the marking. If time is short, do it on Q4 only.</p>
+    </div>
+  </section>
+
+  <!-- ============ 14. CLOSE ============ -->
+  <section class="seg" id="seg-14">
+    <div class="seg-head"><span class="seg-time">2:58 &ndash; 3:00</span><span class="seg-dur">2 min</span></div>
+    <h2>Close &mdash; what to do next</h2>
+
+    <div class="block">
+      <div class="block-label">The lists that carry the paper</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:38%">List</th><th style="width:14%">Length</th><th>Where it pays</th></tr>
+          <tr><td>Hierarchy of controls</td><td>5</td><td>Q1, Q2, Q5 &mdash; and it frames any mitigation answer</td></tr>
+          <tr><td>Steps of a safety plan</td><td>8</td><td>Q2 outright</td></tr>
+          <tr><td>SMS components</td><td>7</td><td>Q3, Q8</td></tr>
+          <tr><td>Sources of hazard (physical&hellip;psychosocial)</td><td>5</td><td>Q5, and it opens Q1</td></tr>
+          <tr><td>Key safety documents</td><td>6 + retention policy</td><td>MCQ Q3, Q16; supports Q4 and Q8</td></tr>
+          <tr><td>Legislative frameworks</td><td>6</td><td>Q4 outright</td></tr>
+          <tr><td>Project phases + feedback loop</td><td>4 + 1</td><td>Q6 outright</td></tr>
+          <tr><td>Leadership behaviours / communication strategies</td><td>6 / 8</td><td>Q7</td></tr>
+          <tr><td>ERP elements</td><td>6</td><td>Q10 outright</td></tr>
+          <tr><td>Root cause tools / incident stages</td><td>3 / 6</td><td>Q9, MCQ Q12 and Q21</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Four things to do before the test</div>
+      <ol>
+        <li><b>Write the ten lists above from memory</b> on one side of paper. Whatever you cannot produce is the only
+            revision you still need.</li>
+        <li><b>Work the 90-question quiz</b> for coverage &mdash; ten questions per lesson, each with an explanation.</li>
+        <li><b>Write Q9 once, in full, under time.</b> Ten marks is an eighth of the paper and it is the only question
+            that rewards structure over recall. Pair every proposal to a finding.</li>
+        <li><b>Rehearse the time budget.</b> Twenty-five minutes on Section A leaves eighty-five for fifty-five marks
+            &mdash; about a minute and a half per mark. Keep moving; an unanswered (5) costs more than a thin one.</li>
+      </ol>
+    </div>
+
+    <div class="linkrow">
+      <a href="010-cmd-lessons-1-9-quiz.html">Take the 90-question quiz &rarr;</a>
+      <a href="index.html">&larr; Course hub</a>
+    </div>
+  </section>
+
+</div>
+
+<div class="bottom-nav"><a class="home-link on-paper" href="index.html">&larr; Back to course hub</a></div>
+
+<footer>
+  <div class="wrap">
+    <b>010-CMD Construction Health &amp; Safety.</b> A three-hour review session built from the nine lesson documents
+    and the 010-CMD test paper. Content and terminology follow the lesson sources; the 5&times;5 risk matrix banding and
+    the worked Five Whys are illustrative teaching conventions, not quotations from the lessons. Press Ctrl+P to print
+    it as study notes with every answer and skeleton shown.
+  </div>
+</footer>
+
+<script>
+const SEGMENTS = [
+  {id:'seg-0',  title:'Opening — how the paper is built',                       mins:6},
+  {id:'seg-1',  title:'Lesson 1 — Introduction to construction H&S',            mins:14},
+  {id:'seg-2',  title:'Lesson 2 — Hazard identification & risk assessment',     mins:16},
+  {id:'seg-3',  title:'Lesson 3 — Safety planning & compliance',                mins:14},
+  {id:'seg-4',  title:'Break',                                                  mins:6},
+  {id:'seg-5',  title:'Lesson 4 — Safety management systems',                   mins:14},
+  {id:'seg-6',  title:'Lesson 5 — Safety leadership & communication',           mins:12},
+  {id:'seg-7',  title:'Lesson 6 — Case studies & best practices',               mins:10},
+  {id:'seg-8',  title:'Lesson 7 — Legal & regulatory compliance',               mins:14},
+  {id:'seg-9',  title:'Break',                                                  mins:8},
+  {id:'seg-10', title:'Lesson 8 — Project management integration',              mins:12},
+  {id:'seg-11', title:'Lesson 9 — Emergency preparedness & investigation',      mins:14},
+  {id:'seg-12', title:'Section A clinic — the 25 multiple choice questions',    mins:14},
+  {id:'seg-13', title:'Section B clinic — all ten short questions',             mins:24},
+  {id:'seg-14', title:'Close — what to do next',                                mins:2}
+];
+
+const TOTAL = SEGMENTS.reduce((s,x)=>s+x.mins,0) * 60;
+
+function fmt(sec){
+  const h = Math.floor(sec/3600), m = Math.floor(sec/60)%60, s = sec%60;
+  return h+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+function fmtm(sec){
+  const h = Math.floor(sec/3600), m = Math.floor(sec/60)%60;
+  return h+':'+String(m).padStart(2,'0');
+}
+
+/* ---- build the agenda from the same data, so the two can never disagree ---- */
+(function buildAgenda(){
+  const list = document.getElementById('agenda-list');
+  let at = 0;
+  SEGMENTS.forEach(seg=>{
+    const start = at, end = at + seg.mins*60;
+    at = end;
+    const li = document.createElement('li');
+    li.innerHTML = `<span class="t">${fmtm(start)} – ${fmtm(end)}</span>`
+                 + `<a href="#${seg.id}">${seg.title}</a>`
+                 + `<span class="d">${seg.mins} min</span>`;
+    list.appendChild(li);
+  });
+})();
+
+let elapsed = 0, running = false, ticker = null;
+
+function toggleTimer(){
+  running = !running;
+  document.getElementById('btn-start').textContent = running ? 'Pause' : 'Start';
+  if(running){
+    ticker = setInterval(()=>{ elapsed++; render(); }, 1000);
+  } else {
+    clearInterval(ticker);
+  }
+}
+
+function resetTimer(){
+  clearInterval(ticker);
+  running = false; elapsed = 0;
+  document.getElementById('btn-start').textContent = 'Start';
+  render();
+}
+
+function currentIndex(){
+  let at = 0;
+  for(let i=0;i<SEGMENTS.length;i++){
+    at += SEGMENTS[i].mins*60;
+    if(elapsed < at) return i;
+  }
+  return SEGMENTS.length - 1;
+}
+
+function jumpToActive(){
+  document.getElementById(SEGMENTS[currentIndex()].id)
+          .scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function render(){
+  document.getElementById('clock').textContent = fmt(Math.min(elapsed, TOTAL));
+  document.getElementById('bar').style.width = Math.min(100, elapsed/TOTAL*100) + '%';
+
+  const i = currentIndex();
+  const seg = SEGMENTS[i];
+  let startOf = 0;
+  for(let k=0;k<i;k++) startOf += SEGMENTS[k].mins*60;
+  const left = Math.max(0, startOf + seg.mins*60 - elapsed);
+
+  const title = document.getElementById('now-title');
+  const sub   = document.getElementById('now-sub');
+
+  if(elapsed === 0 && !running){
+    title.textContent = 'Not started — press Start when the session begins';
+    sub.textContent = '180 minutes total · ' + SEGMENTS.length + ' blocks';
+  } else if(elapsed >= TOTAL){
+    title.textContent = 'Time — three hours complete';
+    sub.textContent = 'Go back to any list you could not write out from memory.';
+  } else {
+    const mm = Math.floor(left/60), ss = left%60;
+    title.textContent = `Now: ${seg.title}`;
+    sub.textContent = `${mm}:${String(ss).padStart(2,'0')} left in this block · block ${i+1} of ${SEGMENTS.length}`;
+  }
+
+  SEGMENTS.forEach((s,k)=>{
+    const el = document.getElementById(s.id);
+    if(el) el.classList.toggle('active', k === i && elapsed > 0);
+  });
+}
+
+/* ---- check-yourself reveals ---- */
+function toggleQA(btn){
+  const qa = btn.closest('.qa');
+  qa.classList.toggle('open');
+  btn.textContent = qa.classList.contains('open') ? 'Hide answer' : 'Show answer';
+}
+
+function revealAll(btn){
+  const seg = btn.closest('.seg');
+  const cards = seg.querySelectorAll('.qa');
+  const opening = [...cards].some(c => !c.classList.contains('open'));
+  cards.forEach(c=>{
+    c.classList.toggle('open', opening);
+    const b = c.querySelector('button');
+    if(b) b.textContent = opening ? 'Hide answer' : 'Show answer';
+  });
+  btn.textContent = opening ? 'Hide all answers in this block' : 'Reveal all answers in this block';
+}
+
+function toggleModel(btn){
+  const m = btn.closest('.model');
+  m.classList.toggle('open');
+  btn.textContent = m.classList.contains('open') ? 'Hide skeleton' : 'Show skeleton';
+}
+
+function revealAllModels(btn){
+  const seg = btn.closest('.seg');
+  const cards = seg.querySelectorAll('.model');
+  const opening = [...cards].some(c => !c.classList.contains('open'));
+  cards.forEach(c=>{
+    c.classList.toggle('open', opening);
+    const b = c.querySelector('button');
+    if(b) b.textContent = opening ? 'Hide skeleton' : 'Show skeleton';
+  });
+  btn.textContent = opening ? 'Hide every answer skeleton' : 'Reveal every answer skeleton';
+}
+
+/* ---- exam time budget ---- */
+function calcTB(){
+  const T = +document.getElementById('tbTotal').value;
+  const A = +document.getElementById('tbA').value;
+  const R = +document.getElementById('tbRead').value;
+  const B = T - A - R;
+  const perMcq = A / 25;
+  const perMark = B / 55;
+
+  document.getElementById('oMcq').textContent = perMcq.toFixed(1) + ' min';
+  const bEl = document.getElementById('oBmin');
+  bEl.textContent = B + ' min';
+  bEl.className = 'v ' + (B < 60 ? 'bad' : B < 75 ? 'warn' : 'good');
+  const pm = document.getElementById('oPerMark');
+  pm.textContent = perMark.toFixed(2) + ' min';
+  pm.className = 'v ' + (perMark < 1 ? 'bad' : perMark < 1.4 ? 'warn' : 'good');
+  document.getElementById('oQ9').textContent = (perMark * 10).toFixed(0) + ' min';
+
+  let msg;
+  if(B <= 0){
+    msg = 'Section A and the reading have eaten the whole paper. Section B is 69% of the marks — it has to get the bulk of the time.';
+  } else if(perMark < 1){
+    msg = `Under a minute a mark in Section B. That is survivable for the short questions but it will not produce a structured ten-mark answer for Q9 — pull ${Math.ceil((1.3-perMark)*55)} minutes back from Section A.`;
+  } else if(perMark < 1.4){
+    msg = `About ${perMark.toFixed(2)} minutes a mark. Workable: roughly ${(perMark*5).toFixed(0)} minutes on each five-marker and ${(perMark*10).toFixed(0)} on Q9. Keep an eye on the clock at the halfway point.`;
+  } else {
+    msg = `Comfortable — ${perMark.toFixed(2)} minutes a mark, about ${(perMark*10).toFixed(0)} minutes for Q9. Spend the surplus on the two "evaluate" questions, 4 and 8, where the judgement earns the last marks.`;
+  }
+  document.getElementById('tbV').textContent = msg;
+}
+
+/* ---- risk matrix ---- */
+const BANDS = [
+  {max:4,  name:'Low',      cls:'b1', action:'Monitor. Manage by routine procedure; no additional controls required beyond what is already in place.'},
+  {max:9,  name:'Medium',   cls:'b2', action:'Control required. Assign responsibility and a target date; apply engineering or administrative controls.'},
+  {max:15, name:'High',     cls:'b3', action:'Priority action. Controls must be in place before work proceeds; escalate to the safety officer and document.'},
+  {max:25, name:'Critical', cls:'b4', action:'Stop. Work must not proceed until the hazard is eliminated or substituted; senior management sign-off required.'}
+];
+function bandFor(score){ return BANDS.find(b => score <= b.max); }
+
+(function buildMatrix(){
+  const t = document.getElementById('rmTable');
+  for(let L=5; L>=1; L--){
+    const tr = document.createElement('tr');
+    const th = document.createElement('th'); th.textContent = L; tr.appendChild(th);
+    for(let S=1; S<=5; S++){
+      const td = document.createElement('td');
+      const v = L*S;
+      td.className = 'cell ' + bandFor(v).cls;
+      td.textContent = v;
+      td.id = 'rm-' + L + '-' + S;
+      tr.appendChild(td);
+    }
+    t.appendChild(tr);
+  }
+})();
+
+function calcRM(){
+  const L = +document.getElementById('rmL').value;
+  const S = +document.getElementById('rmS').value;
+  const E = +document.getElementById('rmE').value;
+  const raw = L * S;
+  const band = bandFor(raw);
+  const wt = Math.min(25, Math.round(raw * E));
+  const wband = bandFor(wt);
+
+  document.getElementById('oRm').textContent = raw;
+  const bEl = document.getElementById('oBand');
+  bEl.textContent = band.name;
+  bEl.className = 'v ' + (band.cls === 'b1' ? 'good' : band.cls === 'b2' ? 'warn' : 'bad');
+  document.getElementById('oWt').textContent = wt;
+  const pEl = document.getElementById('oPri');
+  pEl.textContent = wband.name;
+  pEl.className = 'v ' + (wband.cls === 'b1' ? 'good' : wband.cls === 'b2' ? 'warn' : 'bad');
+
+  document.querySelectorAll('.matrix td.cell').forEach(td => td.classList.remove('on'));
+  const cell = document.getElementById('rm-' + L + '-' + S);
+  if(cell) cell.classList.add('on');
+
+  let msg = `Likelihood ${L} × severity ${S} = ${raw}, a ${band.name.toLowerCase()} risk. ${band.action}`;
+  if(wt !== raw){
+    msg += ` Weighted for exposure the score moves to ${wt} — ${wband.name.toLowerCase()}. `
+         + (wt > raw
+            ? 'Frequency and duration of exposure are part of the lesson’s evaluation step, and they push this up the queue.'
+            : 'Infrequent exposure lowers the priority, though it does not change the severity if it does happen.');
+  }
+  document.getElementById('rmV').textContent = msg;
+}
+
+/* ---- hierarchy-of-controls sorter ---- */
+const TIERS = ['Elimination','Substitution','Engineering','Administrative','PPE'];
+const CTL_ITEMS = [
+  {t:'Redesigning equipment so a task can be done from the ground instead of at height', a:0,
+   why:'Elimination. The hazard — working at height — is removed entirely, so there is nothing left to control. The lesson gives this exact example.'},
+  {t:'Using water-based paints instead of solvent-based ones', a:1,
+   why:'Substitution. The task still involves painting; the hazardous element is replaced with a less dangerous one. The lesson’s own example.'},
+  {t:'Installing guardrails along an open edge', a:2,
+   why:'Engineering control. A physical change to the workplace that isolates people from the hazard. Lesson 3 lists engineering controls as the third tier.'},
+  {t:'Rotating workers between tasks to limit repetitive strain', a:3,
+   why:'Administrative. Job rotation changes the procedure to reduce exposure; the strain hazard is still present in the task.'},
+  {t:'Issuing respirators for work generating silica dust', a:4,
+   why:'PPE — the last line of defence. The dust is still being generated; the control depends entirely on the respirator being worn and maintained.'},
+  {t:'"Danger: High Voltage" signage at a temporary power board', a:3,
+   why:'Administrative. Signage warns and directs behaviour but does not touch the hazard itself. The lesson lists clear and visible signage under administrative controls.'},
+  {t:'Replacing old, noisy machinery with modern, quieter models', a:1,
+   why:'Substitution. Still machinery, but a less hazardous version — the lesson gives this as a substitution example aimed at hearing damage.'},
+  {t:'Automating a dangerous repetitive manual task', a:0,
+   why:'Elimination. The lesson lists automating repetitive or dangerous manual tasks under elimination — the risk of human injury is removed, not reduced.'}
+];
+let ctlAnswered = 0;
+
+(function buildSorter(){
+  const host = document.getElementById('sortCtl');
+  if(!host) return;
+  CTL_ITEMS.forEach((item, i)=>{
+    const d = document.createElement('div');
+    d.className = 'item';
+    d.innerHTML = '<div class="stem">' + item.t + '</div>'
+                + '<div class="opts">' + TIERS.map((n,k)=>
+                    `<button type="button" data-i="${i}" data-k="${k}">${n}</button>`).join('') + '</div>'
+                + '<div class="fb">' + item.why + '</div>';
+    host.appendChild(d);
+  });
+  host.addEventListener('click', e=>{
+    const b = e.target.closest('button[data-i]');
+    if(!b) return;
+    const item = b.closest('.item');
+    if(item.classList.contains('done')) return;
+    const i = +b.dataset.i, k = +b.dataset.k;
+    const right = CTL_ITEMS[i].a;
+    item.classList.add('done');
+    item.querySelectorAll('button').forEach(x=>{
+      const xk = +x.dataset.k;
+      if(xk === right) x.classList.add('right');
+      else if(xk === k) x.classList.add('wrong');
+    });
+    ctlAnswered++;
+    document.getElementById('sortScore').textContent =
+      ctlAnswered + ' of ' + CTL_ITEMS.length + ' answered';
+  });
+})();
+
+/* ---- five whys ---- */
+function calcWhy(){
+  const vals = ['w1','w2','w3','w4','w5'].map(id=>document.getElementById(id).value.trim());
+  const n = vals.filter(v=>v.length).length;
+  document.getElementById('oWn').textContent = n + ' / 5';
+
+  const last = vals.filter(v=>v.length).pop() || '';
+  const sys = /procedur|process|polic|system|schedul|train|plan|design|specif|own|supervis|inspect/i.test(last);
+  const per = /he |she |they |worker|forgot|careless|did not|didn'?t|failed to/i.test(last);
+
+  const tEl = document.getElementById('oWt2');
+  const cEl = document.getElementById('oWc');
+  let msg;
+
+  if(n === 0){
+    tEl.textContent = '—'; tEl.className = 'v';
+    cEl.textContent = '—'; cEl.className = 'v';
+    msg = 'Answer the first why to begin.';
+  } else if(n < 3){
+    tEl.textContent = 'Too shallow'; tEl.className = 'v bad';
+    cEl.textContent = 'Premature';   cEl.className = 'v bad';
+    msg = `Only ${n} level${n>1?'s':''} deep. Investigations that stop here almost always end at "the worker did not follow the procedure", and the corrective action is retraining — which fixes nothing if the procedure itself was the problem. Keep asking.`;
+  } else if(sys && !per){
+    tEl.textContent = 'Systemic';      tEl.className = 'v good';
+    cEl.textContent = 'Process/policy'; cEl.className = 'v good';
+    msg = `${n} levels deep and the final answer points at a process, procedure or design rather than an individual — that is where the Five Whys is supposed to land. The matching corrective action from Lesson 9 is a process change or policy revision, with an owner and a deadline, not retraining alone.`;
+  } else if(per){
+    tEl.textContent = 'Person-level';     tEl.className = 'v warn';
+    cEl.textContent = 'Keep asking';      cEl.className = 'v warn';
+    msg = `${n} levels deep, but the final answer still describes what a person did or failed to do. Ask why once more: what made that the easy or the only option? The lesson is explicit that incidents usually have multiple contributing factors, not one immediate cause.`;
+  } else {
+    tEl.textContent = 'Conditional'; tEl.className = 'v warn';
+    cEl.textContent = 'Equipment/env'; cEl.className = 'v warn';
+    msg = `${n} levels deep, landing on a condition or equipment state. Lesson 9's corrective actions map directly: equipment maintenance for a plant or tool failure, process changes where the workflow allowed the condition to arise. Ask one more why to find out who owned it.`;
+  }
+  document.getElementById('wV').textContent = msg;
+}
+
+['tbTotal','tbA','tbRead'].forEach(id=>{
+  const el = document.getElementById(id); if(el) el.addEventListener('input', calcTB);
+});
+['rmL','rmS','rmE'].forEach(id=>{
+  const el = document.getElementById(id); if(el) el.addEventListener('change', calcRM);
+});
+['w1','w2','w3','w4','w5'].forEach(id=>{
+  const el = document.getElementById(id); if(el) el.addEventListener('input', calcWhy);
+});
+
+calcTB();
+calcRM();
+calcWhy();
+render();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eglinton Crosstown LRT — Scope Management Case Study</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0d1b3e; --navy-mid: #152347; --navy-light: #1e3060;
+    --accent: #5b9cf6; --accent-glow: rgba(91,156,246,0.18);
+    --gold: #f0c040; --green: #3ecf8e; --red: #f06565;
+    --white: #ffffff; --off-white: #e8eef8; --muted: #8fa3c8;
+    --card-bg: rgba(255,255,255,0.04); --border: rgba(91,156,246,0.2);
+  }
+  body { font-family: 'Inter', sans-serif; background: var(--navy); color: var(--off-white); min-height: 100vh; }
+  .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #1a2f6e 100%); padding: 56px 24px 40px; text-align: center; position: relative; overflow: hidden; border-bottom: 1px solid var(--border); }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(91,156,246,0.12) 0%, transparent 70%); pointer-events: none; }
+  .hero-eyebrow { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; position: relative; }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(30px, 5vw, 50px); font-weight: 800; line-height: 1.06; color: var(--white); margin-bottom: 14px; position: relative; }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub { font-size: 15px; color: var(--muted); max-width: 620px; margin: 0 auto 26px; line-height: 1.6; position: relative; }
+  .home-link { display: inline-block; font-size: 13px; color: var(--muted); text-decoration: none; border: 1px solid var(--border); padding: 6px 16px; border-radius: 20px; transition: color .2s, border-color .2s; position: relative; }
+  .home-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  .stepper { position: sticky; top: 0; z-index: 50; background: rgba(13,27,62,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 14px 24px; }
+  .stepper-inner { max-width: 940px; margin: 0 auto; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .step-chip { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; color: var(--muted); border: 1px solid var(--border); border-radius: 20px; padding: 6px 13px; background: rgba(255,255,255,0.03); cursor: pointer; transition: color .2s, border-color .2s; text-decoration: none; }
+  .step-chip:hover { color: var(--accent); border-color: var(--accent); }
+  .step-chip .n { font-family: 'Syne', sans-serif; font-weight: 800; width: 20px; height: 20px; border-radius: 50%; background: var(--accent-glow); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 11px; }
+
+  .wrap { max-width: 940px; margin: 0 auto; padding: 0 24px 60px; }
+  .section { padding: 46px 0 6px; scroll-margin-top: 74px; }
+  .sec-head { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+  .sec-badge { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 14px; width: 34px; height: 34px; border-radius: 10px; background: var(--accent-glow); border: 1px solid var(--border); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .sec-head h2 { font-family: 'Syne', sans-serif; font-size: clamp(22px, 3.4vw, 30px); font-weight: 800; color: var(--white); line-height: 1.1; }
+  .sec-intro { font-size: 14.5px; color: var(--muted); line-height: 1.65; margin: 6px 0 22px; }
+  .sec-intro strong { color: var(--off-white); }
+
+  .panel { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 24px 26px; margin-bottom: 18px; }
+  .panel h3 { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; color: var(--white); margin-bottom: 12px; display: flex; align-items: center; gap: 9px; }
+  .panel p { font-size: 14px; color: var(--off-white); line-height: 1.65; margin-bottom: 10px; }
+  .panel p:last-child { margin-bottom: 0; }
+  .panel p.muted { color: var(--muted); }
+  .panel p b { color: var(--accent); }
+
+  ul.lst { list-style: none; display: flex; flex-direction: column; gap: 9px; margin: 6px 0 4px; }
+  ul.lst li { font-size: 14px; line-height: 1.55; color: var(--off-white); padding-left: 26px; position: relative; }
+  ul.lst li::before { content: '▸'; position: absolute; left: 6px; color: var(--accent); }
+  ul.lst li b { color: var(--accent); }
+
+  /* stat strip */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+  .stat { background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 18px 16px; text-align: center; }
+  .stat .num { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; color: var(--gold); display: block; line-height: 1.1; }
+  .stat .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 6px; display: block; line-height: 1.4; }
+  @media (max-width: 640px) { .stats { grid-template-columns: 1fr 1fr; } }
+
+  /* scope grid (4 quadrants) */
+  .scope-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .scope-cell { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+  .scope-cell h4 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 10px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .scope-cell.in { border-left: 4px solid var(--green); }
+  .scope-cell.in h4 { color: var(--green); }
+  .scope-cell.out { border-left: 4px solid var(--red); }
+  .scope-cell.out h4 { color: var(--red); }
+  .scope-cell.con { border-left: 4px solid var(--gold); }
+  .scope-cell.con h4 { color: var(--gold); }
+  .scope-cell.ass { border-left: 4px solid var(--accent); }
+  .scope-cell.ass h4 { color: var(--accent); }
+  .scope-cell ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .scope-cell li { font-size: 13px; line-height: 1.5; color: var(--off-white); padding-left: 16px; position: relative; }
+  .scope-cell li::before { content: '·'; position: absolute; left: 4px; color: var(--muted); font-weight: 700; }
+  @media (max-width: 640px) { .scope-grid { grid-template-columns: 1fr; } }
+
+  /* tables */
+  .tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; margin-bottom: 4px; }
+  table.data { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 520px; }
+  table.data th, table.data td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--border); line-height: 1.5; }
+  table.data thead th { font-family: 'Syne', sans-serif; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); background: rgba(91,156,246,0.08); }
+  table.data tbody tr:last-child td { border-bottom: none; }
+  table.data td:first-child { color: var(--off-white); font-weight: 600; white-space: nowrap; }
+  table.data td:last-child { color: var(--off-white); }
+  table.data td b { color: var(--gold); }
+  table.data .yes { color: var(--green); font-weight: 700; }
+
+  /* SMART rows */
+  .smart-row { display: flex; align-items: flex-start; gap: 14px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+  .smart-badge { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 13px; min-width: 34px; height: 34px; border-radius: 9px; background: var(--accent-glow); border: 1px solid var(--border); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .smart-row .st { font-size: 14px; line-height: 1.55; }
+  .smart-row .st b { color: var(--white); font-family: 'Syne', sans-serif; }
+  .smart-legend { font-size: 12.5px; color: var(--muted); margin-top: 4px; letter-spacing: 0.02em; }
+  .smart-legend b { color: var(--accent); }
+
+  /* figure / image */
+  figure.fig { background: #ffffff; border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin: 4px 0 16px; }
+  figure.fig img { width: 100%; height: auto; display: block; border-radius: 6px; }
+  figure.fig figcaption { font-size: 12.5px; color: #55617d; text-align: center; margin-top: 12px; line-height: 1.5; font-style: italic; }
+  .legend-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 2px 0 16px; }
+  .lg-chip { font-size: 12px; font-weight: 600; padding: 6px 13px; border-radius: 20px; display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--border); background: rgba(255,255,255,0.03); }
+  .lg-chip .dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+
+  /* discussion callout */
+  .discuss { background: rgba(240,192,64,0.06); border: 1px solid rgba(240,192,64,0.28); border-left: 4px solid var(--gold); border-radius: 12px; padding: 16px 20px; margin: 6px 0 16px; }
+  .discuss .dl { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .discuss p { font-size: 13.5px; color: var(--off-white); line-height: 1.62; margin-bottom: 8px; }
+  .discuss p:last-child { margin-bottom: 0; }
+  .discuss b { color: var(--gold); }
+
+  .verdict { display: inline-block; font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; margin-bottom: 10px; }
+  .verdict.partly { color: var(--gold); background: rgba(240,192,64,0.12); border: 1px solid rgba(240,192,64,0.35); }
+
+  /* deliverables grid */
+  .deliv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .deliv { display: flex; align-items: flex-start; gap: 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+  .deliv .dn { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 12px; min-width: 26px; height: 26px; border-radius: 7px; background: var(--accent-glow); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .deliv .dt { font-size: 13px; line-height: 1.45; color: var(--off-white); }
+  @media (max-width: 640px) { .deliv-grid { grid-template-columns: 1fr; } }
+
+  /* WBS phase chips */
+  .phase-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .phase { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 13.5px; line-height: 1.4; }
+  .phase b { color: var(--accent); font-family: 'Syne', sans-serif; }
+  .phase.hl { border-color: var(--gold); background: rgba(240,192,64,0.07); }
+  .phase.hl b { color: var(--gold); }
+  @media (max-width: 640px) { .phase-grid { grid-template-columns: 1fr; } }
+
+  /* wp detail cards */
+  .wp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .wp-card { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 14px; padding: 18px 18px; }
+  .wp-card h4 { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px; }
+  .wp-card p { font-size: 13px; color: var(--off-white); line-height: 1.55; }
+  @media (max-width: 720px) { .wp-grid { grid-template-columns: 1fr; } }
+
+  /* knowledge check */
+  .quiz-block { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 24px 26px; }
+  .q { margin-bottom: 22px; }
+  .q:last-child { margin-bottom: 0; }
+  .q-q { font-size: 14.5px; font-weight: 500; line-height: 1.5; margin-bottom: 11px; }
+  .q-q .qn { color: var(--accent); font-family: 'Syne', sans-serif; font-weight: 700; margin-right: 6px; }
+  .opts { display: flex; flex-direction: column; gap: 7px; }
+  .opt { display: flex; align-items: center; gap: 11px; background: rgba(255,255,255,0.03); border: 1px solid rgba(91,156,246,0.15); border-radius: 9px; padding: 10px 14px; cursor: pointer; text-align: left; transition: all .16s; width: 100%; color: var(--off-white); font-family: 'Inter', sans-serif; font-size: 13.5px; line-height: 1.4; }
+  .opt:hover:not(:disabled) { background: var(--accent-glow); border-color: var(--accent); }
+  .opt:disabled { cursor: default; }
+  .opt.correct { background: rgba(62,207,142,0.12); border-color: var(--green); color: var(--green); }
+  .opt.wrong { background: rgba(240,101,101,0.1); border-color: var(--red); color: var(--red); }
+  .opt .ol { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; width: 24px; height: 24px; border-radius: 6px; background: rgba(91,156,246,0.12); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--accent); }
+  .opt.correct .ol { background: rgba(62,207,142,0.2); color: var(--green); border-color: var(--green); }
+  .opt.wrong .ol { background: rgba(240,101,101,0.15); color: var(--red); border-color: var(--red); }
+  .fb { font-size: 12.5px; line-height: 1.5; margin-top: 8px; display: none; color: var(--muted); }
+  .fb.show { display: block; }
+  .fb b { color: var(--off-white); }
+  .quiz-score { font-size: 13px; color: var(--muted); margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); text-align: center; }
+  .quiz-score b { color: var(--gold); }
+
+  .takeaways li b { color: var(--gold); }
+  footer { padding: 30px 24px; text-align: center; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">Construction Management Program · A1 Global College</div>
+  <h1>Eglinton <span>Crosstown LRT</span></h1>
+  <p class="hero-sub">A project scope-management case study — from scope statement and SMART objectives, through the WBS and work packages, to the critical path that actually drives the finish date.</p>
+  <a class="home-link" href="index.html">← Back to course hub</a>
+</div>
+
+<div class="stepper">
+  <div class="stepper-inner">
+    <a class="step-chip" href="#overview"><span class="n">1</span> Overview</a>
+    <a class="step-chip" href="#scope"><span class="n">2</span> Scope</a>
+    <a class="step-chip" href="#smart"><span class="n">3</span> SMART</a>
+    <a class="step-chip" href="#goal"><span class="n">4</span> Goal</a>
+    <a class="step-chip" href="#creep"><span class="n">5</span> Scope creep</a>
+    <a class="step-chip" href="#deliverables"><span class="n">6</span> Deliverables</a>
+    <a class="step-chip" href="#wbs"><span class="n">7</span> WBS</a>
+    <a class="step-chip" href="#wp"><span class="n">8</span> Work package</a>
+    <a class="step-chip" href="#schedule"><span class="n">9</span> Schedule &amp; budget</a>
+    <a class="step-chip" href="#cpm"><span class="n">10</span> Critical path</a>
+    <a class="step-chip" href="#check"><span class="n">11</span> Knowledge check</a>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- 1. OVERVIEW -->
+  <section class="section" id="overview">
+    <div class="sec-head"><div class="sec-badge">1</div><h2>Project overview</h2></div>
+    <p class="sec-intro">Line 5 Eglinton runs across midtown Toronto from <strong>Mount Dennis</strong> in the west to <strong>Kennedy</strong> in the east. It is Toronto's largest-ever public–private partnership (P3) transit build. Construction began in 2011 and the line opened in 2026 — roughly six years behind the original 2020 target.</p>
+    <div class="stats">
+      <div class="stat"><span class="num">19 km</span><span class="lbl">Line length</span></div>
+      <div class="stat"><span class="num">25</span><span class="lbl">Stations &amp; stops</span></div>
+      <div class="stat"><span class="num">$12.8B</span><span class="lbl">P3 contract value</span></div>
+      <div class="stat"><span class="num">Feb 8 2026</span><span class="lbl">Opening day</span></div>
+    </div>
+    <div class="panel">
+      <p><b>Why this project?</b> It packs every core scope-management idea into one line you can see out the window: a formal scope statement, SMART objectives, a full work breakdown structure, work packages costed to CSI divisions, and a critical path where tunnelling and testing decide the finish date. Everything below traces that thread from the scope statement down to a single work package and back up to the schedule.</p>
+    </div>
+  </section>
+
+  <!-- 2. SCOPE STATEMENT -->
+  <section class="section" id="scope">
+    <div class="sec-head"><div class="sec-badge">2</div><h2>Scope statement</h2></div>
+    <p class="sec-intro">The scope statement is the project's boundary line. It says what is <strong>in</strong>, what is deliberately <strong>out</strong>, the <strong>constraints</strong> the team cannot change, and the <strong>assumptions</strong> the plan rests on. Everything downstream — deliverables, WBS, schedule — has to trace back to this.</p>
+    <div class="scope-grid">
+      <div class="scope-cell in">
+        <h4>✓ In scope (inclusions)</h4>
+        <ul>
+          <li>19 km light rail line, Kennedy to Mount Dennis</li>
+          <li>25 stations and stops — both tunnelled and surface</li>
+          <li>Light rail vehicles, systems and testing</li>
+          <li>30-year maintenance of the finished line</li>
+        </ul>
+      </div>
+      <div class="scope-cell out">
+        <h4>✕ Out of scope (exclusions)</h4>
+        <ul>
+          <li>The West Extension to Renforth / Pearson</li>
+          <li>Other transit lines (e.g. Line 6 Finch West)</li>
+          <li>Day-to-day operations after handover</li>
+        </ul>
+      </div>
+      <div class="scope-cell con">
+        <h4>▣ Constraints</h4>
+        <ul>
+          <li>Fixed corridor along Eglinton Avenue</li>
+          <li>The P3 contract sets the budget and terms</li>
+          <li>Multiple stakeholders must approve any change</li>
+        </ul>
+      </div>
+      <div class="scope-cell ass">
+        <h4>◇ Assumptions</h4>
+        <ul>
+          <li>Funding stays available through completion</li>
+          <li>Site and utility surveys are accurate</li>
+          <li>The contractor has the capacity to deliver</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SMART OBJECTIVES -->
+  <section class="section" id="smart">
+    <div class="sec-head"><div class="sec-badge">3</div><h2>SMART objectives</h2></div>
+    <p class="sec-intro">Objectives turn the scope into things you can measure. Each one below is <strong>S</strong>pecific, <strong>M</strong>easurable, <strong>A</strong>chievable, <strong>R</strong>elevant and <strong>T</strong>ime-bound — so anyone can tell whether it was met.</p>
+    <div class="smart-row"><div class="smart-badge">01</div><div class="st"><b>Complete construction</b> — finish building the line and obtain a formal safety sign-off before service.</div></div>
+    <div class="smart-row"><div class="smart-badge">02</div><div class="st"><b>Stay on budget</b> — deliver within the approved P3 funding, tracked monthly against the baseline.</div></div>
+    <div class="smart-row"><div class="smart-badge">03</div><div class="st"><b>Protect safety</b> — zero fatalities and the lowest achievable injury rate, reviewed monthly.</div></div>
+    <div class="smart-row"><div class="smart-badge">04</div><div class="st"><b>Ready for service</b> — hit the target train frequency and pass revenue-service testing.</div></div>
+    <div class="smart-row"><div class="smart-badge">05</div><div class="st"><b>Limit disruption</b> — keep traffic and business access open along the corridor during the build.</div></div>
+    <p class="smart-legend"><b>S</b> specific · <b>M</b> measurable · <b>A</b> achievable · <b>R</b> relevant · <b>T</b> time-bound</p>
+  </section>
+
+  <!-- 4. GOAL -->
+  <section class="section" id="goal">
+    <div class="sec-head"><div class="sec-badge">4</div><h2>Project goal</h2></div>
+    <p class="sec-intro">The goal is the one-sentence reason the project exists. Objectives are measured; the goal is the outcome they add up to.</p>
+    <div class="panel" style="border-left:4px solid var(--gold);">
+      <p style="font-size:16px; color:var(--white); line-height:1.55;">“Build a fast, reliable light rail line that connects communities across midtown Toronto — cutting travel times and easing road congestion along the Eglinton corridor.”</p>
+      <p class="muted">This supports the region's larger vision of connected, sustainable transit that ties together subways, buses and GO service.</p>
+    </div>
+  </section>
+
+  <!-- 5. SCOPE CREEP -->
+  <section class="section" id="creep">
+    <div class="sec-head"><div class="sec-badge">5</div><h2>Scope creep — did it happen here?</h2></div>
+    <p class="sec-intro"><strong>Scope creep</strong> is when requirements grow beyond what was agreed <strong>without</strong> matching increases in budget, schedule or resources. It rarely arrives all at once — it creeps in gradually, one “small” change at a time.</p>
+    <div class="discuss">
+      <div class="dl">💬 Discussion</div>
+      <span class="verdict partly">Verdict: partly</span>
+      <p>In 2023, the builder <b>Crosslinx</b> sued <b>Metrolinx</b>, alleging it had been made to perform work beyond the agreed scope. Near completion, Crosslinx said the TTC kept requesting late changes.</p>
+      <p>But most of the delay did <b>not</b> come from scope creep alone. The bigger drivers were construction <b>defects</b>, repeated <b>testing failures</b>, and an <b>adversarial P3 relationship</b> between the parties. The lesson: late changes hurt, but on this project schedule was lost mostly to quality and testing — not just to a growing scope.</p>
+    </div>
+  </section>
+
+  <!-- 6. DELIVERABLES -->
+  <section class="section" id="deliverables">
+    <div class="sec-head"><div class="sec-badge">6</div><h2>Deliverables</h2></div>
+    <p class="sec-intro">Deliverables are the concrete, hand-over-able things the project produces. Each becomes a branch of the work breakdown structure.</p>
+    <div class="deliv-grid">
+      <div class="deliv"><span class="dn">1</span><span class="dt">19 km light rail line</span></div>
+      <div class="deliv"><span class="dn">2</span><span class="dt">25 stations and stops</span></div>
+      <div class="deliv"><span class="dn">3</span><span class="dt">Underground tunnel sections</span></div>
+      <div class="deliv"><span class="dn">4</span><span class="dt">Track system</span></div>
+      <div class="deliv"><span class="dn">5</span><span class="dt">Power &amp; signalling</span></div>
+      <div class="deliv"><span class="dn">6</span><span class="dt">Light rail vehicle fleet (76 LRVs)</span></div>
+      <div class="deliv"><span class="dn">7</span><span class="dt">Maintenance &amp; storage facility</span></div>
+      <div class="deliv"><span class="dn">8</span><span class="dt">Utility relocation &amp; road work</span></div>
+      <div class="deliv"><span class="dn">9</span><span class="dt">Transit connections (subway, GO, bus)</span></div>
+      <div class="deliv"><span class="dn">10</span><span class="dt">Testing &amp; safety certification</span></div>
+      <div class="deliv"><span class="dn">11</span><span class="dt">Operational handover package</span></div>
+    </div>
+  </section>
+
+  <!-- 7. WBS -->
+  <section class="section" id="wbs">
+    <div class="sec-head"><div class="sec-badge">7</div><h2>Work breakdown structure</h2></div>
+    <p class="sec-intro">Take <strong>Deliverable 1 — the 19 km line</strong> and break it into eight phases. Each phase is later split into work packages you can assign, schedule and cost. We follow phase <strong>1.3 (tunnel work)</strong> all the way down.</p>
+    <div class="phase-grid">
+      <div class="phase"><b>1.1</b> Planning &amp; design</div>
+      <div class="phase"><b>1.2</b> Site preparation</div>
+      <div class="phase hl"><b>1.3</b> Underground tunnel construction</div>
+      <div class="phase"><b>1.4</b> Surface guideway construction</div>
+      <div class="phase"><b>1.5</b> Trackwork</div>
+      <div class="phase"><b>1.6</b> Systems installation</div>
+      <div class="phase"><b>1.7</b> Testing &amp; commissioning</div>
+      <div class="phase"><b>1.8</b> Handover</div>
+    </div>
+
+    <h3 style="font-family:'Syne',sans-serif; font-size:16px; color:var(--white); margin:26px 0 10px;">The three WBS levels</h3>
+    <p class="sec-intro" style="margin-bottom:14px;">A WBS is read in levels: the <strong>deliverable</strong> at the top, its <strong>phases</strong> in the middle, and the individual <strong>work packages</strong> at the bottom — the smallest chunks you actually manage.</p>
+    <div class="legend-chips">
+      <span class="lg-chip"><span class="dot" style="background:#0d2340;"></span> Navy = deliverable</span>
+      <span class="lg-chip"><span class="dot" style="background:#1a7ba3;"></span> Teal = phase</span>
+      <span class="lg-chip"><span class="dot" style="background:#a9c9e0;"></span> Light blue = work package</span>
+    </div>
+    <figure class="fig">
+      <img src="lrt-img/wbs-hierarchy.png" alt="WBS hierarchy: the 19 km LRT line (1.0) at the top breaks into phases Planning (1.1), Tunnel work (1.3), Systems (1.6) and Handover (1.8); phase 1.3 further breaks into work packages Tunnel boring (1.3.1), Tunnel lining (1.3.2) and Cross passages (1.3.3).">
+      <figcaption>WBS hierarchy — only phase 1.3 is expanded here; the other seven phases break down the same way.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 8. WORK PACKAGE -->
+  <section class="section" id="wp">
+    <div class="sec-head"><div class="sec-badge">8</div><h2>Work package 1.3.1 — Tunnel boring</h2></div>
+    <p class="sec-intro">Drill down one more level, to a single work package. This is the unit a manager owns: it has its own scope, timeline and resources — small enough to estimate and schedule reliably.</p>
+    <div class="wp-grid">
+      <div class="wp-card">
+        <h4>Scope</h4>
+        <p>Bore twin tunnels for ~10 km underground using tunnel-boring machines. <em>Excludes</em> final lining &amp; waterproofing, cross passages, and track &amp; systems (those are separate packages).</p>
+      </div>
+      <div class="wp-card">
+        <h4>Timeline</h4>
+        <p>~3 years total. West stage 1: Jun 2013 – end 2014. West stage 2: Jun 2015 – May 2016. East mining began Oct 2015.</p>
+      </div>
+      <div class="wp-card">
+        <h4>Resources</h4>
+        <p>Four custom TBMs, each ~10 m long and 6.5 m wide. West bored by Crosstown Transit Constructors; East by the Aecon–Dragados joint venture.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. SCHEDULE & BUDGET -->
+  <section class="section" id="schedule">
+    <div class="sec-head"><div class="sec-badge">9</div><h2>From work package to schedule &amp; budget</h2></div>
+    <p class="sec-intro">Once a work package is defined, it becomes a schedulable, costed activity. Here is how work package <strong>1.3.1</strong> is expressed in scheduling and cost terms — the row a planner actually enters.</p>
+    <div class="tbl-wrap">
+      <table class="data">
+        <thead><tr><th>Element</th><th>Value for 1.3.1</th></tr></thead>
+        <tbody>
+          <tr><td>Activity ID</td><td>1.3.1 · Tunnel boring</td></tr>
+          <tr><td>Duration</td><td>240 working days (~11 months)</td></tr>
+          <tr><td>Logic ties</td><td>After <b>1.2.1</b> and <b>1.1.4</b> → before <b>1.3.2</b></td></tr>
+          <tr><td>Early / late start</td><td>Day 121 &nbsp;<span class="yes">(float = 0)</span></td></tr>
+          <tr><td>Early / late finish</td><td>Day 360 &nbsp;<span class="yes">(float = 0)</span></td></tr>
+          <tr><td>On the critical path?</td><td><span class="yes">Yes — zero float</span></td></tr>
+          <tr><td>Cost codes</td><td>31 71 00 Tunneling + 03 41 00 Precast concrete</td></tr>
+          <tr><td>Budget roll-up</td><td><b>$180M</b> (Div. 31) + <b>$45M</b> (Div. 03) = <b>$225M</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sec-intro" style="margin-top:14px;">Because early start equals late start (and early finish equals late finish), the package has <strong>zero float</strong> — any slip pushes the whole project's finish. The cost codes tie the same package to CSI MasterFormat divisions, so the schedule and the budget describe the <em>same</em> piece of work.</p>
+  </section>
+
+  <!-- 10. CRITICAL PATH -->
+  <section class="section" id="cpm">
+    <div class="sec-head"><div class="sec-badge">10</div><h2>The critical path</h2></div>
+    <p class="sec-intro">A Gantt chart shows <em>when</em> each activity happens; a CPM network shows <em>which</em> activities can't slip. Red = on the critical path (zero float). The one grey bar has float and is not critical.</p>
+
+    <figure class="fig">
+      <img src="lrt-img/gantt-critical-path.png" alt="Gantt chart of the 19 km line phases from route survey through handover. Every activity is shown as a red bar on the critical path with zero float, except 1.3.3 Cross passages & emergency exits, drawn in grey with a dashed float extension.">
+      <figcaption>Gantt chart — almost every activity sits on the critical path (red, zero float). Only 1.3.3 Cross passages carries float (grey, dashed).</figcaption>
+    </figure>
+
+    <h3 style="font-family:'Syne',sans-serif; font-size:16px; color:var(--white); margin:20px 0 10px;">CPM logic around 1.3.1</h3>
+    <figure class="fig">
+      <img src="lrt-img/cpm-logic.png" alt="CPM network diagram: activities 1.1.4 (day 61-120) and 1.2.1 (day 31-120) both feed into 1.3.1 Tunnel boring (day 121-360), which then leads to 1.3.2 (day 361-450) on the red critical path and to 1.3.3 (day 361-420) shown in grey with float.">
+      <figcaption>Red = critical path, zero float. Grey = has float, not critical.</figcaption>
+    </figure>
+    <div class="discuss">
+      <div class="dl">💬 How to read it</div>
+      <p>Activities <b>1.1.4</b> and <b>1.2.1</b> both finish on <b>day 120</b>, so if <em>either</em> one slips, tunnel boring (1.3.1) can't start on time. From there, <b>1.3.2</b> must follow immediately — while <b>1.3.3</b> carries about <b>30 days of float</b>, which is why it is the one non-critical branch.</p>
+    </div>
+  </section>
+
+  <!-- 11. KNOWLEDGE CHECK -->
+  <section class="section" id="check">
+    <div class="sec-head"><div class="sec-badge">11</div><h2>Knowledge check</h2></div>
+    <p class="sec-intro">Six quick questions to test the thread from scope to critical path. Pick an answer to see instant feedback.</p>
+    <div class="quiz-block" id="quiz"></div>
+
+    <div class="section" id="takeaways" style="padding-top:34px;">
+      <div class="sec-head"><div class="sec-badge">★</div><h2>Key takeaways</h2></div>
+      <ul class="lst takeaways">
+        <li>A <b>scope statement</b> defines what's in, what's out, and the project's risks — every downstream artefact traces back to it.</li>
+        <li><b>Deliverables and the WBS</b> turn scope into assignable, schedulable work packages.</li>
+        <li><b>CPM logic</b> reveals which activities actually drive the finish date — the zero-float ones.</li>
+        <li>Real projects show that <b>testing &amp; commissioning</b> often becomes the hidden critical path.</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+
+<footer>Prepared as a teaching example · Construction Management Program · A1 Global College</footer>
+
+<script>
+  const QUESTIONS = [
+    {
+      q: "What does the scope statement's <em>exclusions</em> section do?",
+      opts: [
+        "Lists the phases of the work breakdown structure",
+        "States what the project will deliberately NOT deliver, such as the West Extension to Pearson",
+        "Sets the monthly safety-review schedule",
+        "Records the project's assumptions about funding"
+      ],
+      answer: 1,
+      fb: "Exclusions draw the boundary. Here they rule out the West Extension to Renforth/Pearson, other lines like Line 6, and day-to-day operations after handover."
+    },
+    {
+      q: "Objective 2 is “stay within the approved P3 funding, tracked monthly.” Which part makes it <em>measurable</em> and <em>time-bound</em>?",
+      opts: [
+        "“approved P3 funding” and “tracked monthly”",
+        "“stay within”",
+        "It is neither measurable nor time-bound",
+        "“P3” alone"
+      ],
+      answer: 0,
+      fb: "A dollar baseline gives a measurable target and “tracked monthly” gives the time cadence — the M and T in SMART."
+    },
+    {
+      q: "The 2023 Crosslinx v. Metrolinx dispute is best described as…",
+      opts: [
+        "Pure scope creep that caused all the delay",
+        "Partly scope-related — late change requests played a role, but defects, testing failures and an adversarial P3 relationship drove most of the delay",
+        "Unrelated to scope in any way",
+        "A dispute purely about the opening-day date"
+      ],
+      answer: 1,
+      fb: "The verdict is “partly.” Late TTC changes contributed, but the bigger schedule losses came from defects, repeated testing failures and the adversarial P3 relationship."
+    },
+    {
+      q: "In the WBS hierarchy image, what does the light-blue level represent?",
+      opts: [
+        "The overall deliverable (the 19 km line)",
+        "A phase such as tunnel work",
+        "An individual work package such as 1.3.1 Tunnel boring",
+        "The project's budget code"
+      ],
+      answer: 2,
+      fb: "Navy = deliverable, teal = phase, light blue = work package — the smallest unit you actually assign and schedule."
+    },
+    {
+      q: "Work package 1.3.1 has early start = late start (day 121) and early finish = late finish (day 360). This means it has…",
+      opts: [
+        "30 days of float",
+        "Zero float — it sits on the critical path, so any slip delays the whole project",
+        "Negative float that must be corrected",
+        "No effect on the schedule"
+      ],
+      answer: 1,
+      fb: "When early and late dates match, float is zero. Tunnel boring is on the critical path — slipping it slips the finish date."
+    },
+    {
+      q: "In the CPM diagram, why is 1.3.3 (cross passages) the one non-critical branch?",
+      opts: [
+        "It is the most expensive activity",
+        "It carries about 30 days of float, so it can slip without delaying the finish",
+        "It finishes before tunnel boring starts",
+        "It is not part of the project scope"
+      ],
+      answer: 1,
+      fb: "1.3.2 must follow 1.3.1 immediately (zero float), but 1.3.3 has ~30 days of float — shown grey — so it is not on the critical path."
+    }
+  ];
+
+  const quiz = document.getElementById('quiz');
+  let answered = 0, correct = 0;
+  const letters = ['A','B','C','D'];
+
+  QUESTIONS.forEach((item, qi) => {
+    const qEl = document.createElement('div');
+    qEl.className = 'q';
+    qEl.innerHTML = '<div class="q-q"><span class="qn">Q' + (qi + 1) + '</span>' + item.q + '</div>';
+    const opts = document.createElement('div');
+    opts.className = 'opts';
+    item.opts.forEach((text, oi) => {
+      const btn = document.createElement('button');
+      btn.className = 'opt';
+      btn.innerHTML = '<span class="ol">' + letters[oi] + '</span><span>' + text + '</span>';
+      btn.onclick = () => {
+        if (qEl.dataset.done) return;
+        qEl.dataset.done = '1';
+        answered++;
+        const isRight = oi === item.answer;
+        if (isRight) correct++;
+        Array.from(opts.children).forEach((b, bi) => {
+          b.disabled = true;
+          if (bi === item.answer) b.classList.add('correct');
+          else if (bi === oi) b.classList.add('wrong');
+        });
+        fb.classList.add('show');
+        updateScore();
+      };
+      opts.appendChild(btn);
+    });
+    qEl.appendChild(opts);
+    const fb = document.createElement('div');
+    fb.className = 'fb';
+    fb.innerHTML = item.fb;
+    qEl.appendChild(fb);
+    quiz.appendChild(qEl);
+  });
+
+  const scoreEl = document.createElement('div');
+  scoreEl.className = 'quiz-score';
+  quiz.appendChild(scoreEl);
+  function updateScore() {
+    scoreEl.innerHTML = 'Answered <b>' + answered + '</b> / ' + QUESTIONS.length + ' · Correct <b>' + correct + '</b>';
+  }
+  updateScore();
+</script>
+
+</body>
+</html>

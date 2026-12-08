@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>004-CMD Test Cheat Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#071633;
+  --field:#0D2350;
+  --sky:#9FCCE8;
+  --sky-deep:#4E8FBF;
+  --sky-soft:#E7F0F8;
+  --paper:#F5F7FA;
+  --card:#FFFFFF;
+  --rule:#D6DEE8;
+  --muted:#5B6B84;
+  --bad:#C2453A;
+  --bad-soft:#FBEDEC;
+  --good:#1F7A5C;
+  --good-soft:#E9F5F0;
+  --shadow:0 1px 2px rgba(7,22,51,.06),0 8px 24px rgba(7,22,51,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:'Oswald',system-ui,sans-serif;font-weight:700;letter-spacing:.01em;margin:0;line-height:1.12}
+.mono{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+a{color:var(--sky-deep)}
+
+.hero{background:var(--ink);color:#fff;padding:40px 0 34px;border-bottom:6px solid var(--sky)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+.home-link{display:inline-block;font-family:'Oswald',system-ui,sans-serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);text-decoration:none;border:1px solid rgba(159,204,232,.45);border-radius:2px;padding:6px 13px;margin-bottom:22px;transition:background .15s,color .15s}
+.home-link:hover{background:var(--sky);color:var(--ink)}
+.home-link.on-paper{color:var(--sky-deep);border-color:var(--rule);margin-bottom:0}
+.home-link.on-paper:hover{background:var(--field);border-color:var(--field);color:#fff}
+.eyebrow{font-family:'Oswald',sans-serif;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--sky);font-weight:600}
+.hero h1{font-size:clamp(28px,4.6vw,46px);text-transform:uppercase;margin:12px 0 0}
+.hero h1 span{display:block;color:var(--sky)}
+.hero .sub{color:#C8D7E6;margin:14px 0 0;font-size:16px;max-width:66ch}
+
+/* ---------- cover block ---------- */
+.shell{max-width:1000px;margin:0 auto;padding:26px 24px 40px}
+.cover{background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:22px 24px;margin-bottom:22px;box-shadow:var(--shadow)}
+.cover h2{font-size:19px;text-transform:uppercase;letter-spacing:.05em}
+.fields{display:flex;gap:26px;flex-wrap:wrap;margin:14px 0 18px}
+.field{font-size:14.5px}
+.field .lab{font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block}
+.field .val{font-weight:600}
+.field .blank{display:inline-block;min-width:170px;border-bottom:1px solid var(--rule);height:1.3em}
+
+table.marks{width:100%;border-collapse:collapse;font-size:14.5px;max-width:620px}
+table.marks th,table.marks td{border:1px solid var(--rule);padding:8px 12px;text-align:left}
+table.marks th{background:var(--field);color:#fff;font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:11.5px}
+table.marks td.num{text-align:right;font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+table.marks td.achieved{font-weight:600;color:var(--sky-deep)}
+table.marks tr.total td{font-weight:700;background:#FAFCFD}
+table.marks tr.pct td{background:#FAFCFD}
+.cover-note{font-size:13.5px;color:var(--muted);margin:14px 0 0;max-width:78ch}
+
+/* ---------- sections ---------- */
+.section{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--sky-deep);border-radius:3px;padding:22px 26px;margin-bottom:22px;box-shadow:var(--shadow);scroll-margin-top:20px}
+.section-head .tag{display:inline-block;font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;background:var(--sky-soft);color:var(--sky-deep);padding:3px 10px;border-radius:2px;margin-bottom:8px}
+.section-head h2{font-size:24px;text-transform:uppercase;letter-spacing:.03em}
+.rubric{font-size:14.5px;color:var(--muted);margin:8px 0 0;max-width:76ch}
+.split{display:block;margin-top:5px;font-size:13.5px;font-weight:400;color:var(--muted)}
+
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0 18px;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+.controls button{
+  font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--rule);background:#fff;color:var(--muted);padding:6px 13px;border-radius:2px;cursor:pointer;
+}
+.controls button:hover{border-color:var(--sky-deep);color:var(--sky-deep);background:var(--sky-soft)}
+
+.q{padding:16px 0;border-bottom:1px solid var(--rule)}
+.q:last-child{border-bottom:none}
+.q-head{display:flex;gap:11px;align-items:baseline}
+.q-num{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--sky-deep);flex-shrink:0}
+.q-text{margin:0;font-size:15.5px;font-weight:600}
+.q-text ol{margin:6px 0 0;padding-left:22px;font-weight:500}
+.q-marks{margin-left:auto;flex-shrink:0;font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--sky-soft);padding:2px 9px;border-radius:2px}
+.q-note{font-size:13.5px;color:var(--muted);font-style:italic;margin:5px 0 0 33px}
+
+.opts{list-style:none;margin:11px 0 0 33px;padding:0;display:grid;gap:6px}
+.opt{
+  width:100%;display:flex;gap:10px;align-items:baseline;text-align:left;
+  border:1px solid var(--rule);background:#fff;border-radius:2px;padding:8px 12px;
+  font-family:inherit;font-size:14.5px;color:inherit;cursor:pointer;transition:border-color .12s,background .12s;
+}
+.opt:hover:not(:disabled){border-color:var(--sky-deep);background:var(--sky-soft)}
+.opt:disabled{cursor:default}
+.opt .letter{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--muted);flex-shrink:0;min-width:2.2em}
+.opt.correct{border-color:var(--good);background:var(--good-soft)}
+.opt.correct .letter{color:var(--good)}
+.opt.incorrect{border-color:var(--bad);background:var(--bad-soft)}
+.opt.incorrect .letter{color:var(--bad)}
+.verdict{margin:10px 0 0 33px;font-size:14px;border-left:3px solid var(--rule);padding-left:11px}
+.verdict.ok{border-left-color:var(--good);color:var(--good)}
+.verdict.no{border-left-color:var(--bad);color:var(--bad)}
+
+.answerbox{
+  width:calc(100% - 33px);margin:11px 0 0 33px;min-height:96px;resize:vertical;
+  font-family:inherit;font-size:14.5px;line-height:1.55;color:inherit;
+  border:1px solid var(--rule);border-radius:2px;padding:10px 12px;background:#FBFCFD;
+}
+.answerbox:focus{outline:2px solid var(--sky-deep);outline-offset:-1px;background:#fff}
+.b-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:11px 0 0 33px}
+.b-actions button{
+  font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--sky-deep);background:#fff;color:var(--sky-deep);padding:6px 13px;border-radius:2px;cursor:pointer;
+}
+.b-actions button:hover{background:var(--sky-soft)}
+.selfmark{margin-left:auto;display:flex;align-items:center;gap:7px;font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.selfmark input{
+  width:66px;font-family:'IBM Plex Mono',monospace;font-size:14px;text-align:right;
+  border:1px solid var(--rule);border-radius:2px;padding:5px 8px;color:inherit;background:#fff;
+}
+.reveal{display:none;margin:13px 0 0 33px;border-left:3px solid var(--sky);background:#FAFCFD;padding:13px 16px;border-radius:0 2px 2px 0}
+.reveal.show{display:block}
+.reveal h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky-deep);margin-bottom:8px}
+.reveal p{font-size:14.5px;margin:0 0 9px}
+.reveal p:last-child{margin-bottom:0}
+.reveal ul{margin:0 0 9px;padding-left:20px;font-size:14.5px}
+.reveal ul ul{margin-top:5px}
+.reveal li{margin-bottom:5px}
+.reveal .lead{font-family:'Oswald',sans-serif;letter-spacing:.06em;text-transform:uppercase;font-size:13px;color:var(--field);margin:12px 0 6px;font-weight:700}
+.reveal .lead:first-child{margin-top:0}
+.reveal p.ex{font-size:13.5px;color:var(--muted);background:var(--sky-soft);padding:7px 11px;border-radius:2px}
+
+/* lesson references under each answer */
+.src{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--rule)}
+.src .src-lab{font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+.src ul.src-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.src li{margin:0;font-size:13px;line-height:1.4;background:#fff;border:1px solid var(--rule);border-left:3px solid var(--sky-deep);border-radius:2px;padding:4px 9px}
+.src li b{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--sky-deep)}
+.src li .pg{font-family:'IBM Plex Mono',monospace;color:var(--field);white-space:nowrap}
+.src.close li{border-left-color:#B9C6D6}
+.src .src-note{font-size:12.5px;color:var(--muted);font-style:italic;margin:6px 0 0}
+
+.endpaper{text-align:center;font-family:'Oswald',sans-serif;letter-spacing:.2em;text-transform:uppercase;font-size:13px;color:var(--muted);padding:8px 0 4px}
+.bottom-nav{max-width:1000px;margin:0 auto;padding:6px 24px 30px}
+footer{background:var(--ink);color:#A9BDD4;padding:30px 0;font-size:13px;border-top:6px solid var(--sky)}
+footer b{color:#fff}
+
+@media print{
+  .controls,.b-actions,.home-link,.hero{display:none}
+  .reveal{display:block}
+  .answerbox{display:none}
+  .section,.cover{page-break-inside:avoid;box-shadow:none;border-left-width:1px}
+  body{background:#fff}
+}
+@media (max-width:640px){
+  .section,.cover{padding:18px 16px}
+  .opts,.verdict,.answerbox,.b-actions,.reveal,.q-note{margin-left:0}
+  .answerbox{width:100%}
+  .selfmark{margin-left:0;width:100%}
+}
+</style>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="home-link" href="index.html">&larr; Back to course hub</a>
+    <div class="eyebrow">Construction Management Diploma &middot; Test Cheat Sheet</div>
+    <h1>Human<span>Resources</span></h1>
+    <p class="sub">Test cheat sheet (004-CMD). Every question, option, keyed answer and model answer on this page is
+    reproduced as it appears in the Human Resources test memorandum. 120 minutes, 80 marks.</p>
+  </div>
+</header>
+
+<div class="shell">
+
+  <section class="cover" id="cover">
+    <h2>004-CMD &middot; Human Resources &middot; Test Memorandum</h2>
+    <div class="fields">
+      <div class="field"><span class="lab">Time allowed</span><span class="val">120 minutes</span></div>
+      <div class="field"><span class="lab">Date</span><span class="blank"></span></div>
+      <div class="field"><span class="lab">Student name</span><span class="blank"></span></div>
+      <div class="field"><span class="lab">Student number</span><span class="blank"></span></div>
+    </div>
+    <table class="marks">
+      <thead><tr><th>Question</th><th>Possible mark</th><th>Mark achieved</th></tr></thead>
+      <tbody>
+        <tr><td>Section A &ndash; Multiple choice</td><td class="num">15</td><td class="num achieved" id="m-a">&ndash;</td></tr>
+        <tr><td>Section B &ndash; Short questions</td><td class="num">65</td><td class="num achieved" id="m-b">&ndash;</td></tr>
+        <tr class="total"><td>Total</td><td class="num">80</td><td class="num achieved" id="m-total">&ndash;</td></tr>
+        <tr class="pct"><td>Percentage</td><td class="num">100</td><td class="num achieved" id="m-pct">&ndash;</td></tr>
+      </tbody>
+    </table>
+    <p class="cover-note">The memorandum's cover sheet prints Section A as 20 marks and Section B as 60. The paper itself has
+    15 one-mark multiple-choice questions and twelve short questions whose bracketed marks add up to 65, so the mark sheet above
+    uses 15 and 65; both ways the total is 80. Section A totals itself as you click; Section B adds whatever you award yourself
+    against each sample answer.</p>
+  </section>
+
+  <section class="section" id="section-a">
+    <div class="section-head">
+      <span class="tag">Section A</span>
+      <h2>Multiple choice questions</h2>
+      <p class="rubric">Read the following questions carefully and select the best answer. Circle the correct answer.
+      <b>15 questions, 1 mark each.</b> Pick an option and it locks, shows the memorandum's keyed answer and a short reason.</p>
+    </div>
+    <div class="controls">
+      <button type="button" id="a-showall">Show all answers</button>
+      <button type="button" id="a-reset">Clear section A</button>
+    </div>
+    <div id="a-list"></div>
+  </section>
+
+  <section class="section" id="section-b">
+    <div class="section-head">
+      <span class="tag">Section B</span>
+      <h2>Short questions</h2>
+      <p class="rubric">Answer ALL of the following questions. Write your answer, then reveal the sample answer and award
+      yourself a mark out of the bracketed total. <b>12 questions, 65 marks.</b></p>
+    </div>
+    <div class="controls">
+      <button type="button" id="b-models-on">Show all sample answers</button>
+      <button type="button" id="b-models-off">Hide all sample answers</button>
+      <button type="button" id="b-reset">Clear section B</button>
+    </div>
+    <div id="b-list"></div>
+  </section>
+
+  <p class="endpaper">[End of paper]</p>
+
+</div>
+
+<div class="bottom-nav"><a class="home-link on-paper" href="index.html">&larr; Back to course hub</a></div>
+
+<footer>
+  <div class="wrap">
+    <b>004-CMD Human Resources &mdash; Test Cheat Sheet.</b>
+    Questions, options, keyed answers and model answers follow the test memorandum: Section A is 15 multiple choice
+    questions worth 1 mark each, Section B is 12 short questions worth 65 marks, 80 marks in total over 120 minutes.
+    No questions have been substituted. Three things are worth knowing. The cover sheet of the memorandum shows Section A as 20
+    marks and Section B as 60, but the questions as printed total 15 and 65. In question 11, option D is printed as
+    &ldquo;1, 2, c and 4&rdquo; in the memorandum and is left as printed. In Section B question 8, the memorandum's closing
+    sentences on the return phase are printed out of sequence; they are shown here in reading order with every phrase kept.
+    The short explanations under Section A are not part of the memorandum; they are added to say why the keyed answer is the one to circle.
+    The lesson references under each answer (lesson number, slide title and page in the 004-CMD lesson slides) are also added;
+    where no slide teaches an answer directly, the nearest related slide is marked &ldquo;closest&rdquo;.
+    Press Ctrl+P to print the paper with every model answer shown.
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   Section A — 15 multiple choice questions, 1 mark each.
+   Questions, options and keyed answers as per the test memorandum.
+   The "exp" line is an added explanation, not part of the memorandum.
+   ============================================================ */
+const sectionA = [
+ {q:"For HRM activities to &lsquo;add value&rsquo; to an organisation they must:",
+  o:["improve employee loyalty, responsibility and commitment",
+     "be low cost but high return",
+     "focus on increasing profits through increasing productivity",
+     "respond to the demands of the shareholders"],
+  a:0,
+  ans:"A) improve employee loyalty, responsibility and commitment",
+  exp:"HR adds value through <b>people</b>: a workforce that is loyal, takes responsibility and is committed. B, C and D describe finance and shareholder aims, not what HRM itself delivers."},
+
+ {q:"Which of the following is not linked to the results of a performance appraisal:",
+  o:["rewards",
+     "training and development",
+     "employee placement",
+     "employee responsibilities"],
+  a:3,
+  ans:"D) employee responsibilities",
+  exp:"Appraisal results feed three decisions: <b>rewards</b> (pay and bonus), <b>training and development</b> (closing gaps) and <b>placement</b> (promotion, transfer). An employee's responsibilities come from the job design and job description, not from the appraisal outcome."},
+
+ {q:"HRM objectives and activities must be:",
+  o:["easily understood and achievable",
+     "designed to favour management, not employee, opinions",
+     "measurable and have a predetermined timeframe",
+     "a reflection of the development of the competition"],
+  a:2,
+  ans:"C) measurable and have a predetermined timeframe",
+  exp:"HR objectives follow the SMART rule: an objective that is <b>measurable</b> and has a <b>deadline</b> can be reviewed and shown to have added value. A is only part of the rule; B and D are not HR principles."},
+
+ {q:"An organisation&rsquo;s culture:",
+  o:["is used to convey information to the public that the organisation wants to distribute",
+     "is determined by management and maintained by a rigidly enforced list of rules and regulations",
+     "defines what an organisation stands for, and distinguishes an organisation from other organisations",
+     "manipulates employee behaviour to ensure conformity"],
+  a:2,
+  ans:"C) defines what an organisation stands for, and distinguishes an organisation from other organisations",
+  exp:"Culture is the shared values, beliefs and norms that say <b>what the organisation stands for</b> and make it different from others. It is not a public-relations message (A), a rule book (B) or a tool for forcing conformity (D)."},
+
+ {q:"Compensation that is linked to performance by rewarding employees for actual results achieved instead of seniority or hours worked is known as:",
+  o:["pay-for-performance",
+     "incentive compensation",
+     "performance bonus",
+     "fringe benefits"],
+  a:1,
+  ans:"B) incentive compensation",
+  exp:"The memorandum keys <b>incentive compensation</b>: pay that is tied to results achieved rather than to seniority or hours worked. A performance bonus (C) is one form of it, fringe benefits (D) are not tied to results at all, and although pay-for-performance (A) reads similarly the memorandum's keyed answer is B, so circle B."},
+
+ {q:"The main focus on IHRM is the&hellip;",
+  o:["management of expatriates",
+     "world-wide management of people",
+     "management of small businesses internationally",
+     "management of international organisations"],
+  a:1,
+  ans:"B) world-wide management of people",
+  exp:"IHRM is the <b>worldwide management of people</b> in the multinational: parent-country nationals, host-country nationals and third-country nationals alike. Expatriate management (A) is only one part of it."},
+
+ {q:"Two groups of factors influence the choice of 'global vs. local' HR practices and policies in multinational enterprises. These factors are known as&hellip;",
+  o:["exogenous and endogenous",
+     "ancillary and accessory",
+     "interactive and interpersonal",
+     "concessionary and cooperation"],
+  a:0,
+  ans:"A) exogenous and endogenous",
+  exp:"<b>Exogenous</b> factors come from outside the firm (industry, national culture, legal and institutional environment); <b>endogenous</b> factors come from inside it (structure, strategy, headquarters orientation, corporate culture). Together they decide how far HR is standardized or localized."},
+
+ {q:"_______________ convergence refers to a situation where the countries are becoming more similar.",
+  o:["Cultural","Final","Initial","Directional"],
+  a:2,
+  ans:"C) Initial",
+  exp:"The memorandum keys <b>C) Initial</b>, so that is the answer to circle on the test. For your understanding, the convergence debate in IHRM asks whether national HR practices are growing alike; the question's stem, countries becoming more similar, is the definition of convergence itself, as opposed to divergence, where countries stay different or grow further apart."},
+
+ {q:"The use of third-country nationals (TCNs) provides a number of advantages. Which of the following is not one of these advantages?",
+  o:["They take the organisation away from criticism as ethnocentric",
+     "They are usually considerably cheaper",
+     "They often have a cultural awareness which can be beneficial",
+     "They have an adequate knowledge of home office goals and procedures"],
+  a:3,
+  ans:"D) They have an adequate knowledge of home office goals and procedures",
+  exp:"Knowing the home office's goals and procedures is the advantage of a <b>parent-country national</b> (an expatriate from headquarters). TCNs are cheaper than expatriates, bring cultural awareness and show the firm is not ethnocentric, but they have no particular knowledge of the home office."},
+
+ {q:"International organisations normally employ expatriates in the following roles, except&hellip;",
+  o:["country manager","technical specialist","financial controller","union leader"],
+  a:3,
+  ans:"D) union leader",
+  exp:"Expatriates are sent to fill <b>management, technical and control</b> roles: running the subsidiary, supplying scarce skills and keeping financial control for headquarters. A union leader represents the local workforce against the employer, so it is never a role the company posts an expatriate into."},
+
+ {q:"International HRM originally consisted of three major clusters on inquiry, namely:<ol><li>the conduct of people management in internationally operating companies</li><li>the international transfer of staff, focused on expatriation</li><li>comparing HRM policies and practices across different countries</li><li>comparing different culture with each other</li></ol>",
+  o:["1, 2 and 3","2, 3 and 4","1, 3 and 4","1, 2, c and 4"],
+  a:0,
+  ans:"A) 1, 2 and 3",
+  note:"Option D is printed as &ldquo;1, 2, c and 4&rdquo; in the memorandum and is left as printed.",
+  exp:"The three original fields of IHRM are <b>HRM in multinationals</b> (1), <b>expatriation</b> (2) and <b>comparative HRM</b> (3). Comparing cultures with each other (4) is cross-cultural management, a related field but not one of the three IHRM clusters."},
+
+ {q:"In international human resource management, communication in ethnocentric organisations are _________________.",
+  o:["totally connected in a network of subsidiaries and subsidiaries with headquarters",
+     "little among subsidiaries and little between the subsidiary and headquarters",
+     "from headquarters to local subsidiaries",
+     "little between the subsidiary and headquarters, medium to high among subsidiaries in regions"],
+  a:2,
+  ans:"C) from headquarters to local subsidiaries",
+  exp:"In an <b>ethnocentric</b> firm headquarters decides and the subsidiaries follow, so communication is a one-way flow of orders and advice <b>from headquarters down to the subsidiaries</b>. B describes the polycentric firm, D the regiocentric firm and A the geocentric firm."},
+
+ {q:"In international human resource management, communication in geocentric organisations are _________________.",
+  o:["totally connected in a network of subsidiaries and subsidiaries with headquarters",
+     "little among subsidiaries and little between the subsidiary and headquarters",
+     "from headquarters to local subsidiaries",
+     "little between the subsidiary and headquarters, medium to high among subsidiaries in regions"],
+  a:0,
+  ans:"A) totally connected in a network of subsidiaries and subsidiaries with headquarters",
+  exp:"A <b>geocentric</b> firm runs as a worldwide network: subsidiaries talk to each other and to headquarters in every direction, because the best ideas and people can come from anywhere. The one-way flow (C) is ethnocentric, the silence (B) is polycentric and the regional pattern (D) is regiocentric."},
+
+ {q:"In international human resource management, ethnocentric organisations are usually staffed with _________________.",
+  o:["home country managers",
+     "the best people where they can be utilised the best",
+     "host country managers",
+     "managers that may come from nations within the region"],
+  a:0,
+  ans:"A) home country managers",
+  exp:"<b>Ethnocentric</b> = key posts filled by <b>home-country (parent-country) managers</b> sent from headquarters. The other options are the other three approaches: B is geocentric, C is polycentric and D is regiocentric."},
+
+ {q:"Which one of the following statements regarding international transfers is incorrect?",
+  o:["International organisations are increasingly employing expatriates on local terms and conditions.",
+     "Expatriation is relatively inexpensive.",
+     "The development of information and communication technology (ICT) will not render international transfers and international travelling redundant.",
+     "Short-term assignees, international commuters, the frequent flyers and the international project teams share in many ways the same stresses as expatriates in terms of their social lives and family pressures."],
+  a:1,
+  ans:"B) Expatriation is relatively inexpensive.",
+  exp:"Expatriation is <b>expensive</b>: a traditional expatriate package can cost two to three times the home salary once allowances, housing, schooling, tax equalization and relocation are added, which is exactly why firms now use local terms (A) and shorter forms of assignment (D). ICT has not removed the need for people to be physically present (C)."}
+];
+
+/* ============================================================
+   Section B — 12 short questions, 65 marks.
+   Questions and model answers as per the test memorandum.
+   ============================================================ */
+const sectionB = [
+ {m:8,
+  q:"What are the main similarities and differences between domestic and International Human Resource Management (IHRM)?",
+  model:`<p>In broad terms, IHRM involves the same activities as domestic HRM. The main similarity of domestic HRM and
+International HRM is both deals with employment issues. Both domestic HRM and International HRM have the same activities
+such as recruitment and selection, training and development, career development, performance management and employee
+relations. However, domestic HRM is involved with employees within only one national boundary while IHRM encompasses:</p>
+<ul>
+  <li>More HR activities</li>
+  <li>The need for a broader perspective</li>
+  <li>More involvement in employee&rsquo;s personal lives</li>
+  <li>Changes in emphasis as the workforce mix of expatriates and locals varies</li>
+  <li>Risk exposure</li>
+  <li>Broader external influences</li>
+</ul>
+<p>For example, in domestic settings, the HR department deals with people that come from virtually the same culture and
+share the same values and societal norms. In international HRM this is different. The HR department is more challenged as
+they are required to deal with people from different culture with different perspectives when it comes to work,
+performance and management. The domestic HRM deals with homogeneous people (in terms of culture) while IHRM needs to take
+into consideration the different cultural backgrounds of the employees.</p>`},
+
+ {m:2,
+  q:"What is the difference between a global manager and a global mindset?",
+  model:`<p>The global manager is someone who has succeeded in operating in other cultural work environments. The global
+manager needs a global mindset, that is a frame of mind that values cultural diversity and enables a global manager to
+adapt to different international settings. Managers develop a global mindset by incorporating complexity in their
+thinking.</p>`},
+
+ {m:6,
+  q:"What are the most important factors involved in the recruitment selection decision?",
+  model:`<p>The important factors in selecting expatriates are <b>cross-cultural suitability, family requirements, technical
+ability, MNC requirements, language, and country/cultural requirements.</b> In addition to the required technical and
+business skills, key traits to consider for global assignments include cultural sensitivity, interpersonal skills and
+flexibility. In identifying and selecting expatriates it is important to consider these factors as they affect the
+performance of the international assignee.</p>`},
+
+ {m:8,
+  q:"Elaborate on the main characteristics of the four approaches to International HRM.",
+  model:`<p>The staffing challenges for international assignments are broader in scope than those for domestic staffing.
+There are different approaches to the management of International human resources. These are as follows:</p>
+<ul>
+  <li><b>Ethnocentric</b> &ndash; the home country attitudes, management style, knowledge, evaluation criteria, and
+  managers are superior to anything the host country might have to offer.</li>
+  <li><b>Polycentric</b> &ndash; there is a conscious belief that only host country managers can ever really understand
+  the culture and behavior of the host country market; therefore, foreign subsidiary should be managed by local people.</li>
+  <li><b>Geocentric</b> &ndash; based on the assumption that the best manager or other employee for any specific position
+  anywhere on the globe may be found in any of the countries in which the organization operates.</li>
+  <li><b>Regiocentric</b> &ndash; this approach reflects the geographic strategy and structure of the multinational
+  enterprise. It utilizes a wider pool of managers but in a limited way. Staff may move outside their countries but only
+  within the geographic region.</li>
+</ul>
+<p>These three sets of multinational values translate into three broad international staffing policies or sources for
+staffing international operations. First, the company can send people from its home country. These employees are often
+referred as expatriates. Second, it can hire host-country nationals, natives of the host country, to do the managing.
+Third, it can hire third-country nationals, natives of a country other than the home country or the host country. These
+sources of overseas workers have different advantages.</p>`},
+
+ {m:8,
+  q:"What are some of the challenges faced in training expatriate managers?",
+  model:`<p>One challenge is the <b>difficulty of organizing training</b> for expatriate managers. Because of the changes in
+the international arena and because trainers from the home-country are not well-informed about the changes that are
+happening in the host-country, training for expatriate managers are often inadequate.</p>
+<p>Another challenge is the <b>commitment of the multinational company</b> to train expatriates. Many MNCs do not view
+expatriate training as effective.</p>
+<p>The third challenge is the <b>commitment of the expatriate.</b> Many expatriates are not interested in learning the
+language, culture and society of the host-country subsidiary.</p>
+<p>Lastly, the <b>lack of time and resources</b> is also seen as a challenge. Many companies fail to provide training for
+expatriates because they say that training requires time and resources that they cannot afford.</p>`},
+
+ {m:4,
+  q:"Why do some multinationals appear reluctant to provide basic pre-departure training?",
+  model:`<p>The reason why multinationals are reluctant to provide even basic pre-departure training is because they
+<b>do not believe that this type of training is necessary or effective.</b> Many companies are reluctant to provide
+training to expatriates because they do not see the value in understanding general cultural awareness and meeting
+business goals. In addition, many companies do not see expatriate training as being <b>cost effective.</b> Many believe
+in the &lsquo;global manager&rsquo; thinking &ndash; believing that effective expatriates share the same characteristics
+and there is no need for pre-departure training if expatriates have the technical knowledge and skills. Another reason is
+<b>lack of time and resources</b> &ndash; many companies see pre-departure training as time consuming and requiring a
+large amount of resources.</p>`},
+
+ {m:10,
+  q:"What should be the main objectives for a multinational firm regarding its compensation policies?",
+  model:`<p><b>First,</b> the policy must be consistent with the overall strategy, structure and business needs of the
+multinational.</p>
+<p><b>Second,</b> the policy must work to attract and retain staff in the areas where the multinational has the greatest
+needs and opportunities. The policy must be competitive and recognize factors such as incentive for foreign service, tax
+equalization and reimbursement for reasonable costs.</p>
+<p><b>Third,</b> the policy should facilitate the transfer of international employees in the most cost-effective manner
+for the firm.</p>
+<p><b>Fourth,</b> the policy must give due consideration to equity and ease of administration.</p>
+<p class="ex">For example, in the case of multinationals such as Toyota, the compensation package of the expatriates are
+aligned with the overall strategy of the firm. The compensation package is very attractive and competitive to ensure that
+the expatriates are satisfied and will not leave their posts. The compensation package is also clear and very easy to
+understand to avoid confusion.</p>`},
+
+ {m:4,
+  q:"What are the effective ways to manage repatriation process?",
+  note:"The memorandum's closing sentences on phase 3 are printed out of sequence; they are shown here in reading order with every phrase kept.",
+  model:`<p>The repatriation process is composed of three stages and to ensure that the process is effective the company or
+the one in-charge of the process must manage each stage effectively. The repatriation process is the last part of the
+international assignment. It is when the expatriate is brought back home. The repatriation process is composed of three
+phases.</p>
+<p><b>Before the global assignment (phase 1),</b> multinationals must assign home sponsors or mentors and hold them
+responsible for keeping the expatriate in touch with changing conditions in the home country.</p>
+<p><b>During the assignment (phase 2)</b> work-related information exchanges, sponsor communications and a systematic
+pre-return orientation must be facilitated. Allowing for periodic returns to the home country will help the expatriate
+and his/her family to reconnect with firm employees, family and friends and catch up with changing business conditions.</p>
+<p><b>Upon return (phase 3),</b> issues relating to housing must be dealt with. Schools for children, new shopping patterns
+and family survival activities in new locations are required. The repatriate must reconnect with the local and social
+network of the multinational, be assigned to a new workspace, and given a whole new orientation to the MNE. The new job
+assignment and local work group must be encountered and understood on a broader scale, and personal and career dynamics
+may have to be adjusted in new and potentially unpredictable ways.</p>`},
+
+ {m:4,
+  q:"What are the elements of a good mentoring system for international assignees?",
+  model:`<p>In order to make mentoring successful it is important that the mentor:</p>
+<ul>
+  <li>Maintains contact with the expatriate throughout the assignment</li>
+  <li>Ensures expatriates are kept up to date with developments in the home country</li>
+  <li>Ensures expatriates are retained in existing management development programs</li>
+  <li>Assists expatriates with the repatriation process, including helping them with a repatriation position</li>
+</ul>
+<p>A good mentoring system for international assignees seeks to enable the international assignee to successfully adapt
+to the host environment while at the same time keeping them in touch with the home country and preparing them for
+repatriation and other assignments.</p>`},
+
+ {m:4,
+  q:"Discuss two aspects of cultural differences and their impact on IHRM practices.",
+  model:`<p><b>In-Group Collectivism</b> &ndash; this aspect of cultural difference affects <b>recruitment and selection.</b>
+In societies with low in-group collectivism, individual achievements represent important selection criteria while in
+societies with high in-group collectivism, the emphasis in the recruiting process is more on team-related skills than on
+individual competencies. For example, in the United States where individuality is highly valued, employees who can work
+individually, with little supervision and can decide on their own regarding their jobs are often desired. In China, where
+harmony in the group and teamwork is valued, employees who follow their superior and who can work harmoniously with their
+peers are often desired.</p>
+<p><b>Uncertainty Avoidance</b> &ndash; this aspect of cultural difference affects <b>compensation.</b> In societies with
+high uncertainty avoidance, employees tend to avoid risks and prefer fixed compensation packages or seniority-based pay
+while in societies with low uncertainty avoidance, employees tend to welcome risks and accept high income variability
+through performance-based pay. In China, where the uncertainty avoidance is high, employers and employees believe in the
+paternalistic nature of employment relations. Most companies and employees also value annual pay increase more than
+performance-based increase. In the United States where the uncertainty avoidance is low, employees desire
+performance-based rewards and salary increase.</p>`},
+
+ {m:4,
+  q:"Why should MNEs be concerned about expatriate failure?",
+  model:`<p>Expatriate failure is an area of concern for multinationals because of its <b>direct and indirect costs.</b>
+Direct costs include airfare, relocation expenses, training, compensation package. Indirect costs include loss of market
+share, change impact on local staff, drop of morale, drop of productivity, impact on expatriates. Failure also has a
+lingering impact on the expatriate who may lose self-esteem, self-confidence and prestige among peers. Future performance
+is also affected as failed expatriates often exhibit decreased motivation and lack of promotional opportunities. Finally,
+the expatriate&rsquo;s family relationships may be threatened.</p>`},
+
+ {m:3,
+  q:"What are the determinants of the balance of standardization and localization in human resource management in MNC&rsquo;s?",
+  model:`<p>The determinants of the balance of standardization and localization in HRM according to the multinational&rsquo;s
+global requirements are:</p>
+<ul>
+  <li><b>Strategy and structure</b></li>
+  <li><b>Corporate culture</b></li>
+  <li><b>Firm size and maturity</b></li>
+</ul>`}
+];
+
+/* ============================================================
+   Lesson references — where each answer is taught in the 004-CMD
+   lesson slides: [lesson, slide title, page]. Not part of the
+   memorandum. close:true means no slide covers the answer directly,
+   so the nearest related slide is given instead.
+   ============================================================ */
+const LESSONS = {
+  1:"International Human Resource Management", 2:"Cultural Context of IHRM", 3:"Organizational Context",
+  4:"IHRM in Cross-border Alliances", 5:"Sourcing Human Resources", 6:"International Performance Management",
+  7:"International Training & Development", 8:"International Compensation",
+  9:"International Industrial Relations", 10:"IHRM Trends & Future Challenges"
+};
+const REF_A = [
+  {close:true, r:[[1,"Defining HRM",5]]},
+  {r:[[6,"The Importance of Performance Appraisal",6]]},
+  {close:true, r:[[6,"The Importance of Performance Appraisal",6]]},
+  {r:[[2,"Cultural Values",4]]},
+  {r:[[8,"Elements of International Compensation",8],[8,"New Trends in Compensation Management",19]]},
+  {r:[[1,"Top 5 HR Challenges International Companies Face",11],[1,"Differences between Domestic HRM and IHRM",7]]},
+  {r:[[10,"External Factors vs Internal Factors",5]]},
+  {close:true, r:[[1,"Major Challenges of International HRM in 2022?",13]]},
+  {r:[[1,"International Assignments Create Expatriates",9],[5,"Ethnocentric Policy",6]]},
+  {r:[[6,"Expatriate tasks",14],[5,"International Assignments",11]]},
+  {close:true, r:[[1,"Differences between Domestic HRM and IHRM",7]]},
+  {r:[[5,"Ethnocentric Policy",6]]},
+  {r:[[5,"Geocentric Policy",8]]},
+  {r:[[5,"Ethnocentric Policy",6]]},
+  {r:[[8,"Elements of International Compensation",8],[8,"Allowances",9]]}
+];
+const REF_B = [
+  {r:[[1,"Defining HRM",5],[1,"Differences between Domestic HRM and IHRM",7]]},
+  {r:[[5,"Selection Process",12]]},
+  {r:[[5,"Selection Process",12],[5,"Three Major Attributes of Successful Expatriates",14],[5,"Necessary Traits for Expatriates",16]]},
+  {r:[[5,"Approaches to Staffing",5],[5,"Ethnocentric, Polycentric, Geocentric & Regiocentric Policy","6–9"],[1,"International Assignments Create Expatriates",9]]},
+  {r:[[7,"Training & Development",12],[2,"Cross-Cultural Training",8]]},
+  {r:[[7,"Training & Development",12]]},
+  {r:[[8,"Objectives of International Compensation",7],[8,"Allowances",9],[8,"Balance-Sheet Approach",14]]},
+  {close:true, r:[[8,"Allowances (home leave)",9],[8,"Advantages and Disadvantages of Balance-Sheet Approach",15]]},
+  {close:true, r:[[7,"International Training and Development",4],[7,"Developing International Teams through International Assignments",7]]},
+  {r:[[2,"The Nine Cultural Dimensions Investigated by GLOBE",14],[2,"The Nine Cultural Dimensions Investigated by GLOBE",15]]},
+  {r:[[5,"Reasons for Expatriate Failure",17],[1,"Major Challenges of International HRM in 2022?",13],[1,"Differences between Domestic HRM and IHRM",7]]},
+  {r:[[3,"Management Demands of International Growth",4],[10,"External Factors vs Internal Factors",5],[1,"Major Challenges of International HRM in 2022?",13]]}
+];
+
+function refHTML(ref){
+  if(!ref) return "";
+  const items = ref.r.map(([l, t, p]) => {
+    const pg = /[–-]/.test(String(p)) ? "pp. " + p : "p. " + p;
+    return "<li><b>Lesson " + l + "</b> " + LESSONS[l] + " &middot; " + t + " &middot; <span class=\"pg\">" + pg + "</span></li>";
+  }).join("");
+  return "<div class=\"src" + (ref.close ? " close" : "") + "\"><span class=\"src-lab\">" +
+    (ref.close ? "Closest lesson reference" : "Lesson reference") + "</span><ul class=\"src-list\">" + items + "</ul>" +
+    (ref.close ? "<p class=\"src-note\">No slide covers this answer directly; this is the nearest related slide.</p>" : "") +
+    "</div>";
+}
+
+/* ============================================================
+   Render and behaviour
+   ============================================================ */
+const LETTERS = ["A","B","C","D","E"];
+const answered = new Array(sectionA.length).fill(null);
+const bMarks   = new Array(sectionB.length).fill(null);
+const B_TOTAL  = sectionB.reduce((s, x) => s + x.m, 0);
+
+function el(tag, cls, html){
+  const n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(html !== undefined) n.innerHTML = html;
+  return n;
+}
+
+const aList = document.getElementById("a-list");
+sectionA.forEach((item, i) => {
+  const wrap = el("div","q");
+  const head = el("div","q-head");
+  head.appendChild(el("span","q-num", String(i+1) + "."));
+  head.appendChild(el("p","q-text", item.q));
+  head.appendChild(el("span","q-marks","1 mark"));
+  wrap.appendChild(head);
+
+  if(item.note) wrap.appendChild(el("p","q-note", item.note));
+
+  const ul = el("ul","opts");
+  item.o.forEach((opt, j) => {
+    const li = document.createElement("li");
+    const btn = el("button","opt");
+    btn.type = "button";
+    btn.appendChild(el("span","letter", LETTERS[j] + "."));
+    btn.appendChild(el("span","opt-text", opt));
+    btn.addEventListener("click", () => choose(i, j));
+    li.appendChild(btn);
+    ul.appendChild(li);
+  });
+  wrap.appendChild(ul);
+
+  const v = el("div","verdict");
+  v.style.display = "none";
+  wrap.appendChild(v);
+  if(item.exp) wrap.appendChild(el("div","reveal explain","<h4>Why this is the answer</h4><p>" + item.exp + "</p>" + refHTML(REF_A[i])));
+  aList.appendChild(wrap);
+});
+
+function choose(i, j){
+  if(answered[i] !== null) return;
+  answered[i] = j;
+  paintA(i);
+  updateMarks();
+}
+
+function paintA(i, forceReveal){
+  const item = sectionA[i];
+  const wrap = aList.children[i];
+  const btns = wrap.querySelectorAll(".opt");
+  const picked = answered[i];
+  if(!(forceReveal || picked !== null)) return;
+
+  btns.forEach((b, j) => {
+    b.disabled = true;
+    b.classList.remove("correct","incorrect");
+    if(j === item.a) b.classList.add("correct");
+    if(picked !== null && j === picked && j !== item.a) b.classList.add("incorrect");
+  });
+
+  const v = wrap.querySelector(".verdict");
+  v.style.display = "block";
+  const ok = picked === item.a;
+  v.className = "verdict " + (picked === null ? "" : (ok ? "ok" : "no"));
+  const lead = picked === null ? "" : (ok ? "<b>Correct.</b> " : "<b>Not quite.</b> ");
+  v.innerHTML = lead + "<b>Answer:</b> " + item.ans;
+  const ex = wrap.querySelector(".explain");
+  if(ex) ex.classList.add("show");
+}
+
+document.getElementById("a-showall").addEventListener("click", () => {
+  sectionA.forEach((_, i) => paintA(i, true));
+});
+document.getElementById("a-reset").addEventListener("click", () => {
+  sectionA.forEach((_, i) => {
+    answered[i] = null;
+    const wrap = aList.children[i];
+    wrap.querySelectorAll(".opt").forEach(b => {
+      b.disabled = false;
+      b.classList.remove("correct","incorrect");
+    });
+    const v = wrap.querySelector(".verdict");
+    v.style.display = "none";
+    v.innerHTML = "";
+    const ex = wrap.querySelector(".explain");
+    if(ex) ex.classList.remove("show");
+  });
+  updateMarks();
+});
+
+const bList = document.getElementById("b-list");
+sectionB.forEach((item, i) => {
+  const wrap = el("div","q");
+
+  const head = el("div","q-head");
+  head.appendChild(el("span","q-num", String(i+1) + "."));
+  head.appendChild(el("p","q-text", item.q));
+  head.appendChild(el("span","q-marks","(" + item.m + ")"));
+  wrap.appendChild(head);
+
+  if(item.note) wrap.appendChild(el("p","q-note", item.note));
+
+  const ta = el("textarea","answerbox");
+  ta.placeholder = "Write your answer here before revealing the sample answer.";
+  ta.setAttribute("aria-label","Answer to short question " + (i+1));
+  wrap.appendChild(ta);
+
+  const acts = el("div","b-actions");
+  const mb = el("button",null,"Show sample answer"); mb.type = "button";
+  acts.appendChild(mb);
+
+  const sm = el("label","selfmark");
+  sm.innerHTML = "My mark <input type=\"number\" min=\"0\" max=\"" + item.m + "\" step=\"0.5\" aria-label=\"Self-awarded mark for short question " + (i+1) + "\"> / " + item.m;
+  const inp = sm.querySelector("input");
+  inp.addEventListener("input", () => {
+    let v = parseFloat(inp.value);
+    if(isNaN(v)) { bMarks[i] = null; }
+    else { v = Math.max(0, Math.min(item.m, v)); bMarks[i] = v; }
+    updateMarks();
+  });
+  acts.appendChild(sm);
+  wrap.appendChild(acts);
+
+  const model = el("div","reveal model",
+      "<h4>Sample answer &mdash; " + item.m + " marks</h4>" + item.model + refHTML(REF_B[i]));
+  wrap.appendChild(model);
+
+  mb.addEventListener("click", () => {
+    model.classList.toggle("show");
+    mb.textContent = model.classList.contains("show") ? "Hide sample answer" : "Show sample answer";
+  });
+
+  bList.appendChild(wrap);
+});
+
+function bulkReveal(on){
+  document.querySelectorAll("#b-list .reveal.model").forEach(r => r.classList.toggle("show", on));
+  document.querySelectorAll("#b-list .b-actions > button").forEach(btn => {
+    btn.textContent = on ? "Hide sample answer" : "Show sample answer";
+  });
+}
+document.getElementById("b-models-on").addEventListener("click", () => bulkReveal(true));
+document.getElementById("b-models-off").addEventListener("click",() => bulkReveal(false));
+document.getElementById("b-reset").addEventListener("click", () => {
+  document.querySelectorAll("#b-list .answerbox").forEach(t => t.value = "");
+  document.querySelectorAll("#b-list .selfmark input").forEach(t => t.value = "");
+  bMarks.fill(null);
+  bulkReveal(false);
+  updateMarks();
+});
+
+function updateMarks(){
+  const aDone = answered.filter(x => x !== null).length;
+  const aScore = answered.reduce((s, x, i) => s + (x === sectionA[i].a ? 1 : 0), 0);
+  const bDone = bMarks.filter(x => x !== null).length;
+  const bScore = bMarks.reduce((s, x) => s + (x || 0), 0);
+
+  const mA = document.getElementById("m-a");
+  const mB = document.getElementById("m-b");
+  const mT = document.getElementById("m-total");
+  const mP = document.getElementById("m-pct");
+
+  mA.textContent = aDone ? aScore + (aDone < sectionA.length ? " (" + aDone + "/" + sectionA.length + " done)" : "") : "–";
+  mB.textContent = bDone ? bScore + (bDone < sectionB.length ? " (" + bDone + "/" + sectionB.length + " marked)" : "") : "–";
+  if(aDone || bDone){
+    const total = aScore + bScore;
+    mT.textContent = String(total);
+    mP.textContent = Math.round(total / (sectionA.length + B_TOTAL) * 100) + "%";
+  } else {
+    mT.textContent = "–";
+    mP.textContent = "–";
+  }
+}
+updateMarks();
+</script>
+
+</body>
+</html>

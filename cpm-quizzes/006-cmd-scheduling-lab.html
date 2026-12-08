@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scheduling Lab: CPM and PDM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a site trailer schedule board, practical and clear, made for projecting in class
+   IDEA: the wall plan a superintendent marks up: network, bars, red-lined critical path
+   PICTURE: a live house-build network and Gantt that recalculates when a duration changes
+   COLOUR and TYPE: white ground, site ink, hi-vis orange for critical only; Barlow Condensed signage + Barlow
+   LAYOUT: one lab per band, controls above, picture full width, discussion prompts below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#15181c,#eef0f2);--mute:light-dark(#5d646b,#a3aab1);
+--line:light-dark(#dfe2e5,#2d3236);--panel:light-dark(#f3f4f5,#1b1e21);--hot:light-dark(#e2530a,#ff7a33);--hotbg:light-dark(#fff1e8,#3a2216);
+--cool:light-dark(#3d4a55,#8fa0ad);--ok:light-dark(#1f7a4d,#58c48e);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,38px)}h3{font-size:21px}
+p{max-width:70ch;margin:.3em 0 .8em}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.band+.band{border-top:1px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--ink);color:var(--bg);padding-block:22px}
+.top p{color:inherit;opacity:.8;margin:0}
+nav.scroll{display:flex;gap:8px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:99px;font-weight:600}
+nav a:hover{border-color:var(--hot)}
+button,input{font:inherit}
+button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600;cursor:pointer}
+button:hover{border-color:var(--ink)}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.big{font-family:"Barlow Condensed";font-size:clamp(40px,6vw,64px);font-weight:700;line-height:1;color:var(--hot)}
+.kpi{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-end;margin:6px 0 14px}.kpi small{display:block;color:var(--mute);font-size:14px}
+.prompt{background:var(--panel);border-radius:10px;padding:14px 18px;margin:14px 0}.prompt b{color:var(--hot)}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}
+.fig{border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.net svg{display:block;width:100%;min-width:900px;height:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}td:nth-child(2){white-space:normal}
+th{font-size:13px;color:var(--mute);font-weight:600}
+tr.crit td{background:var(--hotbg)}tr.crit td:first-child{box-shadow:inset 4px 0 var(--hot)}
+td input{width:64px;min-height:36px;font-size:16px;text-align:right;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:2px 6px}
+.hid{color:transparent!important;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 12px) center/70% 2px no-repeat}
+.gantt{display:grid;gap:5px;margin-top:8px}
+.gr{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.track{position:relative;height:22px;background:var(--panel);border-radius:4px}
+.bar,.fl{position:absolute;top:3px;bottom:3px;border-radius:3px;transition:left .4s,width .4s}
+.bar{background:var(--cool)}.bar.c{background:var(--hot)}
+.fl{background:repeating-linear-gradient(45deg,var(--mute) 0 2px,transparent 2px 6px);opacity:.6}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:18px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.demo{padding:16px;border:1px solid var(--line);border-radius:10px}
+.lane{display:grid;grid-template-columns:70px minmax(0,1fr);gap:8px;align-items:center;margin:8px 0;font-weight:600}
+.lane .track{height:34px}.lane .bar{top:4px;bottom:4px;color:#fff;font-size:13px;padding:5px 8px;overflow:hidden;white-space:nowrap}
+.link{position:absolute;top:-6px;bottom:-6px;border-left:2px dashed var(--hot);transition:left .4s}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:10px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg)}
+.card p{margin:.2em 0 .6em}.card .row{margin:6px 0}.card button{min-height:40px;padding:6px 12px}
+.fb{font-size:15px;min-height:1.5em}.fb.y{color:var(--ok)}.fb.n{color:var(--bad)}
+.stepbtn{display:block;width:100%;text-align:left;margin:6px 0}.stepbtn span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);margin-right:10px;font-size:14px}
+.stepbtn.picked span{background:var(--hot);border-color:var(--hot);color:#fff}
+ul{padding-left:1.2em}li{margin:.25em 0}
+a{color:var(--hot)}
+.note{font-size:14px;color:var(--mute)}
+.home-link{display:inline-block;margin-bottom:12px;color:inherit;opacity:.85;font-weight:600;text-decoration:none}.home-link:hover{opacity:1;text-decoration:underline}
+.home-link.bottom{color:var(--hot);opacity:1;margin:0}
+@media(max-width:600px){table{font-size:13px}.gr{grid-template-columns:90px minmax(0,1fr);font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.bar,.fl,.link{transition:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="band top"><div class="wrap">
+<a class="home-link" href="index.html">&larr; Back to course hub</a>
+<h1>Construction Planning and Scheduling: Techniques and Software</h1>
+<p>Class lab for Critical Path Method, Precedence Diagram Method, scheduling software and building a schedule.</p>
+</div></header>
+<nav class="scroll" aria-label="Sections"><a href="#cpm">1. Critical path lab</a><a href="#pdm">2. Dependency types</a><a href="#software">3. Software</a><a href="#build">4. Build a schedule</a></nav>
+
+<section class="band" id="cpm"><div class="wrap">
+<h2 id="ptitle">Find the critical path of a house build</h2>
+<p>The critical path is the longest chain of dependent activities. It sets the shortest possible project duration. Activities off that path have <b>float</b>: time they can slip without moving the finish date. Walk the class through the three passes, then change durations and watch the path move.</p>
+<div class="row" role="group" aria-label="Example project"><b style="margin-right:4px">Example:</b><button data-p2="shed">Simple: backyard shed (7 activities)</button><button data-p2="house">Full: house build (10 activities)</button></div>
+<div id="paths"></div>
+<div class="row" role="group" aria-label="Calculation step">
+<button data-s="0">1. Durations and links</button><button data-s="1">2. Forward pass</button><button data-s="2">3. Backward pass</button><button data-s="3">4. Float and critical path</button>
+<button id="reset">Reset durations</button></div>
+<div class="kpi"><div><small>Project duration</small><span class="big" id="dur">?</span> <b>days</b></div><div><small>Critical path</small><b id="cp" style="font-size:20px">Reveal in step 4</b></div></div>
+<div class="prompt" id="explain"></div>
+<div class="fig scroll net"><svg id="net" viewBox="0 0 990 290" role="img" aria-label="Network diagram of the house build"></svg></div>
+<p class="note">Each box: early start, duration, early finish on top; late start, float, late finish below. Sample project for class use.</p>
+<div class="scroll" style="margin-top:14px"><table id="tbl"><thead><tr><th>ID</th><th>Activity</th><th>Predecessors</th><th>Duration (days)</th><th>ES</th><th>EF</th><th>LS</th><th>LF</th><th>Float</th></tr></thead><tbody></tbody></table></div>
+<h3 style="margin-top:22px">Gantt view</h3>
+<div class="gantt" id="gantt"></div>
+<div class="legend"><span><i style="background:var(--hot)"></i>Critical activity</span><span><i style="background:var(--cool)"></i>Non-critical activity</span><span><i style="background:repeating-linear-gradient(45deg,var(--mute) 0 2px,transparent 2px 6px)"></i>Float</span></div>
+<div class="prompt" id="try"></div>
+<div class="cols" style="margin-top:10px">
+<div><h3>Where CPM is used</h3><ul>
+<li><b>Planning:</b> breaks work into activities with durations and links, so deadlines are realistic.</li>
+<li><b>Focus:</b> shows which activities must finish on time, so supervision and resources go there first.</li>
+<li><b>Resources:</b> crews and equipment can be moved from activities with float to critical ones.</li>
+<li><b>Risk:</b> shows where a delay hurts most, so contingency can be planned in advance.</li>
+<li><b>Shortening the schedule:</b> fast-tracking (overlapping activities) and crashing (adding resources) only help when applied to critical activities.</li></ul></div>
+<div><h3>Strengths and limits</h3><ul>
+<li><b>Strengths:</b> clear view of dependencies, less idle time, easy to update as work progresses.</li>
+<li><b>Limits:</b> large networks are hard to maintain by hand; results are only as good as the duration estimates.</li>
+<li><b>Resources not included:</b> basic CPM assumes unlimited crews and equipment. Resource leveling is added to handle limits, which can extend the schedule.</li></ul>
+<p class="note">Further reading: <a href="https://en.wikipedia.org/wiki/Critical_path_method">Critical path method overview</a></p></div></div>
+</div></section>
+
+<section class="band" id="pdm"><div class="wrap">
+<h2>Four ways to link activities</h2>
+<p>In the Precedence Diagram Method each activity is a box (node) and arrows show the logic between them. The arrow type says which end of one activity controls which end of the next. A <b>lag</b> adds waiting time to a link; a <b>lead</b> lets the next activity begin early.</p>
+<div class="cols">
+<div class="demo">
+<div class="row" role="group" aria-label="Dependency type"><button data-t="FS">Finish-to-Start</button><button data-t="SS">Start-to-Start</button><button data-t="FF">Finish-to-Finish</button><button data-t="SF">Start-to-Finish</button></div>
+<div class="lane"><span>Task A</span><div class="track"><div class="bar" id="ba"></div><div class="link" id="lk"></div></div></div>
+<div class="lane"><span>Task B</span><div class="track"><div class="bar c" id="bb"></div></div></div>
+</div>
+<div id="tdesc"></div></div>
+
+<h3 style="margin-top:28px">Quick check: which link fits?</h3>
+<p>Read each site situation aloud. Students vote, then click to check.</p>
+<div class="cards" id="quiz"></div>
+<div class="cols" style="margin-top:20px"><div><h3>Why PDM helps</h3><ul>
+<li>Shows the sequence and bottlenecks in one picture the whole team can read.</li>
+<li>Handles overlapping work through SS and FF links and lags.</li>
+<li>Forms the network the critical path is calculated on.</li>
+<li>Helps explain the plan to owners, subcontractors and inspectors, and spot risky links early.</li></ul></div>
+<div><h3>Seen in practice</h3><ul>
+<li><b>Construction:</b> site preparation, foundations and framing in FS order; trench excavation and pipe laying overlapped with SS.</li>
+<li><b>Software:</b> coding and testing started together (SS) and wrapped up together (FF).</li>
+<li><b>Events:</b> catering, decoration and registration running in parallel toward one start time.</li></ul>
+<p class="note">Further reading: <a href="https://en.wikipedia.org/wiki/Precedence_diagram_method">Precedence diagram method overview</a></p></div></div>
+</div></section>
+
+<section class="band" id="software"><div class="wrap">
+<h2>Primavera P6 or Microsoft Project?</h2>
+<p>Both tools calculate the critical path, draw Gantt charts and track progress against a baseline. The choice comes down to project size, how many projects share resources, and what the owner requires.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Feature</th><th>Topic</th><th>Primavera P6 (Oracle)</th><th>Microsoft Project</th></tr></thead><tbody id="cmp"></tbody></table></div>
+<h3 style="margin-top:24px">Which tool would you pick?</h3>
+<div class="cards" id="pick"></div>
+<p class="note" style="margin-top:14px">Product pages: <a href="https://www.oracle.com/construction-engineering/primavera-p6/">Oracle Primavera P6</a> · <a href="https://www.microsoft.com/en-us/microsoft-365/project/project-management-software">Microsoft Project</a> · Free practice tools: <a href="https://www.projectlibre.com/">ProjectLibre</a> (opens Microsoft Project files) and <a href="https://www.ganttproject.biz/">GanttProject</a></p>
+</div></section>
+
+<section class="band" id="build"><div class="wrap">
+<h2>Put the scheduling steps in order</h2>
+<p>Click the steps in the order you would do them in the software. Click again to undo.</p>
+<div class="cols"><div><div id="steps"></div><div class="row"><button id="chk">Check order</button><button id="clr">Clear</button></div><p class="fb" id="sfb" aria-live="polite"></p></div>
+<div><h3>Keeping the schedule alive</h3><ul>
+<li><b>Update regularly:</b> enter actual progress, delays and scope changes.</li>
+<li><b>What-if analysis:</b> test a late delivery or an extra crew before deciding, as in the lab above.</li>
+<li><b>Report:</b> send summary or detailed reports to owners and stakeholders.</li>
+<li><b>Watch risks:</b> track activities with low float; they turn critical first.</li>
+<li><b>Share:</b> shared Gantt charts and dashboards keep site and office aligned.</li></ul>
+<h3>Features to look for</h3>
+<p>Gantt charts, automatic critical path, resource management, alerts for overdue tasks and conflicts, baseline comparison, and links to tools such as Office, Teams, Slack or Jira.</p></div></div>
+</div></section>
+
+<div class="band"><div class="wrap"><a class="home-link bottom" href="index.html">&larr; Back to course hub</a></div></div>
+
+<script>
+{
+const PR={
+house:{title:"Find the critical path of a house build",cols:7,
+base:[["A","Site preparation",3,[]],["B","Excavation",4,["A"]],["C","Foundation",5,["B"]],["D","Framing",8,["C"]],["E","Roofing",4,["D"]],["F","Plumbing rough-in",3,["D"]],["G","Electrical rough-in",4,["D"]],["H","Drywall",5,["F","G"]],["I","Exterior cladding",6,["E"]],["J","Finishes and handover",4,["H","I"]]],
+pos:{A:[0,1],B:[1,1],C:[2,1],D:[3,1],E:[4,0],F:[4,1],G:[4,2],H:[5,1.5],I:[5,0],J:[6,1]},
+texts:["Each activity has a duration and its predecessors. Ask: which activities can run at the same time? (E, F and G all wait only for Framing.)",
+"Forward pass, left to right: Early Start = the latest Early Finish of all predecessors. Early Finish = Early Start + duration. Drywall (H) waits for both F and G, so it starts at the later one, day 24. The last Early Finish is the project duration.",
+"Backward pass, right to left: Late Finish = the earliest Late Start of all successors. Late Start = Late Finish minus duration. Framing (D) feeds E, F and G, so its Late Finish is the smallest of their Late Starts.",
+"Float = Late Start minus Early Start. Activities with zero float are critical: any delay to them delays handover. Float on F, G and H is shared along that branch, so using it on one activity uses it up for the next."],
+tryText:"<b>Try in class:</b> Electrical rough-in (G) has 1 day of float. Ask students to predict what happens if the electrician needs 6 days instead of 4, then type 6 in G. The finish moves to 35 days and the critical path switches to run through G and H. Next, cut Exterior cladding (I) to 4 days and ask why the finish date drops by only 1 day."},
+shed:{title:"Find the critical path of a backyard shed",cols:5,
+base:[["A","Clear and level site",2,[]],["B","Order and deliver materials",4,[]],["C","Pour concrete pad",3,["A"]],["D","Build floor and walls",4,["B","C"]],["E","Install roof",2,["D"]],["F","Install door and windows",1,["D"]],["G","Paint and clean up",2,["E","F"]]],
+pos:{A:[0,0],B:[0,2],C:[1,0],D:[2,1],E:[3,0],F:[3,2],G:[4,1]},
+texts:["Each activity has a duration and its predecessors. Ask: which activities can start on day 0? (A and B, because neither has a predecessor.) Then list every path from start to finish and add up its durations. The longest one is the critical path.",
+"Forward pass, left to right: Early Start = the latest Early Finish of all predecessors. Early Finish = Early Start + duration. D needs both B (done day 4) and C (done day 5), so D starts on day 5, not day 4. The last Early Finish, 13, is the project duration.",
+"Backward pass, right to left: Late Finish = the earliest Late Start of all successors. Late Start = Late Finish minus duration. D comes before E (Late Start 9) and F (Late Start 10), so D's Late Finish is the smaller one, 9.",
+"Float = Late Start minus Early Start. B and F each have 1 day of float. A, C, D, E and G have zero float, so they form the critical path: 2 + 3 + 4 + 2 + 2 = 13 days."],
+tryText:"<b>Try in class:</b> (1) The supplier says delivery (B) will take 6 days. Type 6 in B: B had only 1 day of float, so the finish moves to 14 days and the critical path becomes B, D, E, G. Reset. (2) Door and windows (F) take 2 days: the finish stays at 13 because F had 1 day of float. (3) Ask which activity to shorten to finish in 12 days. Only a critical one helps."}};
+let cur="shed",P0,base,pos,T,stage=0;
+const $=s=>document.querySelector(s);
+function load(k){cur=k;P0=PR[k];base=P0.base;pos=P0.pos;T=base.map(r=>({id:r[0],name:r[1],dur:r[2],pred:[...r[3]]}));stage=0;
+$("#ptitle").textContent=P0.title;$("#try").innerHTML=P0.tryText;
+$("#net").setAttribute("viewBox",`0 0 ${20+(P0.cols-1)*140+130} 290`);$("#net").style.minWidth=(P0.cols>5?900:640)+"px";
+document.querySelectorAll("[data-p2]").forEach(b=>b.classList.toggle("on",b.dataset.p2===k));draw()}
+function paths(){const out=[];const succ=id=>T.filter(t=>t.pred.includes(id));
+const walk=(t,acc)=>{const s=succ(t.id),a=[...acc,t];s.length?s.forEach(n=>walk(n,a)):out.push(a)};
+T.filter(t=>!t.pred.length).forEach(t=>walk(t,[]));return out.map(p=>({ids:p.map(t=>t.id),sum:p.reduce((s,t)=>s+t.dur,0),txt:p.map(t=>t.dur).join(" + ")})).sort((a,b)=>b.sum-a.sum)}
+function calc(){
+const m={};T.forEach(t=>m[t.id]=t);
+T.forEach(t=>{t.es=Math.max(0,...t.pred.map(p=>m[p].ef));t.ef=t.es+t.dur});
+const end=Math.max(...T.map(t=>t.ef));
+[...T].reverse().forEach(t=>{const s=T.filter(x=>x.pred.includes(t.id));t.lf=s.length?Math.min(...s.map(x=>x.ls)):end;t.ls=t.lf-t.dur;t.fl=t.ls-t.es});
+return end}
+function draw(){
+const end=calc(),show=k=>stage>=k,cr=t=>stage>=3&&t.fl<=0;
+$("#dur").textContent=stage>=1?end:"?";
+$("#cp").textContent=stage>=3?T.filter(t=>t.fl<=0).map(t=>t.id).join(" → "):"Reveal in step 4";
+$("#explain").innerHTML="<b>Step "+(stage+1)+":</b> "+P0.texts[stage];
+const ps=paths(),mx=ps[0].sum,wasOpen=!!document.querySelector("#paths details[open]");
+$("#paths").innerHTML=`<details class="prompt" style="margin:6px 0" ${wasOpen?"open":""}><summary style="cursor:pointer;font-weight:600">Method 1: list every path (${ps.length} paths)</summary><div class="scroll"><table style="margin-top:8px"><thead><tr><th>Path</th><th>Durations</th><th>Total days</th></tr></thead><tbody>${ps.map(p=>`<tr class="${stage>=3&&p.sum===mx?"crit":""}"><td><b>${p.ids.join(" → ")}</b></td><td>${p.txt}</td>${stage>=1?`<td>${p.sum}</td>`:`<td class="hid">0</td>`}</tr>`).join("")}</tbody></table></div><p class="note" style="margin:6px 0 0">Totals appear from step 2. The longest path is the critical path.</p></details>`;
+document.querySelectorAll("[data-s]").forEach(b=>b.classList.toggle("on",+b.dataset.s===stage));
+const m={};T.forEach(t=>m[t.id]=t);
+const X=c=>20+c*140,Y=r=>20+r*95;let e="",n="";
+T.forEach(t=>t.pred.forEach(p=>{const a=m[p],x1=X(pos[p][0])+110,y1=Y(pos[p][1])+33,x2=X(pos[t.id][0]),y2=Y(pos[t.id][1])+33,hot=cr(a)&&cr(t)&&a.ef===t.es;
+e+=`<path d="M${x1} ${y1} C${x1+18} ${y1} ${x2-18} ${y2} ${x2-6} ${y2}" fill="none" stroke="${hot?"var(--hot)":"var(--mute)"}" stroke-width="${hot?3:1.5}" marker-end="url(#ar${hot?"h":""})"/>`}));
+T.forEach(t=>{const x=X(pos[t.id][0]),y=Y(pos[t.id][1]),c=cr(t);
+const v=(k,val)=>show(k)?val:"";
+n+=`<g><rect x="${x}" y="${y}" width="110" height="66" rx="6" fill="${c?"var(--hotbg)":"var(--bg)"}" stroke="${c?"var(--hot)":"var(--line)"}" stroke-width="${c?2.5:1.5}"/>
+<line x1="${x}" x2="${x+110}" y1="${y+20}" y2="${y+20}" stroke="var(--line)"/><line x1="${x}" x2="${x+110}" y1="${y+46}" y2="${y+46}" stroke="var(--line)"/>
+<g font-size="13" fill="var(--ink)" font-family="Barlow"><text x="${x+8}" y="${y+15}">${v(1,t.es)}</text><text x="${x+55}" y="${y+15}" text-anchor="middle" fill="var(--mute)">${t.dur}d</text><text x="${x+102}" y="${y+15}" text-anchor="end">${v(1,t.ef)}</text>
+<text x="${x+55}" y="${y+38}" text-anchor="middle" font-weight="600" font-size="13.5">${t.id} · ${t.name.length>13?t.name.slice(0,12)+"…":t.name}</text>
+<text x="${x+8}" y="${y+61}">${v(2,t.ls)}</text><text x="${x+55}" y="${y+61}" text-anchor="middle" fill="${c?"var(--hot)":"var(--mute)"}">${v(3,"F "+t.fl)}</text><text x="${x+102}" y="${y+61}" text-anchor="end">${v(2,t.lf)}</text></g></g>`});
+$("#net").innerHTML=`<defs><marker id="ar" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--mute)"/></marker><marker id="arh" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--hot)"/></marker></defs>`+e+n;
+const h=(k,val)=>`<td class="${show(k)?"":"hid"}">${show(k)?val:"0"}</td>`;
+$("#tbl tbody").innerHTML=T.map((t,i)=>`<tr class="${cr(t)?"crit":""}"><td><b>${t.id}</b></td><td>${t.name}</td><td>${t.pred.join(", ")||"none"}</td><td><input type="number" min="1" max="30" value="${t.dur}" data-i="${i}" aria-label="Duration of ${t.name}"></td>${h(1,t.es)}${h(1,t.ef)}${h(2,t.ls)}${h(2,t.lf)}${h(3,t.fl)}</tr>`).join("");
+const span=Math.max(end,1);
+$("#gantt").innerHTML=T.map(t=>`<div class="gr"><span>${t.id} ${t.name}</span><div class="track"><div class="bar ${cr(t)?"c":""}" style="left:${t.es/span*100}%;width:${t.dur/span*100}%"></div>${stage>=3&&t.fl>0?`<div class="fl" style="left:${t.ef/span*100}%;width:${t.fl/span*100}%"></div>`:""}</div></div>`).join("")+`<div class="gr"><span></span><div class="note" style="display:flex;justify-content:space-between"><span>Day 0</span><span>Day ${Math.round(span/2)}</span><span>Day ${span}</span></div></div>`}
+document.querySelectorAll("[data-s]").forEach(b=>b.addEventListener("click",()=>{stage=+b.dataset.s;draw()}));
+$("#tbl").addEventListener("change",ev=>{const i=ev.target.dataset.i;if(i==null)return;const v=Math.max(1,Math.min(30,parseInt(ev.target.value)||1));T[i].dur=v;draw()});
+$("#reset").addEventListener("click",()=>{T.forEach((t,i)=>t.dur=base[i][2]);draw()});
+document.querySelectorAll("[data-p2]").forEach(b=>b.addEventListener("click",()=>load(b.dataset.p2)));
+load("shed");
+
+const types={FS:{a:[0,45],b:[45,90],l:45,name:"Finish-to-Start (FS)",rule:"B cannot start until A finishes.",ex:"Framing a wall (A) must finish before the wall is painted (B).",use:"The most common link. Most construction sequences are FS."},
+SS:{a:[0,65],b:[15,80],l:15,name:"Start-to-Start (SS)",rule:"B cannot start until A starts. After that both run in parallel.",ex:"Pipe laying (B) can start once trench excavation (A) has started, usually with a lag of a day or two so there is open trench to work in.",use:"Used to overlap work and shorten the schedule (fast-tracking)."},
+FF:{a:[0,65],b:[20,65],l:65,name:"Finish-to-Finish (FF)",rule:"B cannot finish until A finishes.",ex:"Taping and mudding (B) cannot finish until drywall hanging (A) finishes, because the last boards still need taping.",use:"Used when two overlapping activities must wrap up together."},
+SF:{a:[55,100],b:[0,55],l:55,name:"Start-to-Finish (SF)",rule:"B cannot finish until A starts.",ex:"Temporary site power (B) cannot be shut off until permanent power (A) is switched on. Likewise, a night security shift cannot end until the day shift begins.",use:"Rare. Used for handovers where there must be no gap."}};
+function showT(k){const t=types[k];document.querySelectorAll("[data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t===k));
+Object.assign($("#ba").style,{left:t.a[0]+"%",width:(t.a[1]-t.a[0])+"%"});Object.assign($("#bb").style,{left:t.b[0]+"%",width:(t.b[1]-t.b[0])+"%"});$("#lk").style.left=t.l+"%";
+$("#tdesc").innerHTML=`<h3>${t.name}</h3><p><b>Rule:</b> ${t.rule}</p><p><b>Site example:</b> ${t.ex}</p><p><b>When used:</b> ${t.use}</p><p class="note">The dashed line marks the point where A controls B.</p>`}
+document.querySelectorAll("[data-t]").forEach(b=>b.addEventListener("click",()=>showT(b.dataset.t)));showT("FS");
+
+const Q=[["Gutters are installed after the roof is complete.","FS","The roof must be finished before gutters can go on."],
+["Formwork can be stripped only after the slab has cured for 7 days.","FS","Finish-to-Start with a 7-day lag for curing."],
+["Pipe laying begins 1 day after trench digging begins.","SS","Start-to-Start with a 1-day lag. Both then run in parallel."],
+["Backfilling cannot be completed until pipe laying is completed.","FF","The last section cannot be backfilled until the last pipe is in."],
+["The temporary heater cannot be removed until the permanent HVAC system starts running.","SF","The finish of the old (B) depends on the start of the new (A)."],
+["Final site clean-up cannot finish until landscaping finishes.","FF","Clean-up can run alongside landscaping but wraps up after it."]];
+$("#quiz").innerHTML=Q.map((q,i)=>`<div class="card"><p>${q[0]}</p><div class="row">${["FS","SS","FF","SF"].map(k=>`<button data-q="${i}" data-a="${k}">${k}</button>`).join("")}</div><p class="fb" id="qf${i}" aria-live="polite"></p></div>`).join("");
+$("#quiz").addEventListener("click",ev=>{const b=ev.target.closest("[data-q]");if(!b)return;const q=Q[b.dataset.q],ok=b.dataset.a===q[1],f=$("#qf"+b.dataset.q);f.className="fb "+(ok?"y":"n");f.textContent=(ok?"Correct. ":"Not quite, it is "+q[1]+". ")+q[2]});
+
+const C=[["Best fit","Large, complex projects: towers, plants, infrastructure","Small to mid-sized projects and teams"],
+["Scale","Tens of thousands of activities","Hundreds to a few thousand tasks"],
+["Several projects","Enterprise database with many projects sharing one resource pool","Mostly one project per file; resource pools possible"],
+["Resources","Advanced resource leveling across projects","Simple assignment and leveling"],
+["Risk","Built-in risk analysis for delays and contingency","Basic; add-ons needed for detailed risk analysis"],
+["Ease of use","Steep learning curve, for trained schedulers","Familiar Office-style screens"],
+["Sharing","XER files, often required by owners for schedule submittals","MPP files; links with Teams and SharePoint"],
+["Reports","Detailed progress, resource and cost reports","Templates and dashboards for updates"]];
+$("#cmp").innerHTML=C.map((r,i)=>`<tr><td>${i+1}</td><td><b>${r[0]}</b></td><td style="white-space:normal">${r[1]}</td><td style="white-space:normal">${r[2]}</td></tr>`).join("");
+const P=[["A 40-storey residential tower with about 6,000 activities. The owner requires monthly schedule updates as XER files.","Primavera P6","Large activity count and the owner's file requirement point to P6."],
+["A small renovation firm running three kitchen remodels. The office already works in Microsoft 365.","Microsoft Project","Small projects and a team already on Office tools."],
+["A pipeline contractor running 12 projects that share one fleet of excavators and cranes.","Primavera P6","Leveling one resource pool across many projects is P6's strength."],
+["A student who wants to practise building a CPM schedule at home without a licence.","Free tool","ProjectLibre or GanttProject calculate the critical path and draw Gantt charts at no cost."]];
+$("#pick").innerHTML=P.map((p,i)=>`<div class="card"><p>${p[0]}</p><div class="row">${["Primavera P6","Microsoft Project","Free tool"].map(k=>`<button data-p="${i}" data-a="${k}">${k}</button>`).join("")}</div><p class="fb" id="pf${i}" aria-live="polite"></p></div>`).join("");
+$("#pick").addEventListener("click",ev=>{const b=ev.target.closest("[data-p]");if(!b)return;const p=P[b.dataset.p],ok=b.dataset.a===p[1],f=$("#pf"+b.dataset.p);f.className="fb "+(ok?"y":"n");f.textContent=(ok?"Good choice. ":"Better fit: "+p[1]+". ")+p[2]});
+
+const S=["Define scope, deliverables and the Work Breakdown Structure (WBS)","Identify tasks and estimate durations","Assign dependencies (FS, SS, FF, SF)","Allocate resources and level them","Calculate the critical path and save the baseline"];
+const order=[3,1,4,0,2];let picked=[];
+function rs(){$("#steps").innerHTML=order.map(i=>{const n=picked.indexOf(i);return`<button class="stepbtn ${n>=0?"picked":""}" data-k="${i}"><span>${n>=0?n+1:""}</span>${S[i]}</button>`}).join("")}
+$("#steps").addEventListener("click",ev=>{const b=ev.target.closest("[data-k]");if(!b)return;const k=+b.dataset.k,n=picked.indexOf(k);n>=0?picked.splice(n,1):picked.push(k);$("#sfb").textContent="";rs()});
+$("#chk").addEventListener("click",()=>{const f=$("#sfb");if(picked.length<5){f.className="fb n";f.textContent="Number all five steps first.";return}const ok=picked.every((k,i)=>k===i);f.className="fb "+(ok?"y":"n");f.textContent=ok?"Correct. Scope first, baseline last: the baseline is what progress is measured against.":"Not yet. Hint: you cannot list tasks before the scope is broken down, and the baseline is saved last."});
+$("#clr").addEventListener("click",()=>{picked=[];$("#sfb").textContent="";rs()});rs();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>005-CMD Test Cheat Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#071633;
+  --field:#0D2350;
+  --sky:#9FCCE8;
+  --sky-deep:#4E8FBF;
+  --sky-soft:#E7F0F8;
+  --paper:#F5F7FA;
+  --card:#FFFFFF;
+  --rule:#D6DEE8;
+  --muted:#5B6B84;
+  --bad:#C2453A;
+  --bad-soft:#FBEDEC;
+  --good:#1F7A5C;
+  --good-soft:#E9F5F0;
+  --shadow:0 1px 2px rgba(7,22,51,.06),0 8px 24px rgba(7,22,51,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:'Oswald',system-ui,sans-serif;font-weight:700;letter-spacing:.01em;margin:0;line-height:1.12}
+.mono{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+a{color:var(--sky-deep)}
+
+.hero{background:var(--ink);color:#fff;padding:40px 0 34px;border-bottom:6px solid var(--sky)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+.home-link{display:inline-block;font-family:'Oswald',system-ui,sans-serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);text-decoration:none;border:1px solid rgba(159,204,232,.45);border-radius:2px;padding:6px 13px;margin-bottom:22px;transition:background .15s,color .15s}
+.home-link:hover{background:var(--sky);color:var(--ink)}
+.home-link.on-paper{color:var(--sky-deep);border-color:var(--rule);margin-bottom:0}
+.home-link.on-paper:hover{background:var(--field);border-color:var(--field);color:#fff}
+.eyebrow{font-family:'Oswald',sans-serif;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--sky);font-weight:600}
+.hero h1{font-size:clamp(28px,4.6vw,46px);text-transform:uppercase;margin:12px 0 0}
+.hero h1 span{display:block;color:var(--sky)}
+.hero .sub{color:#C8D7E6;margin:14px 0 0;font-size:16px;max-width:66ch}
+
+/* ---------- cover block ---------- */
+.shell{max-width:1000px;margin:0 auto;padding:26px 24px 40px}
+.cover{background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:22px 24px;margin-bottom:22px;box-shadow:var(--shadow)}
+.cover h2{font-size:19px;text-transform:uppercase;letter-spacing:.05em}
+.fields{display:flex;gap:26px;flex-wrap:wrap;margin:14px 0 18px}
+.field{font-size:14.5px}
+.field .lab{font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block}
+.field .val{font-weight:600}
+.field .blank{display:inline-block;min-width:170px;border-bottom:1px solid var(--rule);height:1.3em}
+
+table.marks{width:100%;border-collapse:collapse;font-size:14.5px;max-width:620px}
+table.marks th,table.marks td{border:1px solid var(--rule);padding:8px 12px;text-align:left}
+table.marks th{background:var(--field);color:#fff;font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:11.5px}
+table.marks td.num{text-align:right;font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+table.marks td.achieved{font-weight:600;color:var(--sky-deep)}
+table.marks tr.total td{font-weight:700;background:#FAFCFD}
+table.marks tr.pct td{background:#FAFCFD}
+.cover-note{font-size:13.5px;color:var(--muted);margin:14px 0 0;max-width:78ch}
+
+/* ---------- sections ---------- */
+.section{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--sky-deep);border-radius:3px;padding:22px 26px;margin-bottom:22px;box-shadow:var(--shadow);scroll-margin-top:20px}
+.section-head .tag{display:inline-block;font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;background:var(--sky-soft);color:var(--sky-deep);padding:3px 10px;border-radius:2px;margin-bottom:8px}
+.section-head h2{font-size:24px;text-transform:uppercase;letter-spacing:.03em}
+.rubric{font-size:14.5px;color:var(--muted);margin:8px 0 0;max-width:76ch}
+.split{display:block;margin-top:5px;font-size:13.5px;font-weight:400;color:var(--muted)}
+
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0 18px;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+.controls button{
+  font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--rule);background:#fff;color:var(--muted);padding:6px 13px;border-radius:2px;cursor:pointer;
+}
+.controls button:hover{border-color:var(--sky-deep);color:var(--sky-deep);background:var(--sky-soft)}
+
+.q{padding:16px 0;border-bottom:1px solid var(--rule)}
+.q:last-child{border-bottom:none}
+.q-head{display:flex;gap:11px;align-items:baseline}
+.q-num{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--sky-deep);flex-shrink:0}
+.q-text{margin:0;font-size:15.5px;font-weight:600}
+.q-text ol{margin:6px 0 0;padding-left:22px;font-weight:500}
+.q-marks{margin-left:auto;flex-shrink:0;font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--sky-soft);padding:2px 9px;border-radius:2px}
+.q-note{font-size:13.5px;color:var(--muted);font-style:italic;margin:5px 0 0 33px}
+
+.opts{list-style:none;margin:11px 0 0 33px;padding:0;display:grid;gap:6px}
+.opt{
+  width:100%;display:flex;gap:10px;align-items:baseline;text-align:left;
+  border:1px solid var(--rule);background:#fff;border-radius:2px;padding:8px 12px;
+  font-family:inherit;font-size:14.5px;color:inherit;cursor:pointer;transition:border-color .12s,background .12s;
+}
+.opt:hover:not(:disabled){border-color:var(--sky-deep);background:var(--sky-soft)}
+.opt:disabled{cursor:default}
+.opt .letter{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--muted);flex-shrink:0;min-width:2.2em}
+.opt.correct{border-color:var(--good);background:var(--good-soft)}
+.opt.correct .letter{color:var(--good)}
+.opt.incorrect{border-color:var(--bad);background:var(--bad-soft)}
+.opt.incorrect .letter{color:var(--bad)}
+.verdict{margin:10px 0 0 33px;font-size:14px;border-left:3px solid var(--rule);padding-left:11px}
+.verdict.ok{border-left-color:var(--good);color:var(--good)}
+.verdict.no{border-left-color:var(--bad);color:var(--bad)}
+
+.answerbox{
+  width:calc(100% - 33px);margin:11px 0 0 33px;min-height:96px;resize:vertical;
+  font-family:inherit;font-size:14.5px;line-height:1.55;color:inherit;
+  border:1px solid var(--rule);border-radius:2px;padding:10px 12px;background:#FBFCFD;
+}
+.answerbox:focus{outline:2px solid var(--sky-deep);outline-offset:-1px;background:#fff}
+.b-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:11px 0 0 33px}
+.b-actions button{
+  font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--sky-deep);background:#fff;color:var(--sky-deep);padding:6px 13px;border-radius:2px;cursor:pointer;
+}
+.b-actions button:hover{background:var(--sky-soft)}
+.selfmark{margin-left:auto;display:flex;align-items:center;gap:7px;font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.selfmark input{
+  width:66px;font-family:'IBM Plex Mono',monospace;font-size:14px;text-align:right;
+  border:1px solid var(--rule);border-radius:2px;padding:5px 8px;color:inherit;background:#fff;
+}
+.reveal{display:none;margin:13px 0 0 33px;border-left:3px solid var(--sky);background:#FAFCFD;padding:13px 16px;border-radius:0 2px 2px 0}
+.reveal.show{display:block}
+.reveal h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky-deep);margin-bottom:8px}
+.reveal p{font-size:14.5px;margin:0 0 9px}
+.reveal p:last-child{margin-bottom:0}
+.reveal ul{margin:0 0 9px;padding-left:20px;font-size:14.5px}
+.reveal ul ul{margin-top:5px}
+.reveal li{margin-bottom:5px}
+.reveal .lead{font-family:'Oswald',sans-serif;letter-spacing:.06em;text-transform:uppercase;font-size:13px;color:var(--field);margin:12px 0 6px;font-weight:700}
+.reveal .lead:first-child{margin-top:0}
+.reveal p.ex{font-size:13.5px;color:var(--muted);background:var(--sky-soft);padding:7px 11px;border-radius:2px}
+
+/* lesson references under each answer */
+.src{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--rule)}
+.src .src-lab{font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+.src ul.src-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.src li{margin:0;font-size:13px;line-height:1.4;background:#fff;border:1px solid var(--rule);border-left:3px solid var(--sky-deep);border-radius:2px;padding:4px 9px}
+.src li b{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--sky-deep)}
+.src li .pg{font-family:'IBM Plex Mono',monospace;color:var(--field);white-space:nowrap}
+.src.close li{border-left-color:#B9C6D6}
+.src .src-note{font-size:12.5px;color:var(--muted);font-style:italic;margin:6px 0 0}
+
+.endpaper{text-align:center;font-family:'Oswald',sans-serif;letter-spacing:.2em;text-transform:uppercase;font-size:13px;color:var(--muted);padding:8px 0 4px}
+.bottom-nav{max-width:1000px;margin:0 auto;padding:6px 24px 30px}
+footer{background:var(--ink);color:#A9BDD4;padding:30px 0;font-size:13px;border-top:6px solid var(--sky)}
+footer b{color:#fff}
+
+@media print{
+  .controls,.b-actions,.home-link,.hero{display:none}
+  .reveal{display:block}
+  .answerbox{display:none}
+  .section,.cover{page-break-inside:avoid;box-shadow:none;border-left-width:1px}
+  body{background:#fff}
+}
+@media (max-width:640px){
+  .section,.cover{padding:18px 16px}
+  .opts,.verdict,.answerbox,.b-actions,.reveal,.q-note{margin-left:0}
+  .answerbox{width:100%}
+  .selfmark{margin-left:0;width:100%}
+}
+</style>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="home-link" href="index.html">&larr; Back to course hub</a>
+    <div class="eyebrow">Construction Management Diploma &middot; Test Cheat Sheet</div>
+    <h1>Construction Project<span>Management</span></h1>
+    <p class="sub">Test cheat sheet (005-CMD). Every question, option, keyed answer and model answer on this page is
+    reproduced as it appears in the Construction Project Management test memorandum. 120 minutes, 80 marks.</p>
+  </div>
+</header>
+
+<div class="shell">
+
+  <section class="cover" id="cover">
+    <h2>005-CMD &middot; Construction Project Management &middot; Test Memorandum</h2>
+    <div class="fields">
+      <div class="field"><span class="lab">Time allowed</span><span class="val">120 minutes</span></div>
+      <div class="field"><span class="lab">Date</span><span class="blank"></span></div>
+      <div class="field"><span class="lab">Student name</span><span class="blank"></span></div>
+      <div class="field"><span class="lab">Student number</span><span class="blank"></span></div>
+    </div>
+    <table class="marks">
+      <thead><tr><th>Question</th><th>Possible mark</th><th>Mark achieved</th></tr></thead>
+      <tbody>
+        <tr><td>Section A &ndash; Multiple choice</td><td class="num">25</td><td class="num achieved" id="m-a">&ndash;</td></tr>
+        <tr><td>Section B &ndash; Short questions</td><td class="num">55</td><td class="num achieved" id="m-b">&ndash;</td></tr>
+        <tr class="total"><td>Total</td><td class="num">80</td><td class="num achieved" id="m-total">&ndash;</td></tr>
+        <tr class="pct"><td>Percentage</td><td class="num">100</td><td class="num achieved" id="m-pct">&ndash;</td></tr>
+      </tbody>
+    </table>
+    <p class="cover-note">The marks here are the memorandum's own: 25 multiple-choice questions at 1 mark each, and eleven
+    short questions whose bracketed marks add up to 55, for 80 in total. Section A totals itself as you click; Section B adds
+    whatever you award yourself against each sample answer.</p>
+  </section>
+
+  <section class="section" id="section-a">
+    <div class="section-head">
+      <span class="tag">Section A</span>
+      <h2>Multiple choice questions</h2>
+      <p class="rubric">Read the following questions carefully and select the best answer. Circle the correct answer.
+      <b>25 questions, 1 mark each.</b> Pick an option and it locks, shows the memorandum's keyed answer and a short reason.</p>
+    </div>
+    <div class="controls">
+      <button type="button" id="a-showall">Show all answers</button>
+      <button type="button" id="a-reset">Clear section A</button>
+    </div>
+    <div id="a-list"></div>
+  </section>
+
+  <section class="section" id="section-b">
+    <div class="section-head">
+      <span class="tag">Section B</span>
+      <h2>Short questions</h2>
+      <p class="rubric">Answer ALL of the following questions. Write your answer, then reveal the sample answer and award
+      yourself a mark out of the bracketed total. <b>11 questions, 55 marks.</b></p>
+    </div>
+    <div class="controls">
+      <button type="button" id="b-models-on">Show all sample answers</button>
+      <button type="button" id="b-models-off">Hide all sample answers</button>
+      <button type="button" id="b-reset">Clear section B</button>
+    </div>
+    <div id="b-list"></div>
+  </section>
+
+  <p class="endpaper">[End of paper]</p>
+
+</div>
+
+<div class="bottom-nav"><a class="home-link on-paper" href="index.html">&larr; Back to course hub</a></div>
+
+<footer>
+  <div class="wrap">
+    <b>005-CMD Construction Project Management &mdash; Test Cheat Sheet.</b>
+    Questions, options, keyed answers and model answers follow the test memorandum: Section A is 25 multiple choice
+    questions worth 1 mark each, Section B is 11 short questions worth 55 marks, 80 marks in total over 120 minutes.
+    No questions have been substituted. Two things are worth knowing. Questions 21 and 23 are printed with the same four
+    options and the same keyed answer, &ldquo;to assess the financial stability of contractors&rdquo;; both are left as
+    printed. In Section B the memorandum's model answers to questions 1 and 2 end with a stray closing bracket, which has
+    been dropped here. The short explanations under Section A are not part of the memorandum; they are added to say why the
+    keyed answer is the one to circle.
+    The lesson references under each answer (lesson number, slide topic and page in the 005-CMD lesson PDFs) are also added.
+    Much of this paper is drawn from the Chartered Institute of Building's <i>Code of Practice for Project Management for
+    Construction and Development</i> &mdash; programme stages, benefits maps, the programme mandate and the tendering
+    sequence &mdash; which the six lesson decks do not teach directly, so a number of references are marked
+    &ldquo;closest&rdquo;: the nearest slide that carries the same idea at project level.
+    Press Ctrl+P to print the paper with every model answer shown.
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   Section A — 25 multiple choice questions, 1 mark each.
+   Questions, options and keyed answers as per the test memorandum.
+   The "exp" line is an added explanation, not part of the memorandum.
+   ============================================================ */
+const sectionA = [
+ {q:"What is the main focus of the programme brief in Stage A: Inception?",
+  o:["Financial viability","Technical viability","Benefits viability","All of the above"],
+  a:3,
+  ans:"D) All of the above",
+  exp:"The programme brief is the document that tests whether the programme is worth starting at all, and it tests it three ways: can it be built (<b>technical viability</b>), can it be paid for (<b>financial viability</b>) and will it actually deliver the benefits claimed (<b>benefits viability</b>). No single one of them is the focus, so the answer is all three."},
+
+ {q:"What is the purpose of the feasibility study report in Stage B: Initiation?",
+  o:["To identify and assign roles","To prepare a detailed plan and design","To consider the programme brief thoroughly","To analyze risks and issues"],
+  a:2,
+  ans:"C) To consider the programme brief thoroughly",
+  exp:"Inception produces the brief; <b>Initiation examines it</b>. The feasibility study report is where that examination is written down. Assigning roles (A) belongs to the governance plan, the detailed plan and design (B) belongs to Stage C Definition, and risk analysis (D) runs through every stage rather than being the purpose of this one report."},
+
+ {q:"What is the key attribute of the programme objectives in the document?",
+  o:["Focused and simple","Ambiguous and technical","Complex and detailed","None of the above"],
+  a:0,
+  ans:"A) Focused and simple",
+  exp:"Programme objectives have to be understood by everyone from the sponsor to the site team, so they are written <b>focused and simple</b> &mdash; plain language, no jargon. Ambiguity (B) and complexity (C) are the faults an objective is written to avoid."},
+
+ {q:"What is the purpose of the benefits map and profiles in the document?",
+  o:["To integrate and operate the business","To change the business","To realize business outcomes","To increase revenue by 20%"],
+  a:2,
+  ans:"C) To realize business outcomes",
+  exp:"A benefits map traces each programme output through to the business outcome it is meant to produce, and the benefit profile describes that benefit, who owns it and how it will be measured. The point of both is <b>realizing the outcomes</b>. Increasing revenue by 20% (D) is one example of a measure, not the purpose."},
+
+ {q:"What is the main focus of Stage C: Definition in the programme management process?",
+  o:["Planning and financing","Engineering and procurement","Construction","Identifying activities, deliverables, and resources"],
+  a:3,
+  ans:"D) Identifying activities, deliverables, and resources",
+  exp:"Definition is where the programme is broken down into the work that will actually be done: <b>the activities, the deliverables each one produces and the resources each one needs</b>. That is the same job the work breakdown structure does on a single project. Engineering, procurement and construction (B, C) come later, in implementation."},
+
+ {q:"What is the purpose of the governance plan in Stage C: Definition?",
+  o:["To identify and assign roles","To prepare a detailed plan and design","To analyze risks and issues","To put in action the activities and costs required to complete the design phase"],
+  a:3,
+  ans:"D) To put in action the activities and costs required to complete the design phase",
+  exp:"Option A is tempting, because governance does set out roles, but the memorandum keys <b>D</b>: at Definition the governance plan is what authorises and sets in motion the activities and the costs needed to get the design phase finished. Circle D."},
+
+ {q:"What is the main focus of the benefit delivery in three stages in the document?",
+  o:["Financial revenue enhancement","Operational efficiency","Customer service","All of the above"],
+  a:3,
+  ans:"D) All of the above",
+  exp:"Benefits are delivered across the three stages in all three of these forms at once &mdash; <b>more revenue, cheaper and smoother operations, and better service to the customer</b>. The question lists the benefit types, not alternatives to choose between."},
+
+ {q:"What is the purpose of the programme mandate in Stage A: Inception?",
+  o:["To generate confidence in the programme","To identify and manage risks","To implement new licensing requirements","To deliver alternative energy sources"],
+  a:0,
+  ans:"A) To generate confidence in the programme",
+  exp:"The mandate is the sponsoring organisation's formal statement that the programme is wanted, is aligned to strategy and will be funded. Its job is to <b>give the board, the funders and the stakeholders confidence that the programme is real and backed</b>. C and D are examples of what a programme might deliver, not what the mandate is for."},
+
+ {q:"What type of assessment is recommended for key stages of a programme to manage uncertainty?",
+  o:["Qualitative risk assessments","Quantitative risk assessments","Experiential risk assessments","Predictive risk assessments"],
+  a:1,
+  ans:"B) Quantitative risk assessments",
+  exp:"At key stages the question is not just &ldquo;is this risk high or low&rdquo; but <b>how much time and money is at stake</b>, which needs numbers: Monte Carlo simulation, expected monetary value, probability distributions. That is quantitative assessment. Qualitative work (A) &mdash; the likelihood-impact matrix &mdash; is the first screen, not the stage-gate tool."},
+
+ {q:"What is used as a tool for estimating cost and schedule value and assessing overall risk?",
+  o:["Three-point estimating","Two-point estimating","Single-point estimating","Multi-point estimating"],
+  a:0,
+  ans:"A) Three-point estimating",
+  exp:"<b>Three-point estimating</b> takes an optimistic, a most-likely and a pessimistic figure and combines them, so it produces both an estimate and a measure of the spread &mdash; which is why it serves for cost, for schedule and for judging risk. A single-point estimate (C) gives a number with no sense of the uncertainty around it."},
+
+ {q:"What should be introduced at key stages of the programme life cycle to test the adequacy and effectiveness of quality management procedures?",
+  o:["Periodic reviews","Continuous monitoring","Random audits","Annual assessments"],
+  a:0,
+  ans:"A) Periodic reviews",
+  exp:"The phrase in the question is &ldquo;at key stages&rdquo;, which is exactly what a <b>periodic review</b> is: a planned check at a set point in the life cycle. Continuous monitoring (B) is not tied to stages, random audits (C) are unplanned by definition, and an annual assessment (D) follows the calendar rather than the programme."},
+
+ {q:"What is used to relate the use of material and labour to one key 'manufacture' or 'procurement' item number at a WBS level?",
+  o:["Cost management planning","Supplier involvement","Value engineering","Resource management"],
+  a:3,
+  ans:"D) Resource management",
+  exp:"Tying <b>materials and labour</b> to a numbered item in the work breakdown structure is resource management: it is how you know what each work package consumes, and therefore what it costs and how long it takes. Value engineering (C) is about getting the same function for less, which is a different question."},
+
+ {q:"What is the likelihood of not exceeding the contingency requirement, inclusive of VAT?",
+  o:["60%","70%","80%","90%"],
+  a:2,
+  ans:"C) 80%",
+  exp:"Contingency is set at a stated confidence level, and the figure in the document is <b>80%</b> &mdash; an eight in ten chance that the final cost, VAT included, stays within the contingency provided. Setting it at 90% would tie up more money than most programmes can justify holding idle."},
+
+ {q:"What type of risk is represented by low-probability high-impact events or unknown unknowns?",
+  o:["White swan events","Black swan events","Grey swan events","Blue swan events"],
+  a:1,
+  ans:"B) Black swan events",
+  exp:"<b>Black swan</b> is the standard term for the rare event with enormous consequences that nobody saw coming &mdash; the unknown unknown. These are the risks you cannot enter in the risk register by name, so they are covered by contingency and resilience rather than by a specific mitigation."},
+
+ {q:"What is used to consider all the major business changes required to deliver the benefits?",
+  o:["Benefits map","Risk assessment","Cost projection","Quality management"],
+  a:0,
+  ans:"A) Benefits map",
+  exp:"The <b>benefits map</b> works backwards from each benefit to the changes the business has to make for that benefit to appear &mdash; new processes, new roles, new systems. It is the one tool in the list that connects outputs to business change."},
+
+ {q:"What is the next step after identifying and mapping benefits to programme objectives?",
+  o:["Identifying dis-benefits","Identifying business changes","Aligning benefits with strategic objectives","Describing programme benefits"],
+  a:1,
+  ans:"B) Identifying business changes",
+  exp:"The sequence is: describe the benefits, map them to the objectives, then work out <b>what the business must change</b> to make them happen. Describing the benefits (D) and aligning them to strategy (C) have already been done by this point; dis-benefits (A) are picked up alongside, not next."},
+
+ {q:"Who should individual ownership of programme benefits be assigned to, where appropriate?",
+  o:["Project managers","Programme managers","Stakeholders","Team leaders"],
+  a:2,
+  ans:"C) Stakeholders",
+  exp:"A benefit is realised in the business, after the project team has gone, so it is owned by the <b>stakeholder whose part of the business receives it</b>. Project and programme managers (A, B) are accountable for delivering the outputs, not for the benefits those outputs eventually produce."},
+
+ {q:"What is the purpose of a post-completion review in project management?",
+  o:["To plan the project budget","To evaluate the project's performance and outcomes","To select contractors for future projects","To design the project timeline"],
+  a:1,
+  ans:"B) To evaluate the project's performance and outcomes",
+  exp:"The post-completion review happens at closure and asks the backward-looking question: <b>did the project meet its scope, time, cost and quality objectives, and did the outcomes arrive?</b> Its product is the lessons-learned record. Everything else listed happens at the start of a project, not the end."},
+
+ {q:"Which organization published the Code of Practice for Project Management for Construction and Development?",
+  o:["Project Management Institute (PMI)","Chartered Institute of Building","American Society of Civil Engineers (ASCE)","Construction Management Association of America (CMAA)"],
+  a:1,
+  ans:"B) Chartered Institute of Building",
+  exp:"The <b>Chartered Institute of Building (CIOB)</b> publishes the <i>Code of Practice for Project Management for Construction and Development</i> &mdash; the source of the programme stages, benefits mapping and tendering material in this paper. PMI (A) publishes the PMBOK Guide, which is the other book students often name here."},
+
+ {q:"What is the purpose of compiling a provisional contractor list in the project management process?",
+  o:["To finalize project designs","To select the project team","To estimate project costs","To identify potential contractors for the project"],
+  a:3,
+  ans:"D) To identify potential contractors for the project",
+  exp:"&ldquo;Provisional&rdquo; is the clue: this is the <b>long list</b>, drawn up early to identify who could do the work. It is then narrowed by pre-qualification into the tender list. Nothing is awarded, designed or priced at this point."},
+
+ {q:"What is the significance of the pre-qualification interviews in the contractor selection process?",
+  o:["To negotiate project contracts","To assess the financial stability of contractors","To finalize project schedules","To approve project designs"],
+  a:1,
+  ans:"B) To assess the financial stability of contractors",
+  exp:"Pre-qualification happens before anyone is invited to tender, and its purpose is to weed out firms that cannot carry the job &mdash; above all <b>financially</b>. A contractor that becomes insolvent mid-contract is the most expensive failure on a project, so solvency, turnover and bonding capacity are checked first. Negotiation (A) comes after the bids are in."},
+
+ {q:"What type of information is typically included in a contractor selection questionnaire?",
+  o:["Project timelines","Environmental regulations","Financial information","Design specifications"],
+  a:2,
+  ans:"C) Financial information",
+  exp:"The questionnaire is the paper stage of pre-qualification, and the heart of it is <b>financial information</b>: accounts, turnover, insurance and bonding capacity. Timelines and design specifications (A, D) are things the client issues to the contractor, not things the contractor is asked to declare about itself."},
+
+ {q:"What is the significance of the pre-tender process in contractor selection?",
+  o:["To negotiate project contracts","To assess the financial stability of contractors","To finalize project schedules","To approve project designs"],
+  a:1,
+  ans:"B) To assess the financial stability of contractors",
+  note:"Printed in the memorandum with the same four options and the same keyed answer as question 21; left as printed.",
+  exp:"Same options and same keyed answer as question 21, and the reasoning is the same: everything that happens before tenders go out exists to confirm that the firms on the list are <b>financially sound enough to be trusted with the work</b>. Circle B again."},
+
+ {q:"What is the purpose of a design warranty in construction projects?",
+  o:["To secure project financing","To ensure project completion","To cover project design costs","To guarantee the quality of project designs"],
+  a:3,
+  ans:"D) To guarantee the quality of project designs",
+  exp:"A warranty is a promise about quality that survives handover. A <b>design warranty</b> is the designer's promise that the design is fit for its purpose and meets the required standard, and it gives the client a remedy if a defect later traces back to the design. It is a performance bond, not a warranty, that secures completion (B)."},
+
+ {q:"How can contractors demonstrate their environmental accreditations in the selection process?",
+  o:["By providing insurance details","By showcasing previous projects","By presenting health and safety compliance","By obtaining relevant certifications"],
+  a:3,
+  ans:"D) By obtaining relevant certifications",
+  exp:"An accreditation is proved by a <b>certificate from an independent body</b> &mdash; ISO 14001 for environmental management, or a project rating such as LEED or BREEAM. Past projects (B) show experience but not accreditation, and health and safety compliance (C) is a different standard altogether."}
+];
+
+/* ============================================================
+   Section B — 11 short questions, 55 marks.
+   Questions and model answers as per the test memorandum.
+   ============================================================ */
+const sectionB = [
+ {m:4,
+  q:"In a construction project, various stakeholders are involved. Briefly explain two strategies you would employ to ensure effective communication and engagement with stakeholders.",
+  note:"2 marks each.",
+  model:`<ul>
+  <li><b>Regular progress reports:</b> I would issue regular progress reports to stakeholders, keeping them informed of
+  project status, schedule, and budget. These reports can be tailored to each stakeholder's needs and interests.</li>
+  <li><b>Scheduled meetings:</b> I would hold regular meetings with key stakeholders, facilitating open communication and
+  addressing any concerns or questions they may have. This allows for collaborative decision-making.</li>
+</ul>`},
+
+ {m:6,
+  q:"List three key considerations for ensuring quality management in construction projects.",
+  note:"2 marks each.",
+  model:`<ul>
+  <li><b>Quality control inspections:</b> Regularly conducting inspections throughout the construction process to identify
+  and address any potential quality issues early on.</li>
+  <li><b>Clear construction specifications:</b> Developing and maintaining clear and detailed construction specifications
+  for materials, workmanship, and performance standards.</li>
+  <li><b>Qualified personnel:</b> Ensuring that the project team comprises qualified and experienced personnel to execute
+  the construction activities according to specifications.</li>
+</ul>`},
+
+ {m:5,
+  q:"Discuss the key attributes of a successful programme vision statement.",
+  note:"1 mark per valid attribute.",
+  model:`<p>The key attributes of a successful programme vision statement include being <b>focused, motivational, feasible,
+easily conveyed, at a high level, unambiguous, and free from technical jargon.</b> It should also be inspirational and use
+common and plain language.</p>`},
+
+ {m:3,
+  q:"Identify the main components of the programme brief as outlined in the document.",
+  note:"1 mark each.",
+  model:`<p>The main components of the programme brief include:</p>
+<ul>
+  <li>The statement of intended outcome(s)</li>
+  <li>Statement of the benefits required from the programme</li>
+  <li>The identification process, which covers technical viability, financial viability, benefits viability, and
+  contingency options.</li>
+</ul>`},
+
+ {m:5,
+  q:"Identify the stages of programme management.",
+  note:"1 mark each.",
+  model:`<ul>
+  <li><b>Inception</b></li>
+  <li><b>Initiation</b></li>
+  <li><b>Definition</b></li>
+  <li><b>Implementation &amp; Transition</b></li>
+  <li><b>Closure</b></li>
+</ul>`},
+
+ {m:4,
+  q:"Discuss two possible measures for the financial benefit type in the context of programme management.",
+  note:"2 marks each.",
+  model:`<p>Possible measures for the financial benefit type in the context of programme management include
+<b>revenue enhancement</b> (increase revenue by 20%) and <b>capital expenditure reduction</b> (reduce capex by 20%).</p>`},
+
+ {m:5,
+  q:"Discuss the key considerations for the programme mandate to secure funding.",
+  model:`<p>The key considerations for the programme mandate to secure funding include demonstrating <b>strategic
+alignment</b>, identifying <b>internal and external dependencies or funding</b>, ensuring <b>good value for money</b>, and
+having <b>appropriate and sufficient arrangements for stakeholder understanding</b> of the programme.</p>`},
+
+ {m:5,
+  q:"In the final tender bids evaluation process according to the Code of Practice for Project Management for Construction and Development, what specific criteria are considered under the cost appraisal and how do they influence the decision-making process?",
+  model:`<p>The cost appraisal in the final tender bids evaluation process includes a detailed examination of
+<b>cost breakdowns, pricing strategies, and value engineering proposals.</b> Understanding these aspects is crucial for
+making informed decisions on cost-effectiveness and budget allocation.</p>`},
+
+ {m:5,
+  q:"Discuss the importance of conducting thorough evaluations of contractor submissions before placing the contract order in construction project management. How do these evaluations mitigate risks and ensure the selection of the most qualified contractor for the project?",
+  model:`<p>Comprehensive evaluations of contractor submissions involve scrutinizing various aspects such as <b>cost,
+schedule, technical capabilities, and compliance with project requirements.</b> By conducting these evaluations diligently,
+project managers can mitigate risks, make informed decisions, and select the contractor best suited to deliver the project
+successfully.</p>`},
+
+ {m:6,
+  q:"What are the key considerations project managers should keep in mind when finalizing the tender list before inviting contractors to submit tenders? How does this process contribute to ensuring a competitive and transparent procurement process?",
+  model:`<p>Finalising the tender list involves verifying the <b>qualifications, capabilities, and readiness</b> of
+contractors to participate in the tendering process. By ensuring that only qualified and competent contractors are invited
+to submit tenders, project managers uphold the principles of <b>competitiveness and transparency</b>, fostering a fair and
+open procurement environment in construction project management.</p>`},
+
+ {m:7,
+  q:"How do the technical appraisal criteria in the evaluation of tender bids contribute to assessing the feasibility, quality, and innovation of proposed methods in construction project management? Provide examples of technical aspects that are typically evaluated during this appraisal process.",
+  model:`<p>The technical appraisal criteria play a crucial role in evaluating the <b>feasibility, quality, and
+innovation</b> of proposed methods in tender bids. Examples of technical aspects that are typically assessed include
+<b>construction methodologies, materials selection, engineering solutions, compliance with specifications, and adherence to
+industry standards.</b> By scrutinizing these technical elements, project managers can ensure that the selected contractor
+can deliver the project successfully and meet the desired quality standards.</p>`}
+];
+
+/* ============================================================
+   Lesson references — where to look in the 005-CMD lesson PDFs:
+   [lesson, slide topic, page]. Not part of the memorandum.
+   close:true means no slide teaches the answer directly — that part
+   of the paper comes from the CIOB Code of Practice — so the nearest
+   slide carrying the same idea is given instead.
+   ============================================================ */
+const LESSONS = {
+  1:"Foundations of Project Management", 2:"Execution &amp; Control", 3:"Project Control",
+  4:"Sustainable Projects", 5:"Procurement and Contracts", 6:"Communication Management"
+};
+const REF_A = [
+  {close:true, r:[[1,"Key Dimensions of Feasibility Analysis (technical, financial)","16–17"],[1,"Project Initiation",13]]},
+  {close:true, r:[[1,"Key Dimensions of Feasibility Analysis &middot; Go/No-Go",18],[1,"Key Activities in Project Initiation",14]]},
+  {close:true, r:[[1,"Key Activities in Project Initiation &middot; SMART objectives",14],[1,"Scope Definition &middot; Objectives",27]]},
+  {close:true, r:[[1,"Key Activities in Project Initiation &middot; business case",14],[4,"Economic Benefits",7]]},
+  {r:[[1,"Key Phases &middot; Planning",8],[1,"Work Breakdown Structure (WBS)",29],[1,"Structure of a WBS",30]]},
+  {close:true, r:[[2,"Define Roles and Responsibilities",4],[1,"Key Phases &middot; Planning",8]]},
+  {close:true, r:[[4,"Economic Benefits",7],[4,"Social Benefits",8]]},
+  {close:true, r:[[1,"Key Activities in Project Initiation &middot; Create a Project Charter",14],[1,"Deliverables &middot; Project Charter",15]]},
+  {r:[[3,"Key Practices &middot; Risk Assessment (quantitative)",15],[3,"Tools &middot; Risk Analysis Software",18]]},
+  {r:[[3,"Cost Estimation Techniques &middot; Three-Point Estimating",6],[1,"Program Evaluation and Review Technique (PERT)",37]]},
+  {r:[[3,"Key Practices &middot; Perform Regular Inspections and Audits",10],[3,"Key Practices &middot; Quality Control",34]]},
+  {r:[[1,"Purpose of the WBS &middot; Resource Allocation",31],[2,"Identify and Prioritize Resources",9],[2,"Optimize Resource Utilization",10]]},
+  {close:true, r:[[3,"Key Practices &middot; Incorporate a Contingency Budget",5]]},
+  {close:true, r:[[3,"Key Practices &middot; Risk Identification",14],[3,"Key Practices &middot; Risk Assessment",15]]},
+  {close:true, r:[[1,"Key Activities in Project Initiation &middot; business case",14],[3,"Key Practices &middot; Change Management",33]]},
+  {close:true, r:[[3,"Key Practices &middot; Change Management",33],[1,"Scope Definition",27]]},
+  {r:[[1,"Stakeholders",20],[1,"Tools for Stakeholder Management &middot; RACI Chart",25],[2,"Define Roles and Responsibilities &middot; Accountability",4]]},
+  {r:[[3,"Project Closure &middot; Definition",38],[3,"Key Practices &middot; Conduct a Final Project Review Meeting",39],[3,"Key Practices &middot; Document Lessons Learned",40]]},
+  {close:true, r:[[1,"Introduction to Construction Project Management &middot; Definition",4],[3,"Key Practices &middot; Utilize Standards like ISO 9001",10]]},
+  {r:[[5,"Procurement &middot; Key Steps (Supplier Selection, Tendering/Bidding)",4]]},
+  {close:true, r:[[5,"Procurement &middot; Key Steps (Supplier Selection)",4],[5,"Procurement &middot; Objectives",5]]},
+  {close:true, r:[[5,"Procurement &middot; Key Steps (Supplier Selection, Evaluation)",4]]},
+  {close:true, r:[[5,"Procurement &middot; Key Steps (Tendering/Bidding, Evaluation)",4]]},
+  {close:true, r:[[5,"Contract Management &middot; Critical Components (SOW, SLAs)",7],[3,"Quality Management and Assurance &middot; Definition",9]]},
+  {r:[[4,"Economic Benefits &middot; eco-friendly certifications (LEED, BREEAM)",7],[5,"Procurement &middot; Supplier Selection (compliance with standards)",4]]}
+];
+const REF_B = [
+  {r:[[6,"Steps for Engagement &middot; Involvement",6],[6,"Best Practices &middot; regular updates, two-way communication",7],[1,"Stakeholder Management &middot; Engagement Plan",23],[3,"Key Practices &middot; Stakeholder Communication",34]]},
+  {r:[[3,"Key Practices &middot; Develop a Quality Management Plan",10],[3,"Tools for Quality Management",11],[3,"Key Practices &middot; Quality Control",34]]},
+  {close:true, r:[[1,"Key Activities in Project Initiation &middot; SMART objectives",14],[1,"Scope Statement &middot; Project Goals",28]]},
+  {close:true, r:[[1,"Key Activities in Project Initiation &middot; Create a Project Charter",14],[1,"Deliverables",15],[1,"Key Dimensions of Feasibility Analysis","16–18"]]},
+  {close:true, r:[[1,"Key Phases of Construction Project Management","8–9"]]},
+  {close:true, r:[[4,"Economic Benefits",7],[3,"Cost Estimation and Budgeting &middot; Definition",4]]},
+  {close:true, r:[[1,"Key Activities in Project Initiation &middot; business case",14],[1,"Key Dimensions of Feasibility Analysis &middot; Financial Feasibility",16]]},
+  {r:[[5,"Procurement &middot; Key Steps (Evaluation, Negotiation)",4],[3,"Cost Estimation Techniques",6],[5,"Contract Management &middot; Payment Terms",7]]},
+  {r:[[5,"Procurement &middot; Key Steps (Supplier Selection, Evaluation)",4],[5,"Contract Management &middot; Key Phases",6],[3,"Key Practices &middot; Mitigation Strategies",16]]},
+  {r:[[5,"Procurement &middot; Key Steps (Supplier Selection, Tendering/Bidding)",4],[5,"Procurement &middot; Objectives (transparency and accountability)",5]]},
+  {r:[[5,"Procurement &middot; Key Steps (Evaluation)",4],[3,"Key Practices &middot; Develop a Quality Management Plan",10],[1,"Key Dimensions of Feasibility Analysis &middot; Technical Feasibility",16]]}
+];
+
+function refHTML(ref){
+  if(!ref) return "";
+  const items = ref.r.map(([l, t, p]) => {
+    const pg = /[–-]/.test(String(p)) ? "pp. " + p : "p. " + p;
+    return "<li><b>Lesson " + l + "</b> " + LESSONS[l] + " &middot; " + t + " &middot; <span class=\"pg\">" + pg + "</span></li>";
+  }).join("");
+  return "<div class=\"src" + (ref.close ? " close" : "") + "\"><span class=\"src-lab\">" +
+    (ref.close ? "Closest lesson reference" : "Lesson reference") + "</span><ul class=\"src-list\">" + items + "</ul>" +
+    (ref.close ? "<p class=\"src-note\">No slide covers this answer directly &mdash; it comes from the CIOB Code of Practice; this is the nearest related slide.</p>" : "") +
+    "</div>";
+}
+
+/* ============================================================
+   Render and behaviour
+   ============================================================ */
+const LETTERS = ["A","B","C","D","E"];
+const answered = new Array(sectionA.length).fill(null);
+const bMarks   = new Array(sectionB.length).fill(null);
+const B_TOTAL  = sectionB.reduce((s, x) => s + x.m, 0);
+
+function el(tag, cls, html){
+  const n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(html !== undefined) n.innerHTML = html;
+  return n;
+}
+
+const aList = document.getElementById("a-list");
+sectionA.forEach((item, i) => {
+  const wrap = el("div","q");
+  const head = el("div","q-head");
+  head.appendChild(el("span","q-num", String(i+1) + "."));
+  head.appendChild(el("p","q-text", item.q));
+  head.appendChild(el("span","q-marks","1 mark"));
+  wrap.appendChild(head);
+
+  if(item.note) wrap.appendChild(el("p","q-note", item.note));
+
+  const ul = el("ul","opts");
+  item.o.forEach((opt, j) => {
+    const li = document.createElement("li");
+    const btn = el("button","opt");
+    btn.type = "button";
+    btn.appendChild(el("span","letter", LETTERS[j] + "."));
+    btn.appendChild(el("span","opt-text", opt));
+    btn.addEventListener("click", () => choose(i, j));
+    li.appendChild(btn);
+    ul.appendChild(li);
+  });
+  wrap.appendChild(ul);
+
+  const v = el("div","verdict");
+  v.style.display = "none";
+  wrap.appendChild(v);
+  if(item.exp) wrap.appendChild(el("div","reveal explain","<h4>Why this is the answer</h4><p>" + item.exp + "</p>" + refHTML(REF_A[i])));
+  aList.appendChild(wrap);
+});
+
+function choose(i, j){
+  if(answered[i] !== null) return;
+  answered[i] = j;
+  paintA(i);
+  updateMarks();
+}
+
+function paintA(i, forceReveal){
+  const item = sectionA[i];
+  const wrap = aList.children[i];
+  const btns = wrap.querySelectorAll(".opt");
+  const picked = answered[i];
+  if(!(forceReveal || picked !== null)) return;
+
+  btns.forEach((b, j) => {
+    b.disabled = true;
+    b.classList.remove("correct","incorrect");
+    if(j === item.a) b.classList.add("correct");
+    if(picked !== null && j === picked && j !== item.a) b.classList.add("incorrect");
+  });
+
+  const v = wrap.querySelector(".verdict");
+  v.style.display = "block";
+  const ok = picked === item.a;
+  v.className = "verdict " + (picked === null ? "" : (ok ? "ok" : "no"));
+  const lead = picked === null ? "" : (ok ? "<b>Correct.</b> " : "<b>Not quite.</b> ");
+  v.innerHTML = lead + "<b>Answer:</b> " + item.ans;
+  const ex = wrap.querySelector(".explain");
+  if(ex) ex.classList.add("show");
+}
+
+document.getElementById("a-showall").addEventListener("click", () => {
+  sectionA.forEach((_, i) => paintA(i, true));
+});
+document.getElementById("a-reset").addEventListener("click", () => {
+  sectionA.forEach((_, i) => {
+    answered[i] = null;
+    const wrap = aList.children[i];
+    wrap.querySelectorAll(".opt").forEach(b => {
+      b.disabled = false;
+      b.classList.remove("correct","incorrect");
+    });
+    const v = wrap.querySelector(".verdict");
+    v.style.display = "none";
+    v.innerHTML = "";
+    const ex = wrap.querySelector(".explain");
+    if(ex) ex.classList.remove("show");
+  });
+  updateMarks();
+});
+
+const bList = document.getElementById("b-list");
+sectionB.forEach((item, i) => {
+  const wrap = el("div","q");
+
+  const head = el("div","q-head");
+  head.appendChild(el("span","q-num", String(i+1) + "."));
+  head.appendChild(el("p","q-text", item.q));
+  head.appendChild(el("span","q-marks","(" + item.m + ")"));
+  wrap.appendChild(head);
+
+  if(item.note) wrap.appendChild(el("p","q-note", item.note));
+
+  const ta = el("textarea","answerbox");
+  ta.placeholder = "Write your answer here before revealing the sample answer.";
+  ta.setAttribute("aria-label","Answer to short question " + (i+1));
+  wrap.appendChild(ta);
+
+  const acts = el("div","b-actions");
+  const mb = el("button",null,"Show sample answer"); mb.type = "button";
+  acts.appendChild(mb);
+
+  const sm = el("label","selfmark");
+  sm.innerHTML = "My mark <input type=\"number\" min=\"0\" max=\"" + item.m + "\" step=\"0.5\" aria-label=\"Self-awarded mark for short question " + (i+1) + "\"> / " + item.m;
+  const inp = sm.querySelector("input");
+  inp.addEventListener("input", () => {
+    let v = parseFloat(inp.value);
+    if(isNaN(v)) { bMarks[i] = null; }
+    else { v = Math.max(0, Math.min(item.m, v)); bMarks[i] = v; }
+    updateMarks();
+  });
+  acts.appendChild(sm);
+  wrap.appendChild(acts);
+
+  const model = el("div","reveal model",
+      "<h4>Sample answer &mdash; " + item.m + " marks</h4>" + item.model + refHTML(REF_B[i]));
+  wrap.appendChild(model);
+
+  mb.addEventListener("click", () => {
+    model.classList.toggle("show");
+    mb.textContent = model.classList.contains("show") ? "Hide sample answer" : "Show sample answer";
+  });
+
+  bList.appendChild(wrap);
+});
+
+function bulkReveal(on){
+  document.querySelectorAll("#b-list .reveal.model").forEach(r => r.classList.toggle("show", on));
+  document.querySelectorAll("#b-list .b-actions > button").forEach(btn => {
+    btn.textContent = on ? "Hide sample answer" : "Show sample answer";
+  });
+}
+document.getElementById("b-models-on").addEventListener("click", () => bulkReveal(true));
+document.getElementById("b-models-off").addEventListener("click",() => bulkReveal(false));
+document.getElementById("b-reset").addEventListener("click", () => {
+  document.querySelectorAll("#b-list .answerbox").forEach(t => t.value = "");
+  document.querySelectorAll("#b-list .selfmark input").forEach(t => t.value = "");
+  bMarks.fill(null);
+  bulkReveal(false);
+  updateMarks();
+});
+
+function updateMarks(){
+  const aDone = answered.filter(x => x !== null).length;
+  const aScore = answered.reduce((s, x, i) => s + (x === sectionA[i].a ? 1 : 0), 0);
+  const bDone = bMarks.filter(x => x !== null).length;
+  const bScore = bMarks.reduce((s, x) => s + (x || 0), 0);
+
+  const mA = document.getElementById("m-a");
+  const mB = document.getElementById("m-b");
+  const mT = document.getElementById("m-total");
+  const mP = document.getElementById("m-pct");
+
+  mA.textContent = aDone ? aScore + (aDone < sectionA.length ? " (" + aDone + "/" + sectionA.length + " done)" : "") : "–";
+  mB.textContent = bDone ? bScore + (bDone < sectionB.length ? " (" + bDone + "/" + sectionB.length + " marked)" : "") : "–";
+  if(aDone || bDone){
+    const total = aScore + bScore;
+    mT.textContent = String(total);
+    mP.textContent = Math.round(total / (sectionA.length + B_TOTAL) * 100) + "%";
+  } else {
+    mT.textContent = "–";
+    mP.textContent = "–";
+  }
+}
+updateMarks();
+</script>
+
+</body>
+</html>

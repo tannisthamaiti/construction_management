@@ -1,0 +1,2568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>006-CMD 2-Hour Review Session</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#071633;
+  --field:#0D2350;
+  --sky:#9FCCE8;
+  --sky-deep:#4E8FBF;
+  --sky-soft:#E7F0F8;
+  --paper:#F5F7FA;
+  --card:#FFFFFF;
+  --rule:#D6DEE8;
+  --muted:#5B6B84;
+  --bad:#C2453A;
+  --good:#1F7A5C;
+  --warn:#C8871A;
+  --warn-soft:#FBF2E0;
+  --hiviz:#D98B0B;
+  --shadow:0 1px 2px rgba(7,22,51,.06),0 8px 24px rgba(7,22,51,.06);
+  /* chart series — validated for CVD separation, chroma and contrast on white */
+  --c1:#2E6FC0;
+  --c2:#C47A00;
+  --c3:#00795C;
+  --c-grid:#E4E9F0;
+  --c-axis:#AFBACB;
+  --c-over:#C2453A;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:'Oswald',system-ui,sans-serif;font-weight:700;letter-spacing:.01em;margin:0;line-height:1.1}
+.mono{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+a{color:var(--sky-deep)}
+
+/* ---------- hero ---------- */
+.hero{background:var(--ink);color:#fff;padding:44px 0 38px;border-bottom:6px solid var(--hiviz)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+.home-link{display:inline-block;font-family:'Oswald',system-ui,sans-serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);text-decoration:none;border:1px solid rgba(159,204,232,.45);border-radius:2px;padding:6px 13px;margin-bottom:22px;transition:background .15s,color .15s}
+.home-link:hover{background:var(--sky);color:var(--ink)}
+.home-link.on-paper{color:var(--sky-deep);border-color:var(--rule);margin-bottom:0}
+.home-link.on-paper:hover{background:var(--field);border-color:var(--field);color:#fff}
+.eyebrow{font-family:'Oswald',sans-serif;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--sky);font-weight:600}
+.hero h1{font-size:clamp(30px,5vw,50px);text-transform:uppercase;margin:12px 0 0}
+.hero h1 span{display:block;color:var(--hiviz)}
+.hero p{max-width:66ch;color:#C8D7E6;margin:16px 0 0;font-size:16px}
+.hero .paper-map{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero .pm{border:1px solid rgba(159,204,232,.35);border-radius:2px;padding:9px 14px;min-width:132px}
+.hero .pm .k{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
+.hero .pm .v{font-family:'IBM Plex Mono',monospace;font-size:19px;font-weight:600;margin-top:2px}
+.hero .pm .n{font-size:12px;color:#A9BDD4;margin-top:1px}
+
+/* ---------- timer ---------- */
+.timerbar{position:sticky;top:0;z-index:50;background:var(--field);color:#fff;box-shadow:0 6px 18px rgba(7,22,51,.18)}
+.timerbar-inner{max-width:1000px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.clock{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;font-size:26px;font-weight:600;color:var(--sky);min-width:106px}
+.now{flex:1;min-width:210px;font-size:13px;line-height:1.35}
+.now b{display:block;font-size:14px;font-weight:600}
+.now span{color:#A9BDD4;font-size:12px}
+.timerbar button{
+  font-family:'Oswald',sans-serif;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--sky);background:var(--sky);color:var(--ink);
+  padding:7px 15px;border-radius:2px;cursor:pointer;transition:background .15s,color .15s;
+}
+.timerbar button.secondary{background:transparent;color:var(--sky)}
+.timerbar button.secondary:hover{background:rgba(159,204,232,.18)}
+.progress{height:5px;background:rgba(255,255,255,.16)}
+.progress span{display:block;height:100%;width:0;background:var(--hiviz);transition:width .5s linear}
+
+/* ---------- agenda ---------- */
+.shell{max-width:1000px;margin:0 auto;padding:26px 24px 40px}
+.agenda{background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:22px 24px;margin-bottom:24px;box-shadow:var(--shadow)}
+.agenda h2{font-size:20px;text-transform:uppercase;letter-spacing:.04em}
+.agenda .lede{font-size:14.5px;color:var(--muted);margin:8px 0 16px;max-width:74ch}
+.agenda ol{margin:0;padding:0;list-style:none}
+.agenda li{display:flex;gap:14px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14.5px}
+.agenda li:last-child{border-bottom:none}
+.agenda .t{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;font-weight:600;color:var(--sky-deep);min-width:118px;flex-shrink:0;font-size:13px}
+.agenda .d{color:var(--muted);font-size:12.5px;margin-left:auto;flex-shrink:0}
+.agenda a{color:inherit;text-decoration:none}
+.agenda a:hover{color:var(--sky-deep);text-decoration:underline}
+
+/* ---------- segments ---------- */
+.seg{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--sky-deep);border-radius:3px;padding:22px 26px;margin-bottom:20px;scroll-margin-top:104px;box-shadow:var(--shadow)}
+.seg.active{border-left-color:var(--hiviz);box-shadow:0 0 0 3px var(--sky-soft),var(--shadow)}
+.seg.break{border-left-color:var(--warn);background:var(--warn-soft)}
+.seg-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.seg-time{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;font-weight:600;font-size:12px;background:var(--sky-soft);color:var(--sky-deep);padding:3px 10px;border-radius:2px}
+.seg.break .seg-time{background:#F3E4C6;color:var(--warn)}
+.seg-dur{font-size:12.5px;color:var(--muted)}
+.seg h2{font-size:23px;text-transform:uppercase;letter-spacing:.02em}
+.seg .source{font-size:12.5px;color:var(--muted);margin:5px 0 4px;font-style:italic}
+.seg .exam{display:inline-block;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:#fff;padding:3px 9px;border-radius:2px;margin-top:6px}
+.seg .worth{display:inline-block;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:var(--hiviz);color:#fff;padding:3px 9px;border-radius:2px;margin-top:6px;margin-left:6px}
+
+.block{margin:20px 0 0}
+.block-label{font-family:'Oswald',sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sky-deep);padding-bottom:5px;border-bottom:1px solid var(--rule);margin-bottom:10px}
+.block ul{margin:0;padding-left:20px;font-size:15px}
+.block ol{margin:0;padding-left:22px;font-size:15px}
+.block li{margin-bottom:7px}
+.block p{font-size:15px;margin:0 0 10px}
+.keyterm{background:var(--sky-soft);border-radius:2px;padding:1px 5px;font-weight:600;color:var(--field)}
+
+table.grid{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
+table.grid th,table.grid td{border:1px solid var(--rule);padding:8px 11px;text-align:left;vertical-align:top}
+table.grid th{background:var(--field);color:#fff;font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+table.grid tr:nth-child(even) td{background:#FAFCFD}
+table.grid td.num{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;text-align:right}
+.tbl-wrap{overflow-x:auto}
+
+/* ---------- discussion prompt ---------- */
+.discuss{margin-top:20px;border:1px solid var(--rule);border-left:4px solid var(--hiviz);background:#FFFCF5;border-radius:3px;padding:14px 17px}
+.discuss .dl{font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--hiviz);font-weight:700;margin-bottom:7px}
+.discuss ul{margin:0;padding-left:19px;font-size:14.5px}
+.discuss li{margin-bottom:6px}
+.discuss .how{font-size:12.5px;color:var(--muted);margin-top:9px;font-style:italic}
+
+/* ---------- caution / contested ---------- */
+.flag{margin-top:20px;border:1px solid #EBC9C4;border-left:4px solid var(--bad);background:#FDF6F5;border-radius:3px;padding:14px 17px}
+.flag .fl{font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--bad);font-weight:700;margin-bottom:7px}
+.flag p{font-size:14.5px;margin:0 0 9px}
+.flag p:last-child{margin-bottom:0}
+
+/* ---------- fact strip ---------- */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:4px}
+.fx{background:var(--card);padding:11px 13px}
+.fx .k{font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fx .v{font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600;color:var(--field);margin-top:2px}
+.fx .n{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+
+/* ---------- charts ---------- */
+.fig{margin-top:4px;border:1px solid var(--rule);border-radius:3px;background:var(--card);padding:16px 18px 12px}
+.fig-title{font-family:'Oswald',sans-serif;font-size:14.5px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--ink)}
+.fig-sub{font-size:13px;color:var(--muted);margin:3px 0 12px;max-width:80ch}
+.fig-note{font-size:12.5px;color:var(--muted);margin-top:10px;padding-top:9px;border-top:1px solid var(--rule);line-height:1.5}
+.fig svg{display:block;width:100%;height:auto;overflow:visible}
+.fig-scroll{overflow-x:auto}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 10px;font-size:13px;color:var(--muted)}
+.legend .li{display:flex;align-items:center;gap:7px}
+.legend .sw{width:14px;height:14px;border-radius:2px;flex-shrink:0}
+.legend .sw.line{height:3px;border-radius:2px}
+.legend .sw.dash{height:0;border-top:3px dashed var(--c2);width:16px}
+.fig-smalls{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.fig-smalls .panel{border:1px solid var(--rule);border-radius:3px;padding:12px 13px 8px;background:#FDFEFF}
+.fig-smalls .panel h4{font-family:'Oswald',sans-serif;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin:0 0 2px;color:var(--field)}
+.fig-smalls .panel .m{font-size:12px;color:var(--muted);margin-bottom:8px;font-family:'IBM Plex Mono',monospace}
+.ct{font-family:'IBM Plex Sans',sans-serif;font-size:11.5px;fill:var(--muted)}
+.ct.val{font-family:'IBM Plex Mono',monospace;font-size:11.5px;fill:var(--ink);font-weight:600}
+.ct.lbl{font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;fill:var(--muted)}
+.ct.node{font-family:'Oswald',sans-serif;font-size:12px;font-weight:700;fill:#fff}
+.ct.nodes{font-family:'IBM Plex Mono',monospace;font-size:10px;fill:#fff}
+.bar{transition:opacity .12s}
+.fig svg:hover .bar{opacity:.55}
+.fig svg .bar:hover{opacity:1}
+.cap-line{stroke:var(--c-over);stroke-width:2;stroke-dasharray:5 4}
+
+/* risk matrix (static heat grid) */
+.rmx{margin-top:4px;overflow-x:auto}
+.rmx table{border-collapse:collapse;font-size:12.5px;font-family:'IBM Plex Mono',monospace;width:100%;min-width:460px}
+.rmx td,.rmx th{border:1px solid var(--rule);padding:9px 5px;text-align:center}
+.rmx th{font-family:'Oswald',sans-serif;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.rmx td.cell{color:#07122B;font-weight:600}
+.rmx td.b1{background:#CFE9DC}.rmx td.b2{background:#F6E6B4}
+.rmx td.b3{background:#F3C6A0}.rmx td.b4{background:#E6A49C}
+.rmx-key{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.rmx-key .li{display:flex;align-items:center;gap:7px}
+.rmx-key .sw{width:14px;height:14px;border-radius:2px;border:1px solid var(--rule)}
+
+/* ---------- interactive panels ---------- */
+.calc{background:var(--field);color:#fff;border-radius:3px;padding:18px 20px;margin-top:4px}
+.calc h3{font-size:15px;text-transform:uppercase;letter-spacing:.1em;color:var(--sky);font-weight:500}
+.calc .hint{font-size:12.5px;color:#A9BDD4;margin:5px 0 14px}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.inputs label{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#A9BDD4;margin-bottom:4px;font-family:'Oswald',sans-serif}
+.inputs input,.inputs select{
+  width:100%;font-family:'IBM Plex Mono',monospace;font-size:14px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(159,204,232,.4);color:#fff;
+  padding:7px 9px;border-radius:2px;
+}
+.inputs select option{background:var(--field);color:#fff}
+.inputs input:focus,.inputs select:focus{outline:2px solid var(--sky);outline-offset:-1px}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(159,204,232,.3)}
+.out{border-left:2px solid rgba(159,204,232,.45);padding-left:9px}
+.out .k{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#A9BDD4}
+.out .v{font-family:'IBM Plex Mono',monospace;font-size:17px;font-weight:600;margin-top:1px}
+.out .v.bad{color:#FF9E95}.out .v.good{color:#7FE0BC}.out .v.warn{color:#F3C572}
+.verdict{margin-top:14px;font-size:13.5px;color:#DCE7F2;border-left:3px solid var(--sky);padding-left:11px;min-height:1.4em}
+
+/* sorter drill */
+.sorter{margin-top:4px}
+.sorter .item{border:1px solid var(--rule);border-radius:3px;background:#FBFCFD;padding:11px 14px;margin-bottom:8px}
+.sorter .stem{font-size:14.5px;font-weight:600}
+.sorter .opts{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.sorter .opts button{
+  font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  border:1px solid var(--rule);background:#fff;color:var(--muted);padding:5px 10px;border-radius:2px;cursor:pointer;
+}
+.sorter .opts button:hover{border-color:var(--sky-deep);color:var(--sky-deep)}
+.sorter .opts button.right{background:#E3F3EC;border-color:var(--good);color:var(--good);font-weight:700}
+.sorter .opts button.wrong{background:#FBEAE8;border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.sorter .fb{display:none;margin-top:9px;padding-top:9px;border-top:1px dashed var(--rule);font-size:13.5px;color:var(--muted)}
+.sorter .item.done .fb{display:block}
+.score{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted);margin-bottom:10px}
+
+/* ---------- check yourself ---------- */
+.ask{margin-top:22px}
+.qa{border:1px solid var(--rule);border-radius:3px;padding:12px 15px;margin-bottom:9px;background:#FBFCFD}
+.qa .q{font-weight:600;font-size:14.5px}
+.qa .a{display:none;margin-top:9px;padding-top:9px;border-top:1px dashed var(--rule);font-size:14px;color:var(--good)}
+.qa.open .a{display:block}
+.qa button{
+  margin-top:9px;font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--sky-deep);background:#fff;color:var(--sky-deep);
+  padding:5px 12px;border-radius:2px;cursor:pointer;
+}
+.qa button:hover{background:var(--sky-soft)}
+.revealall{margin-bottom:12px}
+.revealall button{
+  font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--rule);background:#fff;color:var(--muted);padding:5px 12px;border-radius:2px;cursor:pointer;
+}
+.revealall button:hover{border-color:var(--sky-deep);color:var(--sky-deep)}
+
+/* ---------- model answer cards ---------- */
+.model{border:1px solid var(--rule);border-left:3px solid var(--good);border-radius:3px;background:#FBFDFC;padding:13px 16px;margin-bottom:11px}
+.model .mh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.model .mq{font-weight:600;font-size:14.5px;flex:1;min-width:220px}
+.model .mk{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;background:var(--ink);color:#fff;padding:2px 8px;border-radius:2px;flex-shrink:0}
+.model .ml{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:9px 0 5px}
+.model ul,.model ol{margin:0;padding-left:19px;font-size:14px}
+.model li{margin-bottom:5px}
+.model .plan{display:none;margin-top:9px;padding-top:9px;border-top:1px dashed var(--rule)}
+.model.open .plan{display:block}
+.model button{
+  margin-top:9px;font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--good);background:#fff;color:var(--good);padding:5px 12px;border-radius:2px;cursor:pointer;
+}
+.model button:hover{background:#E9F5F0}
+.model .extra{font-size:13.5px;color:var(--muted);margin-top:8px}
+
+.linkrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.linkrow a{font-size:13px;text-decoration:none;border:1px solid var(--sky-deep);color:var(--sky-deep);padding:6px 13px;border-radius:2px}
+.linkrow a:hover{background:var(--sky-soft)}
+
+.bottom-nav{max-width:1000px;margin:0 auto;padding:6px 24px 30px}
+footer{background:var(--ink);color:#A9BDD4;padding:30px 0;font-size:13px;border-top:6px solid var(--hiviz)}
+footer b{color:#fff}
+
+@media print{
+  .timerbar,.progress,.qa button,.model button,.revealall,.linkrow,.home-link,.calc,.sorter .opts{display:none}
+  .qa .a,.model .plan,.sorter .fb{display:block}
+  .seg{page-break-inside:avoid;box-shadow:none}
+  .fig{page-break-inside:avoid}
+  body{background:#fff}
+}
+@media (max-width:640px){
+  .seg{padding:18px 16px}
+  .clock{font-size:22px;min-width:88px}
+  .fig{padding:13px 12px 10px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="home-link" href="index.html">&larr; Back to course hub</a>
+    <div class="eyebrow">006-CMD &nbsp;/&nbsp; Lessons 1&ndash;6</div>
+    <h1>Construction Planning<span>&amp; Scheduling</span></h1>
+    <p><b>Two-hour review session &mdash; the same clock you get in the exam room.</b> Twelve timed blocks: one on
+    how the paper is built, one on the single chain that joins all six lessons, then a block per lesson weighted to
+    what it is actually worth, and finally a clinic on the test memo itself &mdash; the twenty-five multiple-choice
+    questions and all eleven short questions, with the mark split and an answer skeleton for each. Six charts carry
+    the parts that are hard to hold in words: where the marks sit, the planning chain, the critical path and float,
+    levelling against smoothing, the earned-value gap, and the risk matrix.</p>
+    <div class="paper-map">
+      <div class="pm"><div class="k">Section A</div><div class="v">25</div><div class="n">Multiple choice &middot; 25 marks</div></div>
+      <div class="pm"><div class="k">Section B</div><div class="v">11</div><div class="n">Short questions &middot; 55 marks</div></div>
+      <div class="pm"><div class="k">Paper total</div><div class="v">80</div><div class="n">Scaled to 100%</div></div>
+      <div class="pm"><div class="k">Time allowed</div><div class="v">120</div><div class="n">Minutes in the exam room</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="timerbar">
+  <div class="timerbar-inner">
+    <div class="clock mono" id="clock">0:00:00</div>
+    <div class="now">
+      <b id="now-title">Not started &mdash; press Start when the session begins</b>
+      <span id="now-sub">120 minutes total &middot; 12 blocks</span>
+    </div>
+    <button id="btn-start" onclick="toggleTimer()">Start</button>
+    <button class="secondary" onclick="resetTimer()">Reset</button>
+    <button class="secondary" onclick="jumpToActive()">Jump to now</button>
+  </div>
+  <div class="progress"><span id="bar"></span></div>
+</div>
+
+<div class="shell">
+
+  <div class="agenda">
+    <h2>Session plan &mdash; 2 hours</h2>
+    <p class="lede">An opening on the mark map, a block on how the six lessons connect, six lesson blocks sized to
+    their marks, one break, then a clinic on each half of the memo. Every block carries the lesson content, a
+    <b>Check yourself</b> set you answer before revealing, and a <b>Discussion</b> box for the room. Timings are a
+    guide &mdash; the bar above tracks where you should be, and <b>Jump to now</b> scrolls to the block you are
+    meant to be in.</p>
+    <ol id="agenda-list"></ol>
+    <div class="linkrow">
+      <a href="006-CMD_Theory_Exam.html">Sit the paper</a>
+      <a href="006-cmd-lessons-1-6-deck.html">25-slide deck</a>
+      <a href="006-cmd-scheduling-lab.html">Scheduling lab</a>
+      <a href="index.html">&larr; Course hub</a>
+    </div>
+  </div>
+
+  <!-- ============ 0. OPENING ============ -->
+  <section class="seg" id="seg-0">
+    <div class="seg-head"><span class="seg-time">0:00 &ndash; 0:05</span><span class="seg-dur">5 min</span></div>
+    <h2>Opening &mdash; where the eighty marks actually are</h2>
+    <p class="source">Framing for Lessons 1&ndash;6 and the 006-CMD test memorandum</p>
+
+    <div class="block">
+      <div class="block-label">The two sections, and what each one rewards</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:24%">Section</th><th style="width:13%">Marks</th><th style="width:16%">Share</th><th>What it rewards</th></tr>
+          <tr><td><b>A</b> &mdash; 25 multiple choice</td><td class="num">25</td><td class="num">31%</td>
+              <td>Recognition, one mark each, no partial credit. The distractors are mostly built from obvious
+              negations &mdash; "ignoring potential risks", "limits stakeholder involvement", "increases project
+              costs". Finish this section fast and bank the minutes for Section B.</td></tr>
+          <tr><td><b>B</b> &mdash; 11 short questions</td><td class="num">55</td><td class="num">69%</td>
+              <td>Recall of named lists, and the ability to <i>contrast</i> two things that sound alike: CPM against
+              PDM, levelling against smoothing, verification against control, qualitative against quantitative risk
+              analysis. Marks are allocated per point, so the bracketed number is an instruction.</td></tr>
+          <tr><td><b>Total</b></td><td class="num"><b>80</b></td><td class="num">100%</td>
+              <td>120 minutes. That is <b>1.5 minutes per mark</b>. Section A at 20&ndash;25 minutes leaves
+              95&ndash;100 minutes for 55 marks of writing.</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Figure 1 &mdash; marks by lesson, across both sections</div>
+      <div class="fig">
+        <div class="fig-title">Lesson 1 is worth 3 marks. Lessons 3, 4 and 6 are worth 53 between them.</div>
+        <div class="fig-sub">Every question in the memorandum traced back to the lesson document that teaches it, then
+        totalled. This is the single most useful thing to know before you revise: the introduction lesson is almost
+        unexaminable, and three lessons carry two thirds of the paper.</div>
+        <div class="legend">
+          <div class="li"><span class="sw" style="background:var(--c1)"></span>Section A &mdash; multiple choice</div>
+          <div class="li"><span class="sw" style="background:var(--c2)"></span>Section B &mdash; short questions</div>
+        </div>
+        <div class="fig-scroll"><svg id="figMarks" viewBox="0 0 720 300" style="min-width:560px" role="img"
+          aria-label="Stacked bar chart of exam marks by lesson. Lesson 3 is 18 marks, Lesson 6 is 18, Lesson 4 is 17, Lesson 5 is 14, Lesson 2 is 10, Lesson 1 is 3."></svg></div>
+        <div class="fig-note"><b>How to use it.</b> If you have two hours to revise, give Lessons 3, 4 and 6 about
+        twenty minutes each, Lesson 5 fifteen, Lesson 2 ten, and read Lesson 1 once for the vocabulary. The table
+        below the clinic blocks lists which question sits where, so you can check the mapping yourself.</div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">The exam-room plan, in four sentences</div>
+      <ol>
+        <li><b>Minutes 0&ndash;25.</b> All of Section A. Circle an answer for every question even if you are unsure
+            &mdash; there is no penalty, and roughly half the options can be eliminated as explicit negations.</li>
+        <li><b>Minutes 25&ndash;35.</b> Read all eleven Section B questions and write the mark number beside each.
+            Note the two pairs that overlap (Q3 with Q8, Q5 with Q10) so you do not write the same answer twice.</li>
+        <li><b>Minutes 35&ndash;110.</b> Answer Section B, highest marks first: Q5 (7), Q2 (6), Q6 (6), Q10 (6),
+            then the fives, then the fours, then Q1 (3) last.</li>
+        <li><b>Minutes 110&ndash;120.</b> Go back to any question where you wrote fewer bullet points than the mark
+            allocation asked for.</li>
+      </ol>
+    </div>
+
+    <div class="discuss">
+      <div class="dl">Discussion &mdash; open the session with this</div>
+      <ul>
+        <li>Look at Figure 1. Why would an examiner give the introduction lesson three marks and the resources
+            lesson seventeen? What does that tell you about what the module thinks the skill actually is?</li>
+        <li>Of the eighty marks, how many can you earn without ever drawing a network diagram or doing arithmetic?
+            (Answer: all eighty. There is no calculation question on this paper &mdash; but you cannot explain float,
+            SPI or levelling in words without understanding the arithmetic behind them.)</li>
+      </ul>
+      <p class="how">Two minutes, whole room, before anyone opens a note.</p>
+    </div>
+  </section>
+
+  <!-- ============ 1. THE SPINE ============ -->
+  <section class="seg" id="seg-1">
+    <div class="seg-head"><span class="seg-time">0:05 &ndash; 0:13</span><span class="seg-dur">8 min</span></div>
+    <h2>The spine &mdash; how the six lessons are one chain</h2>
+    <p class="source">Lessons 1&ndash;6 read as a single process, not six topics</p>
+    <span class="exam">Pays off in Section B Q2, Q4, Q7, Q9, Q11</span>
+
+    <div class="block">
+      <p>The six lesson documents look like six subjects. They are one sequence, and every lesson hands a single
+      artefact to the next. If you can say what each hand-off is, you can answer most of Section B without
+      memorising anything, because each short question is really asking "what does this stage produce, and what
+      breaks if you skip it?"</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Figure 2 &mdash; the planning chain, and where each lesson sits on it</div>
+      <div class="fig">
+        <div class="fig-title">One chain: authorise &rarr; scope &rarr; sequence &rarr; resource &rarr; baseline &rarr; control</div>
+        <div class="fig-sub">Lesson 1 is the vocabulary and the five phases that frame everything. Lessons 2 to 5 are
+        the chain itself, in order. Lesson 6 is not a stage &mdash; it is a band that runs underneath every stage,
+        which is exactly why risk and communication questions can attach to any part of the paper.</div>
+        <div class="fig-scroll"><svg viewBox="0 0 740 378" style="min-width:660px" role="img"
+          aria-label="Flow diagram. Lesson 1 frames the process. The chain runs: charter and stakeholders, then scope and WBS (Lesson 2), then activities, durations and dependencies, then critical path and float (Lesson 3), then resource load, levelling and smoothing (Lesson 4), then baseline, then track with earned value, then change control (Lesson 5). Change control loops back to re-baseline. Risk management and communication from Lesson 6 runs underneath all stages.">
+
+          <!-- L1 frame -->
+          <rect x="8" y="6" width="724" height="46" rx="3" fill="#EEF3F9" stroke="#C9D7E6"/>
+          <text class="ct lbl" x="20" y="24" style="fill:#0D2350">Lesson 1 &mdash; frame</text>
+          <text class="ct" x="150" y="24">Five phases: Initiation &middot; Planning &middot; Execution &middot; Monitoring &amp; controlling &middot; Closing</text>
+          <text class="ct" x="150" y="42">Vocabulary: CPM &middot; Gantt chart &middot; milestones &middot; dependencies &middot; resource allocation &middot; float / slack &middot; WBS</text>
+
+          <!-- stage boxes: 2 rows of 4 -->
+          <!-- row 1 -->
+          <g>
+            <rect x="12" y="66" width="156" height="62" rx="3" fill="#2E6FC0"/>
+            <text class="ct node" x="24" y="88">1 &middot; AUTHORISE</text>
+            <text class="ct nodes" x="24" y="105">Charter, stakeholders,</text>
+            <text class="ct nodes" x="24" y="118">PM authority</text>
+          </g>
+          <path d="M172 97 L196 97" stroke="#AFBACB" stroke-width="2" marker-end="url(#ah)"/>
+          <g>
+            <rect x="200" y="66" width="156" height="62" rx="3" fill="#2E6FC0"/>
+            <text class="ct node" x="212" y="88">2 &middot; SCOPE</text>
+            <text class="ct nodes" x="212" y="105">SMART objectives,</text>
+            <text class="ct nodes" x="212" y="118">WBS, work packages</text>
+          </g>
+          <path d="M360 97 L384 97" stroke="#AFBACB" stroke-width="2" marker-end="url(#ah)"/>
+          <g>
+            <rect x="388" y="66" width="156" height="62" rx="3" fill="#00795C"/>
+            <text class="ct node" x="400" y="88">3 &middot; SEQUENCE</text>
+            <text class="ct nodes" x="400" y="105">Activities, durations,</text>
+            <text class="ct nodes" x="400" y="118">PDM links (FS/SS/FF/SF)</text>
+          </g>
+          <path d="M548 97 L572 97" stroke="#AFBACB" stroke-width="2" marker-end="url(#ah)"/>
+          <g>
+            <rect x="576" y="66" width="152" height="62" rx="3" fill="#00795C"/>
+            <text class="ct node" x="588" y="88">4 &middot; CRITICAL PATH</text>
+            <text class="ct nodes" x="588" y="105">Longest path, float,</text>
+            <text class="ct nodes" x="588" y="118">minimum duration</text>
+          </g>
+
+          <!-- wrap-around connector -->
+          <path d="M652 132 L652 150 L76 150 L76 168" stroke="#AFBACB" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+
+          <!-- row 2 -->
+          <g>
+            <rect x="12" y="172" width="156" height="62" rx="3" fill="#C47A00"/>
+            <text class="ct node" x="24" y="194">5 &middot; RESOURCE</text>
+            <text class="ct nodes" x="24" y="211">Load the schedule, then</text>
+            <text class="ct nodes" x="24" y="224">level or smooth</text>
+          </g>
+          <path d="M172 203 L196 203" stroke="#AFBACB" stroke-width="2" marker-end="url(#ah)"/>
+          <g>
+            <rect x="200" y="172" width="156" height="62" rx="3" fill="#0D2350"/>
+            <text class="ct node" x="212" y="194">6 &middot; BASELINE</text>
+            <text class="ct nodes" x="212" y="211">Freeze the approved</text>
+            <text class="ct nodes" x="212" y="224">plan as the reference</text>
+          </g>
+          <path d="M360 203 L384 203" stroke="#AFBACB" stroke-width="2" marker-end="url(#ah)"/>
+          <g>
+            <rect x="388" y="172" width="156" height="62" rx="3" fill="#0D2350"/>
+            <text class="ct node" x="400" y="194">7 &middot; TRACK</text>
+            <text class="ct nodes" x="400" y="211">Progress vs baseline,</text>
+            <text class="ct nodes" x="400" y="224">EVM: SV and SPI</text>
+          </g>
+          <path d="M548 203 L572 203" stroke="#AFBACB" stroke-width="2" marker-end="url(#ah)"/>
+          <g>
+            <rect x="576" y="172" width="152" height="62" rx="3" fill="#0D2350"/>
+            <text class="ct node" x="588" y="194">8 &middot; CHANGE CONTROL</text>
+            <text class="ct nodes" x="588" y="211">Request, CCB, approve,</text>
+            <text class="ct nodes" x="588" y="224">document, communicate</text>
+          </g>
+
+          <!-- feedback loop: change control re-baselines -->
+          <path d="M652 238 L652 274 L278 274 L278 238" stroke="#C47A00" stroke-width="2" fill="none"
+                stroke-dasharray="6 4" marker-end="url(#ahw)"/>
+          <text class="ct" x="296" y="266" style="fill:#C47A00">approved change &rarr; re-baseline, then track against the new one</text>
+
+          <!-- L6 band -->
+          <rect x="12" y="294" width="716" height="78" rx="3" fill="#FBF2E0" stroke="#E8D5AC"/>
+          <text class="ct lbl" x="24" y="313" style="fill:#8A5E05">Lesson 6 &mdash; runs under every stage</text>
+          <text class="ct" x="24" y="331">Identify &amp; assess risk: likelihood &times; impact &middot; risk matrix &middot; Monte Carlo &middot; SWOT &middot; expert judgement &middot; risk register</text>
+          <text class="ct" x="24" y="348">Mitigate: avoid &middot; reduce &middot; transfer &middot; accept &mdash; with preventive measures, contingency budgets and time buffers</text>
+          <text class="ct" x="24" y="365">Communicate: clear channels &middot; regular updates &middot; stakeholder engagement &middot; documentation &middot; final presentation &amp; lessons learned</text>
+          <path d="M90 294 L90 282" stroke="#C8871A" stroke-width="2" fill="none" marker-end="url(#ahw)" opacity=".5"/>
+          <path d="M278 294 L278 282" stroke="#C8871A" stroke-width="2" fill="none" marker-end="url(#ahw)" opacity=".5"/>
+          <path d="M466 294 L466 282" stroke="#C8871A" stroke-width="2" fill="none" marker-end="url(#ahw)" opacity=".5"/>
+          <path d="M652 294 L652 282" stroke="#C8871A" stroke-width="2" fill="none" marker-end="url(#ahw)" opacity=".5"/>
+
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M0 0 L10 5 L0 10 z" fill="#AFBACB"/>
+            </marker>
+            <marker id="ahw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M0 0 L10 5 L0 10 z" fill="#C8871A"/>
+            </marker>
+          </defs>
+        </svg></div>
+        <div class="fig-note"><b>Colour here encodes the lesson, not a rank:</b> blue for Lesson 2, green for Lesson 3,
+        amber for Lesson 4, navy for Lesson 5, and the sand band for Lesson 6. Lesson 1 is the grey frame at the top.</div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">The hand-offs &mdash; learn this table and Section B gets much shorter</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:12%">Lesson</th><th style="width:27%">What it produces</th><th style="width:27%">What the next stage cannot do without it</th><th>Memo questions it feeds</th></tr>
+          <tr><td><b>L1</b></td><td>Vocabulary and the five phases.</td>
+              <td>Nothing downstream, but every question is phrased in this vocabulary.</td><td>A1, A9, A18</td></tr>
+          <tr><td><b>L2</b></td><td>Charter, SMART objectives, scope statement, <b>WBS down to work packages</b>.</td>
+              <td>You cannot list activities, estimate durations or assign resources until the WBS exists. The WBS is the
+              root of the schedule.</td><td>A2, A11 &middot; B1, B7</td></tr>
+          <tr><td><b>L3</b></td><td>A sequenced network: activities, durations, PDM links, the <b>critical path</b> and
+              float for everything else.</td>
+              <td>You cannot level resources without knowing which activities have float, and you cannot baseline a
+              schedule that has no calculated end date.</td><td>A3, A4, A10, A14, A19, A21 &middot; B2, B6</td></tr>
+          <tr><td><b>L4</b></td><td>A resource-feasible schedule &mdash; demand within capacity, after levelling or
+              smoothing.</td>
+              <td>A baseline that ignores resource limits is fiction. This is the stage that decides whether the end
+              date you calculated in L3 survives.</td><td>A5, A12, A17, A24 &middot; B3, B8, B11</td></tr>
+          <tr><td><b>L5</b></td><td>The approved <b>baseline</b>, then progress data, SV and SPI, and a change-control
+              record.</td>
+              <td>Without a baseline there is no Planned Value, so there is no earned value, no variance and nothing to
+              measure performance against.</td><td>A6, A8, A16, A22, A23 &middot; B4, B9</td></tr>
+          <tr><td><b>L6</b></td><td>A risk register with likelihood, impact, response and owner &mdash; plus the
+              communication plan that carries all of it to stakeholders.</td>
+              <td>Runs beside every stage. The buffers it asks for live in the L3 network; the contingency it asks for
+              lives in the L5 baseline.</td><td>A7, A13, A15, A20, A25 &middot; B5, B10</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself &mdash; the chain</div>
+      <div class="revealall"><button onclick="revealAll(this)">Reveal all answers in this block</button></div>
+      <div class="qa">
+        <div class="q">Why can you not calculate float before you have a WBS?</div>
+        <div class="a">Float is a property of an activity inside a network. The WBS is what produces the activity list
+        in the first place &mdash; it decomposes deliverables into work packages, and the work packages break into the
+        activities you then sequence and estimate. No WBS, no activities; no activities, no network; no network, no
+        critical path and no float.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Earned Value Management needs one thing from an earlier lesson before it can produce a single number. What?</div>
+        <div class="a">The approved <b>baseline schedule</b> from Lesson 5's first section. Planned Value is the value
+        of work the baseline said would be done by this date. With no baseline there is no PV, so no SV
+        (EV &minus; PV) and no SPI (EV &divide; PV). This is exactly why memo question B9 asks about the significance
+        of baselines &mdash; it is the reference point that makes measurement possible.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Lesson 6 asks for buffer time. Which earlier stage does that request actually change, and what does it cost?</div>
+        <div class="a">It changes the Lesson 3 network &mdash; buffer is added duration, usually on or near the critical
+        path, so it pushes the calculated end date out. It costs schedule. That trade is the honest answer to memo
+        question A7: adding buffer time is a risk-mitigation strategy, and the price of it is a longer declared
+        duration.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+
+    <div class="discuss">
+      <div class="dl">Discussion</div>
+      <ul>
+        <li>Pick any stage in Figure 2 and delete it. What is the first thing that goes wrong, and at which later
+            stage does the damage actually show up? (Deleting stage 5 is the interesting one &mdash; nothing goes
+            wrong until the crew does not exist in week 9.)</li>
+        <li>The dashed amber arrow is the only loop on the diagram. Why is change control the one stage that writes
+            backwards into an earlier one, and what is the name for what happens if it does not?</li>
+      </ul>
+      <p class="how">Three minutes in pairs, then take two answers.</p>
+    </div>
+  </section>
+
+  <!-- ============ 2. LESSON 1 ============ -->
+  <section class="seg" id="seg-2">
+    <div class="seg-head"><span class="seg-time">0:13 &ndash; 0:23</span><span class="seg-dur">10 min</span></div>
+    <h2>Lesson 1 &mdash; Introduction to planning &amp; scheduling</h2>
+    <p class="source">Overview of construction project management &middot; importance of planning and scheduling &middot; key terminologies and concepts</p>
+    <span class="exam">Section A Q1, Q9, Q18</span><span class="worth">3 marks of 80</span>
+
+    <div class="block">
+      <p>Three marks. Read it for the vocabulary, not the content &mdash; the terms defined at the end of this lesson
+      are the words every other question is written in, and the five phases are the only thing the paper asks you to
+      recall from it.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">The five phases &mdash; worth two of the three marks (A9 and A18)</div>
+      <div class="facts">
+        <div class="fx"><div class="k">1 &middot; Initiation</div><div class="v">Define</div><div class="n">Scope, purpose, goals, feasibility. Assess risks, resources, budgets; obtain approvals and permits.</div></div>
+        <div class="fx"><div class="k">2 &middot; Planning</div><div class="v">Objectives</div><div class="n">The detailed plan: timelines, resource allocation, cost estimates, risk strategies. <b>A9 keys here</b> &mdash; establishing objectives and goals is <i>planning</i>.</div></div>
+        <div class="fx"><div class="k">3 &middot; Execution</div><div class="v">Build</div><div class="n">Coordinate resources, oversee subcontractors, manage day-to-day operations.</div></div>
+        <div class="fx"><div class="k">4 &middot; Monitoring &amp; controlling</div><div class="v">Concurrent</div><div class="n">Runs <i>alongside</i> execution, not after it. Track progress, adjust plans, use KPIs.</div></div>
+        <div class="fx"><div class="k">5 &middot; Closing</div><div class="v">Hand over</div><div class="n">Finalise work, confirm deliverables, formal client acceptance, final inspections, lessons learned, handover. <b>A18 keys here.</b></div></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Six objectives of construction project management</div>
+      <ul>
+        <li><b>Timely completion</b> &mdash; develop and maintain schedules, mitigate delays, meet milestones.
+            <i>A1 keys off this:</i> the primary objective of planning and scheduling is <b>time management</b>.</li>
+        <li><b>Budget management</b> &mdash; estimate cost, secure funding, track expenses, control material, labour,
+            permit and equipment costs.</li>
+        <li><b>Quality control</b> &mdash; maintain design specifications and standards through assurance processes
+            and inspections.</li>
+        <li><b>Risk management</b> &mdash; identify financial, safety and legal risks; plan contingencies.</li>
+        <li><b>Compliance and safety</b> &mdash; local laws, building codes, environmental regulation, labour law,
+            safety standards.</li>
+        <li><b>Stakeholder communication</b> &mdash; regular updates, progress meetings, alignment on goals.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Five reasons planning and scheduling matter &mdash; the headings recur all through Section B</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:20%">Benefit</th><th>The lesson's own two examples</th></tr>
+          <tr><td><b>Efficiency</b></td><td>Resources available at the right time (minimises downtime); tasks
+              coordinated in sequence &mdash; excavation before foundations, electrical after plumbing.</td></tr>
+          <tr><td><b>Time management</b></td><td>Deadlines broken into phases with milestones; proactive adjustment
+              when a subcontractor falls behind.</td></tr>
+          <tr><td><b>Budget control</b></td><td>Accurate cost estimates per phase; avoiding overruns from overtime,
+              extra equipment rental and expedited material orders.</td></tr>
+          <tr><td><b>Quality assurance</b></td><td>Inspections scheduled at the right stage &mdash; plumbing inspected
+              <i>before</i> the walls close up.</td></tr>
+          <tr><td><b>Risk management</b></td><td>Risks flagged early (late material delivery, weather, labour
+              shortage); buffer time and contingency built in.</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">The seven key terms &mdash; the vocabulary the whole paper uses</div>
+      <ul>
+        <li><span class="keyterm">Critical Path Method</span> &mdash; identifies the <b>longest sequence</b> of tasks
+            that must finish on time; determines the <b>minimum project duration</b>.</li>
+        <li><span class="keyterm">Gantt chart</span> &mdash; a bar chart where bar length is duration; shows
+            dependencies, start and end dates. A <i>visual</i> tool, not an analytical one.</li>
+        <li><span class="keyterm">Milestones</span> &mdash; significant markers signifying completion of critical
+            phases or deliverables. Zero duration; used to set goals and review performance.</li>
+        <li><span class="keyterm">Dependencies</span> &mdash; FS, SS, FF, SF. The order in which tasks must happen.</li>
+        <li><span class="keyterm">Resource allocation</span> &mdash; assigning labour, equipment, materials and money
+            to tasks; avoids <b>over-allocation</b> and <b>under-utilisation</b>.</li>
+        <li><span class="keyterm">Float / slack</span> &mdash; how long a task can be delayed without affecting the
+            project completion date. <b>Zero float = critical.</b></li>
+        <li><span class="keyterm">Work Breakdown Structure</span> &mdash; hierarchical decomposition of the total
+            scope into <b>work packages</b>.</li>
+      </ul>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself &mdash; Lesson 1</div>
+      <div class="revealall"><button onclick="revealAll(this)">Reveal all answers in this block</button></div>
+      <div class="qa">
+        <div class="q">A9 asks which phase involves establishing objectives and goals. Initiation defines the scope and purpose &mdash; so why is the keyed answer Planning?</div>
+        <div class="a"><b>Planning (b).</b> Initiation defines scope, purpose and feasibility at a high level and
+        authorises the project; Planning is where the detailed plan with objectives, timelines, resource allocation and
+        risk strategies is developed. The memorandum keys Planning. If the wording tempts you toward Initiation,
+        notice the question says <i>objectives and goals</i> &mdash; the SMART objective-setting work sits in Lesson 2's
+        planning material, not in the charter.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Name the two failure modes that resource allocation is designed to prevent.</div>
+        <div class="a"><b>Over-allocation</b> (a resource assigned more work than it can handle) and
+        <b>under-utilisation</b> (resources not used optimally). Both terms are worth using verbatim in Section B
+        Q3 and Q8.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Which phase runs concurrently with another, and why does that matter for the exam?</div>
+        <div class="a"><b>Monitoring and controlling runs concurrently with execution.</b> It matters because every
+        Lesson 5 question &mdash; baselines, tracking, EVM, change control &mdash; is work you do <i>while</i> building,
+        not afterwards. A question that implies you measure performance only at the end is wrong.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+
+    <div class="discuss">
+      <div class="dl">Discussion</div>
+      <ul>
+        <li>Lesson 1 lists Project Manager and Construction Manager as distinct roles. On a project you have seen,
+            were they distinct? What went wrong, or right, because of that?</li>
+      </ul>
+      <p class="how">Two minutes. Keep it short &mdash; this lesson is worth three marks.</p>
+    </div>
+  </section>
+
+  <!-- ============ 3. LESSON 2 ============ -->
+  <section class="seg" id="seg-3">
+    <div class="seg-head"><span class="seg-time">0:23 &ndash; 0:34</span><span class="seg-dur">11 min</span></div>
+    <h2>Lesson 2 &mdash; Project initiation &amp; scope definition</h2>
+    <p class="source">Project initiation process &middot; defining scope and objectives &middot; the WBS &middot; scope verification and control</p>
+    <span class="exam">Section A Q2, Q11 &middot; Section B Q1 (3), Q7 (5)</span><span class="worth">10 marks of 80</span>
+
+    <div class="block">
+      <div class="block-label">Initiation &mdash; three activities, and the document each produces</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:26%">Activity</th><th style="width:34%">What it is</th><th>What it contains / how it is done</th></tr>
+          <tr><td><b>Develop the project charter</b></td>
+              <td>The formal document that <b>authorises</b> the project, created by the sponsor or senior leadership.</td>
+              <td>Five components: project objectives &middot; scope (high-level, in and out) &middot; stakeholders
+              &middot; assumptions and constraints &middot; project sponsor and team.</td></tr>
+          <tr><td><b>Identify stakeholders</b></td>
+              <td>Recognising everyone with an interest in, or affected by, the project.</td>
+              <td><b>Internal</b> (team, department heads, leaders) and <b>external</b> (customers, suppliers,
+              regulators). Then categorise by influence, interest and engagement needed, and run a
+              <b>stakeholder analysis</b> of each one's needs and concerns.</td></tr>
+          <tr><td><b>Define the PM's authority</b></td>
+              <td>Removing ambiguity about who can decide what.</td>
+              <td>Three aspects: decision-making (what is autonomous vs escalated) &middot; budget control (approve
+              expenditure, adjust budget, request funding) &middot; team leadership (select, assign, manage). Authority
+              should match project size, complexity and strategic importance.</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Scope definition &mdash; five elements, and SMART objectives</div>
+      <div class="facts">
+        <div class="fx"><div class="k">Deliverables</div><div class="v">What it makes</div><div class="n">Tangible outputs that mark completion of key phases.</div></div>
+        <div class="fx"><div class="k">WBS</div><div class="v">How it breaks</div><div class="n">Ensures nothing important is overlooked.</div></div>
+        <div class="fx"><div class="k">Exclusions</div><div class="v">What is out</div><div class="n">Defining limits early is what prevents scope creep and misunderstanding.</div></div>
+        <div class="fx"><div class="k">Constraints</div><div class="v">Limits</div><div class="n">Budget, time, technology, resources.</div></div>
+        <div class="fx"><div class="k">Assumptions</div><div class="v">To validate</div><div class="n">Resource availability, dependencies, external factors &mdash; monitored as the project runs.</div></div>
+      </div>
+      <p style="margin-top:12px"><b>SMART objectives:</b> <b>S</b>pecific (what, why, how) &middot;
+      <b>M</b>easurable (time, cost, quality metrics) &middot; <b>A</b>chievable (realistic for the resources and
+      constraints) &middot; <b>R</b>elevant (aligned to the broader goals) &middot; <b>T</b>ime-bound (a clear
+      deadline). Then <b>prioritise</b> by urgency, impact and dependencies.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">The WBS &mdash; memo question B1 lives here, and it is the cheapest 3 marks on the paper</div>
+      <ol>
+        <li><b>Decompose deliverables.</b> Break high-level deliverables into smaller detailed tasks. Continue until
+            each task can be assigned to a specific person and finished in a reasonable time.</li>
+        <li><b>Organise work packages.</b> The <b>lowest-level components</b> &mdash; the smallest units that can be
+            individually assigned, tracked and completed, each with defined scope, resources, timeline and
+            deliverables.</li>
+        <li><b>Clarify deliverables</b> for each package: scope (what and what output), timeline (duration, start,
+            end), resources (personnel, equipment, materials).</li>
+      </ol>
+      <p style="margin-top:10px">Four benefits to quote: <b>clear structure</b> &middot; <b>improved planning</b>
+      (resource allocation, risk management, scheduling) &middot; <b>better tracking</b> &middot;
+      <b>increased accountability</b>. Plus three considerations: get the <b>level of detail</b> right (neither vague
+      nor over-granular), use it to identify <b>milestones</b>, and treat it as a <b>communication tool</b>.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Verification against control &mdash; the distinction memo question B7 is testing</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:18%">&nbsp;</th><th style="width:41%">Scope verification</th><th>Scope control</th></tr>
+          <tr><td><b>Question it answers</b></td><td>"Is what we built what was asked for?"</td>
+              <td>"Should we change what was asked for, and who said so?"</td></tr>
+          <tr><td><b>Direction</b></td><td>Looks <b>backward</b> at completed deliverables.</td>
+              <td>Looks <b>forward</b> at proposed changes.</td></tr>
+          <tr><td><b>Key activities</b></td>
+              <td>Review deliverables against the scope &middot; engage stakeholders with presentations,
+              walkthroughs or testing &middot; obtain <b>formal acceptance</b> / sign-off &middot; document the
+              approval or rejection.</td>
+              <td>Monitor scope performance against the <b>scope baseline</b> (using EVM to spot variances) &middot;
+              manage changes through a formal process and a <b>change control board</b> &middot; run the
+              <b>change request</b> process with documented rationale and impact &middot; update the
+              <b>scope baseline</b> &middot; prevent <b>scope creep</b> &middot; communicate with stakeholders.</td></tr>
+          <tr><td><b>Exam cue</b></td><td>A11: "to ensure all project work is included."</td>
+              <td>A23: a change control procedure exists "to accommodate scope changes."</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:10px"><b>Scope creep</b> &mdash; uncontrolled, unauthorised expansion of scope without
+      proper evaluation and approval. Name it in every answer where changes are mentioned; it is the term the
+      memorandum rewards.</p>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself &mdash; Lesson 2</div>
+      <div class="revealall"><button onclick="revealAll(this)">Reveal all answers in this block</button></div>
+      <div class="qa">
+        <div class="q">A2 asks the purpose of a WBS. Two options are plausible &mdash; "to define project scope and tasks" and "to track project milestones". Why is the first one keyed?</div>
+        <div class="a"><b>To define project scope and tasks (b).</b> The WBS <i>helps</i> identify milestones, but its
+        purpose is decomposition of the total scope into manageable work packages. Milestone tracking is a downstream
+        benefit, not the purpose &mdash; the narrow-benefit option is a standard distractor on this paper.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">What is a work package, in one sentence, using the lesson's own words?</div>
+        <div class="a">The <b>smallest unit of work in the WBS that can be individually assigned, tracked and
+        completed</b> &mdash; the lowest-level component, representing a discrete task with defined scope, resources,
+        timeline and deliverables.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">A change request is approved. Name the two things that must now be updated.</div>
+        <div class="a">The <b>scope baseline</b> (detailed scope, schedule and cost) and the <b>project plan</b> &mdash;
+        and the change must be <b>communicated to all relevant stakeholders</b>. Approving a change without
+        re-baselining is how an approved change still ends up looking like a variance.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+
+    <div class="discuss">
+      <div class="dl">Discussion</div>
+      <ul>
+        <li>The lesson says exclusions matter as much as deliverables. Name one exclusion you would insist on writing
+            into the scope of a residential renovation, and what argument it prevents six months later.</li>
+        <li>Who sits on a change control board for a $4m school addition, and what happens to the schedule if the
+            board meets monthly?</li>
+      </ul>
+      <p class="how">Three minutes in pairs.</p>
+    </div>
+  </section>
+
+  <!-- ============ 4. LESSON 3 ============ -->
+  <section class="seg" id="seg-4">
+    <div class="seg-head"><span class="seg-time">0:34 &ndash; 0:48</span><span class="seg-dur">14 min</span></div>
+    <h2>Lesson 3 &mdash; Scheduling techniques &amp; software</h2>
+    <p class="source">Critical Path Method and its applications &middot; Precedence Diagram Method &middot; scheduling software &middot; creating and managing schedules</p>
+    <span class="exam">Section A Q3, Q4, Q10, Q14, Q19, Q21 &middot; Section B Q2 (6), Q6 (6)</span><span class="worth">18 marks of 80 &mdash; the biggest block</span>
+
+    <div class="block">
+      <p>The heaviest lesson on the paper, and the one with the trickiest keyed answers. Three things to hold:
+      what CPM <i>is</i>, what PDM <i>is</i>, and the fact that the memorandum draws the line between them in a
+      place that does not quite match the lesson text. Read the flagged box before you memorise anything.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Figure 3 &mdash; a critical path, and what float looks like</div>
+      <div class="fig">
+        <div class="fig-title">Eight activities, two paths, one of them critical</div>
+        <div class="fig-sub">An activity-on-node network with the forward and backward pass filled in. The critical
+        path is A&ndash;B&ndash;C&ndash;D&ndash;F&ndash;G&ndash;H at <b>56 days</b> &mdash; that is the project's minimum
+        duration. Roofing has three days of float because the parallel path through electrical rough-in is three days
+        longer, so roofing can slip three days before it becomes critical.</div>
+        <div class="legend">
+          <div class="li"><span class="sw" style="background:var(--c1)"></span>Critical &mdash; float 0, cannot slip</div>
+          <div class="li"><span class="sw" style="background:#fff;border:2px solid var(--c1)"></span>Has float &mdash; can slip without moving the end date</div>
+        </div>
+        <div class="fig-scroll"><svg viewBox="0 0 930 262" style="min-width:700px" role="img"
+          aria-label="Activity-on-node network. A site prep 5 days, B excavate 8, C foundations 10, D frame 12, then two parallel activities E roofing 4 days with 3 days float and F electrical rough-in 7 days with zero float, then G drywall 9 and H finishes 5. Critical path A B C D F G H totals 56 days.">
+          <defs>
+            <marker id="na" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+              <path d="M0 0 L10 5 L0 10 z" fill="#0D2350"/>
+            </marker>
+            <marker id="nal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+              <path d="M0 0 L10 5 L0 10 z" fill="#AFBACB"/>
+            </marker>
+          </defs>
+
+          <!-- arrows (drawn first, under the nodes) -->
+          <path d="M122 130 H136" stroke="#0D2350" stroke-width="2.5" marker-end="url(#na)"/>
+          <path d="M254 130 H268" stroke="#0D2350" stroke-width="2.5" marker-end="url(#na)"/>
+          <path d="M386 130 H400" stroke="#0D2350" stroke-width="2.5" marker-end="url(#na)"/>
+          <path d="M518 130 C 528 130, 528 44, 536 44" stroke="#AFBACB" stroke-width="2" fill="none" marker-end="url(#nal)"/>
+          <path d="M518 130 C 528 130, 528 216, 536 216" stroke="#0D2350" stroke-width="2.5" fill="none" marker-end="url(#na)"/>
+          <path d="M650 44 C 660 44, 660 130, 668 130" stroke="#AFBACB" stroke-width="2" fill="none" marker-end="url(#nal)"/>
+          <path d="M650 216 C 660 216, 660 130, 668 130" stroke="#0D2350" stroke-width="2.5" fill="none" marker-end="url(#na)"/>
+          <path d="M782 130 H796" stroke="#0D2350" stroke-width="2.5" marker-end="url(#na)"/>
+
+          <!-- A -->
+          <g><rect x="10" y="94" width="112" height="72" rx="4" fill="#2E6FC0"/>
+            <text class="ct nodes" x="17" y="110">ES 0</text><text class="ct nodes" x="115" y="110" text-anchor="end">EF 5</text>
+            <text class="ct node" x="17" y="130">A &middot; SITE PREP</text>
+            <text class="ct nodes" x="17" y="144" style="font-size:11px">5 days &middot; float 0</text>
+            <text class="ct nodes" x="17" y="159">LS 0</text><text class="ct nodes" x="115" y="159" text-anchor="end">LF 5</text></g>
+          <!-- B -->
+          <g><rect x="142" y="94" width="112" height="72" rx="4" fill="#2E6FC0"/>
+            <text class="ct nodes" x="149" y="110">ES 5</text><text class="ct nodes" x="247" y="110" text-anchor="end">EF 13</text>
+            <text class="ct node" x="149" y="130">B &middot; EXCAVATE</text>
+            <text class="ct nodes" x="149" y="144" style="font-size:11px">8 days &middot; float 0</text>
+            <text class="ct nodes" x="149" y="159">LS 5</text><text class="ct nodes" x="247" y="159" text-anchor="end">LF 13</text></g>
+          <!-- C -->
+          <g><rect x="274" y="94" width="112" height="72" rx="4" fill="#2E6FC0"/>
+            <text class="ct nodes" x="281" y="110">ES 13</text><text class="ct nodes" x="379" y="110" text-anchor="end">EF 23</text>
+            <text class="ct node" x="281" y="130">C &middot; FOUNDATION</text>
+            <text class="ct nodes" x="281" y="144" style="font-size:11px">10 days &middot; float 0</text>
+            <text class="ct nodes" x="281" y="159">LS 13</text><text class="ct nodes" x="379" y="159" text-anchor="end">LF 23</text></g>
+          <!-- D -->
+          <g><rect x="406" y="94" width="112" height="72" rx="4" fill="#2E6FC0"/>
+            <text class="ct nodes" x="413" y="110">ES 23</text><text class="ct nodes" x="511" y="110" text-anchor="end">EF 35</text>
+            <text class="ct node" x="413" y="130">D &middot; FRAME</text>
+            <text class="ct nodes" x="413" y="144" style="font-size:11px">12 days &middot; float 0</text>
+            <text class="ct nodes" x="413" y="159">LS 23</text><text class="ct nodes" x="511" y="159" text-anchor="end">LF 35</text></g>
+          <!-- E (float) -->
+          <g><rect x="538" y="8" width="112" height="72" rx="4" fill="#fff" stroke="#2E6FC0" stroke-width="2.5"/>
+            <text class="ct nodes" x="545" y="24" style="fill:#5B6B84">ES 35</text><text class="ct nodes" x="643" y="24" text-anchor="end" style="fill:#5B6B84">EF 39</text>
+            <text class="ct node" x="545" y="44" style="fill:#0D2350">E &middot; ROOFING</text>
+            <text class="ct nodes" x="545" y="58" style="font-size:11px;fill:#C2453A;font-weight:600">4 days &middot; float 3</text>
+            <text class="ct nodes" x="545" y="73" style="fill:#5B6B84">LS 38</text><text class="ct nodes" x="643" y="73" text-anchor="end" style="fill:#5B6B84">LF 42</text></g>
+          <!-- F -->
+          <g><rect x="538" y="180" width="112" height="72" rx="4" fill="#2E6FC0"/>
+            <text class="ct nodes" x="545" y="196">ES 35</text><text class="ct nodes" x="643" y="196" text-anchor="end">EF 42</text>
+            <text class="ct node" x="545" y="216">F &middot; ELEC. ROUGH</text>
+            <text class="ct nodes" x="545" y="230" style="font-size:11px">7 days &middot; float 0</text>
+            <text class="ct nodes" x="545" y="245">LS 35</text><text class="ct nodes" x="643" y="245" text-anchor="end">LF 42</text></g>
+          <!-- G -->
+          <g><rect x="670" y="94" width="112" height="72" rx="4" fill="#2E6FC0"/>
+            <text class="ct nodes" x="677" y="110">ES 42</text><text class="ct nodes" x="775" y="110" text-anchor="end">EF 51</text>
+            <text class="ct node" x="677" y="130">G &middot; DRYWALL</text>
+            <text class="ct nodes" x="677" y="144" style="font-size:11px">9 days &middot; float 0</text>
+            <text class="ct nodes" x="677" y="159">LS 42</text><text class="ct nodes" x="775" y="159" text-anchor="end">LF 51</text></g>
+          <!-- H -->
+          <g><rect x="802" y="94" width="112" height="72" rx="4" fill="#2E6FC0"/>
+            <text class="ct nodes" x="809" y="110">ES 51</text><text class="ct nodes" x="907" y="110" text-anchor="end">EF 56</text>
+            <text class="ct node" x="809" y="130">H &middot; FINISHES</text>
+            <text class="ct nodes" x="809" y="144" style="font-size:11px">5 days &middot; float 0</text>
+            <text class="ct nodes" x="809" y="159">LS 51</text><text class="ct nodes" x="907" y="159" text-anchor="end">LF 56</text></g>
+        </svg></div>
+        <div class="fig-note"><b>Read it twice.</b> Forward pass left to right gives ES and EF &mdash; an activity with
+        two predecessors takes the <i>later</i> EF (G starts at 42, not 39). Backward pass right to left gives LS and
+        LF. <b>Float = LS &minus; ES = LF &minus; EF.</b> Every box with float 0 is on the critical path. The two paths
+        here are 53 days (through roofing) and 56 days (through electrical) &mdash; the longer one is the project
+        duration, which is the whole idea behind A3.</div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">CPM &mdash; definition, components, applications, limits</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:22%">&nbsp;</th><th>The lesson's own content</th></tr>
+          <tr><td><b>Definition</b></td><td>Identifies the <b>longest sequence of dependent tasks</b> &mdash; the
+              critical path &mdash; which determines the <b>minimum time</b> to complete the project.</td></tr>
+          <tr><td><b>Three components</b></td><td><b>Critical path</b> (tasks that must finish on time) &middot;
+              <b>dependencies</b> (relationships dictating order) &middot; <b>slack/float</b> (delay available without
+              affecting the timeline).</td></tr>
+          <tr><td><b>Six applications</b></td><td>Project scheduling and planning &middot; identification of critical
+              activities &middot; effective resource allocation &middot; risk assessment and contingency planning
+              &middot; improved decision-making (fast-tracking or crashing) &middot; time-sensitive projects.</td></tr>
+          <tr><td><b>Three benefits</b></td><td>Enhanced visibility &middot; efficiency (reduces idle time) &middot;
+              adaptability (real-time adjustment).</td></tr>
+          <tr><td><b>Three limitations</b></td><td>Complexity in large projects &middot; dependence on accurate
+              duration estimates &middot; <b>neglects resource constraints</b> unless combined with resource
+              levelling. That last one is the bridge into Lesson 4 &mdash; use it in Section B Q2.</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">PDM &mdash; and the four dependency types with the lesson's own examples</div>
+      <p><b>Definition:</b> graphically represents the relationships and dependencies between tasks. Each activity is
+      a <b>node</b> (a rectangle); <b>arrows</b> connect the nodes to show sequence. It <b>typically forms the basis
+      of CPM</b> &mdash; that sentence is the single most useful line in the lesson, because it says PDM is the
+      diagram and CPM is the calculation run on it.</p>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:14%">Link</th><th style="width:30%">Rule</th><th style="width:30%">Lesson example</th><th>Use</th></tr>
+          <tr><td><b>FS</b> finish&ndash;to&ndash;start</td><td>B cannot <b>start</b> until A <b>finishes</b>.</td>
+              <td>Cannot paint the wall until the wall is built.</td><td><b>Most common</b> type in project schedules.</td></tr>
+          <tr><td><b>SS</b> start&ndash;to&ndash;start</td><td>B cannot <b>start</b> until A <b>starts</b>; then they run in parallel.</td>
+              <td>Pouring concrete and levelling the poured concrete start together.</td><td>Overlapping work that is possible and desirable.</td></tr>
+          <tr><td><b>FF</b> finish&ndash;to&ndash;finish</td><td>B cannot <b>finish</b> until A <b>finishes</b>.</td>
+              <td>Writing a report and proofreading it conclude together.</td><td>Ensures interrelated tasks wrap up at the same time.</td></tr>
+          <tr><td><b>SF</b> start&ndash;to&ndash;finish</td><td>B cannot <b>finish</b> until A <b>starts</b>.</td>
+              <td>A security shift cannot end until the next shift begins.</td><td><b>Rarely used</b> &mdash; specific logistical constraints.</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:10px">Five uses and benefits of PDM: <b>visualisation of dependencies</b> &middot;
+      <b>management of task overlaps and constraints</b> &middot; <b>critical path identification</b> &middot;
+      <b>enhanced communication</b> &middot; <b>risk mitigation</b> (delays and constraints spotted early).</p>
+    </div>
+
+    <div class="flag">
+      <div class="fl">Read this before you memorise A14 and A21</div>
+      <p>The memorandum and the lesson text pull in opposite directions on two questions, and you need to know which
+      one you are being marked against.</p>
+      <p><b>A14 &mdash; "Which technique is used to identify dependencies between project tasks?"</b> The memo keys
+      <b>(b) CPM</b>. The Lesson 3 text says PDM is the technique that "graphically represents the relationships and
+      dependencies between tasks." Defensible either way &mdash; CPM lists dependencies as one of its three
+      components &mdash; but note that <b>PDM is not even offered as an option</b> in A14. Circle CPM.</p>
+      <p><b>A21 &mdash; "Which technique focuses on determining the earliest and latest start and finish times?"</b>
+      The memo keys <b>(a) PDM</b>. Lesson 4 attributes exactly this to CPM: "helps in determining the earliest and
+      latest start/finish times for tasks." On the strict reading of the lessons the answer is CPM; the memorandum
+      says PDM. <b>In the exam, answer PDM</b> &mdash; the marker has the memo. In Section B Q2, where you must
+      contrast them in your own words, write the lesson's version: PDM draws the network, CPM computes the passes,
+      the dates and the float.</p>
+      <p style="margin-bottom:0"><b>The safe formulation for Section B:</b> "PDM is the diagramming convention &mdash;
+      activities as nodes, arrows as the four dependency types. CPM is the analysis performed on that diagram &mdash;
+      the longest path, the minimum duration and the float on everything else. PDM typically forms the basis of CPM."
+      That sentence cannot be marked wrong against either source.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">The two software packages &mdash; worth six marks at Section B Q6, plus A4, A10 and A19</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:16%">&nbsp;</th><th style="width:42%">Primavera P6 (Oracle)</th><th>Microsoft Project</th></tr>
+          <tr><td><b>Positioned as</b></td><td>The <b>industry standard</b> for large-scale, complex projects &mdash;
+              construction, engineering, energy. <b>A4 keys here.</b></td>
+              <td>User-friendly, integrated with Microsoft Office; suited to <b>smaller to mid-sized</b> projects.</td></tr>
+          <tr><td><b>Named features</b></td><td>Resource levelling &middot; risk analysis &middot; multi-project
+              scheduling &middot; scalability (thousands of tasks) &middot; comprehensive reporting.</td>
+              <td>Gantt charts &middot; task tracking &middot; resource allocation &middot; reporting tools &middot;
+              collaboration via Teams and SharePoint.</td></tr>
+          <tr><td><b>Choose it when</b></td><td>The project demands intricate resource management and risk analysis.</td>
+              <td>The team wants accessibility and compatibility with an existing Microsoft ecosystem.</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:10px"><b>Six features of scheduling software generally</b> (the list that answers A10 and
+      A19): Gantt charts &middot; critical path analysis &middot; resource management &middot; automated alerts
+      (overdue tasks, resource conflicts, milestones) &middot; baseline comparison &middot; integration with other
+      tools.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Five steps to build a schedule &mdash; in order, because the order is the answer</div>
+      <ol>
+        <li><b>Define scope, deliverables and the WBS.</b> Hierarchical view of the work required.</li>
+        <li><b>Identify tasks and durations.</b> Estimate from historical data, expert judgement or analogous
+            estimation.</li>
+        <li><b>Assign dependencies.</b> Using FS, SS, FF, SF per PDM.</li>
+        <li><b>Allocate resources</b> to each task, using the software's levelling and allocation features.</li>
+        <li><b>Let the software calculate the critical path, then set the baseline.</b></li>
+      </ol>
+      <p style="margin-top:10px">Then <b>manage</b> it: update the schedule regularly &middot; use
+      <b>what-if analysis</b> for alternative scenarios &middot; generate stakeholder reports &middot; monitor and
+      manage risks &middot; enable collaboration.</p>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself &mdash; Lesson 3</div>
+      <div class="revealall"><button onclick="revealAll(this)">Reveal all answers in this block</button></div>
+      <div class="qa">
+        <div class="q">In Figure 3, roofing has 3 days of float. Roofing is delayed by 4 days. What is the new project duration, and what else has changed?</div>
+        <div class="a"><b>57 days</b> &mdash; one day longer. Roofing's EF becomes 43, so drywall now starts at 43
+        instead of 42, pushing everything after it by one day. And <b>the critical path has changed</b>: it now runs
+        through roofing, not electrical, and electrical rough-in has acquired one day of float. This is the point
+        Lesson 4 makes about levelling &mdash; rescheduling can move the critical path.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">State the one sentence that separates CPM from PDM without contradicting either source.</div>
+        <div class="a">"PDM is the diagramming method &mdash; activities as nodes, arrows as FS / SS / FF / SF
+        dependencies; CPM is the analysis run on that diagram &mdash; the longest path, the minimum duration, and the
+        float on every non-critical activity. PDM typically forms the basis of CPM."</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Which limitation of CPM does the whole of Lesson 4 exist to fix?</div>
+        <div class="a">That CPM <b>neglects resource constraints</b> &mdash; it focuses on time and assumes resources
+        are available, "unless combined with other techniques like resource levelling." A 56-day critical path is
+        meaningless if you only have one crew and two activities need it at once.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Which dependency type is "rarely used", and which is "the most common"?</div>
+        <div class="a"><b>SF (start-to-finish) is rarely used</b> &mdash; the security-shift example.
+        <b>FS (finish-to-start) is the most common</b> in project schedules.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+
+    <div class="discuss">
+      <div class="dl">Discussion</div>
+      <ul>
+        <li>Figure 3 has one activity with float. On a real 400-activity house schedule, roughly what fraction of
+            activities sit on the critical path &mdash; and what does that tell you about where a superintendent
+            should spend attention?</li>
+        <li>The lesson offers <b>fast-tracking</b> and <b>crashing</b> as ways to shorten a project. Take the network
+            in Figure 3 and cut four days off it. Which activity do you attack, which method do you use, and what new
+            risk have you just created?</li>
+      </ul>
+      <p class="how">Five minutes in pairs on the second one &mdash; it is the best discussion in the session.</p>
+    </div>
+  </section>
+
+  <!-- ============ 5. BREAK ============ -->
+  <section class="seg break" id="seg-5">
+    <div class="seg-head"><span class="seg-time">0:48 &ndash; 0:53</span><span class="seg-dur">5 min</span></div>
+    <h2>Break</h2>
+    <div class="block">
+      <p>Five minutes. Before you stand up, write down from memory: the <b>four dependency types</b> with one example
+      each, and the <b>five steps</b> to build a schedule. Whatever you cannot write is what you revise tonight.</p>
+    </div>
+  </section>
+
+  <!-- ============ 6. LESSON 4 ============ -->
+  <section class="seg" id="seg-6">
+    <div class="seg-head"><span class="seg-time">0:53 &ndash; 1:05</span><span class="seg-dur">12 min</span></div>
+    <h2>Lesson 4 &mdash; Resource allocation &amp; optimisation</h2>
+    <p class="source">Resource management &middot; levelling and smoothing &middot; optimisation under resource constraints &middot; case studies</p>
+    <span class="exam">Section A Q5, Q12, Q17, Q24 &middot; Section B Q3 (4), Q8 (4), Q11 (5)</span><span class="worth">17 marks of 80</span>
+
+    <div class="block">
+      <p>Seventeen marks, and <b>eight of them turn on one distinction</b>: levelling against smoothing. The paper
+      asks it twice &mdash; once as a multiple choice (A17) and once as a four-mark contrast (B8) &mdash; and the two
+      keyed answers do not say the same thing. Figure 4 is the version to carry into the room.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Figure 4 &mdash; the same 56 crew-weeks, scheduled three ways</div>
+      <div class="fig">
+        <div class="fig-title">Levelling buys capacity with time. Smoothing protects time and may not reach capacity.</div>
+        <div class="fig-sub">One carpentry crew requirement of 56 crew-weeks across an eight-week window, with eight crews available. The left panel is the raw resource histogram straight out of the CPM schedule &mdash; it
+        asks for twelve crews in week 4. The middle panel smooths within the existing float and keeps the eight-week
+        duration. The right panel levels to the capacity limit and accepts a ninth week.</div>
+        <div class="legend">
+          <div class="li"><span class="sw" style="background:var(--c1)"></span>Crew-weeks demanded, within capacity</div>
+          <div class="li"><span class="sw" style="background:var(--c-over)"></span>Over capacity &mdash; cannot be staffed</div>
+          <div class="li"><span class="sw dash" style="border-top-color:var(--c-over)"></span>Capacity = 8 crews</div>
+        </div>
+        <div class="fig-smalls">
+          <div class="panel">
+            <h4>Raw schedule</h4>
+            <div class="m">peak 12 &middot; 8 weeks &middot; 4 weeks over</div>
+            <svg id="figResA" viewBox="0 0 300 180" role="img" aria-label="Resource histogram, raw schedule: weeks 1 to 8 demand 4, 7, 11, 12, 6, 3, 9 and 4 crews against a capacity of 8. Weeks 3, 4 and 7 exceed capacity."></svg>
+          </div>
+          <div class="panel">
+            <h4>Smoothed</h4>
+            <div class="m">peak 9 &middot; 8 weeks &middot; 1 week over</div>
+            <svg id="figResB" viewBox="0 0 300 180" role="img" aria-label="Resource histogram, smoothed: weeks 1 to 8 demand 5, 7, 9, 9, 7, 5, 8 and 6 crews. Duration unchanged at 8 weeks but weeks 3 and 4 still exceed the capacity of 8."></svg>
+          </div>
+          <div class="panel">
+            <h4>Levelled</h4>
+            <div class="m">peak 8 &middot; 9 weeks &middot; none over</div>
+            <svg id="figResC" viewBox="0 0 300 180" role="img" aria-label="Resource histogram, levelled: weeks 1 to 9 demand 4, 7, 8, 8, 8, 6, 8, 5 and 2 crews. No week exceeds capacity, but the schedule now runs nine weeks instead of eight."></svg>
+          </div>
+        </div>
+        <div class="fig-note"><b>The trade in one line.</b> Smoothing moved the peak from 12 to 9 using only the float
+        available on non-critical activities &mdash; the end date never moved, but weeks 3 and 4 are still
+        unstaffable, because the work left over the line sits on the critical path. Levelling rescheduled that work
+        too, which fixed capacity and cost a week. <b>That is why the lesson says levelling may extend the duration
+        and may change the critical path, while smoothing cannot touch either.</b></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">The comparison table, straight from the lesson &mdash; this is the B8 answer</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:20%">Aspect</th><th style="width:40%">Resource levelling</th><th>Resource smoothing</th></tr>
+          <tr><td><b>Objective</b></td><td>Balances resource demand with <b>availability</b>.</td><td>Reduces resource <b>fluctuations</b>.</td></tr>
+          <tr><td><b>Impact on schedule</b></td><td><b>May extend</b> the project duration.</td><td>Keeps the duration <b>fixed</b>.</td></tr>
+          <tr><td><b>Critical path</b></td><td><b>May change</b> the critical path.</td><td><b>No impact</b> on the critical path.</td></tr>
+          <tr><td><b>Focus</b></td><td>Prioritises <b>resource constraints</b>.</td><td>Prioritises <b>timeline adherence</b>.</td></tr>
+          <tr><td><b>Applicability</b></td><td>When resources are <b>severely constrained</b>.</td><td>When some <b>task flexibility</b> (float) exists.</td></tr>
+          <tr><td><b>Mechanism</b></td><td>Delays or reschedules tasks &mdash; including critical ones &mdash; to match availability. Eliminates peaks and valleys.</td><td>Shifts only <b>non-critical</b> tasks <b>within their float</b>.</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="flag">
+      <div class="fl">A17 and B8 do not agree &mdash; here is how to pass both</div>
+      <p><b>A17 asks how smoothing differs from levelling.</b> The memorandum keys <b>(a) "Smoothing focuses on cost
+      reduction, while levelling focuses on time management."</b> That is not the distinction the Lesson 4 comparison
+      table draws &mdash; the table says levelling is the one that moves time, and neither technique is framed in
+      terms of cost at all.</p>
+      <p><b>What to do.</b> In Section A, circle (a) &mdash; the marker has the memorandum. In Section B Q8, write the
+      table above: <i>levelling</i> eliminates over-allocation by adjusting the schedule, often extending duration;
+      <i>smoothing</i> minimises fluctuation by moving non-critical activities within their float, keeping duration
+      the same. The memorandum's own Section B answer to Q8 says exactly that, so the two halves of the paper want
+      different things from you. Give each half what it asks for.</p>
+      <p style="margin-bottom:0"><b>Also note A5, A12 and A24 are the same question three times</b> &mdash; "optimise
+      resource allocation", "adjust schedules based on resource availability", "balance resource demand" all key to
+      <b>resource levelling</b>. Three free marks.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Drill &mdash; levelling, smoothing, or neither?</div>
+      <div class="score" id="sortScore">0 of 6 answered</div>
+      <div class="sorter" id="sortRes"></div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Resource management &mdash; four steps, and the challenges list</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:16%">Step</th><th>What it involves</th></tr>
+          <tr><td><b>Planning</b></td><td>Resource <b>identification</b> (labour, machinery, materials, technology)
+              &middot; <b>quantity estimation</b> using the WBS and historical data &middot; <b>scheduling</b> to
+              align need with the timeline.</td></tr>
+          <tr><td><b>Allocation</b></td><td><b>Prioritisation</b> &mdash; critical-path tasks get resources first
+              &middot; <b>phase distribution</b> to avoid bottlenecks &middot; <b>resource balancing</b> to manage
+              over-allocation.</td></tr>
+          <tr><td><b>Monitoring</b></td><td><b>Usage tracking</b> (Gantt charts, dashboards) &middot;
+              <b>utilisation metrics</b> (equipment idle time) &middot; <b>performance measurement</b> against
+              planned output.</td></tr>
+          <tr><td><b>Adjusting</b></td><td><b>Dynamic reallocation</b> &middot; <b>scenario planning</b> with
+              contingency and buffers &middot; <b>collaboration</b> with stakeholders.</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:10px"><b>Three challenges:</b> resource shortages (skilled labour deficits, material
+      availability) &middot; cost overruns &middot; delays (planning gaps on lead times, unforeseen circumstances).
+      <b>Five best practices:</b> adopt technology (Primavera, MS Project, BIM) &middot; regular communication
+      &middot; continuous improvement &middot; train personnel &middot; sustainability (minimise waste).</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Four optimisation techniques &mdash; the raw material for Section B Q11</div>
+      <ul>
+        <li><b>CPM</b> &mdash; identifies critical tasks, determines earliest and latest start/finish times, exposes
+            float for flexible reallocation.</li>
+        <li><b>PERT</b> &mdash; probabilistic estimates (<b>optimistic, pessimistic, most likely</b>). For projects
+            with significant duration uncertainty.</li>
+        <li><b>Linear programming</b> &mdash; mathematical models that minimise cost and maximise efficiency under
+            fixed resource capacities.</li>
+        <li><b>Heuristic methods</b> &mdash; rule-of-thumb and iterative approaches: genetic algorithms, simulated
+            annealing, priority-based scheduling. For when an exact solution is impractical.</li>
+      </ul>
+      <p style="margin-top:10px">And the <b>three case studies</b>, which are ready-made examples for any resource
+      question: material delivery delays on a high-rise (fixed by <b>just-in-time delivery and diversified
+      suppliers</b>) &middot; an overloaded workforce on a roadway expansion (fixed by <b>levelling</b> non-critical
+      tasks) &middot; equipment availability conflicts on a power plant (fixed by <b>renting extra equipment and
+      smoothing</b>).</p>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself &mdash; Lesson 4</div>
+      <div class="revealall"><button onclick="revealAll(this)">Reveal all answers in this block</button></div>
+      <div class="qa">
+        <div class="q">You have a resource over-allocation in week 4, and week 4's work is all on the critical path. Levelling or smoothing?</div>
+        <div class="a"><b>Levelling &mdash; smoothing cannot help you.</b> Smoothing only moves activities inside
+        their float, and critical activities have none. Levelling reschedules regardless, which is why the lesson
+        says it may extend the duration and may change the critical path. This is the exact situation in the middle
+        panel of Figure 4.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Which optimisation technique would you use for a project where nobody can agree on how long the activities will take, and what three numbers does it want?</div>
+        <div class="a"><b>PERT</b> &mdash; it takes an <b>optimistic</b>, a <b>pessimistic</b> and a
+        <b>most likely</b> estimate for each activity, and is useful where there is significant uncertainty in
+        durations.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Why does the lesson say resource levelling "eliminates peaks and valleys", and what human problem does that solve?</div>
+        <div class="a">It levels out periods of high and low demand to create a <b>consistent workload</b>. The
+        lesson's own reason: it <b>prevents burnout during peak periods and minimises idle time during low
+        periods</b>. Use that phrasing &mdash; the memo rewards it, and it is the answer to the roadway-expansion case
+        study.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+
+    <div class="discuss">
+      <div class="dl">Discussion</div>
+      <ul>
+        <li>In Figure 4, levelling costs one week. On a project with $8,000/week of general conditions and a
+            $2,000/day liquidated-damages clause, what is the real decision &mdash; and what third option have we not
+            drawn? (Hire a second crew. Why is that not always available?)</li>
+        <li>The lesson says levelling "may change the critical path". Why is a superintendent who does not know the
+            critical path has moved more dangerous than one who never had a schedule?</li>
+      </ul>
+      <p class="how">Four minutes, whole room.</p>
+    </div>
+  </section>
+
+  <!-- ============ 7. LESSON 5 ============ -->
+  <section class="seg" id="seg-7">
+    <div class="seg-head"><span class="seg-time">1:05 &ndash; 1:18</span><span class="seg-dur">13 min</span></div>
+    <h2>Lesson 5 &mdash; Schedule monitoring &amp; control</h2>
+    <p class="source">Establishing baseline schedules &middot; progress tracking and reporting &middot; EVM for schedule performance &middot; change control procedures</p>
+    <span class="exam">Section A Q6, Q8, Q16, Q22, Q23 &middot; Section B Q4 (5), Q9 (4)</span><span class="worth">14 marks of 80</span>
+
+    <div class="block">
+      <div class="block-label">Four sections, in a strict order &mdash; each one needs the one before it</div>
+      <div class="facts">
+        <div class="fx"><div class="k">1 &middot; Baseline</div><div class="v">The reference</div><div class="n">The <b>approved project plan</b>. <b>A8 keys here.</b> Tasks, durations, dependencies, milestones and deadlines, frozen.</div></div>
+        <div class="fx"><div class="k">2 &middot; Track</div><div class="v">Compare</div><div class="n">Actual progress against the baseline. Status updates, daily logs, team input. <b>A16: to monitor project performance.</b></div></div>
+        <div class="fx"><div class="k">3 &middot; Measure</div><div class="v">EVM</div><div class="n">Turn tracking into numbers: PV, EV, SV, SPI. <b>A6 and A22 key here.</b></div></div>
+        <div class="fx"><div class="k">4 &middot; Control</div><div class="v">Change</div><div class="n">Formal change control through a CCB, documented and communicated. <b>A23 keys here.</b></div></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Building the baseline &mdash; four steps and the tools</div>
+      <ol>
+        <li><b>Identify tasks</b> &mdash; break the project into work packages, usually from the WBS.</li>
+        <li><b>Determine durations</b> &mdash; realistic, accounting for resource constraints and historical data.</li>
+        <li><b>Establish dependencies</b> &mdash; FS, SS and FF relationships, creating a network.</li>
+        <li><b>Set milestones and deadlines</b> &mdash; key points marking major phases or deliverables.</li>
+      </ol>
+      <p style="margin-top:10px">Then plot it with <b>Gantt charts</b> and <b>scheduling software</b>, and
+      <b>obtain approval</b> &mdash; a baseline nobody signed is not a baseline. <b>Four reasons a baseline matters</b>
+      (the B9 answer): it is the <b>reference point</b> for measuring performance &middot; the <b>standard</b> actual
+      progress is compared against &middot; it <b>identifies deviations, delays and variances</b> &middot; and
+      without it there is no Planned Value, so <b>no earned value measurement is possible at all</b>.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Figure 5 &mdash; the earned value gap at the data date</div>
+      <div class="fig">
+        <div class="fig-title">SPI 0.78 at month 6: the project has done 54% of the work it planned to have done 69% of</div>
+        <div class="fig-sub">Planned Value is the curve the approved baseline promised. Earned Value is how much of
+        that promised work has actually been completed, valued at the planned cost. Earned Value <b>only exists up to
+        the data date</b> &mdash; everything to the right of the vertical line is forecast, not measurement.</div>
+        <div class="legend">
+          <div class="li"><span class="sw line" style="background:var(--c1)"></span>Planned value (PV) &mdash; the baseline</div>
+          <div class="li"><span class="sw line" style="background:var(--c2)"></span>Earned value (EV) &mdash; work actually done</div>
+          <div class="li"><span class="sw dash"></span>EV projected at the current SPI</div>
+        </div>
+        <div class="fig-scroll"><svg id="figEVM" viewBox="0 0 720 320" style="min-width:560px" role="img"
+          aria-label="Line chart of planned value and earned value over 13 months as a percentage of the budget. Planned value rises from 0 to 100 percent by month 10. Earned value is measured only to month 6, where it reaches 54 percent against a planned 69 percent, a schedule variance of minus 15 and a schedule performance index of 0.78. Projected at that index, the work finishes near month 12.8 instead of month 10."></svg></div>
+        <div class="fig-note"><b>The two formulas, and the only three readings that matter.</b>
+        <b>SV = EV &minus; PV</b> &mdash; negative means behind schedule, positive means ahead.
+        <b>SPI = EV &divide; PV</b> &mdash; equal to 1 is exactly on schedule, greater than 1 is ahead, less than 1 is
+        behind. Here SV = 54 &minus; 69 = <b>&minus;15</b> and SPI = 54 &divide; 69 = <b>0.78</b>. Tracking SPI over
+        time is <b>trend analysis</b>: a consistently sub-1 SPI is the early warning the lesson wants you to name.</div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Work it yourself &mdash; schedule variance and SPI</div>
+      <div class="calc">
+        <h3>EVM schedule calculator</h3>
+        <p class="hint">Enter the two values an exam question would give you. Everything else is derived. Try
+        EV&nbsp;54 / PV&nbsp;69 to reproduce Figure 5, then try EV&nbsp;72 / PV&nbsp;69 to see what "ahead of
+        schedule" looks like.</p>
+        <div class="inputs">
+          <div><label for="evEV">Earned value (EV)</label><input id="evEV" type="number" value="54" step="any" oninput="calcEVM()"></div>
+          <div><label for="evPV">Planned value (PV)</label><input id="evPV" type="number" value="69" step="any" oninput="calcEVM()"></div>
+          <div><label for="evDur">Baseline duration (months)</label><input id="evDur" type="number" value="10" step="any" oninput="calcEVM()"></div>
+        </div>
+        <div class="outs">
+          <div class="out"><div class="k">SV = EV &minus; PV</div><div class="v" id="oSV">&mdash;</div></div>
+          <div class="out"><div class="k">SPI = EV &divide; PV</div><div class="v" id="oSPI">&mdash;</div></div>
+          <div class="out"><div class="k">Status</div><div class="v" id="oStat">&mdash;</div></div>
+          <div class="out"><div class="k">Forecast duration</div><div class="v" id="oFcst">&mdash;</div></div>
+        </div>
+        <div class="verdict" id="oVerdict">Enter an EV and a PV.</div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Tracking and reporting &mdash; the named lists</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:24%">Topic</th><th>What to name</th></tr>
+          <tr><td><b>How you gather progress</b></td><td><b>Status updates</b> (completion status, issues, support
+              needed) &middot; <b>daily logs</b> (work completed, challenges, time spent) &middot; <b>team input</b>
+              via check-ins and stand-ups. Frequency is <b>daily, weekly or bi-weekly</b> depending on size and
+              complexity.</td></tr>
+          <tr><td><b>What a progress report contains</b></td><td><b>Milestones achieved</b> &middot;
+              <b>remaining tasks</b> with deadlines &middot; <b>key metrics</b> (task completion rate, resource
+              utilisation, budget adherence, time deviations, EVM) &middot; <b>stakeholder communication</b>.</td></tr>
+          <tr><td><b>The four visual aids</b></td><td><b>Dashboards</b> &middot; <b>progress graphs</b> (bar, line,
+              pie) &middot; <b>Gantt charts</b> &middot; <b>burndown charts</b> (work remaining over time, from
+              agile).</td></tr>
+          <tr><td><b>What tracking is for</b></td><td>Spotting delays <b>early</b>, assessing causes (resource
+              shortages, scope changes, unforeseen challenges), and implementing <b>corrective measures</b> &mdash;
+              reallocating resources or adjusting deadlines.</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Change control &mdash; five requirements, in the order the lesson gives them</div>
+      <ol>
+        <li><b>Establish a formal process</b> &mdash; define the steps (submit a request, assess it, obtain
+            approvals), set <b>evaluation criteria</b> (effect on timeline, budget, resources), and require
+            <b>documented change requests</b>.</li>
+        <li><b>Use a Change Control Board</b> &mdash; project managers, team leads, and representatives from finance,
+            operations and quality assurance. It <b>evaluates impact</b> on timeline, cost, resources and quality,
+            and holds the <b>authority</b> to approve, deny or require modification.</li>
+        <li><b>Maintain documentation</b> &mdash; record each request and its rationale, <b>track its status</b> in a
+            central log as an audit trail, and <b>update the project plans</b> once approved.</li>
+        <li><b>Communicate updates</b> to every affected stakeholder &mdash; team, sponsors, clients, external
+            vendors &mdash; through clear channels, with the rationale and the impact.</li>
+        <li><b>Align changes with project goals to avoid scope creep</b> &mdash; review against the objectives, monitor
+            for uncontrolled expansion, validate against stakeholder expectations.</li>
+      </ol>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself &mdash; Lesson 5</div>
+      <div class="revealall"><button onclick="revealAll(this)">Reveal all answers in this block</button></div>
+      <div class="qa">
+        <div class="q">A project reports SPI = 1.0 and is four weeks late. Is that possible?</div>
+        <div class="a">Only if the baseline itself was re-baselined to absorb the delay. SPI compares earned value to
+        <i>planned</i> value &mdash; if the plan has been moved, SPI measures performance against the <b>new</b> plan
+        and the original slip disappears from the metric. That is precisely why the lesson insists approved changes
+        are documented in a central log with an audit trail: the number is only honest if you can see which baseline
+        it is against.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Define PV and EV in one sentence each, without using the word "cost" ambiguously.</div>
+        <div class="a"><b>PV</b> &mdash; the value of the work the baseline <i>planned</i> to have completed by this
+        date. <b>EV</b> &mdash; the value of the work <i>actually</i> completed by this date, expressed in terms of its
+        planned cost. The shared unit is what makes the subtraction meaningful.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Name the three things EVM integrates, and why Section B Q4 wants that sentence first.</div>
+        <div class="a"><b>Cost, schedule and scope.</b> Q4 is worth five marks for the role of EVM in measuring
+        schedule performance &mdash; open with the integration sentence, then give SV, SPI, trend analysis, early
+        warning and the data-driven corrective decision. That is five distinct points.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Who sits on a CCB, and what are the four things it assesses?</div>
+        <div class="a">Project managers, team leads, and representatives from <b>finance, operations and quality
+        assurance</b>. It assesses the change's effect on <b>timeline, cost, resource allocation and quality</b>.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+
+    <div class="discuss">
+      <div class="dl">Discussion</div>
+      <ul>
+        <li>Figure 5 shows SPI 0.78 at month 6. You are the PM. Name the three corrective actions the lesson offers,
+            and say which one you would actually take on a school that must open in September.</li>
+        <li>A CCB that meets monthly on a project with weekly site decisions. What happens in practice, and what is
+            that called?</li>
+      </ul>
+      <p class="how">Four minutes, whole room.</p>
+    </div>
+  </section>
+
+  <!-- ============ 8. LESSON 6 ============ -->
+  <section class="seg" id="seg-8">
+    <div class="seg-head"><span class="seg-time">1:18 &ndash; 1:28</span><span class="seg-dur">10 min</span></div>
+    <h2>Lesson 6 &mdash; Risk management &amp; project communication</h2>
+    <p class="source">Identifying and assessing risk &middot; risk mitigation strategies &middot; communication strategies &middot; final presentations and review</p>
+    <span class="exam">Section A Q7, Q13, Q15, Q20, Q25 &middot; Section B Q5 (7), Q10 (6)</span><span class="worth">18 marks of 80 &mdash; tied for the biggest</span>
+
+    <div class="block">
+      <p>Eighteen marks, and the easiest eighteen on the paper, because four of the five multiple-choice questions
+      are near-duplicates and the two short questions both want a named list. <b>A13 and A25 are word-for-word the
+      same question</b> &mdash; "identify and mitigate potential issues" &mdash; and A20 wants "reducing the impact of
+      risks". Learn the four responses and the five assessment tools and the lesson is done.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Seven risk categories in construction scheduling &mdash; the identification list</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:24%">Risk</th><th>Causes the lesson names</th></tr>
+          <tr><td><b>Delays</b></td><td>Inefficient project management, poor communication, late deliveries, unforeseen technical issues.</td></tr>
+          <tr><td><b>Cost overruns</b></td><td>Scope changes, material price hikes, labour shortages, errors in initial estimating.</td></tr>
+          <tr><td><b>Resource shortages</b></td><td>Supply chain disruption, labour strikes, limited availability of machinery or raw materials.</td></tr>
+          <tr><td><b>Weather conditions</b></td><td>Storms, heavy rain, extreme heat or cold &mdash; delays outdoor work and creates safety hazards.</td></tr>
+          <tr><td><b>Regulatory issues</b></td><td>Changes in laws, permit delays, building-code compliance problems.</td></tr>
+          <tr><td><b>Health and safety</b></td><td>Workplace accidents, pandemics &mdash; stoppages, worker shortages, higher insurance costs.</td></tr>
+          <tr><td><b>Unforeseen site conditions</b></td><td>Poor soil, hidden structural defects, contamination &mdash; redesigns and costly delays.</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Figure 6 &mdash; likelihood &times; impact, and what each band obliges you to do</div>
+      <div class="fig">
+        <div class="fig-title">The probability&ndash;impact chart the lesson calls a risk matrix</div>
+        <div class="fig-sub">Likelihood down the side, impact across the top, the product in each cell. The lesson's
+        own teaching point is in the corners: <b>a low-likelihood, high-impact risk</b> (a major safety incident)
+        and <b>a high-likelihood, low-impact risk</b> (short weather delays) are managed completely differently,
+        even though a crude ranking might score them alike.</div>
+        <div class="rmx">
+          <table>
+            <tr><th style="width:18%">Likelihood &darr; / Impact &rarr;</th><th>1 Negligible</th><th>2 Minor</th><th>3 Moderate</th><th>4 Major</th><th>5 Severe</th></tr>
+            <tr><th>5 &mdash; Almost certain</th><td class="cell b2">5</td><td class="cell b3">10</td><td class="cell b3">15</td><td class="cell b4">20</td><td class="cell b4">25</td></tr>
+            <tr><th>4 &mdash; Likely</th><td class="cell b1">4</td><td class="cell b2">8</td><td class="cell b3">12</td><td class="cell b4">16</td><td class="cell b4">20</td></tr>
+            <tr><th>3 &mdash; Possible</th><td class="cell b1">3</td><td class="cell b2">6</td><td class="cell b2">9</td><td class="cell b3">12</td><td class="cell b3">15</td></tr>
+            <tr><th>2 &mdash; Unlikely</th><td class="cell b1">2</td><td class="cell b1">4</td><td class="cell b2">6</td><td class="cell b2">8</td><td class="cell b3">10</td></tr>
+            <tr><th>1 &mdash; Rare</th><td class="cell b1">1</td><td class="cell b1">2</td><td class="cell b1">3</td><td class="cell b2">4</td><td class="cell b2">5</td></tr>
+          </table>
+        </div>
+        <div class="rmx-key">
+          <div class="li"><span class="sw" style="background:#CFE9DC"></span>1&ndash;4 Low &mdash; accept, monitor</div>
+          <div class="li"><span class="sw" style="background:#F6E6B4"></span>5&ndash;9 Medium &mdash; reduce, assign an owner</div>
+          <div class="li"><span class="sw" style="background:#F3C6A0"></span>10&ndash;15 High &mdash; mitigation plan and contingency</div>
+          <div class="li"><span class="sw" style="background:#E6A49C"></span>16&ndash;25 Extreme &mdash; urgent attention; avoid or transfer</div>
+        </div>
+        <div class="fig-note"><b>Every cell carries its score as a number</b>, so the banding is readable without
+        relying on the colour. The lesson's phrase for the top-right corner is worth quoting: a risk in the
+        <b>"high impact, high probability" quadrant requires urgent attention and mitigation strategies</b>, while
+        low-impact, low-likelihood risks "may be less of a concern." Build your own register for a real project in
+        the <a href="006-cmd-lesson-6-risk-register.html">Lesson 6 risk register exercise</a>.</div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">The four responses &mdash; and the four-mark trap in Section B Q5</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:16%">Response</th><th style="width:38%">What it means</th><th>The lesson's example</th></tr>
+          <tr><td><b>Avoid</b></td><td>Change the plan or approach to <b>eliminate</b> the risk entirely.</td>
+              <td>Use alternative suppliers where shortages are likely; alter plans, methodologies or locations.</td></tr>
+          <tr><td><b>Reduce</b></td><td>Minimise the <b>probability</b> or the <b>impact</b>.</td>
+              <td>Schedule work around weather; provide extra resources; ensure regulatory compliance in advance.</td></tr>
+          <tr><td><b>Transfer</b></td><td>Shift responsibility to <b>another party</b>.</td>
+              <td>Insurance; subcontracting; outsourcing. <b>Transfer does not reduce the risk</b> &mdash; it moves who
+              pays.</td></tr>
+          <tr><td><b>Accept</b></td><td>If minor or unavoidable, accept it and <b>plan accordingly</b>.</td>
+              <td>Budget extra time for weather delays. <b>A7 keys here:</b> adding buffer time is the named
+              mitigation strategy.</td></tr>
+        </table>
+      </div>
+      <div class="flag" style="margin-top:14px">
+        <div class="fl">Q5 is worth 7 marks and the memorandum only lists three strategies</div>
+        <p style="margin-bottom:0">The memo's answer to Q5 gives <b>transfer</b>, <b>avoidance</b> and
+        <b>mitigation/contingency plans</b> &mdash; three strategies for seven marks, which means roughly two marks
+        each plus one for the framing. Name all three with an example each, <b>then add acceptance as a fourth</b> and
+        the preventive measures from the lesson (careful planning, reliable suppliers, realistic timelines). Over-answering
+        a 7-mark question that only lists three points is the cheapest insurance on the paper.</p>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Five risk assessment tools &mdash; the Section B Q10 answer, which asks for two</div>
+      <ul>
+        <li><b>Risk matrices</b> &mdash; categorise by likelihood and impact (Figure 6). <i>Qualitative.</i></li>
+        <li><b>Monte Carlo simulation</b> &mdash; computer simulation predicting the likelihood of different outcomes,
+            accounting for uncertainty in both duration and cost, giving a <b>range</b>. <i>Quantitative.</i></li>
+        <li><b>SWOT analysis</b> &mdash; strengths, weaknesses, opportunities, threats; internal and external factors.</li>
+        <li><b>Expert judgement</b> &mdash; experienced PMs, construction engineers, industry specialists.
+            <i>Qualitative.</i></li>
+        <li><b>Risk registers</b> &mdash; a <b>living document</b> recording every identified risk, its likelihood,
+            impact and mitigation, <b>updated as the project progresses</b>.</li>
+      </ul>
+      <p style="margin-top:10px"><b>The memo wants the pairing, not the list.</b> Q10 asks for two techniques and the
+      keyed answer is <b>quantitative risk analysis</b> (statistical models to quantify and prioritise by impact and
+      likelihood) against <b>qualitative risk analysis</b> (expert judgement, historical data and risk matrices to
+      categorise). Lead with that pair, then name Monte Carlo as the quantitative instance and the risk matrix as the
+      qualitative one &mdash; that is six marks' worth of structure.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Communication &mdash; four strategies, each with its own three tactics</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:24%">Strategy</th><th>Tactics the lesson names</th></tr>
+          <tr><td><b>Clear communication channels</b></td><td>Identify the best <b>medium</b> (meetings, email, video,
+              Slack, Teams) &middot; define the <b>frequency</b> &middot; provide <b>access</b> to documents,
+              timelines and budgets.</td></tr>
+          <tr><td><b>Regular updates</b></td><td><b>Scheduled meetings</b> &middot; <b>written reports</b> &middot;
+              <b>real-time tracking tools</b>.</td></tr>
+          <tr><td><b>Stakeholder engagement</b></td><td><b>Feedback loops</b> &middot; <b>inclusive
+              decision-making</b> &middot; <b>expectation management</b>.</td></tr>
+          <tr><td><b>Documentation</b></td><td><b>Meeting minutes</b> &middot; <b>project logs</b> &middot;
+              <b>version control</b>.</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:10px"><b>A15 keys to "enhances collaboration and reduces risks."</b> Note the second half
+      &mdash; the module's position is that communication is a <i>risk control</i>, not a courtesy. And the lesson
+      closes with the <b>final presentation</b> structure (inception, execution, completion, risks and mitigation),
+      <b>challenges and solutions</b>, <b>lessons learned</b> (process improvement, communication insights,
+      decision-making and risk management, team dynamics and leadership), <b>stakeholder feedback</b> and the
+      <b>application of that feedback</b> to future projects.</p>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself &mdash; Lesson 6</div>
+      <div class="revealall"><button onclick="revealAll(this)">Reveal all answers in this block</button></div>
+      <div class="qa">
+        <div class="q">You buy insurance against a flood risk. Has the risk gone down?</div>
+        <div class="a"><b>No.</b> Insurance is <b>transfer</b> &mdash; the likelihood and the physical impact are
+        unchanged; you have moved who bears the financial consequence. The lesson is explicit: "while insurance may
+        not eliminate risk, it helps mitigate the financial impact." Saying transfer reduces risk is the most common
+        error on this question.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Which assessment technique gives you a range of outcomes rather than a single number, and what does it need to run?</div>
+        <div class="a"><b>Monte Carlo simulation.</b> It needs probability distributions for the uncertain inputs
+        &mdash; duration and cost &mdash; and runs repeated computer simulations to produce the range of possible
+        outcomes.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">What makes a risk register different from a risk list, in the lesson's own words?</div>
+        <div class="a">It is a <b>living document</b> &mdash; it records likelihood, potential impact and mitigation
+        strategies for every identified risk, and it is <b>updated as the project progresses and risks evolve</b>.
+        A list is written once; a register is maintained.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+
+    <div class="discuss">
+      <div class="dl">Discussion</div>
+      <ul>
+        <li>Place these four on Figure 6 and defend your cells: a January concrete pour in Ontario; discovering
+            asbestos in a 1960s school; the electrical subcontractor going insolvent; a two-week permit delay.</li>
+        <li>The lesson lists documentation as a <i>communication</i> strategy, not an administrative one. Why? What
+            dispute does version control actually prevent?</li>
+      </ul>
+      <p class="how">Four minutes. Take one cell placement from each pair and argue it.</p>
+    </div>
+  </section>
+
+  <!-- ============ 9. SECTION A CLINIC ============ -->
+  <section class="seg" id="seg-9">
+    <div class="seg-head"><span class="seg-time">1:28 &ndash; 1:39</span><span class="seg-dur">11 min</span></div>
+    <h2>Section A clinic &mdash; the twenty-five multiple choice questions</h2>
+    <p class="source">25 marks &middot; 31% of the paper &middot; one mark each, no partial credit</p>
+
+    <div class="block">
+      <div class="block-label">The distractor pattern &mdash; read this once and Section A takes twenty minutes</div>
+      <p>Across all twenty-five questions the wrong options are built from a very small set of moves. Learn them and
+      you can eliminate two or three options before you have finished reading the stem.</p>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:26%">Distractor type</th><th style="width:36%">What it looks like</th><th>Where it appears</th></tr>
+          <tr><td><b>The explicit negation</b></td><td>"Ignoring potential risks", "decreasing communication with
+              stakeholders", "limits stakeholder involvement", "avoiding project completion", "to create additional
+              work".</td><td>Q7, Q13, Q15, Q16, Q20, Q23, Q25 &mdash; usually two of the four options. Never the answer.</td></tr>
+          <tr><td><b>Cost framing where the answer is about time</b></td><td>"To reduce project costs", "to increase
+              project costs", "to calculate project profitability", "to track material costs".</td>
+              <td>Q1, Q5, Q6. This module's position is that planning and scheduling is about <b>time</b>; cost is a
+              consequence. The one exception is A17, where the memo <i>does</i> key the cost option &mdash; see the
+              flag in the Lesson 4 block.</td></tr>
+          <tr><td><b>The true-but-not-asked benefit</b></td><td>"To track project milestones" as the <i>purpose</i>
+              of a WBS; "to comply with regulations" where a broader purpose is wanted.</td>
+              <td>Q2, Q11. The narrow downstream benefit is never the purpose.</td></tr>
+          <tr><td><b>The near-duplicate stem</b></td><td>Q13 and Q25 are the same question with the same options and
+              the same answer. Q5, Q12 and Q24 are three ways of asking about resource levelling. Q6 and Q22 are both
+              EVM. Q10 and Q19 are both "benefit of scheduling software".</td>
+              <td><b>Nine of the twenty-five marks</b> come from four repeated ideas. Get the idea once, bank the
+              nine.</td></tr>
+          <tr><td><b>The plausible-sounding reversal</b></td><td>"Smoothing reduces resource conflicts, while
+              levelling increases conflicts"; "decreased project complexity" as a software benefit.</td>
+              <td>Q10, Q17. Read the direction of the claim, not just the vocabulary.</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">All twenty-five, with the keyed answer and the lesson it comes from</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:6%">Q</th><th style="width:34%">What it asks</th><th style="width:30%">Keyed answer</th><th style="width:8%">Lesson</th><th>Note</th></tr>
+          <tr><td>1</td><td>Primary objective of planning and scheduling</td><td>(b) Time management</td><td>L1</td><td>Not cost, not quality.</td></tr>
+          <tr><td>2</td><td>Purpose of a WBS</td><td>(b) To define project scope and tasks</td><td>L2</td><td>Not milestone tracking.</td></tr>
+          <tr><td>3</td><td>Technique identifying the longest path</td><td>(a) CPM</td><td>L3</td><td>The definitional question.</td></tr>
+          <tr><td>4</td><td>Software widely used for construction scheduling</td><td>(b) Primavera P6</td><td>L3</td><td>Named as the industry standard.</td></tr>
+          <tr><td>5</td><td>Purpose of resource levelling</td><td>(b) To optimise resource allocation</td><td>L4</td><td>Same idea as Q12 and Q24.</td></tr>
+          <tr><td>6</td><td>What EVM is used for</td><td>(b) To measure schedule performance</td><td>L5</td><td>Not profitability.</td></tr>
+          <tr><td>7</td><td>A common risk mitigation strategy</td><td>(a) Adding buffer time to tasks</td><td>L6</td><td>Contingency planning.</td></tr>
+          <tr><td>8</td><td>What a baseline schedule represents</td><td>(b) Approved project plan</td><td>L5</td><td><b>Approved</b> is the operative word.</td></tr>
+          <tr><td>9</td><td>Phase that establishes objectives and goals</td><td>(b) Planning</td><td>L1</td><td>Not initiation.</td></tr>
+          <tr><td>10</td><td>Key benefit of scheduling software</td><td>(b) Improved accuracy and efficiency</td><td>L3</td><td>Pairs with Q19.</td></tr>
+          <tr><td>11</td><td>Purpose of scope verification</td><td>(b) To ensure all project work is included</td><td>L2</td><td>Verification looks backward.</td></tr>
+          <tr><td>12</td><td>Adjusting schedules based on resource availability</td><td>(a) Resource levelling</td><td>L4</td><td>Same as Q5 and Q24.</td></tr>
+          <tr><td>13</td><td>Primary focus of risk management in scheduling</td><td>(c) Identifying and mitigating potential issues</td><td>L6</td><td>Identical to Q25.</td></tr>
+          <tr><td>14</td><td>Technique used to identify dependencies</td><td>(b) CPM</td><td>L3</td><td><b>Contested</b> &mdash; PDM is not offered. See the Lesson 3 flag.</td></tr>
+          <tr><td>15</td><td>Role of effective communication</td><td>(c) Enhances collaboration and reduces risks</td><td>L6</td><td>Communication as a risk control.</td></tr>
+          <tr><td>16</td><td>Primary purpose of progress tracking</td><td>(b) To monitor project performance</td><td>L5</td><td>&nbsp;</td></tr>
+          <tr><td>17</td><td>How smoothing differs from levelling</td><td>(a) Smoothing = cost, levelling = time</td><td>L4</td><td><b>Contested</b> &mdash; conflicts with Section B Q8. See the Lesson 4 flag.</td></tr>
+          <tr><td>18</td><td>Phase that finalises activities and delivers</td><td>(d) Closing</td><td>L1</td><td>&nbsp;</td></tr>
+          <tr><td>19</td><td>Primary benefit of scheduling software</td><td>(b) Improved resource allocation</td><td>L3</td><td>A <i>different</i> keyed answer from Q10 &mdash; read the options, not the stem.</td></tr>
+          <tr><td>20</td><td>What risk mitigation involves</td><td>(c) Reducing the impact of risks</td><td>L6</td><td>Reduce &mdash; not accept, not ignore.</td></tr>
+          <tr><td>21</td><td>Technique determining earliest/latest start and finish</td><td>(a) PDM</td><td>L3</td><td><b>Contested</b> &mdash; the lessons attribute this to CPM. Answer PDM. See the Lesson 3 flag.</td></tr>
+          <tr><td>22</td><td>How EVM measures schedule performance</td><td>(b) By comparing planned and actual progress</td><td>L5</td><td>PV against EV.</td></tr>
+          <tr><td>23</td><td>Purpose of a change control procedure</td><td>(b) To accommodate scope changes</td><td>L5</td><td>Accommodate, not prevent.</td></tr>
+          <tr><td>24</td><td>Adjusting schedules to balance resource demand</td><td>(a) Resource levelling</td><td>L4</td><td>Third time.</td></tr>
+          <tr><td>25</td><td>Role of risk management in scheduling</td><td>(c) Identifying and mitigating potential issues</td><td>L6</td><td>Identical to Q13.</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:12px"><b>Q10 against Q19 is the one place you must read carefully.</b> Both ask the
+      benefit of scheduling software; Q10's keyed answer is "improved accuracy and efficiency" and Q19's is "improved
+      resource allocation". Neither option appears in the other question. Read all four options before circling.</p>
+    </div>
+
+    <div class="discuss">
+      <div class="dl">Discussion</div>
+      <ul>
+        <li>Three of the twenty-five questions have keyed answers that argue with the lesson documents (Q14, Q17,
+            Q21). What should a student do in that situation, and what should an instructor do?</li>
+      </ul>
+      <p class="how">Two minutes. Worth saying out loud so nobody is surprised in the exam room.</p>
+    </div>
+  </section>
+
+  <!-- ============ 10. SECTION B CLINIC ============ -->
+  <section class="seg" id="seg-10">
+    <div class="seg-head"><span class="seg-time">1:39 &ndash; 1:58</span><span class="seg-dur">19 min</span></div>
+    <h2>Section B clinic &mdash; all eleven short questions, answered</h2>
+    <p class="source">55 marks &middot; 69% of the paper &middot; marks allocated per point</p>
+
+    <div class="block">
+      <div class="block-label">How to read a mark allocation on this paper</div>
+      <ul>
+        <li><b>The bracketed number is an instruction.</b> A (7) wants about seven distinct points. Writing three
+            beautifully caps you at three marks; writing twelve hurriedly costs you the minutes you need elsewhere.</li>
+        <li><b>Where the question names a count, divide the marks by it.</b> Q5 says "three risk mitigation
+            strategies" for (7) &mdash; two marks each plus one for framing. Q6 says "three key benefits" for (6)
+            &mdash; two marks each: name it and explain it. Q10 says "two techniques" for (6) &mdash; three marks
+            each, so each one needs a definition, a method and a use.</li>
+        <li><b>Verbs matter.</b> <i>Identify</i> and <i>outline</i> want a list. <i>Describe</i> and <i>explain</i>
+            want a sentence each. <i>Compare and contrast</i> (Q2) wants <b>both</b> similarities and differences
+            &mdash; half the marks are lost by students who only give differences. <i>Discuss</i> (Q4, Q9) wants a
+            judgement, not just a definition.</li>
+        <li><b>Three pairs deliberately overlap &mdash; do not write the same answer twice.</b> Q3 (levelling, 4) and
+            Q8 (levelling against smoothing, 4): use Q3 for the <i>concept and why it matters</i>, Q8 for the
+            <i>contrast</i>. Q5 (mitigation, 7) and Q10 (assessment, 6): mitigation is what you <i>do</i>, assessment
+            is how you <i>measure</i>. Q1 (WBS, 3) and Q7 (scope verification and control, 5): the WBS is an input to
+            scope definition, not the same topic.</li>
+        <li><b>Answer in bullet points with bold lead-ins.</b> A marker allocating per point needs to see the
+            points.</li>
+      </ul>
+      <p style="margin-top:12px;font-size:14.5px">Each card below gives the question, its marks, how many points to
+      make, and a full skeleton built from the memorandum's own answer plus the lesson detail that earns the rest of
+      the marks. <b>Try the answer on paper first, then open the skeleton.</b></p>
+      <div class="revealall"><button onclick="revealAllModels(this)">Reveal every answer skeleton</button></div>
+    </div>
+
+    <div class="model">
+      <div class="mh"><div class="mq">1. Describe the purpose of creating a Work Breakdown Structure (WBS) in construction project management.</div><div class="mk">3 marks</div></div>
+      <div class="ml">Structure &mdash; 3 points: decompose, enable, track</div>
+      <div class="plan">
+        <ul>
+          <li><b>It breaks the project into smaller, manageable components</b> &mdash; work packages &mdash; through
+              hierarchical decomposition of the total scope.</li>
+          <li><b>It enables organisation and resource allocation</b> &mdash; each work package can be assigned tasks,
+              resources, costs and deadlines, which is what makes accurate scheduling and estimating possible.</li>
+          <li><b>It enables tracking of progress and accountability</b> &mdash; smaller defined packages are easier to
+              monitor, each has a named owner, and nothing in the scope is overlooked.</li>
+        </ul>
+        <p class="extra"><b>Worth adding for free:</b> the WBS is the <i>foundation</i> of the schedule &mdash; you
+        cannot list activities, estimate durations or calculate a critical path until it exists. <b>Trap:</b> saying
+        the purpose is "to track milestones" or "to allocate the budget". Those are consequences, not the purpose
+        &mdash; and that is exactly the distractor in Section A question 2.</p>
+      </div>
+      <button onclick="toggleModel(this)">Show skeleton</button>
+    </div>
+
+    <div class="model">
+      <div class="mh"><div class="mq">2. Compare and contrast the Critical Path Method (CPM) and the Precedence Diagram Method (PDM) in construction scheduling.</div><div class="mk">6 marks</div></div>
+      <div class="ml">Structure &mdash; roughly 2 marks on CPM, 2 on PDM, 2 on the comparison itself. <b>Both</b> halves of "compare and contrast" must appear.</div>
+      <div class="plan">
+        <p style="font-size:14px;margin:0 0 8px"><b>CPM &mdash; what it is</b></p>
+        <ul>
+          <li>Determines the <b>longest path of dependent activities</b> through the project, which sets the
+              <b>minimum project duration</b>.</li>
+          <li>Identifies <b>critical activities</b> that cannot be delayed without delaying the whole project, and
+              calculates <b>float</b> on everything else.</li>
+        </ul>
+        <p style="font-size:14px;margin:10px 0 8px"><b>PDM &mdash; what it is</b></p>
+        <ul>
+          <li>Emphasises the <b>relationships and dependencies between activities</b>, drawn graphically: each
+              activity is a <b>node</b> and <b>arrows</b> show the sequence.</li>
+          <li>Supports the <b>four dependency types</b> &mdash; FS, SS, FF, SF &mdash; so it can represent overlapping
+              and constrained work, not only strict sequence.</li>
+        </ul>
+        <p style="font-size:14px;margin:10px 0 8px"><b>Compare &mdash; what they share</b></p>
+        <ul>
+          <li>Both are <b>scheduling techniques used to identify the critical path</b>, and both need the same
+              inputs: an activity list, durations and dependencies.</li>
+          <li><b>PDM typically forms the basis of CPM</b> &mdash; PDM is the diagram, CPM is the analysis run on it.</li>
+        </ul>
+        <p style="font-size:14px;margin:10px 0 8px"><b>Contrast &mdash; where they differ</b></p>
+        <ul>
+          <li><b>Approach:</b> CPM is analytical &mdash; it computes dates, duration and float. PDM is
+              representational &mdash; it visualises sequence and relationship type.</li>
+          <li><b>Visualisation:</b> CPM's output is a path and a set of times; PDM's output is a network of nodes and
+              arrows.</li>
+          <li><b>Limitation:</b> CPM neglects resource constraints unless combined with resource levelling; PDM says
+              nothing about resources at all.</li>
+        </ul>
+        <p class="extra"><b>Trap:</b> giving only differences. The question says <i>compare and contrast</i> &mdash;
+        the shared-purpose sentence earns marks on its own. <b>Second trap:</b> describing PDM as "activity on arrow".
+        In this lesson PDM is explicitly activity-on-<i>node</i>.</p>
+      </div>
+      <button onclick="toggleModel(this)">Show skeleton</button>
+    </div>
+
+    <div class="model">
+      <div class="mh"><div class="mq">3. Explain the concept of resource levelling in construction project scheduling and its significance.</div><div class="mk">4 marks</div></div>
+      <div class="ml">Structure &mdash; 2 marks on the concept, 2 on the significance. Do <b>not</b> spend this answer contrasting it with smoothing; that is Q8.</div>
+      <div class="plan">
+        <p style="font-size:14px;margin:0 0 8px"><b>The concept</b></p>
+        <ul>
+          <li>Levelling <b>balances resource demand against resource availability</b> &mdash; it ensures utilisation
+              never exceeds the capacity of the resources you actually have.</li>
+          <li>It does this by <b>adjusting the schedule</b>: delaying or rescheduling tasks so the peaks and valleys
+              in demand are smoothed into a consistent workload.</li>
+        </ul>
+        <p style="font-size:14px;margin:10px 0 8px"><b>The significance</b></p>
+        <ul>
+          <li><b>It removes over-allocation</b> and gives a balanced workload over time, which <b>prevents burnout in
+              peak periods and idle time in slack periods</b>.</li>
+          <li><b>It makes the schedule executable.</b> CPM assumes resources are unlimited; levelling is what turns a
+              theoretical critical path into a plan the crew you have can deliver. State the trade-off: it
+              <b>may extend the project duration and may change the critical path</b>.</li>
+        </ul>
+        <p class="extra"><b>Worth adding:</b> the lesson's own example &mdash; a task needs five developers and only
+        three are available, so non-critical work is delayed and the duration extends. Or the roadway-expansion case
+        study, where levelling fixed workforce burnout.</p>
+      </div>
+      <button onclick="toggleModel(this)">Show skeleton</button>
+    </div>
+
+    <div class="model">
+      <div class="mh"><div class="mq">4. Discuss the role of Earned Value Management (EVM) in measuring schedule performance in construction projects.</div><div class="mk">5 marks</div></div>
+      <div class="ml">Structure &mdash; 5 distinct points. Open with integration, then the two measures, then what they let you do.</div>
+      <div class="plan">
+        <ul>
+          <li><b>EVM integrates cost, schedule and scope</b> into one assessment of project performance rather than
+              tracking them separately.</li>
+          <li><b>It measures work completed against work planned.</b> <b>Planned Value (PV)</b> is the value of work
+              the baseline said would be done by this date; <b>Earned Value (EV)</b> is the value of work actually
+              completed, expressed at planned cost.</li>
+          <li><b>It produces two schedule measures.</b> <b>Schedule Variance, SV = EV &minus; PV</b> &mdash; negative
+              is behind, positive is ahead. <b>Schedule Performance Index, SPI = EV &divide; PV</b> &mdash; 1.0 is on
+              schedule, above 1 is ahead, below 1 is behind.</li>
+          <li><b>It supports trend analysis and early warning.</b> Tracking SPI over time shows whether performance
+              is improving or deteriorating; a consistently sub-1 SPI signals the project is trending behind and lets
+              the manager forecast the slip before a deadline is actually missed.</li>
+          <li><b>It makes the decision objective.</b> EVM replaces an opinion about progress with a number, which
+              supports <b>data-driven corrective action</b> &mdash; reassigning resources, adjusting the schedule, or
+              optimising work processes.</li>
+        </ul>
+        <p class="extra"><b>Worth adding:</b> EVM requires an <b>approved baseline</b>, because without one there is
+        no PV. And it can forecast an <b>Estimate to Complete</b> &mdash; at SPI 0.78, ten months of planned work takes
+        about 12.8 months at the current rate. <b>Trap:</b> treating EVM as a cost tool. The question asks about
+        <i>schedule</i> performance, so SV and SPI must appear &mdash; not CV and CPI.</p>
+      </div>
+      <button onclick="toggleModel(this)">Show skeleton</button>
+    </div>
+
+    <div class="model">
+      <div class="mh"><div class="mq">5. Outline three risk mitigation strategies commonly used in construction project management.</div><div class="mk">7 marks</div></div>
+      <div class="ml">Structure &mdash; the memorandum lists 3 strategies for 7 marks, so roughly 2 each plus 1 for framing. Name three, then add a fourth and the preventive measures.</div>
+      <div class="plan">
+        <ul>
+          <li><b>Risk transfer</b> &mdash; shifting responsibility to a third party through contracts and agreements:
+              <b>insurance</b> for property damage and liability, <b>subcontracting</b> specialist work to parties
+              better equipped to handle it, and <b>outsourcing</b> non-core activities. Note that transfer moves who
+              bears the financial consequence; it does not reduce the likelihood.</li>
+          <li><b>Risk avoidance</b> &mdash; altering the project plan, methodology or location to eliminate exposure
+              entirely: using alternative suppliers where a shortage is likely, or changing a construction method to
+              remove a hazardous operation.</li>
+          <li><b>Risk mitigation plans and contingency</b> &mdash; developing plans and strategies that reduce the
+              impact if the risk occurs: <b>backup budgets</b> or an emergency fund for cost overruns,
+              <b>additional resources</b> such as standby labour or specialist expertise, and <b>time buffers</b>
+              built into the schedule to absorb delays.</li>
+        </ul>
+        <p style="font-size:14px;margin:10px 0 6px"><b>Then add, for the remaining marks:</b></p>
+        <ul>
+          <li><b>Risk acceptance</b> &mdash; for minor or unavoidable risks, accept and plan accordingly, for example
+              budgeting extra time for weather delays.</li>
+          <li><b>Preventive measures</b> &mdash; careful planning, choosing reliable suppliers, and setting realistic
+              timelines, since unrealistic timelines themselves create risk through rushed decisions and burnout.</li>
+          <li><b>Regular monitoring</b> &mdash; mitigation is not a one-off. New risks emerge, existing ones evolve,
+              and the register must be reviewed with stakeholders throughout.</li>
+        </ul>
+        <p class="extra"><b>Trap:</b> answering a 7-mark question with exactly three bullet points because the
+        question says "three". Name three as asked, label them clearly, then extend. Over-answering costs nothing
+        here; under-answering caps your mark at three or four.</p>
+      </div>
+      <button onclick="toggleModel(this)">Show skeleton</button>
+    </div>
+
+    <div class="model">
+      <div class="mh"><div class="mq">6. Identify three key benefits of using scheduling software (e.g. Primavera P6, Microsoft Project) in construction project management.</div><div class="mk">6 marks</div></div>
+      <div class="ml">Structure &mdash; 3 benefits &times; 2 marks: name it, then explain what it does</div>
+      <div class="plan">
+        <ul>
+          <li><b>Enhanced efficiency</b> &mdash; the software automates scheduling tasks, including the critical path
+              calculation and the forward and backward pass, <b>saving time and reducing errors</b> compared with
+              manual methods. Change one duration and the whole network recalculates instantly.</li>
+          <li><b>Improved communication</b> &mdash; real-time collaboration and sharing of schedules with
+              stakeholders through shared dashboards and Gantt charts, <b>fostering transparency</b>. Microsoft
+              Project integrates with Teams and SharePoint for exactly this.</li>
+          <li><b>Resource optimisation</b> &mdash; the tools help <b>optimise resource allocation, identify the
+              critical path and manage dependencies</b>, leading to better utilisation. Primavera P6's resource
+              levelling feature avoids over-allocation across multiple tasks and projects.</li>
+        </ul>
+        <p class="extra"><b>Worth adding if you have time:</b> automated alerts for overdue tasks, resource conflicts
+        and milestones; baseline comparison against the current schedule; what-if analysis for alternative scenarios;
+        and comprehensive reporting. <b>Trap:</b> naming three benefits in three words. Each needs a sentence of
+        explanation to earn its second mark.</p>
+      </div>
+      <button onclick="toggleModel(this)">Show skeleton</button>
+    </div>
+
+    <div class="model">
+      <div class="mh"><div class="mq">7. Describe the process of scope verification and control in construction project management.</div><div class="mk">5 marks</div></div>
+      <div class="ml">Structure &mdash; two halves. Roughly 2 marks on verification, 3 on control. Treat them as separate processes.</div>
+      <div class="plan">
+        <p style="font-size:14px;margin:0 0 8px"><b>Scope verification &mdash; confirming what was built</b></p>
+        <ul>
+          <li><b>Review deliverables</b> against the defined scope, requirements, quality standards and performance
+              criteria.</li>
+          <li><b>Engage stakeholders</b> by presenting the deliverables for review &mdash; formal presentations,
+              walkthroughs or testing &mdash; then obtain <b>formal acceptance and sign-off</b>, and <b>document</b>
+              every acceptance or rejection.</li>
+        </ul>
+        <p style="font-size:14px;margin:10px 0 8px"><b>Scope control &mdash; managing what is asked for next</b></p>
+        <ul>
+          <li><b>Monitor scope performance</b> against the scope baseline, using performance metrics such as EVM to
+              identify variances and unapproved changes.</li>
+          <li><b>Manage changes through a formal process:</b> a documented <b>change request</b> stating the
+              rationale and its impact on schedule, budget, resources, quality and risk, then evaluation and a
+              decision by the project team, stakeholders and a <b>change control board</b>.</li>
+          <li><b>Update the scope baseline and the project plan</b> for approved changes, communicate them to all
+              relevant stakeholders, and in doing so <b>prevent scope creep</b> &mdash; the uncontrolled, unauthorised
+              expansion of scope.</li>
+        </ul>
+        <p class="extra"><b>The sentence that organises the answer:</b> "verification looks backward at what has been
+        delivered; control looks forward at what is being proposed." <b>Trap:</b> treating the two as one process. The
+        memorandum's answer has two clearly separate bullets, so yours should too.</p>
+      </div>
+      <button onclick="toggleModel(this)">Show skeleton</button>
+    </div>
+
+    <div class="model">
+      <div class="mh"><div class="mq">8. Explain the difference between resource levelling and resource smoothing techniques in construction project scheduling.</div><div class="mk">4 marks</div></div>
+      <div class="ml">Structure &mdash; 2 marks each, and the marks are in the <b>consequence</b>, not the definition</div>
+      <div class="plan">
+        <ul>
+          <li><b>Resource levelling</b> aims to <b>eliminate resource over-allocation by adjusting the project
+              schedule</b>. Because it will delay or reschedule tasks &mdash; including critical ones &mdash; to match
+              availability, it <b>often results in a longer project duration</b> and it <b>may change the critical
+              path</b>. Use it when resources are the binding constraint.</li>
+          <li><b>Resource smoothing</b> aims to <b>minimise fluctuations in resource demand by adjusting non-critical
+              activities within their float</b>. Because it never touches a critical activity, it <b>maintains the
+              project duration</b> and has <b>no impact on the critical path</b> &mdash; it produces a smoother
+              resource profile at the same end date. Use it when the deadline is the binding constraint and some task
+              flexibility exists.</li>
+        </ul>
+        <p class="extra"><b>The one line to memorise:</b> "Levelling moves the end date to respect the resources;
+        smoothing respects the end date and moves only what has float." <b>Note:</b> this is the answer the
+        memorandum gives for Q8, and it is <i>not</i> the distinction keyed in Section A question 17 &mdash; see the
+        flag in the Lesson 4 block above. Give each section what it asks for.</p>
+      </div>
+      <button onclick="toggleModel(this)">Show skeleton</button>
+    </div>
+
+    <div class="model">
+      <div class="mh"><div class="mq">9. Discuss the significance of establishing baseline schedules in construction project management.</div><div class="mk">4 marks</div></div>
+      <div class="ml">Structure &mdash; 4 points. The memorandum gives 2; add 2 more from the lesson.</div>
+      <div class="plan">
+        <ul>
+          <li><b>It is the reference point for measuring project performance and progress</b> &mdash; the approved,
+              signed-off plan against which everything is later compared.</li>
+          <li><b>It provides the standard that actual progress is compared against</b>, which is what allows
+              deviations, delays and variances from the original plan to be identified at all.</li>
+          <li><b>It makes earned value measurement possible.</b> Planned Value is derived from the baseline; with no
+              baseline there is no PV, so no SV and no SPI.</li>
+          <li><b>It disciplines change.</b> Because the baseline is formally approved, any alteration must go through
+              change control and be re-baselined &mdash; which is what prevents scope creep and keeps the performance
+              numbers honest.</li>
+        </ul>
+        <p class="extra"><b>Worth adding:</b> what a baseline contains &mdash; the task list from the WBS, realistic
+        durations, established dependencies, and milestones and deadlines &mdash; and that it must be
+        <b>approved</b>, which is exactly what Section A question 8 is testing.</p>
+      </div>
+      <button onclick="toggleModel(this)">Show skeleton</button>
+    </div>
+
+    <div class="model">
+      <div class="mh"><div class="mq">10. Outline two risk assessment techniques used in construction project scheduling.</div><div class="mk">6 marks</div></div>
+      <div class="ml">Structure &mdash; 2 techniques &times; 3 marks: what it is, how it works, what it gives you</div>
+      <div class="plan">
+        <ul>
+          <li><b>Quantitative risk analysis</b> &mdash; uses <b>statistical models and data</b> to quantify and
+              prioritise risks by their potential impact and likelihood of occurrence. The named instance is
+              <b>Monte Carlo simulation</b>: repeated computer simulations across the uncertainty in both duration and
+              cost, producing a <b>range of possible outcomes</b> rather than a single estimate. It gives you numbers
+              you can set a contingency against.</li>
+          <li><b>Qualitative risk analysis</b> &mdash; assesses risks on <b>expert judgement, historical data and
+              risk matrices</b> to categorise them and determine their significance to the project. The named
+              instrument is the <b>risk matrix or probability&ndash;impact chart</b>: likelihood on one axis, impact
+              on the other, risks plotted and prioritised, with the <b>high-impact, high-probability quadrant</b>
+              requiring urgent attention. It gives you a ranked list fast, without data you may not have.</li>
+        </ul>
+        <p class="extra"><b>Worth adding:</b> <b>SWOT analysis</b> (strengths, weaknesses, opportunities, threats
+        &mdash; internal and external factors) and the <b>risk register</b>, the living document that records every
+        risk with its likelihood, impact and mitigation, updated as the project progresses. <b>Trap:</b> naming two
+        tools without saying which is quantitative and which is qualitative. The memorandum's answer is organised on
+        exactly that split, so lead with it.</p>
+      </div>
+      <button onclick="toggleModel(this)">Show skeleton</button>
+    </div>
+
+    <div class="model">
+      <div class="mh"><div class="mq">11. Describe the role of critical thinking skills in optimising construction schedules. Provide two examples of how critical thinking can be applied in scheduling decisions.</div><div class="mk">5 marks</div></div>
+      <div class="ml">Structure &mdash; roughly 2 marks on the role, 3 on two worked examples. The examples must be <b>decisions</b>, not topics.</div>
+      <div class="plan">
+        <p style="font-size:14px;margin:0 0 8px"><b>The role</b></p>
+        <ul>
+          <li>Critical thinking in scheduling means <b>analysing data, identifying patterns and making informed
+              decisions</b> to improve schedule efficiency and effectiveness &mdash; rather than accepting the first
+              feasible schedule the software produces.</li>
+          <li>It is what connects the techniques. CPM, PERT, linear programming and heuristic methods all produce
+              options; <b>judgement is required to choose between them</b> under competing time, cost and resource
+              constraints.</li>
+        </ul>
+        <p style="font-size:14px;margin:10px 0 8px"><b>Two examples</b></p>
+        <ul>
+          <li><b>Identifying alternative scheduling options to minimise project duration.</b> A four-week overrun
+              appears on the critical path. Critical thinking evaluates the options instead of defaulting to
+              overtime: <b>fast-tracking</b> (running design and procurement in parallel &mdash; faster, but creates
+              rework risk) against <b>crashing</b> (adding resources to critical activities &mdash; faster, but
+              raises cost and may trigger over-allocation). You weigh the <b>time&ndash;cost trade-off</b> and
+              choose.</li>
+          <li><b>Evaluating resource constraints to allocate resources effectively.</b> Two activities need the same
+              crane in the same week. Critical thinking checks which activity has float before acting: if the
+              non-critical one does, <b>smooth</b> it within its float and the end date holds; if neither does,
+              <b>level</b> and accept the longer duration, or rent a second crane. The decision follows from the
+              analysis, not from habit.</li>
+        </ul>
+        <p class="extra"><b>A third example if you need it:</b> prioritising tasks by their impact on project
+        milestones and goals &mdash; deciding which of three late activities actually threatens the handover date, and
+        resourcing that one first. <b>Trap:</b> answering abstractly about "good judgement". The question says
+        <i>provide two examples</i>, so name a concrete scheduling decision each time.</p>
+      </div>
+      <button onclick="toggleModel(this)">Show skeleton</button>
+    </div>
+
+    <div class="block">
+      <div class="block-label">The Section B mark map &mdash; check your own totals</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th style="width:8%">Q</th><th style="width:40%">Topic</th><th style="width:11%">Marks</th><th style="width:11%">Lesson</th><th>Points to make</th></tr>
+          <tr><td>1</td><td>Purpose of a WBS</td><td class="num">3</td><td>L2</td><td>3</td></tr>
+          <tr><td>2</td><td>CPM compared and contrasted with PDM</td><td class="num">6</td><td>L3</td><td>2 + 2 + 2</td></tr>
+          <tr><td>3</td><td>Resource levelling and its significance</td><td class="num">4</td><td>L4</td><td>2 + 2</td></tr>
+          <tr><td>4</td><td>EVM and schedule performance</td><td class="num">5</td><td>L5</td><td>5</td></tr>
+          <tr><td>5</td><td>Three risk mitigation strategies</td><td class="num">7</td><td>L6</td><td>3 &times; 2, + 1</td></tr>
+          <tr><td>6</td><td>Three benefits of scheduling software</td><td class="num">6</td><td>L3</td><td>3 &times; 2</td></tr>
+          <tr><td>7</td><td>Scope verification and control</td><td class="num">5</td><td>L2</td><td>2 + 3</td></tr>
+          <tr><td>8</td><td>Levelling against smoothing</td><td class="num">4</td><td>L4</td><td>2 + 2</td></tr>
+          <tr><td>9</td><td>Significance of baseline schedules</td><td class="num">4</td><td>L5</td><td>4</td></tr>
+          <tr><td>10</td><td>Two risk assessment techniques</td><td class="num">6</td><td>L6</td><td>2 &times; 3</td></tr>
+          <tr><td>11</td><td>Critical thinking in optimising schedules</td><td class="num">5</td><td>L4</td><td>2 + 3</td></tr>
+          <tr><td>&nbsp;</td><td><b>Total</b></td><td class="num"><b>55</b></td><td>&nbsp;</td><td>&nbsp;</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="discuss">
+      <div class="dl">Discussion &mdash; close the clinic with this</div>
+      <ul>
+        <li>Four of the eleven questions (Q2, Q3, Q7, Q8) are contrasts between two things that sound alike. Why
+            would a module about scheduling test that skill so heavily?</li>
+        <li>Which single question on this paper would you most expect a student to lose marks on, and what is the one
+            sentence you would have them memorise to prevent it?</li>
+      </ul>
+      <p class="how">Three minutes. Finish by taking one memorised sentence from each person in the room.</p>
+    </div>
+  </section>
+
+  <!-- ============ 11. CLOSE ============ -->
+  <section class="seg" id="seg-11">
+    <div class="seg-head"><span class="seg-time">1:58 &ndash; 2:00</span><span class="seg-dur">2 min</span></div>
+    <h2>Close &mdash; what to do next</h2>
+
+    <div class="block">
+      <div class="block-label">Tonight, in this order</div>
+      <ol>
+        <li><b>Write out the levelling-against-smoothing table from memory.</b> Eight marks on the paper turn on it,
+            and it is five rows long.</li>
+        <li><b>Write the four dependency types with one example each</b>, then the five steps to build a schedule.</li>
+        <li><b>Write SV and SPI, and what each reading means</b> &mdash; equal to 1, above 1, below 1.</li>
+        <li><b>Write the four risk responses and the five assessment tools.</b> Eighteen marks live in Lesson 6 and
+            almost all of it is list recall.</li>
+        <li><b>Read Lesson 1 once.</b> Three marks. Do not spend an hour on it.</li>
+      </ol>
+    </div>
+
+    <div class="block">
+      <div class="block-label">The three answers to settle with your instructor before the exam</div>
+      <ul>
+        <li><b>A14</b> &mdash; dependencies: the memorandum says CPM, Lesson 3 describes PDM. PDM is not offered as an
+            option, so answer CPM.</li>
+        <li><b>A17</b> &mdash; smoothing against levelling: the memorandum keys the cost/time framing, which conflicts
+            with its own Section B Q8 answer. Answer (a) in Section A, write the Lesson 4 table in Section B.</li>
+        <li><b>A21</b> &mdash; earliest and latest start and finish: the memorandum says PDM, the lessons say CPM.
+            Answer PDM.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Practise on the rest of the module</div>
+      <div class="linkrow">
+        <a href="006-CMD_Theory_Exam.html">Sit the full paper &mdash; auto-graded Section A</a>
+        <a href="006-cmd-scheduling-lab.html">Scheduling lab &mdash; build a critical path</a>
+        <a href="006-cmd-lesson-5-monitoring-control.html">Monitoring &amp; control class</a>
+        <a href="006-cmd-lesson-6-risk-register.html">Risk register exercise</a>
+        <a href="006-cmd-lessons-1-6-deck.html">25-slide revision deck</a>
+        <a href="index.html">&larr; Course hub</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="bottom-nav"><a class="home-link on-paper" href="index.html">&larr; Back to course hub</a></div>
+
+<footer>
+  <div class="wrap">
+    <b>006-CMD Construction Planning &amp; Scheduling.</b> A two-hour review session built from the six lesson
+    documents and the 006-CMD test memorandum. Content and terminology follow the lesson sources. The network in
+    Figure 3, the resource histograms in Figure 4, the earned-value curves in Figure 5 and the 5&times;5 banding in
+    Figure 6 are illustrative teaching examples, not quotations from the lessons. Where the memorandum's keyed answer
+    and the lesson text disagree, both are shown and flagged. Press Ctrl+P to print it as study notes with every
+    answer and skeleton open.
+  </div>
+</footer>
+
+<script>
+const SEGMENTS = [
+  {id:'seg-0',  title:'Opening — where the eighty marks are',            mins:5},
+  {id:'seg-1',  title:'The spine — how the six lessons are one chain',   mins:8},
+  {id:'seg-2',  title:'Lesson 1 — Introduction to planning & scheduling',mins:10},
+  {id:'seg-3',  title:'Lesson 2 — Project initiation & scope definition',mins:11},
+  {id:'seg-4',  title:'Lesson 3 — Scheduling techniques & software',     mins:14},
+  {id:'seg-5',  title:'Break',                                           mins:5},
+  {id:'seg-6',  title:'Lesson 4 — Resource allocation & optimisation',   mins:12},
+  {id:'seg-7',  title:'Lesson 5 — Schedule monitoring & control',        mins:13},
+  {id:'seg-8',  title:'Lesson 6 — Risk management & communication',      mins:10},
+  {id:'seg-9',  title:'Section A clinic — the 25 multiple choice questions', mins:11},
+  {id:'seg-10', title:'Section B clinic — all eleven short questions',   mins:19},
+  {id:'seg-11', title:'Close — what to do next',                         mins:2}
+];
+
+const TOTAL = SEGMENTS.reduce((s,x)=>s+x.mins,0) * 60;
+
+function fmt(sec){
+  const h = Math.floor(sec/3600), m = Math.floor(sec/60)%60, s = sec%60;
+  return h+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+function fmtm(sec){
+  const h = Math.floor(sec/3600), m = Math.floor(sec/60)%60;
+  return h+':'+String(m).padStart(2,'0');
+}
+
+/* ---- build the agenda from the same data, so the two can never disagree ---- */
+(function buildAgenda(){
+  const list = document.getElementById('agenda-list');
+  if(!list) return;
+  let at = 0;
+  SEGMENTS.forEach(seg=>{
+    const start = at, end = at + seg.mins*60;
+    at = end;
+    const li = document.createElement('li');
+    li.innerHTML = '<span class="t">' + fmtm(start) + ' – ' + fmtm(end) + '</span>'
+                 + '<a href="#' + seg.id + '">' + seg.title + '</a>'
+                 + '<span class="d">' + seg.mins + ' min</span>';
+    list.appendChild(li);
+  });
+})();
+
+let elapsed = 0, running = false, ticker = null;
+
+function toggleTimer(){
+  running = !running;
+  document.getElementById('btn-start').textContent = running ? 'Pause' : 'Start';
+  if(running){
+    ticker = setInterval(()=>{ elapsed++; render(); }, 1000);
+  } else {
+    clearInterval(ticker);
+  }
+}
+
+function resetTimer(){
+  clearInterval(ticker);
+  running = false; elapsed = 0;
+  document.getElementById('btn-start').textContent = 'Start';
+  render();
+}
+
+function currentIndex(){
+  let at = 0;
+  for(let i=0;i<SEGMENTS.length;i++){
+    at += SEGMENTS[i].mins*60;
+    if(elapsed < at) return i;
+  }
+  return SEGMENTS.length - 1;
+}
+
+function jumpToActive(){
+  document.getElementById(SEGMENTS[currentIndex()].id)
+          .scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function render(){
+  document.getElementById('clock').textContent = fmt(Math.min(elapsed, TOTAL));
+  document.getElementById('bar').style.width = Math.min(100, elapsed/TOTAL*100) + '%';
+
+  const i = currentIndex();
+  const seg = SEGMENTS[i];
+  let startOf = 0;
+  for(let k=0;k<i;k++) startOf += SEGMENTS[k].mins*60;
+  const left = Math.max(0, startOf + seg.mins*60 - elapsed);
+
+  const title = document.getElementById('now-title');
+  const sub   = document.getElementById('now-sub');
+
+  if(elapsed === 0 && !running){
+    title.textContent = 'Not started — press Start when the session begins';
+    sub.textContent = '120 minutes total · ' + SEGMENTS.length + ' blocks';
+  } else if(elapsed >= TOTAL){
+    title.textContent = 'Time — two hours complete';
+    sub.textContent = 'Go back to any list you could not write out from memory.';
+  } else {
+    const mm = Math.floor(left/60), ss = left%60;
+    title.textContent = 'Now: ' + seg.title;
+    sub.textContent = mm + ':' + String(ss).padStart(2,'0') + ' left in this block · block '
+                    + (i+1) + ' of ' + SEGMENTS.length;
+  }
+
+  SEGMENTS.forEach((s,k)=>{
+    const el = document.getElementById(s.id);
+    if(el) el.classList.toggle('active', k === i && elapsed > 0);
+  });
+}
+
+/* ---- check-yourself reveals ---- */
+function toggleQA(btn){
+  const qa = btn.closest('.qa');
+  qa.classList.toggle('open');
+  btn.textContent = qa.classList.contains('open') ? 'Hide answer' : 'Show answer';
+}
+
+function revealAll(btn){
+  const seg = btn.closest('.seg');
+  const cards = seg.querySelectorAll('.qa');
+  const opening = [...cards].some(c => !c.classList.contains('open'));
+  cards.forEach(c=>{
+    c.classList.toggle('open', opening);
+    const b = c.querySelector('button');
+    if(b) b.textContent = opening ? 'Hide answer' : 'Show answer';
+  });
+  btn.textContent = opening ? 'Hide all answers in this block' : 'Reveal all answers in this block';
+}
+
+function toggleModel(btn){
+  const m = btn.closest('.model');
+  m.classList.toggle('open');
+  btn.textContent = m.classList.contains('open') ? 'Hide skeleton' : 'Show skeleton';
+}
+
+function revealAllModels(btn){
+  const seg = btn.closest('.seg');
+  const cards = seg.querySelectorAll('.model');
+  const opening = [...cards].some(c => !c.classList.contains('open'));
+  cards.forEach(c=>{
+    c.classList.toggle('open', opening);
+    const b = c.querySelector('button');
+    if(b) b.textContent = opening ? 'Hide skeleton' : 'Show skeleton';
+  });
+  btn.textContent = opening ? 'Hide every answer skeleton' : 'Reveal every answer skeleton';
+}
+
+/* ============================================================
+   CHARTS — small SVG builders. Data lives here only, once.
+   ============================================================ */
+const SVGNS = 'http://www.w3.org/2000/svg';
+function el(name, attrs, text){
+  const n = document.createElementNS(SVGNS, name);
+  for(const k in attrs) n.setAttribute(k, attrs[k]);
+  if(text !== undefined) n.textContent = text;
+  return n;
+}
+function tip(node, text){
+  node.appendChild(el('title', {}, text));
+  return node;
+}
+/* bar with its far end rounded, anchored square at the baseline */
+function barPathH(x, y, w, h, r){          /* grows rightwards */
+  r = Math.min(r, w, h/2);
+  if(w <= 0) return '';
+  return 'M'+x+' '+y+' H'+(x+w-r)+' Q'+(x+w)+' '+y+' '+(x+w)+' '+(y+r)
+       + ' V'+(y+h-r)+' Q'+(x+w)+' '+(y+h)+' '+(x+w-r)+' '+(y+h)+' H'+x+' Z';
+}
+function barPathV(x, y, w, h, r){          /* grows upwards; y is the top */
+  r = Math.min(r, h, w/2);
+  if(h <= 0) return '';
+  return 'M'+x+' '+(y+h)+' V'+(y+r)+' Q'+x+' '+y+' '+(x+r)+' '+y
+       + ' H'+(x+w-r)+' Q'+(x+w)+' '+y+' '+(x+w)+' '+(y+r)+' V'+(y+h)+' Z';
+}
+
+/* ---- Figure 1 — marks by lesson, Section A stacked with Section B ---- */
+const MARKS = [
+  {l:'Lesson 1',  n:'Introduction',        a:3, b:0},
+  {l:'Lesson 2',  n:'Initiation & scope',  a:2, b:8},
+  {l:'Lesson 3',  n:'Techniques & software',a:6, b:12},
+  {l:'Lesson 4',  n:'Resources',           a:4, b:13},
+  {l:'Lesson 5',  n:'Monitoring & control',a:5, b:9},
+  {l:'Lesson 6',  n:'Risk & communication',a:5, b:13}
+];
+
+(function buildMarks(){
+  const svg = document.getElementById('figMarks');
+  if(!svg) return;
+  const X0 = 150, SC = 27, BH = 22, PITCH = 38, Y0 = 48;
+  const yTop = 34, yBot = Y0 + MARKS.length*PITCH - (PITCH-BH) + 6;
+
+  /* gridlines and tick labels, recessive */
+  [0,6,12,18].forEach(t=>{
+    const x = X0 + t*SC;
+    svg.appendChild(el('line', {x1:x, y1:yTop, x2:x, y2:yBot, stroke:'var(--c-grid)', 'stroke-width':1}));
+    svg.appendChild(el('text', {x:x, y:yTop-8, 'text-anchor':'middle', class:'ct'}, t));
+  });
+  svg.appendChild(el('text', {x:X0, y:yTop-24, class:'ct lbl'}, 'Marks'));
+
+  MARKS.forEach((d,i)=>{
+    const y = Y0 + i*PITCH, total = d.a + d.b;
+    const wa = d.a*SC, wb = d.b*SC;
+
+    svg.appendChild(el('text', {x:X0-12, y:y+11, 'text-anchor':'end', class:'ct',
+      style:'font-weight:600;fill:var(--ink)'}, d.l));
+    svg.appendChild(el('text', {x:X0-12, y:y+24, 'text-anchor':'end', class:'ct'}, d.n));
+
+    /* Section A segment — square right edge when Section B follows it, and 2px
+       narrower so the surface gap does not push the bar past its own value */
+    if(wa > 0){
+      const lastA = (wb === 0);
+      const paw = lastA ? wa : wa - 2;
+      const pa = el('path', {d: lastA ? barPathH(X0, y, paw, BH, 4)
+                                      : 'M'+X0+' '+y+' h'+paw+' v'+BH+' h'+(-paw)+' Z',
+                             fill:'var(--c1)', class:'bar'});
+      svg.appendChild(tip(pa, d.l+' — Section A: '+d.a+(d.a===1?' mark':' marks')));
+      if(paw >= 26) svg.appendChild(el('text', {x:X0+paw/2, y:y+15, 'text-anchor':'middle',
+        class:'ct val', style:'fill:#fff'}, d.a));
+    }
+    /* Section B segment, after a 2px surface gap */
+    if(wb > 0){
+      const xb = X0 + wa;
+      const pb = el('path', {d: barPathH(xb, y, wb, BH, 4), fill:'var(--c2)', class:'bar'});
+      svg.appendChild(tip(pb, d.l+' — Section B: '+d.b+' marks'));
+      if(wb >= 26) svg.appendChild(el('text', {x:xb+wb/2, y:y+15, 'text-anchor':'middle',
+        class:'ct val', style:'fill:#fff'}, d.b));
+    }
+    /* direct label: the total, the number the figure is actually about */
+    svg.appendChild(el('text', {x:X0+wa+wb+9, y:y+15, class:'ct val'},
+      total + ' marks'));
+  });
+})();
+
+/* ---- Figure 4 — three resource histograms, one capacity line ---- */
+const CAP = 8;
+const RES = {
+  figResA: {d:[4,7,11,12,6,3,9,4],      max:12},
+  figResB: {d:[5,7,9,9,7,5,8,6],        max:12},
+  figResC: {d:[4,7,8,8,8,6,8,5,2],      max:12}
+};
+
+Object.keys(RES).forEach(id=>{
+  const svg = document.getElementById(id);
+  if(!svg) return;
+  const data = RES[id].d, MAXY = RES[id].max;
+  const X0 = 28, X1 = 292, YB = 150, YT = 18;
+  const sc = (YB - YT) / MAXY;
+  const slot = (X1 - X0) / data.length;
+  const bw = slot - 3;
+
+  /* y gridlines */
+  [0,4,8,12].forEach(t=>{
+    const y = YB - t*sc;
+    svg.appendChild(el('line', {x1:X0, y1:y, x2:X1, y2:y, stroke:'var(--c-grid)', 'stroke-width':1}));
+    svg.appendChild(el('text', {x:X0-6, y:y+3.5, 'text-anchor':'end', class:'ct',
+      style:'font-size:10px'}, t));
+  });
+
+  data.forEach((v,i)=>{
+    const x = X0 + i*slot + 1.5;
+    const h = v*sc;
+    const over = v > CAP;
+    const p = el('path', {d: barPathV(x, YB-h, bw, h, 4),
+      fill: over ? 'var(--c-over)' : 'var(--c1)', class:'bar'});
+    svg.appendChild(tip(p, 'Week '+(i+1)+': '+v+' crews'
+      + (over ? ' — '+(v-CAP)+' over capacity' : '')));
+    if(over) svg.appendChild(el('text', {x:x+bw/2, y:YB-h+13, 'text-anchor':'middle',
+      class:'ct val', style:'font-size:10px;fill:#fff'}, v));
+    svg.appendChild(el('text', {x:x+bw/2, y:YB+13, 'text-anchor':'middle', class:'ct',
+      style:'font-size:9.5px'}, i+1));
+  });
+
+  /* capacity reference line, labelled */
+  const yc = YB - CAP*sc;
+  svg.appendChild(el('line', {x1:X0, y1:yc, x2:X1, y2:yc, class:'cap-line'}));
+  svg.appendChild(el('text', {x:X0+4, y:yc-5, class:'ct',
+    style:'font-size:10px;fill:var(--c-over);font-weight:600'}, 'capacity 8'));
+
+  /* baseline */
+  svg.appendChild(el('line', {x1:X0, y1:YB, x2:X1, y2:YB, stroke:'var(--c-axis)', 'stroke-width':1}));
+  svg.appendChild(el('text', {x:X0, y:YB+30, class:'ct lbl', style:'font-size:10px'}, 'Week'));
+  svg.appendChild(el('text', {x:X0-22, y:12, class:'ct lbl', style:'font-size:10px'}, 'Crews'));
+});
+
+/* ---- Figure 5 — planned value against earned value ---- */
+const PV = [0,5,13,24,38,54,69,81,90,96,100];   /* months 0..10 */
+const EV = [0,4,11,20,30,42,54];                 /* months 0..6 — the data date */
+const DD = 6;
+
+(function buildEVM(){
+  const svg = document.getElementById('figEVM');
+  if(!svg) return;
+  const X0 = 52, X1 = 676, YB = 262, YT = 30, MX = 13;
+  const sx = m => X0 + m*(X1-X0)/MX;
+  const sy = v => YB - v*(YB-YT)/100;
+
+  /* gridlines + y labels */
+  [0,25,50,75,100].forEach(t=>{
+    svg.appendChild(el('line', {x1:X0, y1:sy(t), x2:X1, y2:sy(t),
+      stroke:'var(--c-grid)', 'stroke-width':1}));
+    svg.appendChild(el('text', {x:X0-8, y:sy(t)+4, 'text-anchor':'end', class:'ct'}, t+'%'));
+  });
+  for(let m=0;m<=12;m+=2){
+    svg.appendChild(el('text', {x:sx(m), y:YB+18, 'text-anchor':'middle', class:'ct'}, m));
+  }
+  svg.appendChild(el('line', {x1:X0, y1:YB, x2:X1, y2:YB, stroke:'var(--c-axis)', 'stroke-width':1}));
+  svg.appendChild(el('text', {x:X0, y:YB+36, class:'ct lbl'}, 'Months from start'));
+  svg.appendChild(el('text', {x:X0-40, y:YT-14, class:'ct lbl'}, '% of baseline work'));
+
+  /* data date */
+  svg.appendChild(el('line', {x1:sx(DD), y1:YT-6, x2:sx(DD), y2:YB,
+    stroke:'var(--muted)', 'stroke-width':1.5, 'stroke-dasharray':'3 3'}));
+  svg.appendChild(el('text', {x:sx(DD)+7, y:YT-10, class:'ct lbl',
+    style:'fill:var(--ink)'}, 'Data date — month 6'));
+
+  /* forecast at the current SPI: the baseline duration stretched by 1/SPI */
+  const spi = EV[DD]/PV[DD];
+  const fcst = 10/spi;
+  svg.appendChild(el('path', {d:'M'+sx(DD)+' '+sy(EV[DD])+' L'+sx(fcst)+' '+sy(100),
+    stroke:'var(--c2)', 'stroke-width':2, 'stroke-dasharray':'6 5', fill:'none'}));
+  svg.appendChild(el('text', {x:sx(fcst), y:sy(100)-9, 'text-anchor':'end', class:'ct',
+    style:'fill:var(--c2);font-weight:600'}, 'forecast finish ≈ month ' + fcst.toFixed(1)));
+
+  /* PV and EV lines */
+  svg.appendChild(el('polyline', {points: PV.map((v,m)=>sx(m)+','+sy(v)).join(' '),
+    fill:'none', stroke:'var(--c1)', 'stroke-width':2.5, 'stroke-linejoin':'round'}));
+  svg.appendChild(el('polyline', {points: EV.map((v,m)=>sx(m)+','+sy(v)).join(' '),
+    fill:'none', stroke:'var(--c2)', 'stroke-width':2.5, 'stroke-linejoin':'round'}));
+
+  /* the gap at the data date — the thing the figure exists to show */
+  svg.appendChild(el('line', {x1:sx(DD), y1:sy(PV[DD]), x2:sx(DD), y2:sy(EV[DD]),
+    stroke:'var(--c-over)', 'stroke-width':3}));
+  svg.appendChild(el('text', {x:sx(DD)-9, y:(sy(PV[DD])+sy(EV[DD]))/2 + 4, 'text-anchor':'end',
+    class:'ct val', style:'fill:var(--c-over)'}, 'SV = -15'));
+
+  /* markers on the readings that matter, with a 2px surface ring */
+  [[DD, PV[DD], 'var(--c1)', 'Planned value at month 6: 69%'],
+   [DD, EV[DD], 'var(--c2)', 'Earned value at month 6: 54%'],
+   [10, 100,    'var(--c1)', 'Planned value at month 10: 100% — baseline finish']
+  ].forEach(([m,v,c,t])=>{
+    svg.appendChild(tip(el('circle', {cx:sx(m), cy:sy(v), r:4.5, fill:c,
+      stroke:'#fff', 'stroke-width':2}), t));
+  });
+
+  /* invisible hover targets on every point */
+  PV.forEach((v,m)=> svg.appendChild(tip(el('circle',
+    {cx:sx(m), cy:sy(v), r:9, fill:'transparent'}), 'Month '+m+' — PV '+v+'%')));
+  EV.forEach((v,m)=> svg.appendChild(tip(el('circle',
+    {cx:sx(m), cy:sy(v), r:9, fill:'transparent'}), 'Month '+m+' — EV '+v+'%')));
+
+  /* direct series labels, so identity is never colour-alone */
+  svg.appendChild(el('text', {x:sx(10)+9, y:sy(100)+4, class:'ct',
+    style:'fill:var(--c1);font-weight:600'}, 'PV'));
+  svg.appendChild(el('text', {x:sx(DD)+9, y:sy(EV[DD])+16, class:'ct',
+    style:'fill:var(--c2);font-weight:600'}, 'EV — measurement stops here'));
+})();
+
+/* ---- Lesson 4 drill: levelling, smoothing, or neither ---- */
+const TIERS = ['Levelling','Smoothing','Neither'];
+const RES_ITEMS = [
+  {t:'Shifting a non-critical activity inside its float so the same crew is not needed twice in week 6. The end date does not move.',
+   a:1, why:'Smoothing. Only non-critical work moved, only within its float, and the project duration is unchanged — the three defining characteristics in the lesson.'},
+  {t:'Delaying a critical activity because you own one excavator and two activities need it, accepting a finish one week later.',
+   a:0, why:'Levelling. Resource availability has been prioritised over the schedule, a critical activity has moved, and the duration has extended. Smoothing could not do this, because critical activities have no float.'},
+  {t:'Hiring a second crew so both activities can run exactly as scheduled.',
+   a:2, why:'Neither. This is resource allocation — adding capacity rather than rescheduling demand. Lesson 4 lists it under resource balancing: "redistributing or hiring additional resources".'},
+  {t:'On the roadway expansion case study, rescheduling non-critical tasks to end workforce burnout from scheduling conflicts.',
+   a:0, why:'Levelling — the lesson labels this case study "used resource leveling to reschedule non-critical tasks". Note it only moved non-critical work, which looks like smoothing; the lesson calls it levelling because the goal was to bring demand within availability, not just to flatten the profile. Follow the lesson’s label in the exam.'},
+  {t:'Shifting the painter’s tasks that have slack so he works consistently across the project, with the duration unchanged.',
+   a:1, why:'Smoothing — this is the lesson’s own worked example, word for word: tasks with slack rescheduled, no idle time or overwork, and "the project duration remains the same".'},
+  {t:'Adding overtime to the drywall activity to cut its duration and pull the finish date in by three days.',
+   a:2, why:'Neither. That is crashing — shortening an activity by adding resources to it, which Lesson 3 lists alongside fast-tracking as a duration-reduction technique. Levelling and smoothing both reschedule work; neither shortens an activity.'}
+];
+let resAnswered = 0;
+
+(function buildSorter(){
+  const host = document.getElementById('sortRes');
+  if(!host) return;
+  RES_ITEMS.forEach((item,i)=>{
+    const d = document.createElement('div');
+    d.className = 'item';
+    d.innerHTML = '<div class="stem">' + item.t + '</div>'
+                + '<div class="opts">' + TIERS.map((n,k)=>
+                    '<button type="button" data-i="'+i+'" data-k="'+k+'">'+n+'</button>').join('') + '</div>'
+                + '<div class="fb">' + item.why + '</div>';
+    host.appendChild(d);
+  });
+  host.addEventListener('click', e=>{
+    const b = e.target.closest('button[data-i]');
+    if(!b) return;
+    const item = b.closest('.item');
+    if(item.classList.contains('done')) return;
+    const i = +b.dataset.i, k = +b.dataset.k;
+    const right = RES_ITEMS[i].a;
+    item.classList.add('done');
+    item.querySelectorAll('button').forEach(x=>{
+      const xk = +x.dataset.k;
+      if(xk === right) x.classList.add('right');
+      else if(xk === k) x.classList.add('wrong');
+    });
+    resAnswered++;
+    document.getElementById('sortScore').textContent =
+      resAnswered + ' of ' + RES_ITEMS.length + ' answered';
+  });
+})();
+
+/* ---- EVM calculator ---- */
+function calcEVM(){
+  const ev = parseFloat(document.getElementById('evEV').value);
+  const pv = parseFloat(document.getElementById('evPV').value);
+  const dur = parseFloat(document.getElementById('evDur').value);
+  const oSV = document.getElementById('oSV'), oSPI = document.getElementById('oSPI');
+  const oStat = document.getElementById('oStat'), oFcst = document.getElementById('oFcst');
+  const oV = document.getElementById('oVerdict');
+
+  if(!isFinite(ev) || !isFinite(pv) || pv <= 0){
+    oSV.textContent = oSPI.textContent = oStat.textContent = oFcst.textContent = '—';
+    oSV.className = oSPI.className = oStat.className = oFcst.className = 'v';
+    oV.textContent = 'Enter an earned value and a planned value greater than zero.';
+    return;
+  }
+
+  const sv = ev - pv, spi = ev / pv;
+  oSV.textContent  = (sv > 0 ? '+' : '') + sv.toFixed(1);
+  oSPI.textContent = spi.toFixed(2);
+  const cls = spi >= 1 ? 'v good' : (spi >= 0.95 ? 'v warn' : 'v bad');
+  oSV.className = oSPI.className = oStat.className = cls;
+
+  if(Math.abs(spi - 1) < 0.005){
+    oStat.textContent = 'On schedule';
+    oV.textContent = 'SPI is 1.00 — earned value exactly equals planned value, so the project is on schedule. '
+      + 'Keep tracking: one reading is a snapshot, and trend analysis over several periods is what the lesson asks for.';
+  } else if(spi > 1){
+    oStat.textContent = 'Ahead';
+    oV.textContent = 'SPI is above 1, so more work has been completed than planned and SV is positive — the project '
+      + 'is ahead of schedule. Check that it is real progress and not an optimistic percent-complete claim.';
+  } else {
+    oStat.textContent = 'Behind';
+    oV.textContent = 'SPI is below 1, so less work has been completed than planned and SV is negative — the project '
+      + 'is behind schedule. The lesson’s corrective actions: reassign resources, adjust the schedule, or '
+      + 'optimise work processes. If SPI stays below 1 across several periods, that is a deteriorating trend, not noise.';
+  }
+
+  if(isFinite(dur) && dur > 0){
+    oFcst.textContent = (dur/spi).toFixed(1);
+    oFcst.className = cls;
+  } else {
+    oFcst.textContent = '—';
+    oFcst.className = 'v';
+  }
+}
+
+render();
+calcEVM();
+</script>
+</body>
+</html>

@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>010-CMD Lessons 1&ndash;9 Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E1B2C;
+  --paper:#EDEFF3;
+  --card:#FFFFFF;
+  --rule:#C7CEDA;
+  --steel:#5B7C99;
+  --hivis:#F2B705;
+  --signal:#E8503A;
+  --signal-soft:#FBE9E6;
+  --good:#2E7D5B;
+  --good-soft:#E4F1EA;
+  --muted:#5A6676;
+  --sans:"Barlow","Helvetica Neue",Arial,sans-serif;
+  --cond:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:17px;line-height:1.55;font-variant-numeric:tabular-nums}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+a{color:var(--ink)}
+
+/* masthead */
+.mast{background:var(--ink);color:#fff;padding:36px 0 32px}
+.mast .kicker{font-family:var(--cond);font-size:19px;letter-spacing:.04em;color:var(--hivis);margin:0 0 6px}
+.mast h1{font-family:var(--cond);font-weight:700;text-transform:uppercase;
+  font-size:clamp(34px,6.6vw,64px);line-height:.94;margin:0 0 12px}
+.mast p{margin:0;max-width:64ch;color:#C6D0DE}
+.home-link{display:inline-block;font-family:var(--cond);font-size:17px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--hivis);text-decoration:none;border:1px solid #35496380;border-radius:2px;padding:6px 13px;margin-bottom:20px;
+  transition:background .15s,color .15s}
+.home-link:hover{background:var(--hivis);color:var(--ink);border-color:var(--hivis)}
+.home-link.on-paper{color:var(--muted);border-color:var(--rule);margin:0}
+.home-link.on-paper:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.bottom-nav{padding:26px 0 10px}
+
+/* sticky score */
+.scorebar{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff;
+  box-shadow:0 4px 14px rgba(14,27,44,.22)}
+.sb-in{max-width:980px;margin:0 auto;padding:9px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tally{font-family:var(--cond);font-size:19px;color:#B9C6D6;display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.tally span.p{white-space:nowrap}
+.tally b{color:var(--hivis);font-size:22px}
+.tally .tot{color:#fff;border-left:1px solid #354963;padding-left:12px}
+.tally .tot b{color:#fff}
+.sb-in .sp{flex:1;min-width:10px}
+.scorebar button{font-family:var(--cond);font-size:16px;letter-spacing:.04em;text-transform:uppercase;
+  background:transparent;color:var(--hivis);border:1px solid #35496380;padding:6px 13px;border-radius:2px;cursor:pointer}
+.scorebar button:hover{background:var(--hivis);color:var(--ink);border-color:var(--hivis)}
+.prog{height:4px;background:#233149}
+.prog span{display:block;height:100%;width:0;background:var(--hivis);transition:width .3s}
+
+/* intro */
+.intro{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--hivis);
+  border-radius:4px;padding:18px 22px;margin:26px 0 0}
+.intro p{margin:0 0 8px;max-width:none;font-size:16px}
+.intro p:last-child{margin-bottom:0}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.jump a{font-family:var(--cond);font-size:17px;text-decoration:none;border:1px solid var(--rule);
+  color:var(--muted);padding:5px 12px;border-radius:2px}
+.jump a:hover{border-color:var(--ink);color:var(--ink)}
+
+/* part heads */
+.part{margin:38px 0 18px;padding-bottom:10px;border-bottom:3px solid var(--ink);scroll-margin-top:64px}
+.part .kicker{font-family:var(--cond);font-size:17px;letter-spacing:.1em;text-transform:uppercase;color:var(--steel)}
+.part h2{font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:clamp(25px,4vw,38px);
+  line-height:1;margin:3px 0 0}
+.part p{margin:7px 0 0;color:var(--muted);font-size:15.5px}
+
+/* questions */
+.q{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:16px 20px;margin-bottom:13px}
+.q-head{display:flex;gap:11px;align-items:baseline}
+.q-num{font-family:var(--cond);font-size:21px;color:var(--steel);flex-shrink:0}
+.q-text{margin:0;font-size:16.5px;font-weight:500;max-width:none}
+.q-tag{margin-left:auto;flex-shrink:0;font-family:var(--cond);font-size:15px;color:var(--muted);
+  background:var(--paper);border:1px solid var(--rule);padding:1px 9px;border-radius:2px;white-space:nowrap}
+.opts{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.opt{width:100%;display:flex;gap:10px;align-items:baseline;text-align:left;
+  border:1px solid var(--rule);background:#fff;border-radius:3px;padding:9px 13px;
+  font-family:inherit;font-size:16px;color:inherit;cursor:pointer;transition:border-color .12s,background .12s}
+.opt:hover:not(:disabled){border-color:var(--steel);background:#F4F7FA}
+.opt:disabled{cursor:default}
+.opt .l{font-family:var(--cond);font-size:18px;color:var(--muted);flex-shrink:0;min-width:1.5em}
+.opt.correct{border-color:var(--good);background:var(--good-soft)}
+.opt.correct .l{color:var(--good)}
+.opt.wrong{border-color:var(--signal);background:var(--signal-soft)}
+.opt.wrong .l{color:var(--signal)}
+.why{display:none;margin-top:11px;padding:11px 14px;background:var(--ink);color:#DCE4EE;
+  border-radius:3px;font-size:15.5px}
+.why.show{display:block}
+.why b{color:var(--hivis)}
+
+.done{background:var(--ink);color:#fff;border-radius:4px;padding:20px 24px;margin-top:26px;display:none}
+.done.show{display:block}
+.done h3{font-family:var(--cond);font-size:26px;text-transform:uppercase;margin:0 0 6px;color:var(--hivis)}
+.done p{margin:5px 0;color:#DCE4EE;max-width:none;font-size:16px}
+
+footer{background:var(--ink);color:#8FA3BA;padding:28px 0;font-size:14.5px;margin-top:36px}
+footer b{color:#fff}
+
+@media print{
+  .scorebar,.jump,.home-link{display:none}
+  .why{display:block;background:#fff;color:#000;border:1px solid #999}
+  .why b{color:#000}
+  .q{page-break-inside:avoid}
+  body{background:#fff}
+}
+@media(max-width:620px){
+  .q{padding:14px 15px}
+  .q-tag{margin-left:0;order:3}
+  .tally{font-size:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <a class="home-link" href="index.html">&larr; Back to course hub</a>
+    <p class="kicker">Construction Health &amp; Safety / Lessons One to Nine</p>
+    <h1>90-Question<br>Lesson Quiz</h1>
+    <p>Ten auto-graded questions from each of the first nine lesson documents &mdash; health &amp; safety foundations,
+    hazards and risk, safety planning and compliance, safety management systems, safety leadership and
+    communication, case studies and best practices, legal and regulatory compliance, project management
+    integration, and emergency preparedness. Pick an answer and it locks, marks itself, and explains why.</p>
+  </div>
+</header>
+
+<div class="scorebar">
+  <div class="sb-in">
+    <div class="tally">
+      <span class="p">L1 <b id="t-0">0</b>/10</span>
+      <span class="p">L2 <b id="t-1">0</b>/10</span>
+      <span class="p">L3 <b id="t-2">0</b>/10</span>
+      <span class="p">L4 <b id="t-3">0</b>/10</span>
+      <span class="p">L5 <b id="t-4">0</b>/10</span>
+      <span class="p">L6 <b id="t-5">0</b>/10</span>
+      <span class="p">L7 <b id="t-6">0</b>/10</span>
+      <span class="p">L8 <b id="t-7">0</b>/10</span>
+      <span class="p">L9 <b id="t-8">0</b>/10</span>
+      <span class="p tot">Total <b id="t-all">0</b>/90</span>
+    </div>
+    <div class="sp"></div>
+    <button type="button" id="btn-show">Show all answers</button>
+    <button type="button" id="btn-reset">Reset</button>
+  </div>
+  <div class="prog"><span id="bar"></span></div>
+</div>
+
+<div class="wrap">
+  <div class="intro">
+    <p><b>Every question comes from the lesson documents.</b> Ten questions per lesson, ninety in total, drawn from
+    each of the three sections in every lesson. The explanations quote the slides directly wherever the lesson states
+    something in its own words, so a wrong answer tells you exactly which slide to go back to.</p>
+    <p>Correct answers are spread across all four positions in every lesson, so the letter pattern gives nothing away.</p>
+    <div class="jump">
+      <a href="#p0">L1 &middot; H&amp;S foundations</a>
+      <a href="#p1">L2 &middot; Hazards &amp; risks</a>
+      <a href="#p2">L3 &middot; Planning &amp; compliance</a>
+      <a href="#p3">L4 &middot; Safety management systems</a>
+      <a href="#p4">L5 &middot; Leadership &amp; communication</a>
+      <a href="#p5">L6 &middot; Case studies &amp; best practices</a>
+      <a href="#p6">L7 &middot; Legal &amp; regulatory compliance</a>
+      <a href="#p7">L8 &middot; Project management integration</a>
+      <a href="#p8">L9 &middot; Emergency preparedness</a>
+    </div>
+  </div>
+
+  <div id="mount"></div>
+
+  <div class="done" id="done">
+    <h3>All 90 answered</h3>
+    <p id="done-line"></p>
+    <p>Use <b>Show all answers</b> to read every explanation in one pass, or <b>Reset</b> to start again.</p>
+  </div>
+</div>
+
+<div class="wrap bottom-nav"><a class="home-link on-paper" href="index.html">&larr; Back to course hub</a></div>
+
+<footer>
+  <div class="wrap">
+    <b>010-CMD Construction Health &amp; Safety &mdash; Lessons 1 to 9.</b>
+    Ninety questions built from the first nine lesson documents, ten per lesson. Where an explanation quotes a
+    definition or list, the wording follows the lesson slides. Press Ctrl+P to print the quiz with every explanation
+    shown.
+  </div>
+</footer>
+
+<script>
+const LESSONS = [
+{
+ id:"p0", n:"Lesson 1", title:"Introduction to Construction Health &amp; Safety",
+ blurb:"Overview of construction health and safety, the historical evolution of safety management, and the regulatory framework and industry standards.",
+ qs:[
+ {t:"Key objectives",
+  q:"Which three key objectives of construction health and safety does Lesson 1 name?",
+  o:["Worker protection, accident prevention, and risk management",
+     "Schedule compression, cost control, and quality assurance",
+     "Permit acquisition, insurance coverage, and contract compliance",
+     "Site security, equipment maintenance, and waste management"],
+  a:0,
+  why:"The key objectives are <b>Worker Protection</b> (safeguarding workers from injuries, illnesses, and fatalities), <b>Accident Prevention</b> (proactively identifying and addressing potential hazards), and <b>Risk Management</b> (systematically evaluating, controlling, and mitigating risks)."},
+
+ {t:"Control measures",
+  q:"Scheduling hazardous tasks during low-activity hours is given as an example of which kind of control?",
+  o:["Engineering control",
+     "Personal protective equipment",
+     "Administrative control",
+     "Elimination"],
+  a:2,
+  why:"Control measures include <b>engineering controls (e.g., guardrails, scaffolding), administrative controls (e.g., scheduling hazardous tasks during low-activity hours), and personal protective equipment (PPE).</b> Changing <i>when</i> work is done is a procedural change, not a physical one."},
+
+ {t:"Broader benefits",
+  q:"Which set lists the three broader benefits of health and safety given in the lesson?",
+  o:["Lower insurance premiums, faster permits, and fewer inspections",
+     "Enhanced productivity, cost reduction, and reputation building",
+     "Shorter schedules, smaller crews, and reduced overtime",
+     "Higher bid prices, longer warranties, and union approval"],
+  a:1,
+  why:"<b>Enhanced Productivity</b> (less absenteeism from injuries and illnesses), <b>Cost Reduction</b> (avoiding medical expenses, legal liabilities, and project delays), and <b>Reputation Building</b> (building trust with clients, stakeholders, and employees)."},
+
+ {t:"Early practices",
+  q:"How does the lesson describe safety measures on construction sites in the 19th and early 20th centuries?",
+  o:["Proactive, built into designs before work began",
+     "Strictly enforced by national inspectors on every site",
+     "Driven mainly by international standards such as ISO",
+     "Reactive, addressing issues only after accidents occurred"],
+  a:3,
+  why:"In the early industry, worker safety was not a significant priority: there was a lack of safety awareness, economic pressure outweighed worker protection, and <b>safety measures were reactive, addressing issues only after accidents occurred.</b>"},
+
+ {t:"Labour movement",
+  q:"Which development does the lesson credit to the rise of labour movements in the late 19th and early 20th centuries?",
+  o:["The invention of the smart helmet",
+     "The introduction of worker compensation laws",
+     "Certification to ISO 45001",
+     "The use of drones for site inspections"],
+  a:1,
+  why:"Labour movements advocated for safer conditions. Key developments included <b>the introduction of worker compensation laws, ensuring financial protection for injured workers</b>, organized strikes and negotiations, and basic safety standards set through legislation."},
+
+ {t:"Formal SMS",
+  q:"Formalized safety management systems became a cornerstone in the mid-to-late 20th century. Which key components does the lesson list for them?",
+  o:["Detailed risk assessments, preventive measures, and systematic reporting and review of incidents",
+     "Wearable devices, drones, and artificial intelligence",
+     "Labour strikes, union negotiations, and compensation claims",
+     "Signage, barricades, and designated safety zones only"],
+  a:0,
+  why:"Comprehensive SMS <b>integrated safety practices into every aspect of project execution, from design to completion.</b> Key components: <b>detailed risk assessments, implementation of preventive measures, and systematic reporting and review of incidents.</b>"},
+
+ {t:"Technology",
+  q:"According to the lesson, how does Building Information Modeling (BIM) improve construction safety?",
+  o:["It monitors worker fatigue through sensors in vests",
+     "It replaces the need for site safety officers",
+     "It sends real-time alerts when a worker enters a hazard zone",
+     "Virtual simulations identify hazards in project designs before construction begins"],
+  a:3,
+  why:"<b>Building Information Modeling (BIM): Virtual simulations identify hazards in project designs before construction begins.</b> Fatigue monitoring and real-time alerts belong to wearable devices such as smart helmets and vests."},
+
+ {t:"ISO 45001",
+  q:"What does ISO 45001 set out?",
+  o:["Building code requirements for scaffolding design",
+     "Provincial rules for workers' compensation claims",
+     "Requirements for Occupational Health and Safety (OHS) management systems",
+     "Labour standards for union collective agreements"],
+  a:2,
+  why:"<b>This international standard outlines requirements for Occupational Health and Safety (OHS) management systems, emphasizing a proactive approach to preventing workplace injuries and illnesses.</b> Certification demonstrates commitment to global safety standards."},
+
+ {t:"Canadian bodies",
+  q:"Which organization does the lesson describe as offering resources and guidelines tailored to Canadian labour laws?",
+  o:["The Canadian Centre for Occupational Health and Safety (CCOHS)",
+     "The Occupational Safety and Health Administration (OSHA)",
+     "The Construction Industry Institute (CII)",
+     "The International Organization for Standardization (ISO)"],
+  a:0,
+  why:"<b>Canadian Centre for Occupational Health and Safety (CCOHS): CCOHS offers resources and guidelines tailored to Canadian labor laws, promoting safety awareness and compliance.</b> OSHA is the U.S. regulator; CII is an industry body that develops best-practice guidelines."},
+
+ {t:"Site-specific rules",
+  q:"Under the regulations governing site-specific risks, what do working-at-heights laws require?",
+  o:["Cave-in prevention and underground utility locates",
+     "Annual medical exams for all elevated workers",
+     "A minimum of two supervisors on every roof",
+     "Fall protection systems, training, and rescue plans"],
+  a:3,
+  why:"<b>Working at Heights: Laws require fall protection systems, training, and rescue plans for employees working at elevated positions.</b> Cave-in prevention and underground utility safety fall under excavation regulations."}
+ ]
+},
+{
+ id:"p1", n:"Lesson 2", title:"Hazard Identification &amp; Risk Assessment",
+ blurb:"Principles of hazard identification and risk assessment, common hazards in construction, and risk management strategies and controls.",
+ qs:[
+ {t:"Hazard sources",
+  q:"The systematic approach to hazard identification considers which sources of hazards?",
+  o:["Financial, contractual, legal, and schedule hazards",
+     "Only physical hazards that can be seen during a walkthrough",
+     "Physical, chemical, biological, ergonomic, and psychosocial hazards",
+     "Weather, traffic, and neighbourhood hazards"],
+  a:2,
+  why:"<b>A structured process is employed to ensure no potential hazard is overlooked. It considers various sources such as physical, chemical, biological, ergonomic, and psychosocial hazards.</b>"},
+
+ {t:"Tools",
+  q:"What is a Job Hazard Analysis (JHA)?",
+  o:["Breaking down specific tasks to identify potential risks at each step",
+     "A statistical model that assigns a dollar value to every injury",
+     "A yearly audit of a company's safety records by a regulator",
+     "A survey of workers' opinions about site management"],
+  a:0,
+  why:"<b>Job Hazard Analysis (JHA): Breaking down specific tasks to identify potential risks at each step.</b> Other tools listed are workplace walkthroughs, checklists, and incident reports and audits."},
+
+ {t:"Evaluating risk",
+  q:"When evaluating risks, what does the factor \"exposure\" estimate?",
+  o:["How likely the hazard is to occur under current conditions",
+     "The potential physical harm, financial loss, or environmental damage",
+     "The cost of the control measures needed",
+     "The frequency and duration of exposure to the hazard"],
+  a:3,
+  why:"Risks are evaluated on three factors: <b>Probability</b> (how likely the hazard is to occur), <b>Severity</b> (the potential impact), and <b>Exposure: estimating the frequency and duration of exposure to the hazard.</b>"},
+
+ {t:"Risk matrix",
+  q:"Using a risk matrix, how should a hazard with high likelihood and a severe consequence be ranked?",
+  o:["Lower priority",
+     "High priority",
+     "Medium priority, pending a second opinion",
+     "It is not ranked until an incident occurs"],
+  a:1,
+  why:"Risks are ranked on likelihood and severity so the most critical hazards are addressed first. <b>High likelihood + severe consequence = High priority. Low likelihood + minor consequence = Lower priority.</b>"},
+
+ {t:"Dynamic review",
+  q:"According to the lesson, when should a risk assessment be reviewed and updated?",
+  o:["Only once, before the project begins",
+     "Only when a regulator requests it",
+     "Regularly, especially when changes occur such as new machinery, procedures, or incidents",
+     "At the end of the project, as part of close-out"],
+  a:2,
+  why:"<b>Risk assessment is not a one-time process. It is reviewed and updated regularly, especially when changes occur in the workplace, such as new machinery, procedures, or incidents.</b>"},
+
+ {t:"Falls",
+  q:"Which hazard does the lesson identify as the leading cause of injuries and fatalities in construction?",
+  o:["Electrical shock",
+     "Exposure to silica dust",
+     "Struck-by vehicles",
+     "Falls"],
+  a:3,
+  why:"<b>Falls are the leading cause of injuries and fatalities in the construction industry.</b> Common risks are working at heights, unprotected edges, improper scaffolding, and inadequate fall protection."},
+
+ {t:"Hazardous substances",
+  q:"Which hazardous substance is generated by cutting, drilling, or grinding concrete and stone, and can cause an incurable lung disease?",
+  o:["Silica dust",
+     "Lead",
+     "Volatile organic compounds (VOCs)",
+     "Asbestos"],
+  a:0,
+  why:"<b>Silica Dust: Generated during activities like cutting, drilling, or grinding concrete and stone. Prolonged exposure can cause silicosis, an incurable lung disease, as well as lung cancer.</b> Asbestos is found in older buildings; lead in old paint or plumbing; VOCs in adhesives, paints, and solvents."},
+
+ {t:"Electrical",
+  q:"An electrician's drill has damaged insulation and is plugged into an ungrounded circuit. Which electrical hazard does the lesson say makes this potentially lethal?",
+  o:["Contact with live wires during installation",
+     "Lack of grounding",
+     "Using the tool near water",
+     "Overloaded scaffolding"],
+  a:1,
+  why:"<b>Lack of Grounding: Ungrounded electrical systems or tools can cause lethal shocks if insulation fails.</b> The other electrical hazards listed are contact with live wires, faulty equipment, and improper use of tools."},
+
+ {t:"Substitution",
+  q:"A painting contractor switches from solvent-based paint to water-based paint to cut harmful fumes. Which risk control is this?",
+  o:["Elimination",
+     "Administrative control",
+     "Personal protective equipment",
+     "Substitution"],
+  a:3,
+  why:"<b>When elimination is not feasible, substitution offers an alternative by replacing hazardous elements with less dangerous options</b> &mdash; for example, <b>using water-based paints instead of solvent-based ones to reduce exposure to harmful fumes.</b> The hazard is reduced, not removed."},
+
+ {t:"Administrative",
+  q:"Job rotation to limit repetitive strain injuries is an administrative control. What does the lesson say administrative controls do?",
+  o:["Completely remove the hazard",
+     "Provide the last line of defence worn by the worker",
+     "They do not remove the hazard but reduce exposure to it",
+     "Replace the hazard with a less dangerous option"],
+  a:2,
+  why:"Administrative controls <b>are procedural changes and work policies designed to minimize risk by influencing behavior and operational practices. They do not remove the hazard but reduce exposure to it.</b> Elimination removes the hazard; PPE is the last line of defence."}
+ ]
+},
+{
+ id:"p2", n:"Lesson 3", title:"Safety Planning &amp; Compliance",
+ blurb:"Developing a safety plan for construction projects, compliance with regulatory requirements, and safety documentation and record-keeping.",
+ qs:[
+ {t:"Objectives",
+  q:"Which of these is one of the lesson's examples of a clear, measurable safety objective?",
+  o:["Making the site feel safer for everyone",
+     "Ensuring 100% compliance with PPE requirements on site",
+     "Hiring the best safety officer available",
+     "Talking about safety more often"],
+  a:1,
+  why:"Objectives should be <b>clear and measurable</b>. Examples: <b>achieving zero fatalities throughout the project, reducing the number of recordable incidents by a specific percentage, and ensuring 100% compliance with PPE requirements on site.</b>"},
+
+ {t:"Hierarchy of controls",
+  q:"In the lesson's hierarchy of controls, installing barriers, guardrails, or ventilation systems is which level?",
+  o:["Substitution",
+     "Administrative controls",
+     "Personal protective equipment",
+     "Engineering controls"],
+  a:3,
+  why:"The hierarchy runs: <b>1. Elimination, 2. Substitution, 3. Engineering Controls: install barriers, guardrails, or ventilation systems, 4. Administrative Controls, 5. PPE.</b>"},
+
+ {t:"Emergency plan",
+  q:"Which three elements does the lesson say a site Emergency Response Plan (ERP) should include?",
+  o:["Evacuation procedures, incident response, and first aid readiness",
+     "Bid documents, permits, and insurance certificates",
+     "Toolbox talks, recognition programs, and suggestion boxes",
+     "Site layout, delivery schedule, and crane plan"],
+  a:0,
+  why:"A comprehensive ERP tailored to the site includes <b>Evacuation Procedures</b> (marked exits, assembly points, communication protocols), <b>Incident Response</b> (fires, falls, chemical spills, medical emergencies), and <b>First Aid Readiness</b>. Regular drills test and refine it."},
+
+ {t:"Responsibilities",
+  q:"Which of these is a duty the lesson assigns to the designated Safety Officer or safety team?",
+  o:["Approving the project budget",
+     "Negotiating subcontract prices",
+     "Serving as a point of contact for safety concerns or incidents",
+     "Issuing building permits for the site"],
+  a:2,
+  why:"The Safety Officer or team should <b>oversee the development, implementation, and enforcement of safety protocols; serve as a point of contact for safety concerns or incidents; and monitor compliance and document safety activities.</b>"},
+
+ {t:"Local regulations",
+  q:"How does the lesson describe occupational health and safety regulation in Canada?",
+  o:["Each province or territory has its own OHS regulations",
+     "OSHA sets one national standard for all of Canada",
+     "There are no binding rules, only voluntary guidelines",
+     "Only ISO 45001 applies to Canadian sites"],
+  a:0,
+  why:"<b>In Canada, each province or territory has its own occupational health and safety (OHS) regulations, such as the Occupational Health and Safety Act in Ontario or the Workers' Compensation Act in British Columbia.</b> OSHA is the U.S. body."},
+
+ {t:"Permits",
+  q:"According to the lesson, what can result from starting construction without the necessary permits?",
+  o:["Nothing, as long as the work passes final inspection",
+     "Significant legal and financial consequences, including fines or project shutdowns",
+     "Automatic extension of the project schedule",
+     "A requirement to retrain all workers"],
+  a:1,
+  why:"Permits ensure compliance with zoning laws, building codes, and environmental standards. <b>Failure to do so can result in significant legal and financial consequences, including fines or project shutdowns.</b>"},
+
+ {t:"Certifications",
+  q:"What should employers do about worker safety certifications, according to the lesson?",
+  o:["Accept any certification the worker says they hold",
+     "Check certifications only after an incident",
+     "Leave certification tracking to the provincial regulator",
+     "Track certifications and ensure they are valid before assigning workers to tasks"],
+  a:3,
+  why:"<b>Employers should establish a system to track worker certifications and ensure they are valid before assigning workers to specific tasks.</b> Examples include fall protection, scaffold safety, and heavy equipment operation."},
+
+ {t:"Enforcement",
+  q:"How does the lesson say disciplinary action for failing to follow safety guidelines should be handled?",
+  o:["Every breach should lead to immediate termination",
+     "Discipline should be avoided so that workers keep reporting",
+     "Clearly outlined, ranging from verbal warnings to suspension or termination depending on severity",
+     "Left to each worker's foreman to decide informally"],
+  a:2,
+  why:"<b>Disciplinary actions should be clearly outlined for employees who fail to follow safety guidelines. This can range from verbal warnings to suspension or termination, depending on the severity of the non-compliance.</b>"},
+
+ {t:"Incident reports",
+  q:"Besides describing what happened, what follow-up information should an incident report include?",
+  o:["The corrective actions taken to prevent recurrence",
+     "The worker's disciplinary history",
+     "The project's profit margin",
+     "The names of witnesses' family members"],
+  a:0,
+  why:"Each report records the nature of the incident, individuals involved, location, time, immediate response, and severity. <b>Follow-up Actions: Include a description of the corrective actions taken to prevent recurrence, such as updated safety protocols, new equipment, or employee retraining.</b>"},
+
+ {t:"Retention",
+  q:"What does a records retention policy specify?",
+  o:["Who is allowed to view incident reports",
+     "How long safety records must be kept and when they can be safely disposed of",
+     "Which records must be published on the company website",
+     "How many inspections must be done each month"],
+  a:1,
+  why:"<b>A retention policy specifies how long safety records must be kept and when they can be safely disposed of</b>, based on legal requirements or industry standards &mdash; e.g., incident reports may need to be kept for several years, training records for a shorter period."}
+ ]
+},
+{
+ id:"p3", n:"Lesson 4", title:"Safety Management Systems",
+ blurb:"Introduction to safety management systems (SMS), implementing an SMS in construction projects, and continuous improvement and monitoring of safety performance.",
+ qs:[
+ {t:"HIRA",
+  q:"In the key components of an SMS, what does HIRA stand for?",
+  o:["Health Inspection and Regulatory Audit",
+     "Hazard Insurance and Risk Allocation",
+     "High-risk Incident Response Assessment",
+     "Hazard Identification and Risk Assessment"],
+  a:3,
+  why:"<b>Hazard Identification and Risk Assessment (HIRA)</b> &mdash; identifying workplace hazards is a core element of SMS. By systematically assessing risks, organizations can prioritize their efforts to eliminate or mitigate threats."},
+
+ {t:"Safety culture",
+  q:"Under the SMS component \"Safety Culture and Leadership\", how is safety described?",
+  o:["As the safety officer's job alone",
+     "As a shared responsibility",
+     "As a cost to be minimized",
+     "As a matter for the regulator"],
+  a:1,
+  why:"<b>A robust SMS fosters a positive safety culture where safety is a shared responsibility. Leadership plays a key role by demonstrating commitment and prioritizing safety in decision-making.</b>"},
+
+ {t:"Benefits",
+  q:"The lesson lists cost savings as a benefit of implementing an SMS. Where do those savings come from?",
+  o:["Lower wages paid to safer workers",
+     "Skipping third-party inspections",
+     "Lower costs for medical expenses, compensation claims, and downtime",
+     "Buying cheaper personal protective equipment"],
+  a:2,
+  why:"<b>Reduced incidents translate to lower costs related to medical expenses, compensation claims, and downtime due to injuries or accidents.</b>"},
+
+ {t:"Planning",
+  q:"When does the lesson say the pre-construction safety review should take place?",
+  o:["During project design and planning phases",
+     "After the first recordable incident",
+     "At substantial completion",
+     "Once the site is fully mobilized"],
+  a:0,
+  why:"<b>Pre-Construction Safety Review: Conduct initial safety assessments during project design and planning phases to integrate safety considerations from the outset.</b>"},
+
+ {t:"Risk analysis tools",
+  q:"Which tool named in the lesson's risk analysis list is abbreviated FMEA?",
+  o:["Field Monitoring and Equipment Audit",
+     "Fall Mitigation and Emergency Access",
+     "Formal Method for Exposure Assessment",
+     "Failure Modes and Effects Analysis"],
+  a:3,
+  why:"<b>Risk Analysis: Use tools such as Job Hazard Analysis (JHA), Failure Modes and Effects Analysis (FMEA), or Risk Matrices to quantify and prioritize risks.</b>"},
+
+ {t:"Onboarding",
+  q:"Who does the lesson say must undergo a safety orientation before entering the site?",
+  o:["Only workers in high-risk trades",
+     "Only supervisors and foremen",
+     "All new hires, contractors, and visitors",
+     "Only workers without prior certifications"],
+  a:2,
+  why:"<b>Onboarding New Employees: Ensure all new hires, contractors, and visitors undergo a safety orientation before entering the site.</b>"},
+
+ {t:"Permit-to-work",
+  q:"For which kind of work does the lesson say permit-to-work systems should be implemented and monitored?",
+  o:["High-risk activities like confined space entry, hot work, or heavy lifting",
+     "All routine housekeeping tasks",
+     "Office and administrative work",
+     "Deliveries of materials to the site"],
+  a:0,
+  why:"<b>Permit-to-Work Systems: Implement and monitor permit systems for high-risk activities like confined space entry, hot work, or heavy lifting.</b>"},
+
+ {t:"Third-party inspections",
+  q:"Why does the lesson recommend third-party inspections?",
+  o:["They replace the need for internal inspections",
+     "External auditors verify adherence to standards and provide an unbiased perspective",
+     "They are required before every toolbox talk",
+     "They lower the cost of workers' compensation premiums automatically"],
+  a:1,
+  why:"<b>Third-Party Inspections: Engage external auditors to verify adherence to safety standards and provide an unbiased perspective.</b>"},
+
+ {t:"Monitoring",
+  q:"What is the purpose of behaviour-based safety observations?",
+  o:["To measure the SMS against regulatory benchmarks",
+     "To assess how safety protocols are being followed during routine tasks",
+     "To check equipment maintenance records",
+     "To decide which workers should be disciplined"],
+  a:1,
+  why:"<b>Observations: Implement behavior-based safety observations to assess how safety protocols are being followed during routine tasks.</b> Measuring against regulatory and organizational benchmarks is the role of audits."},
+
+ {t:"Safety metrics",
+  q:"Which of these does the lesson list as safety key performance indicators (KPIs)?",
+  o:["Bid win rate, gross margin, and overhead",
+     "Concrete strength, slump, and cure time",
+     "Accident rates, frequency of inspections, and compliance scores",
+     "Crew size, overtime hours, and payroll"],
+  a:2,
+  why:"<b>Safety Metrics: Use key performance indicators (KPIs) such as accident rates, frequency of inspections, and compliance scores to measure safety progress.</b>"}
+ ]
+},
+{
+ id:"p4", n:"Lesson 5", title:"Safety Leadership &amp; Communication",
+ blurb:"The role of leadership in promoting a safety culture, effective communication strategies for safety awareness, and training and empowering construction teams.",
+ qs:[
+ {t:"Setting expectations",
+  q:"When setting expectations, what should leaders clearly articulate about safety?",
+  o:["That safety takes precedence over production deadlines or cost-cutting measures",
+     "That safety is balanced equally against the schedule",
+     "That safety is mainly the responsibility of each worker",
+     "That safety rules can be relaxed when a project is behind"],
+  a:0,
+  why:"Leaders should be <b>clearly articulating that safety takes precedence over production deadlines or cost-cutting measures</b>, define measurable safety goals, and embed safety into operational policies and decision-making."},
+
+ {t:"Reporting",
+  q:"What kind of environment does the lesson say leaders should foster to encourage reporting?",
+  o:["One where the worker who reports a hazard must fix it",
+     "One where only supervisors can report hazards",
+     "An open, no-blame environment where workers report without fear of retribution",
+     "One where every report triggers a disciplinary review"],
+  a:2,
+  why:"<b>A cornerstone of a strong safety culture is fostering open communication and a no-blame environment.</b> Leaders should <b>promote a transparent system where workers can report hazards, near-misses, or unsafe practices without fear of retribution</b>, and provide multiple channels such as anonymous systems or hotlines."},
+
+ {t:"Recognition",
+  q:"Which of these is the lesson's example of a formal recognition program?",
+  o:["Mandatory overtime for safe crews",
+     "Posting the names of workers who had incidents",
+     "A quarterly disciplinary review",
+     "\"Safety Champion of the Month\""],
+  a:3,
+  why:"<b>Implement formal recognition programs, such as \"Safety Champion of the Month\" or team-based awards for achieving safety milestones.</b> Tangible rewards include bonuses, paid time off, or public acknowledgment."},
+
+ {t:"Safety meetings",
+  q:"Which type of safety meeting is a quick, informal gathering to review immediate risks and assign responsibilities?",
+  o:["Safety briefings",
+     "Daily huddles",
+     "Open forums",
+     "Toolbox talks"],
+  a:1,
+  why:"<b>Daily Huddles: Quick, informal gatherings to review immediate risks, assign responsibilities, and reinforce a culture of safety vigilance.</b> Toolbox talks are short, focused discussions before shifts; safety briefings are scheduled meetings that go deeper into site protocols."},
+
+ {t:"Clear messaging",
+  q:"Under \"Clear Messaging\", what does the lesson mean by actionable instructions?",
+  o:["Step-by-step guidance rather than general advice",
+     "Instructions written in full technical terminology",
+     "Messages that change wording each week to stay fresh",
+     "Instructions only given to supervisors"],
+  a:0,
+  why:"Clear messaging uses <b>Simplified Language</b>, <b>Consistency</b> of terminology, and <b>Actionable Instructions: provide step-by-step guidance rather than general advice to empower workers to act correctly.</b>"},
+
+ {t:"Visual aids",
+  q:"How does the lesson suggest using QR codes for safety communication?",
+  o:["To clock workers in and out of the site",
+     "To track PPE inventory",
+     "As interactive displays on signs that link to detailed safety videos or guidelines",
+     "To replace all printed signage"],
+  a:2,
+  why:"<b>Interactive Displays: Incorporate QR codes on signs that link to detailed safety videos or guidelines.</b> Other visual aids are site-specific signage and infographics."},
+
+ {t:"Multilingual",
+  q:"Where language barriers exist, which method does the lesson recommend for conveying safety messages without words?",
+  o:["Longer written manuals",
+     "Louder verbal instructions",
+     "Email bulletins",
+     "Pictograms using universally understood symbols"],
+  a:3,
+  why:"Multilingual communication includes translated materials, interpretation services, and <b>Pictograms: utilize universally understood symbols to convey safety messages where language barriers exist.</b>"},
+
+ {t:"Ongoing training",
+  q:"What does the lesson say about safety training under \"Ongoing Skill Development\"?",
+  o:["It should be completed once at hiring",
+     "It should not be a one-time event; regular refresher courses keep workers up to date",
+     "It is only needed when regulations change",
+     "It should be replaced by toolbox talks"],
+  a:1,
+  why:"<b>Safety training should not be a one-time event. Regular refresher courses ensure workers stay up-to-date with</b> updated safety regulations, advanced tools and techniques, and interactive learning such as simulations and virtual reality."},
+
+ {t:"Peer education",
+  q:"Which peer-to-peer initiative pairs seasoned professionals with less experienced team members for hands-on safety guidance?",
+  o:["Stop-work authority",
+     "Suggestion boxes",
+     "Third-party inspections",
+     "Mentorship programs"],
+  a:3,
+  why:"<b>Mentorship Programs: Pair seasoned professionals with less experienced team members for hands-on safety guidance.</b> The other peer-led initiative named is team-led toolbox talks."},
+
+ {t:"Proactivity",
+  q:"A labourer sees a trench being entered without shoring and halts the work. Which practice from the lesson allows this without fear of punishment?",
+  o:["Stop-work authority",
+     "A permit-to-work system",
+     "A retention policy",
+     "Job rotation"],
+  a:0,
+  why:"<b>Stop-Work Authority: Allow workers to pause unsafe practices or processes without fear of punishment or retaliation.</b> It sits alongside open communication channels and recognition programs as part of a proactive culture."}
+ ]
+},
+{
+ id:"p5", n:"Lesson 6", title:"Case Studies &amp; Best Practices",
+ blurb:"Analysis of real-world case studies in construction health and safety, best practices in managing specific safety challenges, and lessons learned and opportunities for improvement.",
+ qs:[
+ {t:"Case studies",
+  q:"What is the purpose of analysing real-world case studies in construction health and safety?",
+  o:["To assign blame to the workers involved in an incident",
+     "To compare the cost of different safety programs",
+     "To examine real incidents in construction projects to identify root causes of accidents or hazards",
+     "To decide which contractors to hire on the next project"],
+  a:2,
+  why:"<b>Purpose: To examine real incidents in construction projects to identify root causes of accidents or hazards.</b>"},
+
+ {t:"Scaffold collapse",
+  q:"In the lesson's example case of a scaffolding collapse on a high-rise site, what were the findings?",
+  o:["Lack of proper inspections, use of substandard materials, and inadequate training",
+     "High winds, heavy rain, and an earthquake",
+     "A crane strike, an electrical fire, and a gas leak",
+     "Too many workers, overtime hours, and a late delivery"],
+  a:0,
+  why:"<b>Findings: Lack of proper inspections, use of substandard materials, and inadequate training.</b>"},
+
+ {t:"Scaffold collapse",
+  q:"What was the outcome of the scaffolding collapse case study?",
+  o:["The contractor was banned from future high-rise projects",
+     "Scaffolding was replaced with ladders on every floor",
+     "Workers were moved to night shifts to reduce exposure",
+     "Enhanced inspection protocols, mandatory use of certified materials, and comprehensive worker training programs"],
+  a:3,
+  why:"<b>Outcome: Enhanced inspection protocols, mandatory use of certified materials, and comprehensive worker training programs.</b> Each outcome answers one of the three findings."},
+
+ {t:"Falls from heights",
+  q:"Which of these is a best practice the lesson gives for managing falls from heights?",
+  o:["Using spotters to guide workers along roof edges",
+     "Installation of guardrails and fall arrest systems",
+     "Implementing lockout/tagout procedures",
+     "Adopting predictive analytics software"],
+  a:1,
+  why:"Falls from heights: <b>use of proper PPE, including harnesses; installation of guardrails and fall arrest systems; and regular inspection and maintenance of ladders and scaffolding.</b>"},
+
+ {t:"Electrical safety",
+  q:"Which procedure does the lesson list as a best practice for electrical safety?",
+  o:["Permit-to-work for confined spaces",
+     "Job rotation",
+     "Lockout/tagout (LOTO)",
+     "Operator certification"],
+  a:2,
+  why:"Electrical safety: <b>implementing lockout/tagout (LOTO) procedures; ensuring equipment grounding and the use of GFCIs; and training workers to recognize electrical hazards.</b>"},
+
+ {t:"Electrical safety",
+  q:"In the lesson's electrical safety practices, what does GFCI stand for?",
+  o:["Ground Fault Circuit Interrupter",
+     "General Fire Control Indicator",
+     "Grounded Frame Current Isolator",
+     "Guarded Fixture Cable Insulation"],
+  a:0,
+  why:"<b>Ensuring equipment grounding and the use of GFCIs (Ground Fault Circuit Interrupters).</b>"},
+
+ {t:"Heavy machinery",
+  q:"An excavator has to work in a tight space between two buildings. Which best practice from the lesson applies?",
+  o:["Installing guardrails around the machine",
+     "Using multilingual signage",
+     "Ensuring the machine is grounded with a GFCI",
+     "Using spotters to assist in navigation in tight spaces"],
+  a:3,
+  why:"Heavy machinery operation: <b>providing operator certification and continuous skills assessment; using spotters to assist in navigation in tight spaces; and establishing clear communication protocols on-site.</b>"},
+
+ {t:"Proactive culture",
+  q:"What lesson about proactive safety culture does the lesson draw from the case studies?",
+  o:["Most incidents are caused by bad luck and cannot be prevented",
+     "Sites with a strong emphasis on preemptive safety measures experience fewer incidents",
+     "Safety culture matters less than modern equipment",
+     "Incidents fall only when fines increase"],
+  a:1,
+  why:"<b>Lesson: Sites with a strong emphasis on preemptive safety measures experience fewer incidents. Opportunity: Regular safety training and leadership engagement to foster a safety-first mindset.</b>"},
+
+ {t:"Communication gaps",
+  q:"Miscommunication often leads to avoidable accidents. What opportunity does the lesson identify to close communication gaps?",
+  o:["Holding fewer, longer safety meetings",
+     "Giving instructions only in writing",
+     "Utilizing multilingual signage and mobile communication apps",
+     "Limiting communication to supervisors"],
+  a:2,
+  why:"<b>Communication Gaps &mdash; Lesson: Miscommunication often leads to avoidable accidents. Opportunity: Utilize multilingual signage and mobile communication apps for effective information dissemination.</b>"},
+
+ {t:"Technology",
+  q:"Lack of modern technology can delay hazard identification. Which technologies does the lesson suggest adopting?",
+  o:["Paper checklists, clipboards, and notice boards",
+     "Drones for site monitoring, wearable safety devices, and predictive analytics software",
+     "Fax machines and pagers",
+     "Security cameras at the site gate only"],
+  a:1,
+  why:"<b>Technology Utilization &mdash; Opportunity: Adopt drones for site monitoring, wearable safety devices, and predictive analytics software to mitigate risks.</b>"}
+ ]
+},
+{
+ id:"p6", n:"Lesson 7", title:"Legal &amp; Regulatory Compliance",
+ blurb:"Legal responsibilities in construction health and safety, relevant legislation and regulations, and managing legal risks and liabilities.",
+ qs:[
+ {t:"Duty of care",
+  q:"Under the duty of care, who must employers, contractors, and workers protect?",
+  o:["Only their own direct employees",
+     "Only workers who have signed a safety agreement",
+     "Only members of the public outside the site fence",
+     "Employees, subcontractors, visitors, and anyone who may be affected by the work"],
+  a:3,
+  why:"Duty of care means employers, contractors, and workers are legally required to protect the health, safety, and welfare of others. <b>This extends not only to employees but also to subcontractors, visitors, and anyone who may be affected by the work on the site.</b>"},
+
+ {t:"Duty of care",
+  q:"Who does the lesson say has the primary responsibility for creating and maintaining a safe working environment?",
+  o:["Employers",
+     "Workers",
+     "Visitors",
+     "The building inspector"],
+  a:0,
+  why:"<b>Employers have the primary responsibility for creating and maintaining a safe working environment.</b> Contractors coordinate safety across teams; workers follow safety rules and help maintain a safe workplace."},
+
+ {t:"Worker's role",
+  q:"A worker notices a damaged guardrail. What does the lesson say the worker must do?",
+  o:["Fix it themselves before continuing work",
+     "Wait for the next scheduled inspection",
+     "Report it to their supervisor or health and safety representative immediately",
+     "Mention it at the end of the project"],
+  a:2,
+  why:"<b>Reporting Hazards: If workers notice any hazards or unsafe conditions on the job site, they must report them to their supervisor or health and safety representative immediately.</b> Failure to report can result in injury or legal consequences."},
+
+ {t:"Contractor's role",
+  q:"On a multi-contractor project, who is often tasked with coordinating safety efforts across all subcontractors?",
+  o:["Each subcontractor separately",
+     "The general contractor",
+     "The client's architect",
+     "The insurance company"],
+  a:1,
+  why:"<b>Providing Safety Coordination: In multi-contractor projects, the general contractor is often tasked with coordinating safety efforts across all subcontractors</b> and ensuring there is no overlap of responsibilities that could lead to safety gaps."},
+
+ {t:"Penalties",
+  q:"In extreme cases of gross negligence leading to a fatal accident, what penalty does the lesson say employers or contractors could face?",
+  o:["A verbal warning",
+     "A mandatory safety course only",
+     "A temporary reduction in insurance premiums",
+     "Criminal charges, including manslaughter or criminal negligence"],
+  a:3,
+  why:"Penalties include fines, project delays, licence revocation and legal actions. <b>Criminal Charges: In extreme cases, especially where there has been gross negligence leading to fatal accidents, employers or contractors could face criminal charges, including manslaughter or criminal negligence.</b>"},
+
+ {t:"OHSA",
+  q:"Under the Occupational Health and Safety Act (OHSA), which rights do workers have?",
+  o:["The right to refuse unsafe work and to be informed about potential hazards",
+     "The right to choose their own safety rules",
+     "The right to skip inspections",
+     "The right to work without PPE if they prefer"],
+  a:0,
+  why:"<b>Worker's Rights: Workers have the right to refuse unsafe work and to be informed about potential hazards.</b> They must also cooperate with safety protocols and report hazards to the employer."},
+
+ {t:"Safety standards",
+  q:"Which methods does the lesson say are necessary to support the walls of trenches and prevent cave-ins?",
+  o:["Guardrails and safety nets",
+     "Controlled demolition",
+     "Shoring and shielding",
+     "Respirators and hearing protection"],
+  a:2,
+  why:"<b>Excavation and Trenching: These activities require careful planning and execution to prevent cave-ins, which can lead to fatalities. Shoring and shielding methods are necessary to support walls of trenches.</b>"},
+
+ {t:"WHMIS",
+  q:"Under WHMIS, what does a Safety Data Sheet (SDS) provide?",
+  o:["A list of workers trained on the site",
+     "Detailed information on a material's properties, safe handling, first aid measures, and emergency procedures",
+     "The price and supplier of each material",
+     "The building permit number for the project"],
+  a:1,
+  why:"WHMIS is a Canadian national communication standard. It provides labels, worker training, and <b>Safety Data Sheets (SDS): detailed information on the properties of materials, how to handle them safely, first aid measures, and emergency procedures.</b>"},
+
+ {t:"Documentation",
+  q:"How does the lesson say well-kept documentation protects a company in a lawsuit or claim?",
+  o:["It allows the company to avoid all inspections",
+     "It replaces the need for insurance",
+     "It transfers liability to the workers",
+     "It serves as crucial evidence to defend against allegations of negligence or non-compliance"],
+  a:3,
+  why:"<b>Legal Protection: In case of lawsuits or claims, well-documented records can serve as crucial evidence to defend against allegations of negligence or non-compliance.</b> Key documents include training records, inspection checklists, maintenance logs, incident reports, and safety audits."},
+
+ {t:"Insurance",
+  q:"Which type of insurance covers claims related to property damage, personal injury, or negligence caused by the company?",
+  o:["Liability insurance",
+     "Workers' compensation insurance",
+     "Equipment warranty",
+     "Builder's risk bond"],
+  a:0,
+  why:"<b>Liability Insurance: Covers claims related to property damage, personal injury, or negligence caused by the company.</b> Workers' compensation insurance provides compensation for employees who suffer work-related injuries or illnesses."}
+ ]
+},
+{
+ id:"p7", n:"Lesson 8", title:"Project Management Integration",
+ blurb:"Integrating health and safety into project management processes, collaboration between safety professionals and project managers, and balancing safety objectives with deadlines and budgets.",
+ qs:[
+ {t:"Planning phase",
+  q:"During risk identification in the planning phase, fatigue and training deficiencies are examples of which kind of risk?",
+  o:["Environmental risks",
+     "Worker-related risks",
+     "Site-specific risks",
+     "Financial risks"],
+  a:1,
+  why:"Risk identification evaluates <b>environmental risks, site-specific risks, risks related to project activities (e.g., construction, machinery use, or handling hazardous materials), and worker-related risks (e.g., fatigue, training deficiencies).</b>"},
+
+ {t:"Planning phase",
+  q:"In the planning phase, what are safety protocols and standard operating procedures (SOPs) developed from?",
+  o:["The previous project's budget",
+     "The client's preferences",
+     "The identified risks",
+     "The workers' job titles"],
+  a:2,
+  why:"<b>Safety Protocol Development: Based on identified risks, safety protocols and standard operating procedures (SOPs) should be developed.</b> For heavy machinery, for example, the protocol covers training, equipment checks, and safety measures."},
+
+ {t:"Execution phase",
+  q:"Which activity belongs to the execution phase of integrating health and safety?",
+  o:["Compliance monitoring through regular site inspections, audits, and checks",
+     "Capturing lessons learned for future projects",
+     "Archiving all safety records",
+     "Setting the project's health and safety objectives"],
+  a:0,
+  why:"The execution phase covers <b>safety training and awareness, compliance monitoring (regular site inspections, audits, and checks), and emergency procedures.</b> Objectives are set in planning; lessons learned and archiving happen at closing."},
+
+ {t:"Monitoring phase",
+  q:"After an accident or near-miss, which method does the lesson say should be used to understand why the incident happened?",
+  o:["A risk matrix",
+     "A Gantt chart",
+     "A cost-benefit analysis",
+     "Root cause analysis"],
+  a:3,
+  why:"Incident Reporting and Investigation: the team investigates the cause, identifies failures in safety protocols, and implements corrective actions. <b>Root cause analysis should be used to understand why an incident happened and how processes can be improved.</b>"},
+
+ {t:"Closing phase",
+  q:"Where should the results of the comprehensive safety review at project close be documented?",
+  o:["In the next project's bid",
+     "In the project closure report",
+     "In the workers' personal files only",
+     "Nowhere; the review is verbal"],
+  a:1,
+  why:"<b>Safety Review and Documentation: As the project draws to a close, a comprehensive safety review should be conducted ... The results should be documented in the project closure report.</b>"},
+
+ {t:"Benefits",
+  q:"Under cost efficiency, which indirect costs of accidents does the lesson say integration helps avoid?",
+  o:["Medical expenses and workers' compensation",
+     "Insurance premiums and legal fees",
+     "Lost productivity and project delays",
+     "Equipment rental and fuel"],
+  a:2,
+  why:"<b>Cost Efficiency: Preventing accidents reduces the direct costs associated with workplace injuries, including medical expenses, workers' compensation, insurance premiums, and the indirect costs related to lost productivity and project delays.</b>"},
+
+ {t:"Collaboration",
+  q:"When aligning safety standards with project goals, what is the project manager's part of the collaboration?",
+  o:["Identifying every potential hazard alone",
+     "Conducting all safety audits personally",
+     "Writing the provincial OHS regulations",
+     "Integrating the safety measures into the project timeline, budget, and resource allocation"],
+  a:3,
+  why:"<b>The safety professional provides expertise in identifying potential hazards, assessing risks, and developing safety strategies ... the project manager ensures that these safety measures are integrated seamlessly into the project timeline, budget, and resource allocation.</b>"},
+
+ {t:"Resources",
+  q:"What does the lesson say can result from a lack of proper resource allocation for safety?",
+  o:["Poor compliance and an increased likelihood of accidents",
+     "Faster project completion",
+     "Lower insurance premiums",
+     "Higher worker morale"],
+  a:0,
+  why:"Project managers must set aside budget and time for training, inspections, and safety equipment. <b>A lack of proper resource allocation for safety can result in poor compliance and increase the likelihood of accidents.</b>"},
+
+ {t:"Cost-effective safety",
+  q:"Which safety measures does the lesson describe as non-negotiable because of their critical nature?",
+  o:["Recognition programs and safety bonuses",
+     "Ensuring the structural integrity of a building and maintaining proper fire safety",
+     "Using drones and wearable devices",
+     "Pre-assembled components"],
+  a:1,
+  why:"<b>Prioritize High-Risk Areas: Some safety measures are non-negotiable due to their critical nature, such as ensuring the structural integrity of a building or maintaining proper fire safety.</b> Less critical areas may allow more flexibility in cost and execution."},
+
+ {t:"Risk mitigation",
+  q:"Which risk mitigation strategies does the lesson give for balancing safety with deadlines and budgets?",
+  o:["Cutting training to save time",
+     "Removing safety audits from the schedule",
+     "Relying on one supplier to simplify ordering",
+     "Contingency planning, buffer times in project schedules, and diversifying suppliers or contractors"],
+  a:3,
+  why:"<b>Risk Mitigation Strategies: Implement measures like contingency planning, buffer times in project schedules, and diversifying suppliers or contractors.</b> This allows flexibility without compromising safety or budget."}
+ ]
+},
+{
+ id:"p8", n:"Lesson 9", title:"Emergency Preparedness &amp; Response",
+ blurb:"Developing emergency response plans for construction sites, training workers for emergency situations, and incident investigation and analysis.",
+ qs:[
+ {t:"Risk assessment",
+  q:"In the emergency risk assessment, which possible sources of fire does the lesson list?",
+  o:["Rain, snow, and wind",
+     "Trenches and excavations",
+     "Welding, hot work, or the presence of flammable materials",
+     "Ladders and scaffolding"],
+  a:2,
+  why:"<b>Fires: Possible sources include welding, hot work, or the presence of flammable materials. Assessing the fire risks at different stages of construction is critical.</b>"},
+
+ {t:"Site-specific plans",
+  q:"A large site has hundreds of workers. Which site-specific factor means it may need more emergency personnel and first aid kits?",
+  o:["Worker density",
+     "Access points",
+     "Hazardous zones",
+     "Building codes"],
+  a:0,
+  why:"<b>Worker Density: Sites with high worker density may need additional resources, such as more emergency personnel or first aid kits, and need to account for the movement of large numbers of people during evacuation.</b>"},
+
+ {t:"Assembly points",
+  q:"Where should evacuation assembly points be located?",
+  o:["Next to the fuel storage area",
+     "Inside the main building, on the ground floor",
+     "At the base of the tower crane",
+     "Away from the site, large enough for all workers, and safe from secondary hazards like fire or debris"],
+  a:3,
+  why:"<b>Assembly Points: Designate safe, easily accessible assembly points away from the construction site. These should be large enough to accommodate all workers and positioned so that workers are safe from potential secondary hazards, such as fire or debris.</b>"},
+
+ {t:"Evacuation roles",
+  q:"Why does the lesson say specific people should be assigned to check restrooms, break areas, and other non-obvious locations during an evacuation?",
+  o:["To lock those areas after everyone leaves",
+     "So that everyone is accounted for",
+     "To collect equipment left behind",
+     "To check for property damage"],
+  a:1,
+  why:"<b>Roles and Responsibilities: Assign specific roles for emergency evacuation, including personnel responsible for checking restrooms, break areas, or other non-obvious locations. Clear roles ensure everyone is accounted for.</b>"},
+
+ {t:"Communication",
+  q:"Whose job is it to manage communication during an emergency, so that workers are informed and information flows to emergency services?",
+  o:["Every worker equally",
+     "The nearest hospital",
+     "A designated coordinator",
+     "The site's security camera system"],
+  a:2,
+  why:"<b>Designated Coordinator: Assign a person responsible for managing communication during an emergency. This person ensures that all workers are informed, and that information flows to emergency services efficiently.</b>"},
+
+ {t:"Updating the plan",
+  q:"As more floors of a building are constructed, what does the lesson say the emergency plan must account for?",
+  o:["Vertical evacuation and emergency equipment at higher levels",
+     "Fewer first aid kits, since workers are spread out",
+     "A single evacuation route to save space",
+     "Nothing new; the original plan still applies"],
+  a:0,
+  why:"<b>Adapt to Changes: Adapt the plan in response to changes on-site ... For instance, as more floors of a building are constructed, the emergency plans will need to account for vertical evacuation and emergency equipment at higher levels.</b>"},
+
+ {t:"Simulation drills",
+  q:"How often does the lesson suggest conducting simulation drills to keep workers engaged and responsive?",
+  o:["Once, at the start of the project",
+     "Only after a real emergency",
+     "Every day before each shift",
+     "Regularly, for example quarterly or bi-annually"],
+  a:3,
+  why:"<b>Frequency: Regularly conducting drills (e.g., quarterly or bi-annually) keeps workers engaged and responsive under pressure.</b> A post-drill review then identifies areas for improvement."},
+
+ {t:"Role assignments",
+  q:"Which emergency role serves as the point of contact for emergency services and relays information from the scene to authorities?",
+  o:["Fire Warden",
+     "Emergency Liaison",
+     "First-Aid Responder",
+     "Evacuation Leader"],
+  a:1,
+  why:"<b>Emergency Liaison: Serves as the point of contact for emergency services and relays information from the scene to authorities.</b> The Fire Warden leads fire evacuation; the First-Aid Responder gives medical help; the Evacuation Leader moves everyone to assembly areas."},
+
+ {t:"Root cause tools",
+  q:"Which root cause analysis method asks \"Why?\" repeatedly, with each answer leading to the next question?",
+  o:["Fault Tree Analysis",
+     "Fishbone Diagram (Ishikawa)",
+     "The \"Five Whys\"",
+     "Risk matrix"],
+  a:2,
+  why:"<b>The \"Five Whys\": A method where the investigator asks \"Why?\" five times (or more) to identify the deeper cause of the problem.</b> Fault tree analysis maps causes in a structured diagram; the fishbone diagram groups factors such as people, processes, equipment, and environment."},
+
+ {t:"Initial response",
+  q:"After an incident, when may physical evidence be altered, moved, or destroyed?",
+  o:["Whenever the supervisor decides",
+     "Only when it is necessary to prevent further risk to safety",
+     "As soon as the photographs are taken",
+     "Once the injured worker has left the site"],
+  a:1,
+  why:"<b>Preserving Evidence: ... Evidence that may point to the cause of the incident should not be altered, moved, or destroyed unless it's necessary to prevent further risk to safety.</b>"}
+ ]
+}
+];
+
+/* ===================== render and scoring ===================== */
+const LET = ["a","b","c","d"];
+const state = LESSONS.map(L => new Array(L.qs.length).fill(null));
+const TOTAL = LESSONS.reduce((s,L) => s + L.qs.length, 0);
+
+function el(tag, cls, html){
+  const n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(html !== undefined) n.innerHTML = html;
+  return n;
+}
+
+const mount = document.getElementById("mount");
+let running = 0;
+
+LESSONS.forEach((L, li) => {
+  const head = el("div","part");
+  head.id = L.id;
+  head.appendChild(el("div","kicker", L.n + " &middot; " + L.qs.length + " marks"));
+  head.appendChild(el("h2", null, L.title));
+  head.appendChild(el("p", null, L.blurb));
+  mount.appendChild(head);
+
+  const list = el("div","qlist");
+  list.dataset.lesson = li;
+  L.qs.forEach((item, i) => {
+    const num = ++running;
+    const wrap = el("div","q");
+    const qh = el("div","q-head");
+    qh.appendChild(el("span","q-num", num + "."));
+    qh.appendChild(el("p","q-text", item.q));
+    if(item.t) qh.appendChild(el("span","q-tag", item.t));
+    wrap.appendChild(qh);
+
+    const ul = el("ul","opts");
+    item.o.forEach((opt, j) => {
+      const li2 = document.createElement("li");
+      const b = el("button","opt");
+      b.type = "button";
+      b.appendChild(el("span","l", LET[j] + ")"));
+      b.appendChild(el("span",null, opt));
+      b.addEventListener("click", () => {
+        if(state[li][i] !== null) return;
+        state[li][i] = j;
+        paint(li, i);
+        update();
+      });
+      li2.appendChild(b);
+      ul.appendChild(li2);
+    });
+    wrap.appendChild(ul);
+    wrap.appendChild(el("div","why","<b>Why:</b> " + item.why));
+    list.appendChild(wrap);
+  });
+  mount.appendChild(list);
+});
+
+const lists = [...document.querySelectorAll(".qlist")];
+
+function paint(li, i, reveal){
+  const item = LESSONS[li].qs[i];
+  const wrap = lists[li].children[i];
+  const picked = state[li][i];
+  if(!(reveal || picked !== null)) return;
+  wrap.querySelectorAll(".opt").forEach((b, j) => {
+    b.disabled = true;
+    b.classList.remove("correct","wrong");
+    if(j === item.a) b.classList.add("correct");
+    if(picked !== null && j === picked && j !== item.a) b.classList.add("wrong");
+  });
+  wrap.querySelector(".why").classList.add("show");
+}
+
+function scoreOf(li){
+  return state[li].reduce((s, pick, i) => s + (pick === LESSONS[li].qs[i].a ? 1 : 0), 0);
+}
+
+function update(){
+  let total = 0, answered = 0;
+  LESSONS.forEach((L, li) => {
+    const s = scoreOf(li);
+    total += s;
+    answered += state[li].filter(v => v !== null).length;
+    document.getElementById("t-" + li).textContent = s;
+  });
+  document.getElementById("t-all").textContent = total;
+  document.getElementById("bar").style.width = (answered / TOTAL * 100) + "%";
+
+  const done = document.getElementById("done");
+  if(answered === TOTAL){
+    done.classList.add("show");
+    const per = LESSONS.map((L, li) => `${scoreOf(li)}/${L.qs.length} on ${L.n}`).join(", ");
+    document.getElementById("done-line").innerHTML =
+      `You scored <b>${total} out of ${TOTAL}</b> (${Math.round(total/TOTAL*100)}%) — ${per}.`;
+  } else {
+    done.classList.remove("show");
+  }
+}
+
+document.getElementById("btn-show").addEventListener("click", () => {
+  LESSONS.forEach((L, li) => L.qs.forEach((_, i) => paint(li, i, true)));
+});
+
+document.getElementById("btn-reset").addEventListener("click", () => {
+  LESSONS.forEach((L, li) => {
+    state[li].fill(null);
+    [...lists[li].children].forEach(wrap => {
+      wrap.querySelectorAll(".opt").forEach(b => {
+        b.disabled = false;
+        b.classList.remove("correct","wrong");
+      });
+      wrap.querySelector(".why").classList.remove("show");
+    });
+  });
+  update();
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+
+update();
+</script>
+
+</body>
+</html>

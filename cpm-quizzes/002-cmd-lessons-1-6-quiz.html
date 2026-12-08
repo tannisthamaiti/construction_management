@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>002-CMD Computer Applications &mdash; Lessons 1&ndash;6 Quiz</title>
+<style>
+  :root{
+    --bg:#f4f6f8;
+    --card:#ffffff;
+    --ink:#1f2933;
+    --muted:#6b7683;
+    --line:#d9e0e6;
+    --accent:#0b6b6b;
+    --accent-soft:#e3f1f1;
+    --model:#1a5e2a;
+    --model-soft:#e9f6ec;
+    --expl:#274b8f;
+    --expl-soft:#eaf0fb;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+  }
+  header{
+    background:var(--accent);
+    color:#fff;
+    padding:28px 20px;
+    text-align:center;
+  }
+  header h1{margin:0 0 6px;font-size:1.5rem;}
+  header p{margin:2px 0;font-size:.9rem;opacity:.92;}
+  .wrap{max-width:900px;margin:0 auto;padding:24px 18px 60px;}
+  .intro{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:16px 20px;
+    margin-bottom:20px;
+    font-size:.92rem;
+  }
+  .intro b{color:var(--accent);}
+  .lesson-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+  .lesson-nav a{
+    text-decoration:none;
+    font-size:.82rem;
+    border:1px solid var(--accent);
+    color:var(--accent);
+    padding:5px 11px;
+    border-radius:20px;
+  }
+  .lesson-nav a:hover{background:var(--accent-soft);}
+  .controls{
+    position:sticky;top:0;z-index:10;
+    background:var(--bg);
+    padding:10px 0;
+    margin-bottom:16px;
+    display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+    border-bottom:1px solid var(--line);
+  }
+  .controls button{
+    border:1px solid var(--accent);
+    background:var(--accent);
+    color:#fff;
+    padding:8px 16px;
+    border-radius:6px;
+    font-size:.85rem;
+    cursor:pointer;
+  }
+  .controls button.secondary{background:#fff;color:var(--accent);}
+  .controls .score{margin-left:auto;font-weight:700;color:var(--accent);font-size:.9rem;}
+  footer{text-align:center;color:var(--muted);font-size:.82rem;padding:20px;}
+  .section-banner{
+    background:var(--accent);
+    color:#fff;
+    font-size:1.05rem;
+    font-weight:600;
+    padding:12px 16px;
+    border-radius:8px;
+    margin:30px 0 6px;
+    scroll-margin-top:60px;
+  }
+  .section-banner small{display:block;font-size:.8rem;font-weight:400;opacity:.9;margin-top:2px;}
+  .mcq{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:16px 20px;
+    margin-bottom:16px;
+    box-shadow:0 1px 2px rgba(0,0,0,.03);
+  }
+  .mcq-q{font-weight:600;margin-bottom:10px;}
+  .mcq-q .num{color:var(--accent);margin-right:6px;}
+  .opt{
+    display:block;
+    width:100%;
+    text-align:left;
+    border:1px solid var(--line);
+    background:#fbfcfd;
+    border-radius:7px;
+    padding:9px 13px;
+    margin-bottom:7px;
+    font-size:.93rem;
+    font-family:inherit;
+    color:var(--ink);
+    cursor:pointer;
+    transition:.12s;
+  }
+  .opt:hover:not(:disabled){background:#eef3f5;border-color:var(--accent);}
+  .opt:disabled{cursor:default;}
+  .opt.correct{background:var(--model-soft);border-color:var(--model);color:var(--model);font-weight:600;}
+  .opt.wrong{background:#fdecec;border-color:#c0392b;color:#c0392b;}
+  .opt .tick{float:right;font-weight:700;}
+  .mcq-feedback{font-size:.85rem;margin-top:6px;min-height:18px;font-weight:600;}
+  .mcq-feedback.right{color:var(--model);}
+  .mcq-feedback.miss{color:#c0392b;}
+  .mcq-expl{
+    display:none;
+    margin-top:10px;
+    background:var(--expl-soft);
+    border-left:4px solid var(--expl);
+    border-radius:8px;
+    padding:10px 14px;
+    font-size:.9rem;
+  }
+  .mcq-expl.show{display:block;}
+  .mcq-expl b{color:var(--expl);}
+</style>
+</head>
+<body>
+<style>.hub-back{max-width:1100px;margin:0 auto;padding:12px 16px;box-sizing:border-box;width:100%;font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;z-index:5}.hub-back a{color:inherit;opacity:.85;text-decoration:none;border-bottom:1px solid currentColor}.hub-back a:hover,.hub-back a:focus-visible{opacity:1}@media print{.hub-back{display:none}}</style>
+<nav class="hub-back" aria-label="Course hub"><a href="index.html">&larr; Back to course hub</a></nav>
+
+<header>
+  <h1>002-CMD, Lessons 1&ndash;6 Quiz</h1>
+  <p>Computer Applications &mdash; MS Office, MS Word, MS Excel, MS PowerPoint, MS Outlook, MS Publisher and OneNote</p>
+  <p>155 multiple-choice questions drawn directly from Lessons 1, 2, 3, 4, 5 and 6, each with a worked explanation</p>
+</header>
+
+<div class="wrap">
+  <div class="intro">
+    Every question on this page comes from the content of <b>Lesson 1 (MS Office)</b>, <b>Lesson 2 (MS Word)</b>,
+    <b>Lesson 3 (MS Excel)</b>, <b>Lesson 4 (MS PowerPoint)</b>, <b>Lesson 5 (MS Outlook)</b> and
+    <b>Lesson 6 (MS Publisher &amp; OneNote)</b> &mdash; nothing outside those six documents. Click an option to see whether it is right or wrong and read a
+    <b>Why</b> explanation. Your running score appears at the top right, and <b>Reset</b> clears every answer
+    so you can take the quiz again.
+    <div class="lesson-nav">
+      <a href="#L1A">1 &middot; Office Fundamentals</a>
+      <a href="#L1B">1 &middot; Online Collaboration</a>
+      <a href="#L1C">1 &middot; Graphics &amp; Formatting</a>
+      <a href="#L1D">1 &middot; Professional Correspondence</a>
+      <a href="#L2A">2 &middot; Word Basics</a>
+      <a href="#L2B">2 &middot; Enhancing Documents</a>
+      <a href="#L2C">2 &middot; Business Documents</a>
+      <a href="#L2D">2 &middot; Efficiency Tools</a>
+      <a href="#L3A">3 &middot; Excel Fundamentals</a>
+      <a href="#L3B">3 &middot; Data Manipulation</a>
+      <a href="#L3C">3 &middot; Visualization Skills</a>
+      <a href="#L4A">4 &middot; PowerPoint Functions</a>
+      <a href="#L4B">4 &middot; PowerPoint Capabilities</a>
+      <a href="#L4C">4 &middot; Compelling Slide Shows</a>
+      <a href="#L4D">4 &middot; Presentation Themes</a>
+      <a href="#L4E">4 &middot; Slide Content</a>
+      <a href="#L4F">4 &middot; Captivating Audiences</a>
+      <a href="#L5A">5 &middot; Outlook Essentials</a>
+      <a href="#L5B">5 &middot; Email Management</a>
+      <a href="#L5C">5 &middot; Advanced Functions</a>
+      <a href="#L5D">5 &middot; Time &amp; Personalization</a>
+      <a href="#L6A">6 &middot; Publisher &amp; OneNote</a>
+      <a href="#L6B">6 &middot; Publication &amp; Printing</a>
+      <a href="#L6C">6 &middot; Editing Mastery</a>
+      <a href="#L6D">6 &middot; Notes &amp; Sharing</a>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button onclick="resetQuiz()">Reset all answers</button>
+    <button class="secondary" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top</button>
+    <span class="score" id="score"></span>
+  </div>
+
+  <div id="quiz"></div>
+
+  <footer>002-CMD Computer Applications &mdash; practice quiz built from Lessons 1, 2, 3, 4, 5 and 6. Attempt each question before reading the explanation.</footer>
+</div>
+
+<script>
+const sections = [
+  {
+    id:"L1A",
+    title:"Lesson 1 &middot; Part 1 &mdash; Office Fundamentals",
+    subtitle:"The core applications, document creation, data management, presentation skills, workflow and file handling.",
+    mcqs:[
+      {q:"Which Microsoft Office application is described as a spreadsheet application used for data management, analysis and visualization?", opts:["Microsoft Word","Microsoft Excel","Microsoft PowerPoint","Microsoft Outlook"], correct:1,
+       expl:"<b>Excel</b> is the spreadsheet application, employed for budgets, financial models and managing numerical data. Word handles text-based documents, PowerPoint creates slideshows, and Outlook manages email."},
+      {q:"What is Microsoft Outlook primarily used for?", opts:["Email communication and managing personal information","Creating visually engaging slideshows","Desktop publishing and brochure design","Statistical analysis of numerical data"], correct:0,
+       expl:"Outlook is an <b>email client and personal information manager</b> &mdash; email communication plus managing calendars, tasks and contacts."},
+      {q:"How does the lesson define a memo?", opts:["A detailed external report on market research","A legally binding agreement between two parties","A concise internal document used for communication within an organization","A spreadsheet used to track expenses"], correct:2,
+       expl:"Memos are <b>concise internal documents</b>, used in Word to convey important information, announcements or updates to colleagues."},
+      {q:"What does Word's \"styles\" feature allow you to do?", opts:["Encrypt the document with a password","Convert the document into a spreadsheet","Automatically translate the document","Apply consistent formatting throughout a document"], correct:3,
+       expl:"Styles are <b>predefined sets of formatting</b> for headings, subheadings and body text. Using them ensures a uniform and professional look across the whole document."},
+      {q:"Which Excel tools does the lesson name as valuable for summarizing and visually representing complex data sets?", opts:["Macros and templates","PivotTables and charts","Headers and footers","Track Changes and comments"], correct:1,
+       expl:"<b>PivotTables and charts</b> summarize and visually represent complex data, aiding the identification of patterns and trends."},
+      {q:"The lesson gives \"=SUM(A1:A10)\" as an example of what?", opts:["A basic formula","A macro","A chart type","A conditional format"], correct:0,
+       expl:"Formulas are <b>mathematical expressions that perform calculations on cell values</b>. This one adds up the values in cells A1 to A10. Basic formulas cover arithmetic operations such as addition, subtraction, multiplication and division."},
+      {q:"Under Presentation Skills, what does \"visual consistency\" mean?", opts:["Using the same font size for every word on a slide","Repeating the same image on every slide","Ensuring a consistent look and feel across all slides","Avoiding the use of colour entirely"], correct:2,
+       expl:"Visual consistency means <b>a consistent look and feel across all slides</b> for a professional presentation, supported by typography and colour chosen to enhance readability and visual appeal."},
+      {q:"What is the stated benefit of learning keyboard shortcuts such as Ctrl+C?", opts:["They permanently change the document's formatting","They are required in order to save a file","They replace the need for templates","They allow commands to be executed without navigating through menus"], correct:3,
+       expl:"Shortcuts <b>execute commands without navigating through menus</b> &mdash; the lesson contrasts reaching for the mouse to copy text with simply pressing Ctrl+C. They also speed navigation (Alt+Tab) and editing (Ctrl+Z, Ctrl+Y)."},
+      {q:"How does the lesson describe macros?", opts:["Templates for slide design","Sequences of actions that can be triggered with a single command","A category of chart used in Excel","Microsoft's cloud storage service"], correct:1,
+       expl:"Macros are <b>sequences of actions triggered by a single command</b>, particularly useful for automating repetitive tasks such as complex calculations or formatting that must be applied consistently."},
+      {q:"According to the lesson, how is the confidentiality of Office documents maintained?", opts:["Through password protection and access permissions defining who can view, edit or share","By printing them and storing the paper copies","By emailing them to all staff for transparency","By converting them into image files"], correct:0,
+       expl:"<b>Password protection</b> restricts access to specific files, and administrators define <b>access permissions</b> specifying who can view, edit or share &mdash; granular control that aligns with organizational needs for confidentiality."},
+      {q:"Which two tools does the lesson name for creating automated workflows such as document approval?", opts:["OneNote and Publisher","Excel and Word","Microsoft SharePoint and Power Automate","Teams and Outlook"], correct:2,
+       expl:"<b>SharePoint and Power Automate</b> let users create automated workflows &mdash; for example a document that automatically moves through a predefined sequence of approval steps."}
+    ]
+  },
+  {
+    id:"L1B",
+    title:"Lesson 1 &middot; Part 2 &mdash; Online Collaborations and Files",
+    subtitle:"Weighing the pros and cons of working with Office files online.",
+    mcqs:[
+      {q:"Which of the following does the lesson list as a PRO of using Office files online?", opts:["Dependency on a stable internet connection","Subscription costs for advanced features","A learning curve for users new to the online interface","Automatic versioning that tracks changes and prevents version conflicts"], correct:3,
+       expl:"<b>Automatic versioning</b> is listed among the pros, together with easy recovery of previous file versions. Internet dependency, security concerns, the learning curve and subscription costs are all listed as cons."},
+      {q:"Which of the following does the lesson list as a CON of using Office files online?", opts:["Reduced storage dependency","Requiring a stable internet connection","Real-time collaboration regardless of physical location","Changes being saved instantly"], correct:1,
+       expl:"<b>Internet dependency</b> is a con &mdash; disruptions hinder real-time collaboration and access, and working offline can be challenging where connectivity is unreliable. The other three options are all listed as pros."},
+      {q:"Why does the lesson list \"reduced storage dependency\" as an advantage?", opts:["Because online storage eliminates the need for extensive local storage","Because files are automatically deleted after use","Because online files cannot be downloaded","Because it removes the need for any backups"], correct:0,
+       expl:"Online storage <b>eliminates the need for extensive local storage</b>, which particularly benefits users with limited disk space."}
+    ]
+  },
+  {
+    id:"L1C",
+    title:"Lesson 1 &middot; Part 3 &mdash; Graphics and Formatting",
+    subtitle:"Graphic tools across Word, Excel, PowerPoint, Publisher and OneNote, and how they integrate.",
+    mcqs:[
+      {q:"Which application does the lesson describe as designed for desktop publishing, with advanced layout and design features?", opts:["OneNote","PowerPoint","Publisher","Outlook"], correct:2,
+       expl:"<b>Publisher</b> is the desktop publishing application, giving precise control over layout, fonts and graphic elements for professional marketing materials such as brochures and newsletters."},
+      {q:"Beyond note-taking, what does the lesson say OneNote lets users do?", opts:["Build financial models","Compile program code","Host video conferences","Insert and annotate images, draw, and create multimedia notes"], correct:3,
+       expl:"OneNote supports <b>dynamic notebooks mixing text, images and drawings</b> for interactive, visual note-taking &mdash; for example collaboratively taking notes in a project meeting and sketching out ideas."},
+      {q:"Creating a branded template in Word with a set colour scheme and logo, then using it for PowerPoint presentations and Excel reports, illustrates which idea?", opts:["Version control","Integration across the Office suite for a consistent visual theme","Password protection","Automated approval workflows"], correct:1,
+       expl:"Graphic elements created in one Office application can be <b>seamlessly integrated into others</b>, maintaining a consistent visual theme and a unified, professional appearance across all documents."}
+    ]
+  },
+  {
+    id:"L1D",
+    title:"Lesson 1 &middot; Part 4 &mdash; Professional Correspondence",
+    subtitle:"Creating polished professional documents using Microsoft Office tools.",
+    mcqs:[
+      {q:"What do themes in Microsoft Office apply to a document?", opts:["A consistent visual style including colours, fonts and effects","A password and a set of access restrictions","Automatic spelling corrections","A fixed page count"], correct:0,
+       expl:"Themes apply <b>a consistent visual style &mdash; colours, fonts and effects &mdash; to the entire document</b>. Choosing a theme aligned with the organization's branding creates a polished and unified look."},
+      {q:"What does consistent formatting of tables and charts (borders, shading, font styles) ensure?", opts:["That the underlying data updates automatically","That the document prints more quickly","That they integrate seamlessly with the overall document design","That the file size is reduced"], correct:2,
+       expl:"Consistent formatting ensures tables and charts <b>integrate seamlessly with the overall document design</b>. Effective use of tables and charts organizes data logically and enhances the document's visual appeal."},
+      {q:"What does the lesson say about SmartArt graphics?", opts:["They convert documents into spreadsheets","They encrypt sensitive sections of a document","They automatically generate page numbers","They allow you to create visually engaging diagrams and flowcharts"], correct:3,
+       expl:"SmartArt in applications like PowerPoint and Word creates <b>visually engaging diagrams and flowcharts</b>; shapes and icons break up text and make information more digestible."}
+    ]
+  },
+  {
+    id:"L2A",
+    title:"Lesson 2 &middot; Part 1 &mdash; Word Basics and Processing",
+    subtitle:"The Word interface, document creation, text formatting, proofreading, saving and collaboration.",
+    mcqs:[
+      {q:"What does the lesson call the bar at the top of Word containing tabs such as Home, Insert and Page Layout?", opts:["The toolbar","The ribbon","The status bar","The navigation pane"], correct:1,
+       expl:"Word provides a user-friendly interface with a <b>ribbon</b> at the top containing tabs such as Home, Insert and Page Layout, laid out so users can access different functions easily."},
+      {q:"What does Word's autosave feature help prevent?", opts:["Unauthorized access to the file","Spelling and grammar errors","Data loss, by automatically saving changes at regular intervals","Incompatibility with other file formats"], correct:2,
+       expl:"The autosave feature <b>helps prevent data loss</b> by automatically saving changes at regular intervals."},
+      {q:"How does the lesson define word processing?", opts:["Simply typing text at speed","The conversion of documents into spreadsheets","The automated printing of documents in bulk","The creation, editing, formatting and manipulation of text documents using specialized software"], correct:3,
+       expl:"Word processing is <b>the creation, editing, formatting and manipulation of text documents</b> using specialized software such as Microsoft Word &mdash; and the lesson stresses it goes far beyond simple typing."},
+      {q:"Which automation feature does the lesson describe as handy for creating personalized documents in bulk?", opts:["Mail merge","Track Changes","Conditional formatting","Find and Replace"], correct:0,
+       expl:"<b>Mail merge</b> is named as the automation feature for producing personalized documents in bulk. Templates are the other automation feature listed, providing pre-designed structures that save time and keep a consistent look."},
+      {q:"In the lesson's process for adding text to a Word document, what comes immediately after opening the document?", opts:["Running a spell check","Positioning the cursor at the desired location","Saving the document","Applying a template"], correct:1,
+       expl:"The sequence given is: open the document, then <b>cursor placement</b> at the desired location, then typing, then formatting the text."},
+      {q:"Which export format does the lesson name to ensure compatibility with different systems when sharing a document?", opts:["ZIP","CSV","PDF","EXE"], correct:2,
+       expl:"Once a document is ready it can be printed or shared digitally, and export options in various formats &mdash; <b>PDF, for example</b> &mdash; ensure compatibility with different systems."}
+    ]
+  },
+  {
+    id:"L2B",
+    title:"Lesson 2 &middot; Part 2 &mdash; Enhancing Word Documents",
+    subtitle:"Formatting styles, graphics, page layout, headers and footers, lists, hyperlinks, tables and themes.",
+    mcqs:[
+      {q:"What does the lesson recommend for headings, to make them stand out?", opts:["Italics in a lighter colour","The same size as the body text","All capitals with no other formatting","A larger, bold font"], correct:3,
+       expl:"The examples given are <b>a larger, bold font for headings</b>, italics or a different colour to distinguish subheadings, and a standard font and size for body text so it stays easy to read."},
+      {q:"What is the stated purpose of headers and footers in a Word document?", opts:["To provide additional information at the top and bottom of each page, such as page numbers and titles","To store the document's password","To hold hidden comments left by reviewers","To set the document's margins"], correct:0,
+       expl:"Headers and footers <b>provide additional information at the top and bottom of each page</b> as a consistent element throughout &mdash; page numbers to help readers navigate, and the document title or chapter name for clarity."},
+      {q:"What do hyperlinks and cross-references do, according to the lesson?", opts:["Lock sections of the document against editing","Create connections within the document or link to external sources, enhancing navigation","Automatically number every paragraph","Convert text into images"], correct:1,
+       expl:"They <b>create connections within the document or to external sources</b>, enhancing navigation and providing extra context. Hyperlinks point to websites, documents or email addresses; cross-references point to related sections in the same document."},
+      {q:"What example does the lesson give for using a watermark?", opts:["Adding the author's signature to every page","Marking cells that fail a validation rule","Applying a \"Draft\" watermark to indicate the document is still being edited","Highlighting every spelling error"], correct:2,
+       expl:"Watermarks add customization and branding and can convey a document's status &mdash; the example given is a <b>\"Draft\" watermark</b> showing the document is still in the editing phase."},
+      {q:"What do document themes provide?", opts:["A record of every edit made to the document","An automatic translation of the document","A list of all hyperlinks in the document","A consistent set of design elements, including fonts and colours"], correct:3,
+       expl:"Themes provide <b>a consistent set of design elements &mdash; fonts and colours &mdash; maintaining a unified look</b> throughout the document, contributing to brand identity and visual cohesion."}
+    ]
+  },
+  {
+    id:"L2C",
+    title:"Lesson 2 &middot; Part 3 &mdash; Business Document Handling",
+    subtitle:"The business documents used in an office environment, and how documents are reviewed.",
+    mcqs:[
+      {q:"What is the stated purpose of a business letter?", opts:["To formally communicate with external entities, clients or partners","To communicate briefly within a single department","To record and process financial transactions","To collect standardized information from staff"], correct:0,
+       expl:"Business letters <b>formally communicate with external entities, clients or partners</b> &mdash; cover letters accompanying proposals, letters of inquiry to potential clients, and letters of introduction. Internal communication is what memos are for."},
+      {q:"What is the purpose of invoices and receipts?", opts:["To outline long-term business strategy","To document financial transactions and facilitate payment processes","To define legally binding terms between parties","To announce policy changes internally"], correct:1,
+       expl:"Invoices and receipts <b>document financial transactions and facilitate payment</b> &mdash; sales invoices detailing products or services and their costs, expense receipts for reimbursement, and payment confirmations."},
+      {q:"According to the lesson, what does a business plan set out?", opts:["The daily tasks assigned to each employee","The terms and conditions agreed between two parties","The goals, strategies and financial forecasts of a business","The results of a customer satisfaction survey"], correct:2,
+       expl:"Business plans <b>outline the goals, strategies and financial forecasts</b> of a business, for internal planning or external investment &mdash; startup plans, expansion plans and strategic plans."},
+      {q:"What is the stated purpose of forms?", opts:["To provide detailed analysis for informed decision-making","To communicate rules, guidelines and procedures","To visually present information to an audience","To collect standardized information efficiently"], correct:3,
+       expl:"Forms <b>collect standardized information efficiently</b> &mdash; employee information forms for onboarding, feedback forms for performance reviews, and order forms for streamlined sales. Policy documents are what communicate rules and guidelines."},
+      {q:"Under Reviewing Documents, what does fact-checking involve?", opts:["Verifying the accuracy of data, statistics and factual information against up-to-date, reliable sources","Confirming the document has a header and a footer","Checking that the file opens correctly on every device","Making sure all reviewers have signed off"], correct:0,
+       expl:"Fact-checking <b>verifies the accuracy of data, statistics and factual information</b>, ensuring the document aligns with the most up-to-date and reliable sources. Proofreading is the separate step that catches spelling, grammar and punctuation errors."}
+    ]
+  },
+  {
+    id:"L2D",
+    title:"Lesson 2 &middot; Part 4 &mdash; Office Efficiency Tools",
+    subtitle:"The role of memos in an organization, and sourcing templates from the internet.",
+    mcqs:[
+      {q:"Why does the lesson say memos serve as a communication channel?", opts:["They are faster to send than email","They provide a written trail and a tangible record of important information","They can only be read by senior management","They are automatically translated into other languages"], correct:1,
+       expl:"Memos serve as <b>a written trail of communication</b> within an organization, providing a tangible record. Unlike verbal communication, they offer a more structured and formal way to convey messages."},
+      {q:"Which of these is listed as a use of memos?", opts:["Filing the company's quarterly tax returns","Producing the annual financial statements","Communicating changes in legal requirements to ensure compliance","Designing marketing brochures"], correct:2,
+       expl:"Memos are used for <b>legal and compliance notices</b>, communicating changes in legal requirements so employees know their responsibilities. The lesson also lists official announcements, instructions and guidelines, documentation of decisions, internal reminders, and feedback and recognition."},
+      {q:"How does the lesson describe the \"time efficiency\" benefit of sourcing templates from the internet?", opts:["Templates open faster than blank documents","Templates automatically write your content for you","Templates remove the need to proofread","Instead of starting from scratch, you find templates that are already structured"], correct:3,
+       expl:"Time efficiency means that <b>instead of starting from scratch, you can find templates that are already structured</b>, saving valuable time."},
+      {q:"What does the lesson say about the adaptability of internet templates?", opts:["They are available for various software applications, not just Word","They work only in Microsoft Word","They cannot be edited once downloaded","They expire after a set period"], correct:0,
+       expl:"Templates are <b>available for various software applications, not just Word</b> &mdash; whether you use Microsoft Word, Google Docs or another platform, you can find templates compatible with your chosen tool."}
+    ]
+  },
+  {
+    id:"L3A",
+    title:"Lesson 3 &middot; Part 1 &mdash; Excel Fundamentals",
+    subtitle:"What Excel is, the Ribbon and worksheet structure, data entry, and building spreadsheets and workbooks.",
+    mcqs:[
+      {q:"How does the lesson define Microsoft Excel?", opts:["A desktop publishing program for brochures and newsletters","A robust spreadsheet program that operates on a grid system of rows and columns","An email client and personal information manager","A presentation program for building slideshows"], correct:1,
+       expl:"Excel is a <b>robust spreadsheet program developed by Microsoft</b>. It operates on a <b>grid system composed of rows and columns</b>, where users can input and manipulate data."},
+      {q:"What is Excel renowned for, according to the lesson?", opts:["Its computational power, statistical analysis capabilities, and simplifying complex data-related tasks","Its ability to compile and debug program code","Its video editing and animation tools","Its capacity to host online meetings"], correct:0,
+       expl:"The lesson credits Excel with <b>computational power, statistical analysis capabilities, and its role in simplifying complex data-related tasks</b>. Its ubiquity spans business, finance, education and research &mdash; a testament to its adaptability."},
+      {q:"What does the Ribbon Interface in Excel do?", opts:["Encrypts the workbook against unauthorised access","Converts spreadsheets into slideshows","Organizes commands into tabs, simplifying navigation","Automatically corrects formula errors"], correct:2,
+       expl:"The Ribbon Interface <b>organizes commands into tabs</b>, simplifying navigation and making features easily accessible. The lesson notes this user-friendly design accelerates the learning curve for new users."},
+      {q:"What does the lesson identify as the fundamental building blocks of Excel?", opts:["Charts, grouped into dashboards","Macros, grouped into modules","Formulas, grouped into libraries","Cells, organized into worksheets"], correct:3,
+       expl:"<b>Cells, organized into worksheets</b>, are the fundamental building blocks. This grid structure allows systematic data organization, with each worksheet acting as a canvas for specific data sets, and users can switch seamlessly between multiple worksheets within a workbook."},
+      {q:"Which data types does the lesson say Excel accommodates?", opts:["Text, numerical values, dates and more","Numerical values only","Text and images only","Dates and currency only"], correct:0,
+       expl:"Excel accommodates <b>various data types, including text, numerical values, dates, and more</b>. The lesson says this simplicity of data entry makes it an ideal platform for collecting and storing diverse information."},
+      {q:"In the lesson's worked example, what does the formula \"=SUM(Jan:Dec!B2)\" do?", opts:["Creates a chart from the January and December data","Validates that cell B2 contains a date","Sums the sales in cell B2 across the sheets from January to December","Sorts the monthly sheets into calendar order"], correct:2,
+       expl:"This illustrates <b>cell references and formulas</b> across sheets &mdash; where you have a sheet with monthly sales data and want the yearly total, the formula <b>sums the values in cell B2 from January through December</b>."},
+      {q:"In the survey example, what rule does data validation enforce?", opts:["It only allows entries between 1 and 5 in the satisfaction column","It rounds every response to the nearest whole number","It hides responses below a threshold","It converts responses into percentages"], correct:0,
+       expl:"For a survey with satisfaction responses ranging from 1 to 5, data validation sets a rule that <b>only allows entries between 1 and 5</b>. The lesson says this helps maintain data accuracy and consistency."},
+      {q:"When a workbook is shared with team members, what does the lesson say Excel does?", opts:["It locks the file so only one person may edit at a time","It merges all edits without recording their source","It tracks changes, showing who made each change and when","It emails a copy of the file to every collaborator"], correct:2,
+       expl:"As changes are made, Excel <b>tracks them, showing who made each change and when</b>. Team members can also leave comments on specific cells, facilitating communication within the Excel environment."}
+    ]
+  },
+  {
+    id:"L3B",
+    title:"Lesson 3 &middot; Part 2 &mdash; Data Manipulation",
+    subtitle:"Formulas and functions, nested and advanced functions, and applying statistics to charts.",
+    mcqs:[
+      {q:"According to the lesson, what does every Excel formula start with?", opts:["An equal sign (=)","A dollar sign ($)","A hash symbol (#)","An asterisk (*)"], correct:0,
+       expl:"A formula is <b>an equation that performs a calculation</b>. Formulas <b>start with an equal sign (=)</b> and can include a combination of numbers, cell references, operators and functions."},
+      {q:"How does the lesson define functions?", opts:["Charts that update automatically when data changes","Predefined formulas that simplify complex calculations","Rules that restrict what may be typed into a cell","Recorded sequences of keystrokes"], correct:1,
+       expl:"Functions are <b>predefined formulas that simplify complex calculations</b>. Excel has a vast library ranging from basic arithmetic to advanced statistical and financial functions, designed to perform specific tasks &mdash; saving time and reducing errors."},
+      {q:"Which three functions does the lesson introduce as commonly used?", opts:["NPV, IRR and PMT","IF, AND and OR","CONCAT, LEFT and RIGHT","SUM, AVERAGE and COUNT"], correct:3,
+       expl:"The lesson introduces <b>SUM, AVERAGE and COUNT</b> as commonly used functions, demonstrating their application in real-world scenarios &mdash; for instance, using SUM to total a column of sales figures."},
+      {q:"Which pairing does the lesson give as an example of nested functions?", opts:["SUM and COUNT, to total and tally in one step","IF and VLOOKUP, for dynamic decision-making based on specific criteria","NPV and IRR, for investment appraisal","MEAN and MEDIAN, for summarising a data set"], correct:1,
+       expl:"Nested functions combine multiple functions within a single formula to perform intricate calculations. The lesson's example is <b>using IF and VLOOKUP together for dynamic decision-making based on specific criteria</b>."},
+      {q:"What are VLOOKUP, HLOOKUP and INDEX-MATCH used for?", opts:["Formatting cells according to conditions","Producing charts from selected ranges","Data retrieval and analysis","Protecting a workbook with a password"], correct:2,
+       expl:"These functions are used for <b>data retrieval and analysis</b>, and the lesson calls them essential for efficiently handling large datasets."},
+      {q:"What do NPV and IRR stand for in the lesson's coverage of financial modeling?", opts:["Nominal Price Variance and Indexed Rate of Return","Net Portfolio Value and Internal Revenue Ratio","Net Present Value and Internal Rate of Return","New Project Valuation and Investment Risk Rating"], correct:2,
+       expl:"<b>NPV (Net Present Value)</b> and <b>IRR (Internal Rate of Return)</b> are described as crucial for financial modeling and decision-making, with significance in forecasting and investment analysis."},
+      {q:"Which statistical measures does the lesson suggest incorporating directly into charts?", opts:["Mean, median and standard deviation","Only the mean","Correlation coefficients only","Sample size and confidence interval"], correct:0,
+       expl:"The lesson shows how <b>mean, median, standard deviation and other statistical measures</b> can be incorporated directly into charts, providing context and helping the audience interpret the data more meaningfully."},
+      {q:"Why does the lesson stress data preparation before visualizing?", opts:["Because Excel refuses to chart unformatted data","Because cleaning and organizing data ensures the reliability of the visual representation","Because prepared data produces smaller files","Because charts cannot be edited once created"], correct:1,
+       expl:"Data preparation is <b>the foundation for accurate visualizations</b>. Cleaning and organizing data &mdash; handling outliers, missing data and other issues &mdash; ensures the <b>reliability of the visual representation</b>."}
+    ]
+  },
+  {
+    id:"L3C",
+    title:"Lesson 3 &middot; Part 3 &mdash; Visualization Skills",
+    subtitle:"Choosing and creating charts, enhancing them, and formatting and editing spreadsheets.",
+    mcqs:[
+      {q:"According to the lesson, what do scatter plots reveal?", opts:["Proportions of a whole","Relationships between variables","Changes in a single value over time","The ranking of categories"], correct:1,
+       expl:"<b>Scatter plots reveal relationships between variables</b>. The lesson pairs this with bar and column charts for comparing quantities, pie charts for illustrating proportions, and line charts for visualizing trends."},
+      {q:"Which chart type does the lesson recommend for showing trends over time?", opts:["Pie charts","Scatter plots","Line charts","Column charts"], correct:2,
+       expl:"<b>Line charts work well for showing trends over time</b>, bar charts are effective for comparisons, and pie charts can illustrate proportions. The lesson advises choosing based on the nature of your data and the story you want to tell."},
+      {q:"What are the steps the lesson gives for creating a chart in Excel?", opts:["Select your data, go to the \"Insert\" tab, and choose the chart type","Open the Formulas tab and enter =CHART()","Right-click a worksheet tab and pick \"New Chart\"","Export the data and rebuild it in PowerPoint"], correct:0,
+       expl:"The process is user-friendly: <b>select your data, navigate to the \"Insert\" tab, and choose the type of chart</b> that aligns with your data structure. Excel then generates a chart that can be customized and fine-tuned."},
+      {q:"What does the lesson mean by the \"dynamic updates\" nature of Excel charts?", opts:["Charts refresh only when the workbook is reopened","Charts automatically update when the underlying data changes","Charts rotate through several chart types automatically","Charts download fresh data from the internet"], correct:1,
+       expl:"Excel charts <b>automatically update when the underlying data changes</b>. The lesson says this real-time synchronization enhances the accuracy and relevance of visualizations."},
+      {q:"Which elements does the lesson say enhance a chart's readability?", opts:["Removing all text so the shapes speak for themselves","Using a different colour scheme for every chart","Clearly labeled axes, data points and titles","Maximising the number of data series shown"], correct:2,
+       expl:"<b>Clearly labeled axes, data points and titles enhance readability.</b> Consistent colour schemes and styles make charts visually cohesive, and annotations such as arrows or notes draw attention to critical elements."},
+      {q:"What does the \"AutoFit\" feature address?", opts:["Column widths and row heights","Which chart type best suits the data","The order in which worksheets appear","How many decimal places a number shows"], correct:0,
+       expl:"Under column and row adjustments, the lesson walks through manually adjusting <b>column widths and row heights</b> and introduces the convenience of <b>AutoFit</b>. Proper adjustments keep the spreadsheet easy to read and navigate."},
+      {q:"Which examples does the lesson give for setting up conditional formatting rules?", opts:["Merged headers and thick outer borders","Colour scales for numerical ranges, or icon sets for quick visual cues","Bold fonts for every heading row","Freezing the top row and first column"], correct:1,
+       expl:"Conditional formatting adds dynamic visual representation, making patterns and outliers easily discernible. The lesson's examples are <b>colour scales for numerical ranges</b> and <b>icon sets for quick visual cues</b>."},
+      {q:"Where does the lesson suggest merging cells is especially useful?", opts:["In formula columns, to reduce recalculation","In header sections, for headers and titles","In any cell containing a date","In columns that feed a chart"], correct:1,
+       expl:"Merging cells and using borders creates a more organized and visually appealing layout, <b>especially in header sections</b> &mdash; the lesson demonstrates merging cells for <b>headers and titles</b> alongside border styles that emphasize or separate sections."},
+      {q:"Under Track Changes and Comments, what does the lesson say collaborators can do with tracked changes?", opts:["Only view them, never alter them","Export them to a separate audit workbook","Accept or reject them","Convert them into conditional formatting rules"], correct:2,
+       expl:"The lesson walks through adding comments to cells, highlighting changes made by different collaborators, and <b>accepting or rejecting tracked changes</b> &mdash; collaborative features that facilitate effective communication and teamwork."}
+    ]
+  },
+  {
+    id:"L4A",
+    title:"Lesson 4 &middot; Part 1 &mdash; The Functions Available in PowerPoint",
+    subtitle:"Navigation and interface, slide creation and formatting, multimedia, animations, collaboration, master slides and presenter tools.",
+    mcqs:[
+      {q:"What does the lesson call \"the command center of PowerPoint\"?", opts:["The status bar","The ribbon, organized into tabs","The slide sorter","Presenter view"], correct:1,
+       expl:"<b>The ribbon is the command center of PowerPoint, organized into tabs</b>, with each tab holding a set of related tools. Understanding which tab to access for specific functions streamlines your workflow."},
+      {q:"Which two features does the lesson name for moving between slides efficiently and editing precisely?", opts:["The slide sorter view and the zoom feature","Track Changes and comments","Mail merge and templates","Alt text and colour contrast"], correct:0,
+       expl:"Under slide navigation the lesson says to learn how to move between slides efficiently, use the <b>slide sorter view</b>, and employ the <b>zoom feature for precise editing</b>."},
+      {q:"Why does the lesson say you should know how to choose and customize slide layouts?", opts:["Because layouts determine the file size of the presentation","Because only one layout may be used per presentation","Because different layouts cater to various content types and ensure your content is visually organized","Because the layout sets the order in which animations play"], correct:2,
+       expl:"<b>Different slide layouts cater to various content types.</b> Knowing how to choose and customize layouts <b>ensures your content is visually organized</b>."},
+      {q:"Which PowerPoint tool does the lesson name for advanced image adjustments?", opts:["SmartArt","The Format Painter","The Design Ideas pane","The Picture Tools options"], correct:3,
+       expl:"PowerPoint allows for easy insertion, resizing and formatting of images, and the lesson directs you to understand <b>the Picture Tools options for advanced adjustments</b>."},
+      {q:"Which four categories of animation does the lesson list?", opts:["Entrance, emphasis, exit and motion path","Fade, wipe, push and morph","Linear, radial, spiral and bounce","Entry, hover, click and release"], correct:0,
+       expl:"PowerPoint offers a range of animation effects for text and objects, and the lesson names the <b>entrance, emphasis, exit and motion path</b> animations."},
+      {q:"What does the lesson say smooth transitions between slides do?", opts:["Compress the presentation file","Enhance the overall flow of your presentation","Automatically advance to the next speaker note","Remove the need for animations"], correct:1,
+       expl:"<b>Smooth transitions between slides enhance the overall flow of your presentation.</b> The lesson encourages you to experiment with various transition styles and timings."},
+      {q:"What does real-time co-authoring allow?", opts:["Working on the same presentation simultaneously with others","Recording narration over each slide","Automatically translating the slides","Locking the presentation while you edit it"], correct:0,
+       expl:"If collaborating with others, <b>real-time co-authoring lets you work on the same presentation simultaneously</b>. The lesson pairs this with sharing options &mdash; traditional file sharing or cloud-based platforms like OneDrive or SharePoint."},
+      {q:"What do master slides control?", opts:["Which slides are visible in presenter view","The order in which slides appear","The overall design of your presentation","The playback of embedded video"], correct:2,
+       expl:"Master slides <b>control the overall design of your presentation</b>; you edit them to maintain a consistent theme. Templates &mdash; created or existing &mdash; ensure a cohesive design throughout."},
+      {q:"What three things does the lesson say presenter view provides?", opts:["A preview of upcoming slides, speaker notes and elapsed time","A word count, a slide count and a file size","The audience list, the venue details and the agenda","A spell check, a grammar check and a readability score"], correct:0,
+       expl:"Presenter view provides <b>a preview of upcoming slides, speaker notes, and elapsed time</b>, plus <b>annotation tools</b> for on-the-fly additions during the presentation."}
+    ]
+  },
+  {
+    id:"L4B",
+    title:"Lesson 4 &middot; Part 2 &mdash; PowerPoint's Capabilities",
+    subtitle:"Design options, interactive elements, data visualization, collaboration, integration with Office, and branding.",
+    mcqs:[
+      {q:"Under Multifaceted Design Options, what does the lesson say you are NOT confined to?", opts:["A single colour scheme","Simple text and images","One slide layout","A fixed number of slides"], correct:1,
+       expl:"PowerPoint provides a canvas where creativity knows no bounds &mdash; <b>you're not confined to simple text and images</b>. The lesson points to the extensive library of shapes, icons and images, and says animations and transitions turn a presentation into a <b>captivating visual narrative</b>."},
+      {q:"How does the lesson describe what hyperlinks contribute to a presentation?", opts:["They automatically cite sources at the end of the deck","They lock slides so they cannot be reordered","They connect slides, external documents or websites, creating a non-linear and engaging experience","They compress embedded media to reduce file size"], correct:2,
+       expl:"Hyperlinks <b>seamlessly connect slides, external documents, or websites, creating a non-linear and engaging experience</b>."},
+      {q:"What do buttons and triggers enable, according to the lesson?", opts:["Controlling the flow of information, making the presentation dynamic and responsive to audience interaction","Exporting the presentation as a video","Restricting who can open the file","Automatically generating speaker notes"], correct:0,
+       expl:"<b>Buttons and triggers enable you to control the flow of information</b>, making the presentation more dynamic and responsive to audience interaction."},
+      {q:"What does the SmartArt feature allow you to create?", opts:["Automatically narrated slides","Hierarchical diagrams, process flows and more","Password-protected sections","Live links to internet data feeds"], correct:1,
+       expl:"Under Data Visualization, the lesson says <b>SmartArt allows for the creation of hierarchical diagrams, process flows, and more</b>, enhancing understanding and adding a professional touch to your content."},
+      {q:"Which collaborative feature does the lesson say lets you track changes and revert to earlier iterations?", opts:["The slide sorter","Presenter view","The Picture Tools options","Version history"], correct:3,
+       expl:"Real-time editing and commenting facilitate communication among team members, and <b>the version history feature ensures that you can track changes and revert to earlier iterations if needed</b>."},
+      {q:"What does the lesson say embedding Excel tables into PowerPoint enables?", opts:["The inclusion of dynamic and up-to-date data","The automatic creation of speaker notes","Conversion of the presentation into a spreadsheet","Offline access to the presentation"], correct:0,
+       expl:"<b>Embedding Excel tables enables the inclusion of dynamic and up-to-date data.</b> Links to Word documents provide additional context or detailed information, and Outlook integration facilitates the inclusion of email correspondence."},
+      {q:"Under Customization for Branding, how does the lesson describe PowerPoint?", opts:["A replacement for a design agency","Not just a presentation tool, but a brand ambassador","A statistical analysis package","A substitute for a company website"], correct:1,
+       expl:"\"PowerPoint is <b>not just a presentation tool; it's a brand ambassador.</b>\" Customize templates to align with your brand's visual identity and establish consistent colour schemes, fonts and logos across all presentations &mdash; reinforcing brand recognition and projecting a polished, professional image."}
+    ]
+  },
+  {
+    id:"L4C",
+    title:"Lesson 4 &middot; Part 3 &mdash; Assembling a Visually Compelling Slide Show",
+    subtitle:"Visual impact, design principles, multimedia, slide flow, engaging content, interactivity, rehearsal, adaptability and accessibility.",
+    mcqs:[
+      {q:"Why does the lesson say visual elements are essential for effective communication?", opts:["Because they reduce the number of slides needed","Because human brains process visuals faster than text","Because text cannot be formatted on a slide","Because visuals are easier to email"], correct:1,
+       expl:"Images, graphics and charts have the power to enhance the overall impact of your message, and <b>human brains process visuals faster than text</b>, making them essential for effective communication."},
+      {q:"Under Audience Appeal, what does the lesson advise?", opts:["Use the same visuals for every audience for consistency","Avoid analysing the audience so the message stays neutral","Analyse your audience and tailor visuals to their interests and demographics","Let the audience choose the visuals in advance"], correct:2,
+       expl:"<b>Analyse your audience to determine their preferences and expectations</b>, then <b>tailor visuals to resonate with the interests and demographics of your audience</b> for maximum impact."},
+      {q:"What does the lesson say consistent colours, fonts and layouts across all slides create?", opts:["A professional and polished look, contributing to positive audience perception","A smaller presentation file","Faster slide transitions","An automatic table of contents"], correct:0,
+       expl:"Maintaining a cohesive design with consistent colours, fonts and layouts creates <b>a professional and polished look, contributing to a positive audience perception</b>."},
+      {q:"What does the design principle of simplicity guard against?", opts:["Using more than one image per slide","Overwhelming your audience with unnecessary details","Presenting to large audiences","Using any colour other than black and white"], correct:1,
+       expl:"Embrace simplicity <b>to avoid overwhelming your audience with unnecessary details</b>. Simple, clean visuals help convey your message clearly and keep the audience focused."},
+      {q:"What test does the lesson apply to images and graphics on a slide?", opts:["They must be original photographs","They should be relevant and contribute to the narrative rather than being decorative","They must fill the whole slide","They should always be placed on the left"], correct:1,
+       expl:"Select high-quality images and graphics that <b>directly support your content</b>, ensuring visuals are <b>relevant and contribute to the narrative rather than being decorative</b>."},
+      {q:"What caution does the lesson give about using videos?", opts:["Never use video in a business presentation","Use video only on the opening slide","Incorporate videos sparingly and purposefully, and check format and resolution compatibility","Convert every video into a series of still images"], correct:2,
+       expl:"<b>Incorporate videos sparingly and purposefully</b> to illustrate points or provide dynamic content, and <b>check the compatibility of video formats and resolution</b> to avoid technical issues during the presentation."},
+      {q:"Under Slide Structure and Flow, what does the lesson warn about animations?", opts:["Avoid excessive or distracting animations that could divert attention from your message","Apply the same animation to every element on every slide","Animations should only be used on charts","Animations must be timed to the second"], correct:0,
+       expl:"Use transitions and animations <b>judiciously</b> to add visual interest, and <b>avoid excessive or distracting animations that could divert attention from your message</b>. Slides themselves should follow a logical, intuitive sequence."},
+      {q:"Under Engaging Content, what does the lesson recommend to make a presentation more memorable?", opts:["Adding as much data as each slide will hold","Weaving a narrative, using anecdotes, examples and real-life scenarios","Reading the slides aloud word for word","Removing all charts and graphs"], correct:1,
+       expl:"<b>Weave a narrative throughout your presentation</b> to make it more engaging and memorable, using <b>anecdotes, examples and real-life scenarios</b> to connect with your audience emotionally."},
+      {q:"What does the lesson recommend under Rehearsal and Feedback?", opts:["Rehearse only once so the delivery stays spontaneous","Practise multiple times and share the presentation with colleagues for constructive feedback","Rehearse only the opening and closing slides","Ask the audience to rehearse with you"], correct:1,
+       expl:"<b>Practise your presentation multiple times</b> to ensure a smooth and confident delivery and familiarize yourself with the visual elements and their timing; then <b>share it with colleagues or peers to receive constructive feedback</b> and use that to refine both content and visuals."},
+      {q:"Under Adaptability, what does the lesson say about device compatibility?", opts:["Test your presentation on different devices and be ready to adjust visuals to the venue's technical specifications","Only ever present from your own laptop","Convert the presentation to images so no testing is needed","Device compatibility is handled automatically by PowerPoint"], correct:0,
+       expl:"<b>Test your presentation on different devices to ensure compatibility</b> and be prepared to <b>adjust visuals based on the technical specifications of the presentation venue</b>. The lesson also says to monitor audience reactions and adjust in real time if needed."},
+      {q:"Under Accessibility Considerations, what is alt text for?", opts:["Displaying a translated caption under each image","Making the presentation accessible to individuals with visual impairments","Storing the image's copyright information","Replacing images when the file is printed"], correct:1,
+       expl:"Provide <b>descriptive alt text for images to make your presentation accessible to individuals with visual impairments</b>, ensuring that everyone, regardless of abilities, can engage with the content."},
+      {q:"Why does the lesson tell you to check and adjust colour contrast?", opts:["To reduce ink usage when printing","To make the slides display faster","To meet accessibility standards so text and visuals are discernible for people with colour vision deficiencies","To match the projector's default palette"], correct:2,
+       expl:"<b>Check and adjust colour contrast to meet accessibility standards</b>, ensuring that <b>text and visuals are easily discernible for individuals with colour vision deficiencies</b>."}
+    ]
+  },
+  {
+    id:"L4D",
+    title:"Lesson 4 &middot; Part 4 &mdash; Presentation Themes for Impactful Design",
+    subtitle:"What themes are, choosing them, customizing them, consistency, adaptability, testing and accessibility.",
+    mcqs:[
+      {q:"How does the lesson define presentation themes?", opts:["Simply a background colour applied to the first slide","Not just visual templates &mdash; they set the overall tone, encompassing colour schemes, fonts, backgrounds and other stylistic elements","A saved list of the slides used in a previous deck","The speaker notes attached to each slide"], correct:1,
+       expl:"Presentation themes are <b>not just visual templates; they set the overall tone</b> for your presentation, encompassing <b>colour schemes, fonts, backgrounds and other stylistic elements</b>. A well-chosen theme provides a visual framework that enhances your message and makes it more memorable."},
+      {q:"What should the relationship be between a theme and your content?", opts:["The theme should complement and enhance your content rather than overshadow it","The theme should be chosen before the content exists and never revisited","The theme should be as visually dominant as possible","The theme should be unrelated to the content to add variety"], correct:0,
+       expl:"Under Content Alignment: <b>the theme should complement and enhance your content rather than overshadow it</b>. Align the theme with the message you want to convey to create a harmonious visual narrative &mdash; and choose one that resonates with your audience's sensibilities."},
+      {q:"Under Customization and Flexibility, what does the lesson suggest adjusting within a chosen theme?", opts:["The number of slides the theme permits","The file format the presentation is saved in","Colour accents, fonts and other design elements to match your specific style and needs","The order of the ribbon tabs"], correct:2,
+       expl:"Explore the customization options within the chosen theme to make it unique to your presentation, <b>adjusting colour accents, fonts and other design elements</b>. The lesson also says to leverage and customize the theme's various slide layouts."},
+      {q:"What does the lesson say about dynamic elements such as subtle animations or transitions in a theme?", opts:["They should be applied to every element for consistency","Use them judiciously to elevate the visual experience without distracting from the core content","They should be avoided entirely in professional themes","They only work on the title slide"], correct:1,
+       expl:"Dynamic elements can add an extra layer of engagement, but <b>use these elements judiciously to elevate the visual experience without distracting from the core content</b>."},
+      {q:"Under Adaptability to Content, what makes a theme \"versatile\"?", opts:["It uses only one font throughout","It can be applied to Word and Excel as well","It accommodates various types of content without sacrificing its visual appeal","It changes automatically depending on the audience"], correct:2,
+       expl:"<b>A versatile theme accommodates various types of content without sacrificing its visual appeal</b> &mdash; text, images, charts and multimedia elements alike. The lesson also suggests creating variations of your theme for different contexts or target demographics."},
+      {q:"What does the lesson advise doing before finalizing a theme?", opts:["Preview it on different slides and test it on various devices to identify compatibility issues","Print the entire deck in greyscale","Lock the theme so nobody can change it","Email the theme file to the whole organization"], correct:0,
+       expl:"<b>Before finalizing a theme, preview it on different slides</b> to ensure it works seamlessly with your content and <b>test the theme on various devices to identify any potential issues with compatibility</b>. Then seek feedback from colleagues, design experts or potential audience members."},
+      {q:"Under Accessibility Considerations for themes, what does the lesson recommend providing?", opts:["A printed handout instead of slides","Alternative themes or versions that prioritize accessibility","A theme with no colour at all","A separate presentation for each audience member"], correct:1,
+       expl:"Ensure the theme maintains sufficient colour contrast and prioritize readability, and <b>provide alternative themes or versions that prioritize accessibility</b> &mdash; inclusivity that ensures your presentation can be understood and appreciated by a diverse audience."}
+    ]
+  },
+  {
+    id:"L4E",
+    title:"Lesson 4 &middot; Part 5 &mdash; Populating Slides with Relevant Content",
+    subtitle:"Content relevance, clarity, media integration, consistency, storytelling, data presentation and interactivity.",
+    mcqs:[
+      {q:"What does the lesson say having clearly defined presentation goals does for you?", opts:["It guides the selection and organization of content on each slide","It fixes the number of slides you may use","It removes the need to consider the audience","It determines which theme PowerPoint applies"], correct:0,
+       expl:"Clearly articulate the purpose of your presentation and identify the key messages your audience should take away &mdash; <b>having clear goals will guide the selection and organization of content on each slide</b>. This pairs with an audience-centric approach that addresses their knowledge level and interests."},
+      {q:"What does establishing a \"visual hierarchy\" on a slide involve?", opts:["Placing the most important slide first","Emphasizing key points through formatting such as bold text, larger font sizes or contrasting colours","Ranking the audience by seniority","Numbering every bullet point"], correct:1,
+       expl:"Establish a visual hierarchy by <b>emphasizing key points through formatting</b> &mdash; <b>bold text, larger font sizes, or contrasting colours</b> &mdash; to guide the audience's attention to crucial information. The lesson pairs this with clear messaging: each slide's main takeaway should be immediately apparent."},
+      {q:"What does the lesson say about images used on slides?", opts:["They should be purely decorative to soften the content","They should not be purely decorative; they should enhance understanding and convey information effectively","They should always be stock photography","They should be added only after the presentation is rehearsed"], correct:1,
+       expl:"Select images and graphics that directly support the content of each slide: <b>images should not be purely decorative; they should enhance understanding and convey information effectively</b>. Multimedia should likewise be integrated judiciously and serve a specific purpose."},
+      {q:"What does \"text consistency\" mean in the lesson?", opts:["Using the same wording on each slide","Writing every slide in the same tense","Standardizing fonts, font sizes and text formatting for a uniform look","Limiting each slide to the same number of words"], correct:2,
+       expl:"<b>Standardize fonts, font sizes and text formatting for a uniform look.</b> Consistent text elements contribute to a polished and organized appearance, aiding audience comprehension &mdash; alongside visual consistency in colour schemes and background styles."},
+      {q:"Under Storytelling Techniques, what role should each individual slide play?", opts:["Each slide should stand alone and be independent of the others","Each slide should contribute to the overall story, leading the audience through a coherent journey","Each slide should introduce a new topic","Each slide should repeat the previous slide's message"], correct:1,
+       expl:"Organize your content in a logical sequence that follows a narrative flow: <b>each slide should contribute to the overall story, leading the audience through a compelling and coherent journey</b>. Engaging anecdotes and real-life examples make the information more memorable."},
+      {q:"Under Data Presentation, what does the lesson mean by \"interpretation guidance\"?", opts:["Providing clear guidance on how to interpret the data and why it supports your key messages","Adding a legend to every chart automatically","Letting the audience draw their own conclusions without comment","Publishing the raw data as an appendix"], correct:0,
+       expl:"<b>Provide clear guidance on how to interpret the data presented</b>, helping your audience understand the significance of the data and <b>how it supports the key messages</b> of your presentation. Visualizations must be accurate and directly relevant to the point being made."},
+      {q:"How does the lesson say feedback on your content should be used?", opts:["To decide whether to give the presentation at all","As a tool for continuous improvement, refining content for future presentations","Only to correct spelling errors","To assign blame for a poor reception"], correct:1,
+       expl:"Encourage feedback during or after the presentation to understand how well your content resonated, and <b>use feedback as a valuable tool for continuous improvement, refining your content for future presentations</b>."}
+    ]
+  },
+  {
+    id:"L4F",
+    title:"Lesson 4 &middot; Part 6 &mdash; Creating Presentations that Captivate your Audience",
+    subtitle:"Audience-centric content and language, visual design, storytelling, participation, varied formats, real-time interaction and confident delivery.",
+    mcqs:[
+      {q:"How does the lesson suggest you understand your audience's needs?", opts:["Assume they share your own preferences","Conduct surveys or gather data to understand their preferences and expectations","Ask them at the end of the presentation","Base the content on the last audience you presented to"], correct:1,
+       expl:"<b>Conduct surveys or gather data to understand your audience's preferences and expectations</b>, then tailor content to meet their specific needs. Prioritize content that holds significance for their daily lives or professional interests."},
+      {q:"Under Striking Visual Design, what does the lesson suggest?", opts:["Collaborate with a skilled graphic designer to create visually striking, professional-looking slides","Use the default template unchanged","Design every slide from a blank canvas yourself","Avoid images so the text carries the message"], correct:0,
+       expl:"<b>Collaborate with a skilled graphic designer</b> to create visually striking and professional-looking slides, ensuring the visual design aligns with your brand and enhances the overall aesthetic appeal."},
+      {q:"Which storytelling techniques does the lesson name for maintaining audience curiosity?", opts:["Repetition and summary","Bullet points and headings","Foreshadowing or surprise twists","Statistics and footnotes"], correct:2,
+       expl:"Craft a story arc with a clear introduction that builds tension or interest and concludes with a satisfying resolution, using techniques such as <b>foreshadowing or surprise twists</b> to maintain audience curiosity."},
+      {q:"Under Varied Content Formats, why does the lesson recommend mixing text, images, infographics and videos?", opts:["To make the file larger and more impressive","To cater to different learning preferences","Because PowerPoint requires at least one of each","To fill time in a long presentation"], correct:1,
+       expl:"Experiment with a mix of textual content, images, infographics and videos <b>to cater to different learning preferences</b>, choosing the formats that best convey each piece of information. Multimedia should break the monotony while still serving a purpose."},
+      {q:"Under Audience-Centric Language, what tone does the lesson recommend for your presentation script?", opts:["A formal, technical tone that demonstrates expertise","A conversational tone that invites the audience into a dialogue","A scripted tone read word for word","A neutral tone with no personal address"], correct:1,
+       expl:"Practise <b>a conversational tone</b> to create a friendly and approachable atmosphere, establishing a connection by <b>inviting the audience into a dialogue rather than presenting information in a one-sided manner</b>. Avoid unnecessary technical jargon unless relevant to their expertise."},
+      {q:"Which non-verbal cues does the lesson say to watch during the presentation?", opts:["Facial expressions and body language, to gauge audience engagement","The number of people taking notes","How many questions are asked at the end","The seating arrangement in the room"], correct:0,
+       expl:"Pay attention to non-verbal cues such as <b>facial expressions and body language, to gauge audience engagement</b>, and adjust your presentation style or content based on those cues to maintain a connection."},
+      {q:"What are \"visual anchors\", according to the lesson?", opts:["The fixed elements of the slide master","Recurring themes or memorable images that act as mental cues for key concepts","Pinned comments left by collaborators","The margins that keep content aligned"], correct:1,
+       expl:"Introduce visual anchors &mdash; <b>recurring themes or memorable images that act as mental cues for key concepts</b>. These elements serve as memory aids, reinforcing the core messages of your presentation, alongside reiterating clear key messages in concise, memorable phrases."},
+      {q:"Under Preparation and Confidence, what does the lesson say your rehearsals should cover?", opts:["Only the opening and the conclusion","Only the content, since delivery is instinctive","Not only the content but also the delivery and pacing of your presentation","Only the sections involving multimedia"], correct:2,
+       expl:"<b>Practise not only the content but also the delivery and pacing</b> of your presentation. Familiarity with your material allows you to speak with confidence, and confident body language &mdash; posture, gestures and eye contact &mdash; establishes credibility and captures attention."}
+    ]
+  },
+  {
+    id:"L5A",
+    title:"Lesson 5 &middot; Part 1 &mdash; Outlook Essentials",
+    subtitle:"What Outlook is, the calendar and collaboration tools, security, and everyday email functions.",
+    mcqs:[
+      {q:"How does the lesson define Microsoft Outlook?", opts:["A spreadsheet program for data analysis","A desktop publishing tool for brochures","A presentation program for building slideshows","A multifaceted personal information manager integrating email, calendar, contacts and tasks into a unified platform"], correct:3,
+       expl:"Outlook is a <b>personal information manager</b> that brings <b>email, calendar, contacts and tasks</b> into one platform."},
+      {q:"What benefit does the lesson attribute to Outlook's centralized calendar?", opts:["It removes the need for email entirely","It automatically writes the meeting minutes","Effective time management, reducing scheduling conflicts and enhancing productivity","It hides your availability from colleagues"], correct:2,
+       expl:"A centralized calendar supports <b>effective time management, fewer scheduling conflicts and greater productivity</b>."},
+      {q:"Which three collaboration tools does the lesson name in Outlook?", opts:["Track Changes, comments and version history","Mail merge, templates and macros","PivotTables, charts and slicers","Shared calendars, meeting invitations and group emails"], correct:3,
+       expl:"Outlook enables collaboration through <b>shared calendars, meeting invitations and group emails</b>."},
+      {q:"Which security features does the lesson say Outlook includes?", opts:["Two-factor authentication and biometrics","Spam filtering and encryption","Automatic backup and restore","Password-protected attachments only"], correct:1,
+       expl:"Outlook's security features are <b>spam filtering and encryption</b>, keeping communication safe and sensitive information confidential."},
+      {q:"What is the purpose of flagging emails and marking them with priority levels?", opts:["To delete them automatically after a set period","To move them into the Junk Email folder","To hide them from other users","To ensure crucial messages are addressed promptly, aiding task management and prioritisation"], correct:3,
+       expl:"Flagging and priority marking <b>ensure crucial messages are addressed promptly</b>, supporting prioritisation inside the inbox."}
+    ]
+  },
+  {
+    id:"L5B",
+    title:"Lesson 5 &middot; Part 2 &mdash; Email Management",
+    subtitle:"Screening junk email, user control over filtering, and adding a sender to your contacts.",
+    mcqs:[
+      {q:"What does the lesson say happens to Outlook's spam filtering system over time?", opts:["It must be manually reconfigured each month","It becomes less accurate as the mailbox grows","It evolves, adapting to new spam patterns and enhancing its effectiveness","It stops working on external senders"], correct:2,
+       expl:"The filtering system <b>evolves over time, adapting to new spam patterns</b> and becoming more effective."},
+      {q:"What does designating an email address or domain as \"safe\" do?", opts:["Deletes messages from that sender after reading","Forwards those emails to a colleague","Marks those emails as high priority automatically","Ensures emails from that source are never flagged as junk"], correct:3,
+       expl:"Safe senders and domains are <b>never flagged as junk</b>, giving personalised control over screening."},
+      {q:"What does Outlook's phishing protection do?", opts:["Identifies and blocks deceptive emails attempting to extract sensitive information","Encrypts every outgoing message by default","Blocks all emails that contain attachments","Deletes messages from unknown domains automatically"], correct:0,
+       expl:"Phishing protection <b>identifies and blocks deceptive emails</b> that try to extract sensitive information."},
+      {q:"What does adjusting Outlook's filtering level let users control?", opts:["How many emails the inbox can hold","How quickly emails are delivered","Which folders appear in the navigation bar","The balance between security and potentially filtering out legitimate emails"], correct:3,
+       expl:"Adjustable filtering levels control <b>the balance between security and the risk of filtering out legitimate email</b>."},
+      {q:"In the lesson's steps for adding a sender to your contacts, what comes immediately after opening the email?", opts:["Forward the email to yourself","Right-click the subject line","Hover over the sender's name to activate a pop-up","Open the People module and type the address manually"], correct:2,
+       expl:"<b>Hover over the sender's name</b> to open the pop-up, then choose \"Add to Contacts\", complete the details and save."}
+    ]
+  },
+  {
+    id:"L5C",
+    title:"Lesson 5 &middot; Part 3 &mdash; Advanced Functions",
+    subtitle:"Key mailing functions, delivery and tracking options, templates, conversation view and search.",
+    mcqs:[
+      {q:"What do read receipts allow you to do?", opts:["Confirm the email was free of spelling errors","Recall an email after sending it","Prevent recipients from forwarding the email","Receive notifications when recipients open your emails"], correct:3,
+       expl:"Read receipts <b>notify you when a recipient opens your email</b>, useful for tracking engagement on important messages."},
+      {q:"Why does the lesson say the delivery options feature is valuable?", opts:["It compresses large attachments automatically","It translates emails into the recipient's language","Scheduling emails for later delivery ensures they reach recipients at the most opportune times","It guarantees the email bypasses spam filters"], correct:2,
+       expl:"Scheduling later delivery gets email to recipients <b>at the most opportune time</b>, valuable for global or time-sensitive messages."},
+      {q:"What does the lesson say email templates are for?", opts:["Preventing recipients from replying","Encrypting recurring messages","Archiving old correspondence","Saving time on recurring messages"], correct:3,
+       expl:"<b>Templates save time on recurring messages</b>, and Outlook also lets you create and customise professional signatures."},
+      {q:"What does Outlook's conversation view do?", opts:["Groups related emails together, providing a coherent way to follow threads and discussions","Displays emails along a calendar timeline","Converts email threads into meeting requests","Shows only unread messages"], correct:0,
+       expl:"Conversation view <b>groups related emails</b> so threads and discussions stay coherent and organised."},
+      {q:"What do filters and rules do in Outlook?", opts:["Permanently delete emails older than a year","Encrypt incoming attachments","Automatically organise incoming emails based on predefined criteria","Schedule outgoing emails for later delivery"], correct:2,
+       expl:"Filters and rules <b>automatically organise incoming email against predefined criteria</b>, contributing to a tidier inbox."}
+    ]
+  },
+  {
+    id:"L5D",
+    title:"Lesson 5 &middot; Part 4 &mdash; Time and Personalization",
+    subtitle:"Scheduling appointments, tracking responses, and customizing the navigation bar and interface.",
+    mcqs:[
+      {q:"Which details does the lesson say to provide when entering appointment details?", opts:["Only the subject line","The attendees' job titles","The meeting agenda and minutes","The subject, location and duration, with reminders set as needed"], correct:3,
+       expl:"Provide the <b>subject, location and duration</b>, and set <b>reminders</b> so the engagement is not missed."},
+      {q:"What does acceptance tracking show for an appointment with attendees?", opts:["How long each attendee spent reading the invitation","Which attendees are currently online","Who has accepted, declined or tentatively accepted the invitation","The attendees' other calendar commitments"], correct:2,
+       expl:"Outlook <b>tracks responses, showing who accepted, declined or tentatively accepted</b>."},
+      {q:"How does the lesson say you open the customization options for the navigation bar?", opts:["Double-click the Mail icon","Press Ctrl+N","Open the File menu and choose Export","Right-click any empty space in the bar and choose \"Navigation Options\""], correct:3,
+       expl:"<b>Right-click empty space on the navigation bar</b> and select <b>\"Navigation Options\"</b> to manage and personalise it."},
+      {q:"How does the lesson say you rearrange the modules on the navigation bar?", opts:["Rename them so they sort alphabetically","Delete and re-add them in the desired order","Use the View tab's sort command","Drag and drop them into the desired order"], correct:3,
+       expl:"<b>Drag and drop modules to reorder them</b>, keeping frequently used ones at the top for efficient navigation."},
+      {q:"Beyond modules, how does the lesson say users can personalise the Outlook interface?", opts:["By rewriting the ribbon in code","By installing third-party skins","By choosing themes, colour schemes and display settings","By changing the mailbox storage location"], correct:2,
+       expl:"Users personalise the interface by <b>choosing themes, colour schemes and display settings</b> for a more enjoyable experience."}
+    ]
+  },
+  {
+    id:"L6A",
+    title:"Lesson 6 &middot; Part 1 &mdash; Introduction to Publisher and OneNote",
+    subtitle:"What each application is for, Publisher's design strengths, OneNote's notebook structure, and creating a new notebook.",
+    mcqs:[
+      {q:"How does the lesson describe Microsoft Publisher?", opts:["A note-taking application for capturing thoughts and ideas","A desktop publishing application for creating professional-looking publications such as flyers, brochures and newsletters","A spreadsheet application for analysing numerical data","An email and calendar application"], correct:1,
+       expl:"Publisher is a <b>desktop publishing application</b> that lets users create a wide range of professional-looking publications &mdash; flyers, brochures, newsletters and more &mdash; through a friendly interface of templates and design tools."},
+      {q:"How does the lesson describe Microsoft OneNote?", opts:["A versatile note-taking application that captures and organises information in a digital notebook format","A page-layout tool for printed marketing material","A database application for storing structured records","A video editing application"], correct:0,
+       expl:"OneNote is a <b>versatile note-taking application</b> that captures and organises thoughts, ideas and information in a <b>digital notebook format</b>, using notebooks, sections and pages."},
+      {q:"Which colour mode does the lesson associate with Publisher's Print and Digital Output capability &mdash; that is, what does that capability actually ensure?", opts:["That publications are automatically uploaded to OneDrive","That the final output meets the desired quality standards for professional printing or digital sharing","That all text is converted to outlines","That the file is compressed to the smallest possible size"], correct:1,
+       expl:"Publisher supports both printed copies and digital versions, ensuring <b>the final output meets the desired quality standards</b> for professional printing or digital sharing."},
+      {q:"According to the lesson, what is the three-level hierarchy OneNote uses to organise information?", opts:["Files, folders and subfolders","Workbooks, worksheets and cells","Notebooks, sections and pages","Projects, tasks and subtasks"], correct:2,
+       expl:"OneNote is centred on <b>notebooks</b>, which are organised into <b>sections</b> (like dividers in a physical notebook) and <b>pages</b> (where you jot down the actual notes)."},
+      {q:"In the lesson's steps for creating a new notebook, what happens after you choose \"New\" and then \"Notebook\" from the File menu?", opts:["OneNote immediately prints a blank page","You are prompted to name the notebook and choose a storage location such as OneDrive or your local device","The notebook is automatically shared with your whole team","You must select a template from the Publisher gallery"], correct:1,
+       expl:"After File &rarr; New &rarr; Notebook, you are <b>prompted to name your notebook and choose a storage location</b>, such as OneDrive or the local device."}
+    ]
+  },
+  {
+    id:"L6B",
+    title:"Lesson 6 &middot; Part 2 &mdash; Publication and Printing",
+    subtitle:"Preparing a Publisher file for photo centre printing, and sharing OneNote notes with people who do not have OneNote.",
+    mcqs:[
+      {q:"Which colour mode does the lesson say to set a publication to, because professional printing services and photo centres work with it?", opts:["RGB","Greyscale","CMYK","HSL"], correct:2,
+       expl:"Many professional printing services, including photo centres, work in the <b>CMYK colour mode</b>, so the publication should be set to CMYK to match their colour profile."},
+      {q:"Why does the lesson say to set up proper bleed settings?", opts:["So the printed product looks seamless without white borders around the edges","So the file uploads faster to the photo centre","So the fonts remain editable after printing","So the publication can be opened in Word"], correct:0,
+       expl:"When design elements extend to the edge of the page, correct <b>bleed settings</b> ensure the printed product looks <b>seamless, without white borders</b> around the edges."},
+      {q:"Which file format does the lesson recommend saving a publication as for photo centre printing, and why?", opts:["JPEG, because it is the smallest format","PDF, because it preserves the layout, fonts and images of the document","DOCX, because it can be edited by the printer","PNG, because it supports transparency"], correct:1,
+       expl:"A high-quality <b>PDF</b> is recommended because it <b>preserves the layout, fonts and images</b>, making it the preferred format for professional printing."},
+      {q:"Why does the lesson say to embed fonts in the PDF?", opts:["To reduce the file size of the publication","To prevent anyone from copying text out of the file","To guarantee the photo centre has access to the exact fonts you used, maintaining the integrity of your design","To allow the photo centre to substitute its own house fonts"], correct:2,
+       expl:"Embedding fonts <b>guarantees the photo centre has the exact fonts you used</b>, maintaining the integrity of the design."},
+      {q:"Which option does the lesson give for sharing notes with someone who does not have OneNote installed, without exporting a file?", opts:["Emailing them the .one notebook file","Using OneNote Online and sharing a link they can open in a web browser","Asking them to install OneNote first","Converting the notebook into a Publisher document"], correct:1,
+       expl:"<b>OneNote Online</b> is the web-based version that needs no installation &mdash; you share a <b>link</b> and recipients view the notes in their browser."}
+    ]
+  },
+  {
+    id:"L6C",
+    title:"Lesson 6 &middot; Part 3 &mdash; Editing Mastery",
+    subtitle:"Editing precedents in Publisher templates, and formatting and editing notes in OneNote.",
+    mcqs:[
+      {q:"What does \"editing precedents\" in Publisher essentially mean, according to the lesson?", opts:["Restoring a publication to an earlier saved version","Customising the supplied templates to suit your specific needs","Copying formatting from one text box to another","Locking design elements so they cannot be changed"], correct:1,
+       expl:"Publisher supplies templates for brochures, flyers, newsletters and more; editing precedents means <b>customising those templates to suit your specific needs</b>."},
+      {q:"Which of the following does the lesson list as a benefit of editing precedents rather than designing from scratch?", opts:["Time efficiency, which is especially beneficial for projects with tight deadlines","Guaranteed compatibility with Google Docs","Automatic translation of the publication","Elimination of the need for high-resolution images"], correct:0,
+       expl:"Starting from a template and editing precedents <b>saves time compared with designing from scratch</b> &mdash; especially valuable under tight deadlines &mdash; while also supporting consistency, personalisation and adaptability."},
+      {q:"What does the lesson say you can do with placeholder images in a Publisher template?", opts:["Only delete them; they cannot be replaced","Replace them with your own images and resize, crop or apply filters to them","Convert them into text boxes","Move them but not change their size"], correct:1,
+       expl:"Placeholder images can be <b>replaced with your own images or graphics</b>, and you can also <b>resize, crop or apply filters</b> for a more polished look."},
+      {q:"What does OneNote's version history let you do?", opts:["See which collaborators are currently online","View and revert to previous versions of your notes","Automatically publish notes to a website","Compare two separate notebooks side by side"], correct:1,
+       expl:"OneNote tracks changes so you can <b>view and revert to previous versions</b> &mdash; letting you experiment with formatting and edits without fear of losing the original content."},
+      {q:"What does the lesson say OneNote's tagging feature is used for?", opts:["Encrypting sensitive pages","Categorising and labelling content &mdash; highlighting important points, marking tasks for follow-up or flagging items for review","Assigning notes to a printer queue","Converting handwriting into typed text"], correct:1,
+       expl:"Tags <b>categorise and label specific content</b> &mdash; highlighting important points, marking tasks for follow-up, or identifying items for further review."}
+    ]
+  },
+  {
+    id:"L6D",
+    title:"Lesson 6 &middot; Part 4 &mdash; Note Organization and Sharing",
+    subtitle:"Organising notebooks, sharing and access control, taking notes, and the benefits OneNote delivers.",
+    mcqs:[
+      {q:"What does the lesson say colour-coding notebooks, sections and pages achieves?", opts:["It sets the print colour mode for the notebook","It provides visual differentiation, making notes easy to identify and navigate","It controls who can edit each section","It determines the order in which sections sync"], correct:1,
+       expl:"Assigning different colours to notebooks, sections and pages gives <b>visual differentiation</b>, making it easy to identify and navigate through your notes."},
+      {q:"What granular sharing control does OneNote offer beyond sharing an entire notebook?", opts:["Sharing specific sections, so you choose which are accessible to collaborators","Sharing only the notebook's title","Sharing a read-only screenshot of each page","Sharing only with people inside your organisation"], correct:0,
+       expl:"OneNote provides <b>granular control by letting you share specific sections</b> within a notebook, allowing more focused collaboration."},
+      {q:"What does the lesson say about access permissions when sharing notes?", opts:["All collaborators automatically receive full editing rights","You can grant different levels of access, such as view-only or editing rights","Permissions can only be set by an IT administrator","Access expires automatically after seven days"], correct:1,
+       expl:"OneNote lets you control access permissions, granting <b>different levels of access such as view-only or editing rights</b> depending on the collaboration requirements."},
+      {q:"What is the stated purpose of generating a shareable link to a specific page or section?", opts:["To create a permanent backup of that page","To direct someone to a particular part of your notes without sharing the entire content","To convert that page into a PDF automatically","To lock that page against further editing"], correct:1,
+       expl:"Link sharing lets you <b>direct someone to a particular part of your notes without sharing the entire content</b>."},
+      {q:"What does OneNote's \"ink to text\" conversion do?", opts:["Turns typed text into a handwriting-style font","Converts handwritten notes into editable text so they can be searched and edited","Converts notes into a printable PDF","Reads notes aloud using text to speech"], correct:1,
+       expl:"Ink to text <b>converts your handwriting into editable text</b>, ensuring handwritten notes can be easily searched and edited."}
+    ]
+  }
+];
+
+// ---- render ----
+const letters = ['a','b','c','d'];
+const quiz = document.getElementById('quiz');
+let mcqCounter = 0;
+const mcqRegistry = {};
+let answered = {};
+
+sections.forEach(sec=>{
+  const banner = document.createElement('div');
+  banner.className = 'section-banner';
+  banner.id = sec.id;
+  banner.innerHTML = `${sec.title}<small>${sec.subtitle}</small>`;
+  quiz.appendChild(banner);
+
+  sec.mcqs.forEach(item=>{
+    mcqCounter++;
+    const id = mcqCounter;
+    mcqRegistry[id] = item;
+    const div = document.createElement('div');
+    div.className = 'mcq';
+    const optsHtml = item.opts.map((o,i)=>
+      `<button class="opt" onclick="pick(${id},${i},this)"><b>${letters[i]})</b> ${o}</button>`
+    ).join('');
+    div.innerHTML = `
+      <div class="mcq-q"><span class="num">${id}.</span>${item.q}</div>
+      ${optsHtml}
+      <div class="mcq-feedback" id="fb-${id}"></div>
+      <div class="mcq-expl" id="ex-${id}"><b>Why:</b> ${item.expl}</div>
+    `;
+    quiz.appendChild(div);
+  });
+});
+
+function pick(id, chosen, btn){
+  if(answered[id]!==undefined) return;
+  const item = mcqRegistry[id];
+  const group = btn.parentElement;
+  const buttons = group.querySelectorAll('.opt');
+  buttons.forEach((b,i)=>{
+    b.disabled = true;
+    if(i===item.correct){b.classList.add('correct');b.insertAdjacentHTML('beforeend','<span class="tick">&#10003;</span>');}
+  });
+  const fb = document.getElementById('fb-'+id);
+  if(chosen===item.correct){
+    fb.textContent = 'Correct';
+    fb.className = 'mcq-feedback right';
+    answered[id] = true;
+  } else {
+    btn.classList.add('wrong');
+    btn.insertAdjacentHTML('beforeend','<span class="tick">&#10007;</span>');
+    fb.textContent = 'Incorrect. Correct answer: '+letters[item.correct]+') '+item.opts[item.correct];
+    fb.className = 'mcq-feedback miss';
+    answered[id] = false;
+  }
+  document.getElementById('ex-'+id).classList.add('show');
+  updateScore();
+}
+
+function updateScore(){
+  const total = mcqCounter;
+  const done = Object.keys(answered).length;
+  const right = Object.values(answered).filter(Boolean).length;
+  const el = document.getElementById('score');
+  el.textContent = done ? `Score: ${right} / ${done} answered (of ${total})` : '';
+}
+
+function resetQuiz(){
+  answered = {};
+  document.querySelectorAll('.opt').forEach(b=>{
+    b.disabled=false;b.classList.remove('correct','wrong');
+    const tick=b.querySelector('.tick');if(tick)tick.remove();
+  });
+  document.querySelectorAll('.mcq-feedback').forEach(f=>{f.textContent='';f.className='mcq-feedback';});
+  document.querySelectorAll('.mcq-expl').forEach(e=>e.classList.remove('show'));
+  updateScore();
+}
+</script>
+<nav class="hub-back" aria-label="Course hub"><a href="index.html">&larr; Back to course hub</a></nav>
+</body>
+</html>

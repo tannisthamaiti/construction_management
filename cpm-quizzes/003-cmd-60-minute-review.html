@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>003-CMD 60-Minute Review Session</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#07302F;
+  --field:#0B4A48;
+  --sky:#7FC9C4;
+  --sky-deep:#0B6B6B;
+  --sky-soft:#E3F1F1;
+  --paper:#F4F6F8;
+  --card:#FFFFFF;
+  --rule:#D9E0E6;
+  --muted:#5D6F72;
+  --bad:#A8322A;
+  --bad-soft:#FBECEB;
+  --good:#1A5E2A;
+  --good-soft:#E9F6EC;
+  --warn:#8A5A00;
+  --warn-soft:#FDF3E0;
+  --shadow:0 1px 2px rgba(7,48,47,.06),0 8px 24px rgba(7,48,47,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:'Oswald',system-ui,sans-serif;font-weight:700;letter-spacing:.01em;margin:0;line-height:1.1}
+.mono{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+a{color:var(--sky-deep)}
+
+/* ---------- hero ---------- */
+.hero{background:var(--ink);color:#fff;padding:44px 0 38px;border-bottom:6px solid var(--sky)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+.home-link{display:inline-block;font-family:'Oswald',system-ui,sans-serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);text-decoration:none;border:1px solid rgba(127,201,196,.45);border-radius:2px;padding:6px 13px;margin-bottom:22px;transition:background .15s,color .15s}
+.home-link:hover{background:var(--sky);color:var(--ink)}
+.home-link.on-paper{color:var(--sky-deep);border-color:var(--rule);margin-bottom:0}
+.home-link.on-paper:hover{background:var(--field);border-color:var(--field);color:#fff}
+.eyebrow{font-family:'Oswald',sans-serif;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--sky);font-weight:600}
+.hero h1{font-size:clamp(30px,5vw,50px);text-transform:uppercase;margin:12px 0 0}
+.hero h1 span{display:block;color:var(--sky)}
+.hero p{max-width:66ch;color:#C5DAD8;margin:16px 0 0;font-size:16px}
+
+/* ---------- timer ---------- */
+.timerbar{position:sticky;top:0;z-index:50;background:var(--field);color:#fff;box-shadow:0 6px 18px rgba(7,48,47,.18)}
+.timerbar-inner{max-width:1000px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.clock{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;font-size:26px;font-weight:600;color:var(--sky);min-width:92px}
+.now{flex:1;min-width:210px;font-size:13px;line-height:1.35}
+.now b{display:block;font-size:14px;font-weight:600}
+.now span{color:#A6C4C1;font-size:12px}
+.timerbar button{
+  font-family:'Oswald',sans-serif;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--sky);background:var(--sky);color:var(--ink);
+  padding:7px 15px;border-radius:2px;cursor:pointer;transition:background .15s,color .15s;
+}
+.timerbar button.secondary{background:transparent;color:var(--sky)}
+.timerbar button.secondary:hover{background:rgba(127,201,196,.18)}
+.progress{height:5px;background:rgba(255,255,255,.16)}
+.progress span{display:block;height:100%;width:0;background:var(--sky);transition:width .5s linear}
+
+/* ---------- agenda ---------- */
+.shell{max-width:1000px;margin:0 auto;padding:26px 24px 40px}
+.agenda{background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:22px 24px;margin-bottom:24px;box-shadow:var(--shadow)}
+.agenda h2{font-size:20px;text-transform:uppercase;letter-spacing:.04em}
+.agenda .lede{font-size:14.5px;color:var(--muted);margin:8px 0 16px;max-width:74ch}
+.agenda ol{margin:0;padding:0;list-style:none}
+.agenda li{display:flex;gap:14px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14.5px}
+.agenda li:last-child{border-bottom:none}
+.agenda .t{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;font-weight:600;color:var(--sky-deep);min-width:104px;flex-shrink:0;font-size:13px}
+.agenda .d{color:var(--muted);font-size:12.5px;margin-left:auto;flex-shrink:0}
+.agenda a{color:inherit;text-decoration:none}
+.agenda a:hover{color:var(--sky-deep);text-decoration:underline}
+
+/* ---------- segments ---------- */
+.seg{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--sky-deep);border-radius:3px;padding:22px 26px;margin-bottom:20px;scroll-margin-top:104px;box-shadow:var(--shadow)}
+.seg.active{border-left-color:var(--ink);box-shadow:0 0 0 3px var(--sky-soft),var(--shadow)}
+.seg.break{border-left-color:var(--warn);background:var(--warn-soft)}
+.seg-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.seg-time{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;font-weight:600;font-size:12px;background:var(--sky-soft);color:var(--sky-deep);padding:3px 10px;border-radius:2px}
+.seg.break .seg-time{background:#F3E4C6;color:var(--warn)}
+.seg-dur{font-size:12.5px;color:var(--muted)}
+.seg h2{font-size:23px;text-transform:uppercase;letter-spacing:.02em}
+.seg .source{font-size:12.5px;color:var(--muted);margin:5px 0 4px;font-style:italic}
+
+.block{margin:20px 0 0}
+.block-label{font-family:'Oswald',sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sky-deep);padding-bottom:5px;border-bottom:1px solid var(--rule);margin-bottom:10px}
+.block ul{margin:0;padding-left:20px;font-size:15px}
+.block li{margin-bottom:7px}
+.block p{font-size:15px;margin:0 0 10px}
+.keyterm{background:var(--sky-soft);border-radius:2px;padding:1px 5px;font-weight:600;color:var(--field)}
+
+table.grid{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
+table.grid th,table.grid td{border:1px solid var(--rule);padding:8px 11px;text-align:left;vertical-align:top}
+table.grid th{background:var(--field);color:#fff;font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+table.grid tr:nth-child(even) td{background:#FAFCFC}
+.tbl-wrap{overflow-x:auto}
+
+/* ---------- fact cards ---------- */
+.formulas{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:4px}
+.fx{background:var(--card);padding:11px 13px}
+.fx .k{font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fx .v{font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600;color:var(--field);margin-top:2px}
+.fx .n{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+
+/* ---------- interactive panels ---------- */
+.calc{background:var(--field);color:#fff;border-radius:3px;padding:18px 20px;margin-top:4px}
+.calc h3{font-size:15px;text-transform:uppercase;letter-spacing:.1em;color:var(--sky);font-weight:500}
+.calc .hint{font-size:12.5px;color:#A6C4C1;margin:5px 0 14px}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+.inputs label{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#A6C4C1;margin-bottom:4px;font-family:'Oswald',sans-serif}
+.inputs input{
+  width:100%;font-family:'IBM Plex Mono',monospace;font-size:14px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(127,201,196,.4);color:#fff;
+  padding:7px 9px;border-radius:2px;
+}
+.inputs input:focus{outline:2px solid var(--sky);outline-offset:-1px}
+.calc-btn{
+  margin-top:14px;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--sky);background:var(--sky);color:var(--ink);padding:7px 15px;border-radius:2px;cursor:pointer;
+}
+.calc-btn.ghost{background:transparent;color:var(--sky)}
+.calc-btn.ghost:hover{background:rgba(127,201,196,.18)}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(127,201,196,.3)}
+.out{border-left:2px solid rgba(127,201,196,.45);padding-left:9px}
+.out .k{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#A6C4C1}
+.out .v{font-family:'IBM Plex Mono',monospace;font-size:17px;font-weight:600;margin-top:1px}
+.out .v.bad{color:#FF9E95}.out .v.good{color:#8FE3C4}
+.verdict{margin-top:14px;font-size:13.5px;color:#DCE9E8;border-left:3px solid var(--sky);padding-left:11px;min-height:1.4em}
+
+/* e-mail sample inside a panel */
+.mailcard{background:rgba(255,255,255,.07);border:1px solid rgba(127,201,196,.3);border-radius:2px;padding:12px 14px;margin:4px 0 14px;font-family:'IBM Plex Mono',monospace;font-size:13px;white-space:pre-wrap;line-height:1.5;color:#EAF3F2}
+.mailcard .subj{display:block;font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--sky);margin-bottom:7px}
+.factors{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:7px}
+.factors label{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#EAF3F2;cursor:pointer;background:rgba(255,255,255,.05);padding:8px 10px;border-radius:2px;border:1px solid transparent}
+.factors label:hover{border-color:rgba(127,201,196,.45)}
+.factors input{margin:3px 0 0;accent-color:var(--sky);flex-shrink:0}
+.factors label.hit{background:rgba(143,227,196,.16);border-color:#8FE3C4}
+.factors label.miss{background:rgba(255,158,149,.14);border-color:#FF9E95}
+
+/* sorter */
+.sorter{border:1px solid var(--rule);border-radius:3px;overflow:hidden;margin-top:4px}
+.sorter-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 12px;border-bottom:1px solid var(--rule);font-size:14.5px;background:var(--card)}
+.sorter-row:last-child{border-bottom:none}
+.sorter-row .item{flex:1;min-width:190px}
+.sorter-row .pick{display:flex;gap:6px;flex-wrap:wrap}
+.sorter-row button{
+  font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  border:1px solid var(--rule);background:#fff;color:var(--muted);padding:5px 10px;border-radius:2px;cursor:pointer;
+}
+.sorter-row button:hover:not(:disabled){border-color:var(--sky-deep);color:var(--sky-deep)}
+.sorter-row button:disabled{cursor:default}
+.sorter-row button.right{background:var(--good-soft);border-color:var(--good);color:var(--good);font-weight:600}
+.sorter-row button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);font-weight:600}
+.sorter-row .note{flex-basis:100%;font-size:13px;color:var(--muted);display:none}
+.sorter-row.done .note{display:block}
+.sorter-score{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:10px 12px;background:var(--sky-soft);font-size:13.5px;color:var(--field);font-weight:600}
+.sorter-score button{
+  font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-left:auto;
+  border:1px solid var(--sky-deep);background:#fff;color:var(--sky-deep);padding:5px 11px;border-radius:2px;cursor:pointer;
+}
+
+/* ---------- check yourself ---------- */
+.ask{margin-top:22px}
+.qa{border:1px solid var(--rule);border-radius:3px;padding:12px 15px;margin-bottom:9px;background:#FBFCFC}
+.qa .q{font-weight:600;font-size:14.5px}
+.qa .a{display:none;margin-top:9px;padding-top:9px;border-top:1px dashed var(--rule);font-size:14px;color:var(--good)}
+.qa.open .a{display:block}
+.qa button{
+  margin-top:9px;font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--sky-deep);background:#fff;color:var(--sky-deep);
+  padding:5px 12px;border-radius:2px;cursor:pointer;
+}
+.qa button:hover{background:var(--sky-soft)}
+.revealall{margin-bottom:12px}
+.revealall button{
+  font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--rule);background:#fff;color:var(--muted);padding:5px 12px;border-radius:2px;cursor:pointer;
+}
+.revealall button:hover{border-color:var(--sky-deep);color:var(--sky-deep)}
+
+.linkrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.linkrow a{font-size:13px;text-decoration:none;border:1px solid var(--sky-deep);color:var(--sky-deep);padding:6px 13px;border-radius:2px}
+.linkrow a:hover{background:var(--sky-soft)}
+
+.bottom-nav{max-width:1000px;margin:0 auto;padding:6px 24px 30px}
+footer{background:var(--ink);color:#A6C4C1;padding:30px 0;font-size:13px;border-top:6px solid var(--sky)}
+footer b{color:#fff}
+
+@media print{
+  .timerbar,.progress,.qa button,.revealall,.linkrow,.home-link,.calc,.sorter-row .pick,.sorter-score button{display:none}
+  .qa .a{display:block}
+  .sorter-row .note{display:block}
+  .seg{page-break-inside:avoid;box-shadow:none}
+  body{background:#fff}
+}
+@media (max-width:640px){
+  .seg{padding:18px 16px}
+  .clock{font-size:22px;min-width:76px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="home-link" href="index.html">&larr; Back to course hub</a>
+    <div class="eyebrow">003-CMD &nbsp;/&nbsp; Lessons 1&ndash;6</div>
+    <h1>Business<span>Communications</span></h1>
+    <p><b>60-minute review session.</b> One timed pass across all six lesson documents &mdash; workplace communication,
+    business writing, everyday messages and memos, proposals and reports, business etiquette, and employment
+    communication. Start the timer, work down the page, and answer the check questions before you look at the
+    answer.</p>
+  </div>
+</header>
+
+<div class="timerbar">
+  <div class="timerbar-inner">
+    <div class="clock mono" id="clock">00:00</div>
+    <div class="now">
+      <b id="now-title">Not started &mdash; press Start when you begin</b>
+      <span id="now-sub">60 minutes total &middot; 10 segments</span>
+    </div>
+    <button id="btn-start" onclick="toggleTimer()">Start</button>
+    <button class="secondary" onclick="resetTimer()">Reset</button>
+    <button class="secondary" onclick="jumpToActive()">Jump to now</button>
+  </div>
+  <div class="progress"><span id="bar"></span></div>
+</div>
+
+<div class="shell">
+
+  <div class="agenda">
+    <h2>Session plan &mdash; 60 minutes</h2>
+    <p class="lede">Every segment reviews material that appears in the 003-CMD lesson documents, then asks you to
+    answer for yourself before revealing the model answer. Timings are a guide &mdash; the bar above tracks where you
+    should be, and <b>Jump to now</b> scrolls you to the segment you are meant to be in. Three segments carry a
+    hands-on panel: the nonverbal split, an e-mail pre-send audit, and a r&eacute;sum&eacute; sorter.</p>
+    <ol id="agenda-list"></ol>
+    <div class="linkrow">
+      <a href="003-cmd-lessons-1-6-quiz.html">194-question quiz</a>
+      <a href="003-cmd-key-terms.html">20 key terms</a>
+      <a href="index.html">&larr; Course hub</a>
+    </div>
+  </div>
+
+  <!-- ============ 0. OPENING ============ -->
+  <section class="seg" id="seg-0">
+    <div class="seg-head"><span class="seg-time">0:00 &ndash; 0:03</span><span class="seg-dur">3 min</span></div>
+    <h2>Opening &mdash; the arc of the course</h2>
+    <p class="source">Framing for Lessons 1&ndash;6</p>
+
+    <div class="block">
+      <div class="block-label">Six lessons, one question</div>
+      <ul>
+        <li>Every lesson answers a different part of one question: <b>does this message do its job for the person
+            receiving it?</b></li>
+        <li><b>Lesson 1</b> explains how communication works and where it breaks. <b>Lesson 2</b> turns that into
+            written technique. <b>Lesson 3</b> covers the everyday messages &mdash; e-mail, agendas, letters, good news
+            and bad. <b>Lesson 4</b> covers the big documents and the research behind them. <b>Lesson 5</b> governs how
+            you behave in person, on the phone and in the office. <b>Lesson 6</b> applies the whole thing to getting
+            hired.</li>
+        <li>Four ideas recur in every lesson and are the safest things to memorise:
+            <span class="keyterm">audience first</span>,
+            <span class="keyterm">purpose before channel</span>,
+            <span class="keyterm">plain English, kept short</span>, and
+            <span class="keyterm">tone matched to the reader</span>.</li>
+        <li>Watch the direction of travel. Lessons 1 and 2 are <i>principles</i>; Lessons 3 and 4 are <i>documents</i>;
+            Lessons 5 and 6 are <i>conduct</i>. Exam questions often turn on which lesson a term belongs to &mdash;
+            netiquette is Lesson 5, not Lesson 3, and the writing process appears in both Lesson 2 and Lesson 3 in two
+            different forms.</li>
+      </ul>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself</div>
+      <div class="revealall"><button onclick="revealAll(this)">Reveal all answers in this segment</button></div>
+      <div class="qa">
+        <div class="q">Lesson 2 says workplace writing is generally what kind of writing, and why does that matter?</div>
+        <div class="a"><b>Persuasive.</b> Business writing is workplace writing, which is a form of <b>technical
+        writing</b>, and it is generally persuasive: a r&eacute;sum&eacute; persuades an employer to offer an interview,
+        a findings report persuades employees to follow policies or correct problems. If you remember nothing else about
+        Lesson 2, remember that every document has someone to convince.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Two lessons contain a staged &ldquo;writing process&rdquo;. Which are they, and how do they differ?</div>
+        <div class="a"><b>Lesson 2</b> gives the general process &mdash; develop an outline, list the main points and
+        put them in a logical sequence, draft, revise. <b>Lesson 3</b> gives the three-phase process for
+        <b>positive messages</b>: Phase 1 Analysis, Anticipation and Adaptation; Phase 2 Research, Organization and
+        Drafting; Phase 3 Revision, Proofreading and Evaluation.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 1. LESSON 1 ============ -->
+  <section class="seg" id="seg-1">
+    <div class="seg-head"><span class="seg-time">0:03 &ndash; 0:14</span><span class="seg-dur">11 min</span></div>
+    <h2>Lesson 1 &mdash; Communication overview</h2>
+    <p class="source">Workplace communication &middot; listening skills &middot; nonverbal communication &middot; intercultural workplace skills</p>
+
+    <div class="block">
+      <div class="block-label">Three types of business communication</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th>Type</th><th>Direction</th><th>Example</th></tr>
+          <tr><td><b>Downward</b></td><td>From an organization's higher levels to its lower levels</td><td>A directive from head office to site staff</td></tr>
+          <tr><td><b>Upward</b></td><td>From an organization's lower levels to its higher levels</td><td>A site report going up to the project director</td></tr>
+          <tr><td><b>Lateral</b></td><td>Between persons at the same level in an organization</td><td>Two site supervisors sharing a schedule</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">The sender-receiver model &mdash; where feedback actually happens</div>
+      <ul>
+        <li>The <b>sender</b> has a thought or feeling, puts it into words and/or actions (<span class="keyterm">encodes</span>),
+            then sends (<span class="keyterm">transmits</span>) the message.</li>
+        <li>The <b>receiver</b> interprets it (<span class="keyterm">decodes</span>), develops a response, puts that
+            response into words or actions (encodes) and sends a new message.</li>
+        <li><b>Feedback occurs when the sender receives and decodes that new message</b> &mdash; not when the receiver
+            first understands. That distinction is a favourite exam question.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Seven communication barriers &mdash; know the definition, not just the name</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th>Barrier</th><th>What the lesson says</th></tr>
+          <tr><td><b>Distractions</b></td><td>Too much noise, excessive heat or cold, interruptions, and physical discomfort</td></tr>
+          <tr><td><b>Differences in backgrounds</b></td><td>May cause the message to be misinterpreted</td></tr>
+          <tr><td><b>Timing</b></td><td>&ldquo;Timing is everything&rdquo; &mdash; both participants must be ready to participate if the message is to be well received</td></tr>
+          <tr><td><b>Personality differences</b></td><td>May cause messages to be misinterpreted during the exchange</td></tr>
+          <tr><td><b>Closed-mindedness</b></td><td>Preconceived ideas that hamper effective communication</td></tr>
+          <tr><td><b>Differences in assumptions</b></td><td>The receiver lacks the knowledge or experience to understand, <i>and the sender does not know this</i>. Always determine what is already known</td></tr>
+          <tr><td><b>Stress</b></td><td>Can be <i>positive</i> &mdash; helping a person concentrate, focus and perform &mdash; and becomes negative only if not controlled and managed</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:10px"><b>Trap:</b> stress is the one barrier the lesson describes as having an upside.
+      Supervisors manage it by planning ahead, being well organized, having a clear sense of priorities, and thinking
+      positively about the situation.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Speaking and writing &mdash; the short versions</div>
+      <ul>
+        <li><b>Effective speaking</b> has a <b>main body</b> (key points in a logical sequence &mdash; some people plan
+            this first) and a <b>conclusion</b> that <b>summarizes the main ideas and expected results and does not
+            provide new information</b>.</li>
+        <li>Key points: think about the details; be conscious of your <b>tone and pace</b>; plan and organize and stick
+            to the main points without unnecessary information; gear the message toward listeners and use language that
+            is easy for them to follow.</li>
+        <li><b>Clear writing</b> (the same five appear again in Lesson 2): have a specific reader or audience in mind;
+            know the objective; decide what information is essential; decide how to present it; use plain English and
+            short sentences.</li>
+        <li><b>Between departments:</b> identify exact information needed from other departments, hold departmental
+            meetings, hold property-wide events, use <b>cross-functional teams</b>, and encourage volunteer projects.
+            Supervisors <b>model positive behaviors</b> and reinforce them through <b>positive coaching</b>.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">The four stages of listening &mdash; in order</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th>Stage</th><th>What you do</th></tr>
+          <tr><td><b>1 &mdash; Focusing</b></td><td>Decide to listen. Create the proper atmosphere. Focus on the speaker. Show you are paying attention</td></tr>
+          <tr><td><b>2 &mdash; Interpreting</b></td><td><b>Keep from judging.</b> Determine the speaker's meaning. Show you understand. Reach a common understanding</td></tr>
+          <tr><td><b>3 &mdash; Evaluating</b></td><td>Gather more information. Decide whether it is genuine. Evaluate it. Communicate your evaluation</td></tr>
+          <tr><td><b>4 &mdash; Responding</b></td><td>Learn what the speaker expects. Consider your own time and energy. Decide what to do</td></tr>
+        </table>
+      </div>
+      <ul style="margin-top:10px">
+        <li><b>Active listening</b> is both halves: <b>accurately listening to what is being said, and showing we're
+            paying attention to what is being said</b>.</li>
+        <li><b>Listening is not the same as hearing.</b> To listen well we must become actively involved, decide we want
+            to listen, and focus on the sounds. Obstacles are <b>often created by the listener's own bad habits</b>.</li>
+        <li>Causes of inattentive listening include the counter-intuitive one: <b>taking too many notes</b> &mdash;
+            alongside an unsuitable environment, letting your mind wander, focusing on one word at the expense of the
+            whole message, negative reactions to mannerisms or accent, &ldquo;tuning out&rdquo;, talking to others, and
+            lack of desire to listen.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Nonverbal communication &mdash; the 7 / 38 / 55 split</div>
+      <p>Words are only part of the story. Try to place the split from memory before you check it.</p>
+      <div class="calc">
+        <h3>Where does meaning come from?</h3>
+        <p class="hint">Enter the percentage you think each channel carries. They should total 100.</p>
+        <div class="inputs">
+          <div><label for="nvW">Words spoken</label><input id="nvW" type="number" min="0" max="100" value="33"></div>
+          <div><label for="nvP">Paralinguistic</label><input id="nvP" type="number" min="0" max="100" value="33"></div>
+          <div><label for="nvF">Facial expression</label><input id="nvF" type="number" min="0" max="100" value="34"></div>
+        </div>
+        <button class="calc-btn" onclick="checkNV()">Check against the lesson</button>
+        <button class="calc-btn ghost" onclick="resetNV()">Reset</button>
+        <div class="outs">
+          <div class="out"><div class="k">Words</div><div class="v" id="nvOutW">7%</div></div>
+          <div class="out"><div class="k">Paralinguistic</div><div class="v" id="nvOutP">38%</div></div>
+          <div class="out"><div class="k">Facial</div><div class="v" id="nvOutF">55%</div></div>
+          <div class="out"><div class="k">Your total</div><div class="v" id="nvTotal">100</div></div>
+        </div>
+        <div class="verdict" id="nvVerdict">The lesson's figures are shown above. Enter your own and press Check.</div>
+      </div>
+      <ul style="margin-top:14px">
+        <li>Only <b>7%</b> of meaning is in the <b>words spoken</b>; <b>38%</b> is <b>paralinguistic</b> (the way the
+            words are said); <b>55%</b> is in <b>facial expression</b>.</li>
+        <li>What you need to consider: facial expressions, eye contact, <b>interpersonal distance</b>, touch, body
+            orientation and posture, hand and other gestures, and your appearance.</li>
+        <li>&ldquo;Actions speak louder than words.&rdquo; Nonverbal behaviour <b>can reveal our true attitudes and
+            feelings</b> &mdash; through facial expressions, posture and body movement, gestures, and body language on
+            the job.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Intercultural workplace skills &mdash; the quarter of Lesson 1 people skip</div>
+      <ul>
+        <li>Understanding and appreciating intercultural differences <b>promotes clearer communication, breaks down
+            barriers, builds trust, strengthens relationships, opens horizons and yields tangible results in terms of
+            business success</b>.</li>
+        <li><b>Intercultural skills and know-how:</b> bring culture of origin and foreign culture into relation with
+            each other; cultural sensitivity and a variety of strategies for contact; the role of <b>cultural
+            intermediary</b>; the ability to <b>overcome stereotyped relationships</b>.</li>
+      </ul>
+      <div class="block-label" style="margin-top:16px">Four ways cultures differ &mdash; memorise the four nouns</div>
+      <div class="formulas">
+        <div class="fx"><div class="k">Stability</div><div class="v">stable or changing</div><div class="n">Conditions may be stable, or changing either slowly or rapidly</div></div>
+        <div class="fx"><div class="k">Complexity</div><div class="v">access to information</div><div class="n">Cultures vary in the accessibility of information</div></div>
+        <div class="fx"><div class="k">Composition</div><div class="v">subcultures</div><div class="n">The fewer the subcultures in a person's background, the easier it is to communicate &mdash; fewer potential differences to consider</div></div>
+        <div class="fx"><div class="k">Acceptance</div><div class="v">attitude to outsiders</div><div class="n">Openly hostile, detached aloofness, or friendly and cooperative toward strangers</div></div>
+      </div>
+      <ul style="margin-top:14px">
+        <li><b>Intercultural communication requires understanding of:</b> your own culture, the cultures of other
+            groups, the <b>parent/dominant culture</b> (e.g. based on race or ethnicity) and <b>co-cultures</b>
+            (e.g. based on gender, religion, age) &mdash; plus the knowledge system, beliefs, values, customs and
+            behaviors.</li>
+        <li><b>Seven barriers to intercultural communication:</b> linguistic, cultural, physical, perceptual, nonverbal,
+            emotional, <b>experiential</b>.</li>
+        <li><b>Take responsibility for communication:</b> withhold judgments &middot; show respect &middot; empathize
+            &middot; <b>tolerate ambiguity</b> &middot; look beyond the superficial &middot; be patient and persistent
+            &middot; recognize your own cultural biases &middot; be flexible &middot; emphasize common ground &middot;
+            send clear messages &middot; increase your cultural sensitivity &middot; <b>deal with the individual</b>
+            &middot; learn when to be direct.</li>
+      </ul>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself</div>
+      <div class="revealall"><button onclick="revealAll(this)">Reveal all answers in this segment</button></div>
+      <div class="qa">
+        <div class="q">A supervisor explains a task using terms a new hire has never met, and does not realise the gap exists. Name the barrier.</div>
+        <div class="a"><b>Differences in assumptions.</b> The receiver lacks the knowledge or experience required to
+        understand the message <i>and the sender does not know this</i>. The lesson's remedy: it is always best to
+        determine what is already known.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">At which stage of listening are you told to keep from judging &mdash; and at which stage does judgement belong?</div>
+        <div class="a">Keep from judging at <b>Stage 2, Interpreting</b>. Judgement belongs at <b>Stage 3, Evaluating</b>,
+        where you gather more information, decide whether it is genuine, evaluate it and communicate your evaluation.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Which of the four ways cultures differ is about the number of subcultures in someone's background?</div>
+        <div class="a"><b>Composition.</b> Some cultures are made up of many diverse subcultures, and generally the
+        fewer the subcultures in a person's background, the easier it is to communicate, because there are fewer
+        potential differences to consider.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Give the seven barriers to intercultural communication.</div>
+        <div class="a"><b>Linguistic, cultural, physical, perceptual, nonverbal, emotional, experiential.</b>
+        &ldquo;Experiential&rdquo; is the one most people drop.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. LESSON 2 ============ -->
+  <section class="seg" id="seg-2">
+    <div class="seg-head"><span class="seg-time">0:14 &ndash; 0:21</span><span class="seg-dur">7 min</span></div>
+    <h2>Lesson 2 &mdash; Business writing</h2>
+    <p class="source">Planning, organizing, drafting and revising business messages &middot; evaluating the effectiveness of your message</p>
+
+    <div class="block">
+      <div class="block-label">Seven types of workplace writing &mdash; know the distinguishing clause</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th>Type</th><th>The lesson's definition</th></tr>
+          <tr><td><b>Business letters</b></td><td><b>Most common</b> &mdash; a formal letter to an <b>external</b> recipient</td></tr>
+          <tr><td><b>E-mail transmissions</b></td><td>More informal than a business letter, sent electronically to one or more recipients, <b>within or external to</b> the business</td></tr>
+          <tr><td><b>Memoranda</b></td><td>A more informal style of business letter, usually to colleagues <b>within the same business unit or company</b></td></tr>
+          <tr><td><b>Reports</b></td><td>Financial, audit or statistical &mdash; identifies the specific problem and presents collected data, research or recommendations for the change process (re-engineering)</td></tr>
+          <tr><td><b>Contracts</b></td><td>Binding agreements or proposals between two or more parties that <b>can become legal documents if they include an offer that is accepted</b></td></tr>
+          <tr><td><b>Manuals</b></td><td>A written set of instructions, procedures or policies</td></tr>
+          <tr><td><b>PowerPoint</b></td><td>Software-generated visual slide show, with animation options, hosting notes or bulleted points, an agenda, or other information supporting a discussion</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:10px"><b>Trap:</b> e-mail versus memorandum is decided by <i>where the reader sits</i>, not by
+      formality alone &mdash; the memo stays inside the business unit.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">The writing process, and the four techniques</div>
+      <ul>
+        <li>Develop an outline &rarr; draft a concise, well-written formal document &rarr; <b>list the main points to
+            emphasize and place them in a logical sequence</b> &rarr; <b>a first draft will serve as the
+            foundation</b> &rarr; revise as necessary.</li>
+        <li><b>Techniques:</b> have a specific reader or audience in mind; know the objective; decide what information
+            is essential; decide how to present the information.</li>
+        <li><b>Plain English and short sentences</b>, because the message is easier to understand and absorb. Proper
+            length depends on purpose, but <b>all business documents should be as short as possible</b>.</li>
+        <li><b>Tone:</b> friendly, informal and casual for <b>coworkers</b>; formal for an <b>important report or
+            higher-level executives</b>.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Creating effective technical or workplace writings &mdash; the twelve, with their parentheticals</div>
+      <div class="formulas">
+        <div class="fx"><div class="k">Focus</div><div class="v">purpose</div><div class="n">Focus on the purpose of your writing</div></div>
+        <div class="fx"><div class="k">Focus</div><div class="v">readers</div><div class="n">Focus on your readers (audience)</div></div>
+        <div class="fx"><div class="k">Satisfy</div><div class="v">requirements</div><div class="n">Documentation style; visuals; data</div></div>
+        <div class="fx"><div class="k">Get to</div><div class="v">the point</div><div class="n">Concise, uncluttered sentences</div></div>
+        <div class="fx"><div class="k">Provide</div><div class="v">accurate info</div><div class="n">Research</div></div>
+        <div class="fx"><div class="k">Present</div><div class="v">logically</div><div class="n">Material in logical order</div></div>
+        <div class="fx"><div class="k">Express</div><div class="v">clearly</div><div class="n">Grammar; proofreading</div></div>
+        <div class="fx"><div class="k">Use</div><div class="v">efficient wording</div><div class="n">Word choice</div></div>
+        <div class="fx"><div class="k">Make ideas</div><div class="v">accessible</div><div class="n">Clarity</div></div>
+        <div class="fx"><div class="k">Use lists</div><div class="v">for some info</div><div class="n">Organized bullets</div></div>
+        <div class="fx"><div class="k">Format</div><div class="v">pages carefully</div><div class="n">Be neat and leave white space</div></div>
+        <div class="fx"><div class="k">Manage</div><div class="v">time</div><div class="n">Meet deadlines</div></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Two kinds of report reader &mdash; write for both at once</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th>Reader</th><th>Behaviour</th><th>What they need from you</th></tr>
+          <tr><td><b>Skimmers</b></td><td>Read quickly, look for key words, look for bulleted information</td><td>Headings, bullets, white space &mdash; the formatting items from the twelve</td></tr>
+          <tr><td><b>Skeptics</b></td><td>Read every word, looking for logic flaws or reasons to disbelieve or say &ldquo;No&rdquo;</td><td><b>Plenty of examples, details and support statements</b></td></tr>
+        </table>
+      </div>
+      <p style="margin-top:10px"><b>Why reports exist:</b> in a global society, the ability to report findings, develop
+      expansion plans and propose solutions gives companies a <b>strategic advantage in world markets</b>. Reports are
+      technical communications that support business by <b>persuading</b> business leaders, employees, clients and other
+      stakeholders.</p>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself</div>
+      <div class="revealall"><button onclick="revealAll(this)">Reveal all answers in this segment</button></div>
+      <div class="qa">
+        <div class="q">What separates a memorandum from an e-mail transmission in Lesson 2's definitions?</div>
+        <div class="a">The <b>recipient's location</b>. A memorandum is a more informal style of business letter usually
+        sent to colleagues <b>employed within the same business unit or company</b>. An e-mail transmission goes to one
+        or more recipients <b>within or external to</b> the business.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">When does a contract become a legal document?</div>
+        <div class="a"><b>When it includes an offer that is accepted.</b> Contracts are binding agreements or proposals
+        between two or more parties that can become legal documents on that condition.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">How should you write for a skeptic, and why is that the opposite of writing for a skimmer?</div>
+        <div class="a">Give the skeptic <b>plenty of examples, details and support statements</b>, because they read
+        every word hunting for logic flaws. The skimmer wants the reverse &mdash; key words and bulleted information.
+        A good report serves both: bullets and white space on the surface, evidence underneath.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. LESSON 3 ============ -->
+  <section class="seg" id="seg-3">
+    <div class="seg-head"><span class="seg-time">0:21 &ndash; 0:31</span><span class="seg-dur">10 min</span></div>
+    <h2>Lesson 3 &mdash; E-mail, agendas, letters and messages</h2>
+    <p class="source">Email, short messages and memos &middot; compiling positive messages &middot; negative news strategies</p>
+
+    <div class="block">
+      <div class="block-label">Addressing a message &mdash; three fields, three behaviours</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th>Field</th><th>The lesson's wording</th></tr>
+          <tr><td><b>To</b></td><td><b>All email addresses can be viewed by all recipients</b></td></tr>
+          <tr><td><b>Cc</b></td><td>Not the direct recipients, but kept on the loop</td></tr>
+          <tr><td><b>Bcc</b></td><td>Send email to many direct recipients, <b>and not disclose anyone's email address</b></td></tr>
+        </table>
+      </div>
+      <p style="margin-top:10px"><b>Grammar and acronyms:</b> always follow the rules of good grammar; don't use
+      text-speak; proper capitalization and punctuation; <b>avoid the use of emoticons and acronyms</b>.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Writing agendas &mdash; priority, flow, timing</div>
+      <ul>
+        <li><b>Priority of items:</b> consult everyone involved on what topics should be included, or at least seek
+            confirmation from your team that the agenda is accurate and complete. <b>Rank topics in descending order of
+            importance and urgency</b>, so it is the lower-priority topics that get sacrificed if time runs out.</li>
+        <li><b>Logical flow:</b> start with topics arising from the previous meeting before new stuff, <i>unless new
+            issues are more important</i>; combine related or similar items; start with <b>informational items</b>
+            before items requiring critical thinking and decision-making; allot time for questions; close with a
+            wrap-up.</li>
+        <li><b>Timing:</b> plan for only <b>30 minutes to 1 hour and 30 minutes</b> &mdash; anything longer tends to be
+            unproductive because of <b>attendees' fatigue</b>. Be reasonable about time per topic; if a discussion must
+            be focused, state in the agenda what precisely would be discussed, and advise attendees what to prepare
+            beforehand.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Business letters &mdash; four rules</div>
+      <ul>
+        <li><b>Keep your purpose in mind.</b> There are many types &mdash; inquiry, application, announcement,
+            congratulations &mdash; and each has suggested content and formats.</li>
+        <li><b>Write with a positive tone.</b> Even if the subject is unpleasant, remain courteous and tactful:
+            <b>building and sustaining goodwill is imperative in all business</b>.</li>
+        <li><b>Follow standard spelling and grammar rules, even if your letter is informal</b> &mdash; you are still
+            writing for business.</li>
+        <li><b>Personalize it.</b> There is a generic template for almost every situation, but it speaks well of you to
+            make letters targeted to your recipient.</li>
+      </ul>
+      <p style="margin-top:10px">Beyond sending a message, letters <b>establish rapport, clarify work expectations, and
+      even affirm and encourage co-workers</b>.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Positive messages, and the three-phase process</div>
+      <ul>
+        <li><b>Characteristics:</b> routine and straightforward; help workers conduct everyday business; <b>make up the
+            bulk of workplace communication</b>; require solid writing skills.</li>
+        <li><b>Types:</b> simple requests for information or action; replies to customers; explanations to coworkers;
+            instructions; <b>direct claims and complaints</b>.</li>
+      </ul>
+      <div class="tbl-wrap" style="margin-top:10px">
+        <table class="grid">
+          <tr><th>Phase</th><th>Name</th><th>The questions or actions</th></tr>
+          <tr><td><b>1</b></td><td>Analysis, Anticipation, Adaptation</td><td>Do I really need to write this, memo, or letter? Why am I writing? How will the reader react? What channel should I use? How can I save my reader's time?</td></tr>
+          <tr><td><b>2</b></td><td>Research, Organization, Drafting</td><td>Collect information; choose the best organizational strategy; compose the first draft; group similar information together; keep paragraphs short</td></tr>
+          <tr><td><b>3</b></td><td>Revision, Proofreading, Evaluation</td><td>Is the message clear? Is it correct? Did you plan for feedback? Will this message achieve its purpose?</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Negative news &mdash; online complaints and sympathy</div>
+      <ul>
+        <li><b>Posting complaints and reviews online:</b> exhaust all other options for claims with the company before
+            venting online; don't express dissatisfaction just to let off steam; think whether people you respect and
+            <b>prospective employers</b> would approve; understand that <b>businesses can sue individuals for negative
+            online posts</b>.</li>
+        <li><b>Conveying sympathy:</b> refer to the death or misfortune <b>sensitively</b>; <b>praise the deceased in a
+            personal way</b>; <b>offer assistance without going into excessive detail</b>; <b>end on a reassuring,
+            forward-looking note</b>.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Pre-send audit &mdash; the eight questions, applied</div>
+      <p>The 003-CMD quiz audits four sample e-mails against eight questions to ask before sending
+      (source: the UNC Writing Center guide, <i>Effective E-mail Communication</i>). Read the message below, tick every
+      factor you think it <b>fails</b>, then score your audit.</p>
+      <div class="calc">
+        <h3>Audit this message</h3>
+        <div class="mailcard"><span class="subj">Subject: tomorrow</span>As you know, tomorrow afternoon we'll be meeting to discuss the status of all of our current projects. Donuts will be provided. Be sure to arrive on time and bring along the materials you have been working on this week&mdash;bring enough copies for everyone. Some of these material might include your calendars, reports, and any important emails you have sent. Also, I wanted to remind you that your parking permit requests are due later this week; you should turn those in to Ms. Jones, and if she is not at her desk when you stop by, you can email them to her.</div>
+        <p class="hint">Tick the factors this message fails. There are three.</p>
+        <div class="factors" id="factorList">
+          <label><input type="checkbox" data-f="1"><span><b>1.</b> Is e-mail the right channel at all?</span></label>
+          <label><input type="checkbox" data-f="2"><span><b>2.</b> Is my purpose clear and worth the reader's time?</span></label>
+          <label><input type="checkbox" data-f="3"><span><b>3.</b> Will the subject line make them read it, not delete it?</span></label>
+          <label><input type="checkbox" data-f="4"><span><b>4.</b> Do formality and style fit my audience?</span></label>
+          <label><input type="checkbox" data-f="5"><span><b>5.</b> Is it easy to read &mdash; paragraphs, correct grammar, due dates highlighted?</span></label>
+          <label><input type="checkbox" data-f="6"><span><b>6.</b> Have I given enough context to follow the thread?</span></label>
+          <label><input type="checkbox" data-f="7"><span><b>7.</b> Did I identify myself and make it easy to respond?</span></label>
+          <label><input type="checkbox" data-f="8"><span><b>8.</b> Will the receiver be able to open any attachments?</span></label>
+        </div>
+        <button class="calc-btn" onclick="scoreAudit()">Score my audit</button>
+        <button class="calc-btn ghost" onclick="resetAudit()">Clear</button>
+        <div class="outs">
+          <div class="out"><div class="k">Correctly flagged</div><div class="v" id="auHit">&mdash;</div></div>
+          <div class="out"><div class="k">Missed</div><div class="v" id="auMiss">&mdash;</div></div>
+          <div class="out"><div class="k">False alarms</div><div class="v" id="auFalse">&mdash;</div></div>
+        </div>
+        <div class="verdict" id="auVerdict">Tick the factors you think fail, then press Score.</div>
+      </div>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself</div>
+      <div class="revealall"><button onclick="revealAll(this)">Reveal all answers in this segment</button></div>
+      <div class="qa">
+        <div class="q">Which agenda items go first under &ldquo;logical flow&rdquo;, and which go last?</div>
+        <div class="a">Start with topics <b>arising from the previous meeting</b> before new business, unless new issues
+        are more important, and start with <b>informational items</b> before items requiring critical thinking and
+        decision-making. <b>Close with a wrap-up session</b>, having allotted time for questions.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Name the three phases of the positive-message writing process, and one question from Phase 1.</div>
+        <div class="a"><b>Phase 1 Analysis, Anticipation and Adaptation</b> &mdash; &ldquo;Do I really need to write
+        this, memo, or letter?&rdquo;; <b>Phase 2 Research, Organization and Drafting</b>; <b>Phase 3 Revision,
+        Proofreading and Evaluation</b>.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">What legal warning does Lesson 3 give about posting negative reviews online?</div>
+        <div class="a"><b>Businesses can sue individuals for negative online posts.</b> Before posting, exhaust all
+        other options for claims with the company, don't vent just to let off steam, and consider whether people you
+        respect and prospective employers would approve.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. BREAK ============ -->
+  <section class="seg break" id="seg-4">
+    <div class="seg-head"><span class="seg-time">0:31 &ndash; 0:34</span><span class="seg-dur">3 min</span></div>
+    <h2>Break</h2>
+    <p class="source">Stand up, look away from the screen</p>
+    <div class="block">
+      <ul>
+        <li>Three minutes. Do not read ahead &mdash; the point is to let the first half consolidate.</li>
+        <li>When you come back: Lessons 4, 5 and 6 are the <b>documents</b>, the <b>conduct</b> and the
+            <b>job search</b>. Lesson 5 is the one most people under-prepare, and it is the most quotable.</li>
+        <li>One thing to carry over: everything in Lessons 1&ndash;3 reduced to <i>who is reading this, and what do they
+            need from it?</i></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 5. LESSON 4 ============ -->
+  <section class="seg" id="seg-5">
+    <div class="seg-head"><span class="seg-time">0:34 &ndash; 0:42</span><span class="seg-dur">8 min</span></div>
+    <h2>Lesson 4 &mdash; Proposal and report writing</h2>
+    <p class="source">Writing proposals and reports &middot; conducting primary and secondary research</p>
+
+    <div class="block">
+      <div class="block-label">The four qualities of a proposal &mdash; learn the definitions verbatim</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th>Quality</th><th>What the lesson means by it</th></tr>
+          <tr><td><b>Targeted</b></td><td>You have carefully studied what the other party's need is, and can show <b>you are their best option</b> in addressing that concern</td></tr>
+          <tr><td><b>Well-substantiated</b></td><td><b>Filled with evidence to back your claims</b> &mdash; the facts or statistics that best support the project; substantiation may also be a carefully thought out project plan</td></tr>
+          <tr><td><b>Persuasive</b></td><td>Keep your prime selling point in mind; tone <b>proactive and optimistic</b>; no generic content &mdash; demonstrate how yours is better than others they will receive. <b>Unsolicited proposals require a harder &lsquo;sell&rsquo;</b></td></tr>
+          <tr><td><b>Organized</b></td><td>Easy to evaluate &mdash; picture the evaluator with a checklist. Give them the information they want, <b>in the order they want it</b>, and get rid of all unnecessary detail</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Writing reports &mdash; four tips, in order</div>
+      <ul>
+        <li><b>Keep the purpose of the report in mind</b> while writing it.</li>
+        <li><b>Ask the person who requested it</b> what they expect to see and <b>how they plan to use your
+            documentation</b> &mdash; that guides what data to include.</li>
+        <li><b>Stick to objective data, unless there is a section for personal opinions.</b> Reports are fact-based and
+            impartial; a report is <b>not</b> written to present the company's performance in the best possible light.
+            Double-check content and watch whether biases are coming through on paper. If your opinions are solicited,
+            give <b>professional opinions substantiated by facts</b>.</li>
+        <li><b>Write to your audience</b> &mdash; know who you are writing to and for, and define the tone, attitude and
+            emphasis geared towards your readers.</li>
+      </ul>
+      <p style="margin-top:10px"><b>Why documentation matters:</b> sometimes it is the only way supervisors can monitor
+      the company's quality of work; at other times it is the key to spotting best and worst practices.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Four other business documents</div>
+      <p>Aside from the agenda, business reports and proposals, Lesson 4 gives an overview of four other types:
+      <b>Requests for Proposals</b>, <b>Projections</b>, <b>Executive Summaries</b> and <b>Business Cases</b>.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Research &mdash; two axes that are often confused</div>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th>&nbsp;</th><th>Definition</th><th>The lesson's examples</th></tr>
+          <tr><td><b>Primary</b></td><td>The original research <b>carried out by you</b></td><td>Audience surveys, questionnaires, textual analysis of media texts</td></tr>
+          <tr><td><b>Secondary</b></td><td>The use of information <b>someone else has already collected</b></td><td>Existing research or theory, audience figures produced by BARB, information found on IMDB</td></tr>
+          <tr><td><b>Qualitative</b></td><td>Finding out about others' opinions, attitudes and ideas, as well as developing your own</td><td>&mdash;</td></tr>
+          <tr><td><b>Quantitative</b></td><td>Looking at numbers, figures, statistics and percentages to find numerical information</td><td>&mdash;</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:10px"><b>Six sources of information for secondary research:</b> audience analysis
+      organizations &middot; public archives &middot; media databases &middot; press archives &middot; content libraries
+      &middot; social media libraries.</p>
+      <p><b>Trap:</b> primary/secondary is about <i>who collected it</i>; qualitative/quantitative is about <i>what kind
+      of data it is</i>. The two axes are independent &mdash; a survey you ran can be either.</p>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself</div>
+      <div class="revealall"><button onclick="revealAll(this)">Reveal all answers in this segment</button></div>
+      <div class="qa">
+        <div class="q">&ldquo;Picture the evaluator with a checklist in hand.&rdquo; Which of the four proposal qualities is that illustrating?</div>
+        <div class="a"><b>Organized.</b> A winning proposal is easy to evaluate &mdash; give the other party the
+        information they want, in the order they want it, and get rid of all unnecessary detail.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">How does an unsolicited proposal differ from a solicited one?</div>
+        <div class="a">It <b>requires a harder &lsquo;sell&rsquo;</b>. That sits under <b>Persuasive</b>, alongside
+        keeping your prime selling point in mind and avoiding generic content.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">You cite audience figures produced by BARB and information found on IMDB. What kind of research is that?</div>
+        <div class="a"><b>Secondary research</b> &mdash; both are the lesson's own examples of information someone else
+        has already collected.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. LESSON 5 ============ -->
+  <section class="seg" id="seg-6">
+    <div class="seg-head"><span class="seg-time">0:42 &ndash; 0:50</span><span class="seg-dur">8 min</span></div>
+    <h2>Lesson 5 &mdash; Business etiquette</h2>
+    <p class="source">Professional and business etiquette skills &middot; face-to-face communication &middot; telephone and voicemail etiquette &middot; professional teamwork</p>
+
+    <div class="block">
+      <div class="block-label">What etiquette is, and why it is not just manners</div>
+      <ul>
+        <li>Etiquette means <b>conventional rules of social behavior, or professional conduct</b> &mdash; <b>unwritten
+            rules</b> that act as norms for all professionals, helping you <b>realize when your behavior is appropriate
+            or inappropriate</b>.</li>
+        <li>The rules of business etiquette <b>mean more than the rules of just being nice. They are the fundamental
+            rules that get business done.</b></li>
+        <li><b>Good manners breed good understanding and mutual respect</b> necessary for good business relations. If
+            the purpose of business communication is fulfilling a business objective, knowledge of etiquette for
+            expressing individual personality is <b>of paramount importance</b>.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Netiquette &mdash; four rules, one stated problem</div>
+      <p><b>The problem with e-mail is that your tone can easily be misunderstood.</b> Hence:</p>
+      <ul>
+        <li><b>Always read your email before it goes out.</b></li>
+        <li>Do not forget the rules of spelling and grammar.</li>
+        <li><b>Never omit a greeting and/or closing.</b></li>
+        <li><b>Never use ALL CAPITALS.</b></li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Face to face &mdash; dress, introductions, handshake</div>
+      <ul>
+        <li><b>The way you dress is the single biggest nonverbal communication you make about yourself.</b> It conveys
+            <b>success, trustworthiness, intelligence and suitability</b>. Lean conservative, avoid loud colours and
+            printed fabrics, keep clothes nicely pressed, bring an extra tie, shirt or pantyhose.</li>
+        <li><b>Introducing yourself:</b> give <b>name and purpose first</b>, and <i>only then</i> ask for the name and
+            position of the other party. <b>Do not use honorifics</b> &mdash; Mr., Mrs., Ms. or any title &mdash; before
+            your own name. Speak your name slowly and clearly. Meeting again after some weeks or months? <b>Simply
+            reintroduce yourself.</b></li>
+        <li><b>Forgotten a name?</b> Before the other person detects it, ask for their card: &ldquo;Could I have your
+            latest business card for your telephone number/address?&rdquo; or &ldquo;Could I know your full name? I have
+            your initials.&rdquo;</li>
+        <li><b>Introducing others:</b> normally the most senior person among the visitors or host team does it. <b>We do
+            not introduce a senior to a junior &mdash; the lowest ranked person is always introduced to the highest
+            ranked person.</b></li>
+        <li><b>Handshake:</b> most business meetings begin and end with one; as a visitor you can offer your hand first;
+            in business societies there is <b>no gender distinction</b>.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Telephone &mdash; invisible interpersonal communication</div>
+      <ul>
+        <li><b>The way we receive, respond, speak or hang up is as important as what is communicated.</b></li>
+        <li><b>Before calling:</b> be clear about the <b>why (purpose)</b> and the <b>what (exact content)</b>; jot down
+            the points; keep a writing pad and pen ready; consider whether the call is important from <b>your point of
+            view or the receiver's</b>; keep it short.</li>
+        <li><b>Opening:</b> begin with self-introduction &mdash; name, company, purpose. Routed through a receptionist?
+            Greet everyone and <b>introduce yourself all over again</b>.</li>
+        <li><b>Cut off?</b> Courtesy demands <b>the person who initiated the call redials immediately</b>.</li>
+        <li><b>Courtesies:</b> always use the <b>interrogative form</b> for a request; <b>never discuss confidential
+            matters over the phone</b> &mdash; as a caller you do not know whether the person receiving is alone; keep a
+            pleasant tone, sweet voice, proper intonation and clear articulation.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Teamwork, confidentiality and office etiquette</div>
+      <ul>
+        <li><b>Business to business:</b> individuals represent companies &mdash; <b>each individual is the company's
+            image builder</b>. Do not criticize your organization before colleagues from other companies; always speak
+            well of your company; keep informed of new developments.</li>
+        <li><b>Confidential matters:</b> keep material in as few hands as possible; <b>secure records and use code
+            names</b>; help others develop trust in you; do not leak others' secrets to protect your own; treat all
+            colleagues with respect and <b>respect hierarchies</b>.</li>
+        <li><b>Office etiquette:</b> a <b>sunny disposition</b> (cheerful, thoughtful, cooperative); <b>be ethical</b>
+            (respect confidences &mdash; office gossip is well, but not at others' expense); <b>security</b> (keep files
+            locked away, take care how you dispose of material); <b>personal habits</b> (no pencil tapping, rocking in
+            the chair, wagging a foot, smoking in a non-smoking zone, <b>interrupting before someone finishes</b>,
+            drumming knuckles, or staring at your feet while talking); <b>appearance</b> (clean and tidy, no sagging or
+            wrinkled clothes, good posture, clean hair and nails, respectable hairstyle).</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Professional teamwork &mdash; Tuckman's five stages</div>
+      <p class="source" style="margin-top:0">Outside source used in the 003-CMD quiz: projectmanagement.ie, <i>The 5 Stages of Team Development</i></p>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th>Stage</th><th>The team</th><th>The leader</th></tr>
+          <tr><td><b>Forming</b></td><td>Newly assembled, getting acquainted; high energy; some tension over role assignments</td><td>Introductory meetings, ground rules, project goals and timelines, roles by expertise</td></tr>
+          <tr><td><b>Storming</b></td><td>Conflict as members establish positions and responsibilities</td><td>Conflict resolution, active listening, guide toward resolution and cohesion</td></tr>
+          <tr><td><b>Norming</b></td><td>Norms, rules and guidelines for interaction; commitment to goals</td><td>Encourage open communication, model desired behaviours</td></tr>
+          <tr><td><b>Performing</b></td><td>Working as an integrated unit, committed to collective success</td><td>Regular check-ins, feedback, measure progress, address issues promptly</td></tr>
+          <tr><td><b>Adjourning</b></td><td>Project complete; members transition back to individual roles</td><td>Formal debriefs, lessons learned, acknowledge contributions</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:10px"><b>The model itself:</b> Tuckman introduced <b>four</b> stages in <b>1965</b>; the
+      fifth was added in <b>1977</b> by Tuckman and his doctoral student <b>Jensen</b>. Teams <b>do not necessarily move
+      linearly</b> through the stages &mdash; setbacks can occur.</p>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself</div>
+      <div class="revealall"><button onclick="revealAll(this)">Reveal all answers in this segment</button></div>
+      <div class="qa">
+        <div class="q">You are an expected visitor at a fixed business meeting. What is the correct order of introduction?</div>
+        <div class="a">Introduce <b>yourself first</b> &mdash; name and purpose (&ldquo;I am &hellip; and I have come
+        here to meet &hellip; in the Finance Dept.&rdquo;) &mdash; and <b>only after introducing yourself</b> ask for
+        the name and position of the other party. No honorifics before your own name.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Why should confidential matters never be discussed over the phone?</div>
+        <div class="a">Because <b>as a caller you do not know whether the person receiving your call is alone</b>.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Which Tuckman stage produces &ldquo;norms, rules, and guidelines that dictate how team members should interact&rdquo;, and which stage precedes it?</div>
+        <div class="a"><b>Norming</b>, preceded by <b>Storming</b>. The full order is Forming &rarr; Storming &rarr;
+        Norming &rarr; Performing &rarr; Adjourning.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7. LESSON 6 ============ -->
+  <section class="seg" id="seg-7">
+    <div class="seg-head"><span class="seg-time">0:50 &ndash; 0:57</span><span class="seg-dur">7 min</span></div>
+    <h2>Lesson 6 &mdash; Employment communication</h2>
+    <p class="source">Job search strategies and networking &middot; customized r&eacute;sum&eacute; and cover message &middot; types of workplace interview</p>
+
+    <div class="block">
+      <div class="block-label">Two job-market facts with numbers attached</div>
+      <div class="formulas">
+        <div class="fx"><div class="k">Small business in Canada</div><div class="v">98.2% &rarr; 99.8%</div><div class="n"><b>Fact.</b> 98.2% of all businesses have fewer than 100 employees; adding medium-sized businesses (100&ndash;499) takes it to 99.8%. Source: Innovation, Science and Economic Development Canada</div></div>
+        <div class="fx"><div class="k">Top three skills sought</div><div class="v">communication &middot; teamwork &middot; analytical</div><div class="n"><b>Not</b> humour and risk-taking &mdash; that is the myth the lesson sets up. Verbal communication skills, teamwork and analytical skills rank top three. Source: CACEE (2013)</div></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Finding the jobs that fit you</div>
+      <ul>
+        <li><b>Work preferences:</b> commuting, geography, weather, work environment, time requirements, characteristics
+            of co-workers.</li>
+        <li><b>Long-term vs short-term goals:</b> what can you achieve in a day, a week or a few months &mdash; against
+            a semester, a year, five years, twenty years?</li>
+        <li><b>Demonstrating suitability:</b> focus on the <b>skills</b> rather than just the content or knowledge from
+            your degree; treat education and extracurricular involvements as <b>valuable professional experience</b>;
+            consider the unique strengths you brought to part-time jobs, volunteer work, class projects and hobbies.</li>
+        <li><b>Expand your network:</b> connect with experienced professionals in your field to share insights and
+            advice, <b>typically over a cup of coffee</b>.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">R&eacute;sum&eacute; sorter &mdash; where does each item go?</div>
+      <p>Lesson 6 splits r&eacute;sum&eacute; content three ways. Classify each item, then read the note that appears.</p>
+      <div class="sorter" id="resSorter">
+        <div class="sorter-row" data-correct="core">
+          <div class="item">Profile / Highlights &mdash; a few quick highlights of your strengths and accomplishments</div>
+          <div class="pick">
+            <button onclick="sortPick(this,'core')">Core</button>
+            <button onclick="sortPick(this,'optional')">Optional</button>
+            <button onclick="sortPick(this,'exclude')">Leave out</button>
+          </div>
+          <div class="note"><b>Core.</b> And note what it replaces &mdash; <b>use this instead of an &ldquo;objectives&rdquo; section</b>.</div>
+        </div>
+        <div class="sorter-row" data-correct="core">
+          <div class="item">Experience &mdash; each job most recent to least recent, with title and years</div>
+          <div class="pick">
+            <button onclick="sortPick(this,'core')">Core</button>
+            <button onclick="sortPick(this,'optional')">Optional</button>
+            <button onclick="sortPick(this,'exclude')">Leave out</button>
+          </div>
+          <div class="note"><b>Core.</b> <b>Focus on accomplishments, not job duties</b>, and put those accomplishments in bullet points.</div>
+        </div>
+        <div class="sorter-row" data-correct="optional">
+          <div class="item">Volunteer work</div>
+          <div class="pick">
+            <button onclick="sortPick(this,'core')">Core</button>
+            <button onclick="sortPick(this,'optional')">Optional</button>
+            <button onclick="sortPick(this,'exclude')">Leave out</button>
+          </div>
+          <div class="note"><b>Optional.</b> Listed with Skills, Publications and Recognition (awards, honors).</div>
+        </div>
+        <div class="sorter-row" data-correct="optional">
+          <div class="item">Publications</div>
+          <div class="pick">
+            <button onclick="sortPick(this,'core')">Core</button>
+            <button onclick="sortPick(this,'optional')">Optional</button>
+            <button onclick="sortPick(this,'exclude')">Leave out</button>
+          </div>
+          <div class="note"><b>Optional.</b> One of the four optional sections.</div>
+        </div>
+        <div class="sorter-row" data-correct="exclude">
+          <div class="item">Subjective skills</div>
+          <div class="pick">
+            <button onclick="sortPick(this,'core')">Core</button>
+            <button onclick="sortPick(this,'optional')">Optional</button>
+            <button onclick="sortPick(this,'exclude')">Leave out</button>
+          </div>
+          <div class="note"><b>Leave out.</b> One of only two items the lesson explicitly excludes.</div>
+        </div>
+        <div class="sorter-row" data-correct="exclude">
+          <div class="item">Mentions of high school</div>
+          <div class="pick">
+            <button onclick="sortPick(this,'core')">Core</button>
+            <button onclick="sortPick(this,'optional')">Optional</button>
+            <button onclick="sortPick(this,'exclude')">Leave out</button>
+          </div>
+          <div class="note"><b>Leave out.</b> The other explicit exclusion.</div>
+        </div>
+        <div class="sorter-score">
+          <span id="resScore">0 of 6 classified</span>
+          <button onclick="resetSorter()">Reset sorter</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">The cover letter &mdash; five jobs in about one page</div>
+      <ul>
+        <li>Present evidence about why you'd be a good candidate; show why you'd do well at <b>this particular job</b>;
+            why you <b>want</b> this particular job; why you'd be a good match for <b>this particular company</b>; and
+            if you're not a perfect match, why you'd do a good job anyhow.</li>
+        <li>It should be <b>around a page long</b>, and it should <b>supplement your r&eacute;sum&eacute; &mdash; there
+            is no point in just repeating it</b>.</li>
+        <li><b>Customization is key.</b> The major mistake is sending the same one to everyone: <b>it's better to
+            customize five job applications than to send out 100 of the same application.</b></li>
+        <li>Both documents are an exercise in <b>persuasion</b>, and they also <b>demonstrate your ability to write
+            clearly and concisely and to organize information</b>.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Interviews &mdash; sequence, then method</div>
+      <p>An employment interview is <b>a formal meeting during which both employer and applicant ask questions and
+      exchange information</b>. Dual purpose: the organization wants the best person available; <b>the applicant wants
+      the job best suited to his or her goals and capabilities</b>.</p>
+      <div class="tbl-wrap">
+        <table class="grid">
+          <tr><th>Stage</th><th>Who / what</th><th>Your best approach</th></tr>
+          <tr><td><b>Screening</b></td><td>Screens out unqualified applicants; on campus, at company offices, by telephone or computer; fairly structured</td><td><b>Follow the interviewer's lead</b></td></tr>
+          <tr><td><b>Selection</b></td><td>A member of HR, one or two potential colleagues, and your potential supervisor</td><td>Show interest, relate skills and experience to the organization's needs, listen attentively, ask insightful questions, display enthusiasm</td></tr>
+          <tr><td><b>Final evaluation</b></td><td>A higher-ranking executive with authority to hire and set compensation</td><td>Expect to be <b>sold on the advantages of joining</b> &mdash; that is often the underlying objective</td></tr>
+        </table>
+      </div>
+      <div class="tbl-wrap" style="margin-top:12px">
+        <table class="grid">
+          <tr><th>Method</th><th>What happens</th></tr>
+          <tr><td><b>Structured</b></td><td>A set sequence of questions, so interviewers can screen out and compare answers across candidates</td></tr>
+          <tr><td><b>Open-ended</b></td><td>The interviewer adapts questioning to your responses &mdash; keep answers focused and professional</td></tr>
+          <tr><td><b>Panel</b></td><td><b>Several interviewers, one candidate</b> &mdash; relate to each person and tailor responses</td></tr>
+          <tr><td><b>Group</b></td><td><b>One or more interviewers, several candidates</b> &mdash; a key purpose is to observe how candidates interact</td></tr>
+          <tr><td><b>Behavioral</b></td><td>Describe how you handled situations <b>from your past</b></td></tr>
+          <tr><td><b>Situational</b></td><td>How you <b>would</b> handle hypothetical situations &mdash; the more you know about the job, the better you do</td></tr>
+          <tr><td><b>Working</b></td><td><b>The most realistic</b> &mdash; you actually perform work-related tasks</td></tr>
+          <tr><td><b>Stress</b></td><td>Long silences, criticism of your appearance, deliberate interruptions, abrupt or hostile reactions. <b>Recognize what is happening and collect your thoughts for a few seconds before you respond</b></td></tr>
+        </table>
+      </div>
+      <p style="margin-top:10px"><b>Preparation, six items:</b> learn about the organization &middot; think ahead about
+      questions &middot; bolster your confidence &middot; polish your interview style &middot; present a professional
+      image &middot; be ready when you arrive.</p>
+    </div>
+
+    <div class="ask">
+      <div class="block-label">Check yourself</div>
+      <div class="revealall"><button onclick="revealAll(this)">Reveal all answers in this segment</button></div>
+      <div class="qa">
+        <div class="q">Panel or group &mdash; which is which?</div>
+        <div class="a"><b>Panel:</b> you meet <i>several interviewers at once</i>; relate to each and tailor your
+        responses. <b>Group:</b> one or more interviewers meet <i>several candidates simultaneously</i>, a key purpose
+        being to observe how the candidates interact.</div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Behavioral versus situational &mdash; state the difference in one line.</div>
+        <div class="a"><b>Behavioral asks how you <i>handled</i> situations from your past; situational asks how you
+        <i>would</i> handle hypothetical situations on the job.</b></div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+      <div class="qa">
+        <div class="q">Your approach at screening differs from your approach at selection. How?</div>
+        <div class="a">Screening interviews are fairly structured, so <b>follow the interviewer's lead</b>. At selection
+        you take the initiative: <b>show interest in the job, relate your skills and experience to the organization's
+        needs, listen attentively, ask insightful questions, and display enthusiasm.</b></div>
+        <button onclick="toggleQA(this)">Show answer</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8. RAPID FIRE ============ -->
+  <section class="seg" id="seg-8">
+    <div class="seg-head"><span class="seg-time">0:57 &ndash; 0:59</span><span class="seg-dur">2 min</span></div>
+    <h2>Rapid-fire recall &mdash; all six lessons</h2>
+    <p class="source">Answer out loud before revealing. Anything you miss is what you revise next.</p>
+
+    <div class="ask" style="margin-top:14px">
+      <div class="revealall"><button onclick="revealAll(this)">Reveal all answers in this segment</button></div>
+      <div class="qa"><div class="q">The nonverbal split?</div><div class="a"><b>7% words &middot; 38% paralinguistic &middot; 55% facial expression.</b></div><button onclick="toggleQA(this)">Show answer</button></div>
+      <div class="qa"><div class="q">Four stages of listening, in order?</div><div class="a"><b>Focusing &rarr; Interpreting &rarr; Evaluating &rarr; Responding.</b></div><button onclick="toggleQA(this)">Show answer</button></div>
+      <div class="qa"><div class="q">Four ways cultures differ?</div><div class="a"><b>Stability &middot; Complexity &middot; Composition &middot; Acceptance.</b></div><button onclick="toggleQA(this)">Show answer</button></div>
+      <div class="qa"><div class="q">Which field hides addresses from other recipients?</div><div class="a"><b>Bcc</b> &mdash; send to many direct recipients and not disclose anyone's email address.</div><button onclick="toggleQA(this)">Show answer</button></div>
+      <div class="qa"><div class="q">How long should a meeting be planned for, and why not longer?</div><div class="a"><b>30 minutes to 1 hour and 30 minutes</b> &mdash; longer tends to be unproductive because of <b>attendees' fatigue</b>.</div><button onclick="toggleQA(this)">Show answer</button></div>
+      <div class="qa"><div class="q">Four qualities of a proposal?</div><div class="a"><b>Targeted &middot; Well-substantiated &middot; Persuasive &middot; Organized.</b></div><button onclick="toggleQA(this)">Show answer</button></div>
+      <div class="qa"><div class="q">Primary or secondary: a questionnaire you wrote and ran yourself?</div><div class="a"><b>Primary</b> &mdash; the original research carried out by you.</div><button onclick="toggleQA(this)">Show answer</button></div>
+      <div class="qa"><div class="q">Who is introduced to whom?</div><div class="a"><b>The lowest ranked person is always introduced to the highest ranked person</b> &mdash; we do not introduce a senior to a junior.</div><button onclick="toggleQA(this)">Show answer</button></div>
+      <div class="qa"><div class="q">Two things never to include in a r&eacute;sum&eacute;?</div><div class="a"><b>Subjective skills, and mentions of high school.</b></div><button onclick="toggleQA(this)">Show answer</button></div>
+      <div class="qa"><div class="q">Tuckman &mdash; how many stages, published when, and by whom?</div><div class="a"><b>Four stages in 1965</b> by Tuckman; a <b>fifth added in 1977</b> by Tuckman and doctoral student <b>Jensen</b>. Teams do not necessarily move through them linearly.</div><button onclick="toggleQA(this)">Show answer</button></div>
+    </div>
+  </section>
+
+  <!-- ============ 9. CLOSE ============ -->
+  <section class="seg" id="seg-9">
+    <div class="seg-head"><span class="seg-time">0:59 &ndash; 1:00</span><span class="seg-dur">1 min</span></div>
+    <h2>Close &mdash; what to do next</h2>
+    <div class="block">
+      <ul>
+        <li>Go back to anything in the rapid-fire round you could not answer <b>without looking</b>. That list is your
+            revision, not the whole course.</li>
+        <li>Then take the <b>194-question quiz</b> &mdash; it covers every section of all six lesson documents, so a
+            weak part tells you which lesson to reread.</li>
+        <li>The <b>20 key terms</b> page is the five-minute version if you only have a moment before the test.</li>
+      </ul>
+      <div class="linkrow">
+        <a href="003-cmd-lessons-1-6-quiz.html">194-question quiz &amp; e-mail clinic</a>
+        <a href="003-cmd-key-terms.html">20 key terms</a>
+        <a href="index.html">&larr; Course hub</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="bottom-nav"><a class="home-link on-paper" href="index.html">&larr; Back to course hub</a></div>
+
+<footer>
+  <div class="wrap">
+    <b>003-CMD Business Communications.</b> A 60-minute review of Lessons 1&ndash;6, built from the six lesson
+    documents. Terminology, lists and figures follow the lesson sources. The e-mail sample and the eight pre-send
+    questions come from the UNC Writing Center guide <i>Effective E-mail Communication</i>, and Tuckman's five stages
+    follow projectmanagement.ie &mdash; both are the outside sources already used in the 003-CMD quiz. Press Ctrl+P to
+    print it as study notes with every answer shown.
+  </div>
+</footer>
+
+<script>
+const SEGMENTS = [
+  {id:'seg-0', title:'Opening — the arc of the course',                    mins:3},
+  {id:'seg-1', title:'Lesson 1 — Communication overview',                  mins:11},
+  {id:'seg-2', title:'Lesson 2 — Business writing',                        mins:7},
+  {id:'seg-3', title:'Lesson 3 — E-mail, agendas, letters and messages',   mins:10},
+  {id:'seg-4', title:'Break',                                              mins:3},
+  {id:'seg-5', title:'Lesson 4 — Proposal and report writing',             mins:8},
+  {id:'seg-6', title:'Lesson 5 — Business etiquette',                      mins:8},
+  {id:'seg-7', title:'Lesson 6 — Employment communication',                mins:7},
+  {id:'seg-8', title:'Rapid-fire recall — all six lessons',                mins:2},
+  {id:'seg-9', title:'Close — what to do next',                            mins:1}
+];
+
+const TOTAL = SEGMENTS.reduce((s,x)=>s+x.mins,0) * 60;
+
+function fmt(sec){
+  const m = Math.floor(sec/60), s = sec%60;
+  return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+
+/* ---- build the agenda from the same data, so the two can never disagree ---- */
+(function buildAgenda(){
+  const list = document.getElementById('agenda-list');
+  let at = 0;
+  SEGMENTS.forEach(seg=>{
+    const start = at, end = at + seg.mins*60;
+    at = end;
+    const li = document.createElement('li');
+    li.innerHTML = `<span class="t">${fmt(start)} – ${fmt(end)}</span>`
+                 + `<a href="#${seg.id}">${seg.title}</a>`
+                 + `<span class="d">${seg.mins} min</span>`;
+    list.appendChild(li);
+  });
+})();
+
+let elapsed = 0, running = false, ticker = null;
+
+function toggleTimer(){
+  running = !running;
+  document.getElementById('btn-start').textContent = running ? 'Pause' : 'Start';
+  if(running){
+    ticker = setInterval(()=>{ elapsed++; render(); }, 1000);
+  } else {
+    clearInterval(ticker);
+  }
+}
+
+function resetTimer(){
+  clearInterval(ticker);
+  running = false; elapsed = 0;
+  document.getElementById('btn-start').textContent = 'Start';
+  render();
+}
+
+function currentIndex(){
+  let at = 0;
+  for(let i=0;i<SEGMENTS.length;i++){
+    at += SEGMENTS[i].mins*60;
+    if(elapsed < at) return i;
+  }
+  return SEGMENTS.length - 1;
+}
+
+function jumpToActive(){
+  document.getElementById(SEGMENTS[currentIndex()].id)
+          .scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function render(){
+  document.getElementById('clock').textContent = fmt(Math.min(elapsed, TOTAL));
+  document.getElementById('bar').style.width = Math.min(100, elapsed/TOTAL*100) + '%';
+
+  const i = currentIndex();
+  const seg = SEGMENTS[i];
+  let startOf = 0;
+  for(let k=0;k<i;k++) startOf += SEGMENTS[k].mins*60;
+  const left = Math.max(0, startOf + seg.mins*60 - elapsed);
+
+  const title = document.getElementById('now-title');
+  const sub   = document.getElementById('now-sub');
+
+  if(elapsed === 0 && !running){
+    title.textContent = 'Not started — press Start when you begin';
+    sub.textContent = '60 minutes total · ' + SEGMENTS.length + ' segments';
+  } else if(elapsed >= TOTAL){
+    title.textContent = 'Time — 60 minutes complete';
+    sub.textContent = 'Go back to anything you could not answer without looking.';
+  } else {
+    title.textContent = `Now: ${seg.title}`;
+    sub.textContent = `${fmt(left)} left in this segment · segment ${i+1} of ${SEGMENTS.length}`;
+  }
+
+  SEGMENTS.forEach((s,k)=>{
+    document.getElementById(s.id).classList.toggle('active', k === i && elapsed > 0);
+  });
+}
+
+/* ---- check-yourself reveals ---- */
+function toggleQA(btn){
+  const qa = btn.closest('.qa');
+  qa.classList.toggle('open');
+  btn.textContent = qa.classList.contains('open') ? 'Hide answer' : 'Show answer';
+}
+
+function revealAll(btn){
+  const seg = btn.closest('.seg');
+  const cards = seg.querySelectorAll('.qa');
+  const opening = [...cards].some(c => !c.classList.contains('open'));
+  cards.forEach(c=>{
+    c.classList.toggle('open', opening);
+    const b = c.querySelector('button');
+    if(b) b.textContent = opening ? 'Hide answer' : 'Show answer';
+  });
+  btn.textContent = opening ? 'Hide all answers in this segment' : 'Reveal all answers in this segment';
+}
+
+/* ---- nonverbal split check (Lesson 1) ---- */
+const NV = {W:7, P:38, F:55};
+
+function checkNV(){
+  const w = +document.getElementById('nvW').value || 0;
+  const p = +document.getElementById('nvP').value || 0;
+  const f = +document.getElementById('nvF').value || 0;
+  const total = w + p + f;
+
+  document.getElementById('nvTotal').textContent = total;
+  document.getElementById('nvTotal').className = 'v ' + (total === 100 ? 'good' : 'bad');
+
+  const gap = Math.abs(w-NV.W) + Math.abs(p-NV.P) + Math.abs(f-NV.F);
+  const v = document.getElementById('nvVerdict');
+
+  if(total !== 100){
+    v.innerHTML = `Your three figures total <b>${total}</b>, not 100. Adjust them so they add up, then check again — `
+                + `the lesson's split is <b>7 / 38 / 55</b>.`;
+    return;
+  }
+  if(gap === 0){
+    v.innerHTML = `Exact. <b>Only 7% of meaning is in the words spoken, 38% is paralinguistic (the way the words are `
+                + `said) and 55% is in facial expression.</b>`;
+  } else if(gap <= 12){
+    v.innerHTML = `Close — you are <b>${gap} points</b> off in total. The lesson's split is <b>7% words, 38% `
+                + `paralinguistic, 55% facial expression</b>. The usual slip is overrating the words.`;
+  } else {
+    v.innerHTML = `Out by <b>${gap} points</b> in total. The lesson is blunt about it: <b>only 7%</b> of meaning is in `
+                + `the words spoken, <b>38%</b> is paralinguistic — the way the words are said — and <b>55%</b> is in `
+                + `facial expression. Words are the smallest share by a wide margin.`;
+  }
+}
+
+function resetNV(){
+  document.getElementById('nvW').value = 33;
+  document.getElementById('nvP').value = 33;
+  document.getElementById('nvF').value = 34;
+  document.getElementById('nvTotal').textContent = '100';
+  document.getElementById('nvTotal').className = 'v';
+  document.getElementById('nvVerdict').textContent =
+    "The lesson's figures are shown above. Enter your own and press Check.";
+}
+
+/* ---- e-mail pre-send audit (Lesson 3) ----
+   The sample is the UNC guide's less-effective supervisor e-mail. It fails
+   factor 3 (subject line "tomorrow"), factor 5 (one unbroken block, vague
+   quantities, a grammar slip, a buried due date) and factor 6 (no time, no
+   place, "tomorrow" undated). Factor 8 is untestable — nothing is attached. */
+const AUDIT_FAIL = [3, 5, 6];
+
+function scoreAudit(){
+  const boxes = [...document.querySelectorAll('#factorList input')];
+  const picked = boxes.filter(b => b.checked).map(b => +b.dataset.f);
+
+  const hits   = AUDIT_FAIL.filter(f => picked.includes(f));
+  const missed = AUDIT_FAIL.filter(f => !picked.includes(f));
+  const wrong  = picked.filter(f => !AUDIT_FAIL.includes(f));
+
+  boxes.forEach(b=>{
+    const f = +b.dataset.f;
+    b.parentElement.classList.toggle('hit',  b.checked && AUDIT_FAIL.includes(f));
+    b.parentElement.classList.toggle('miss', b.checked && !AUDIT_FAIL.includes(f));
+  });
+
+  document.getElementById('auHit').textContent   = hits.length + ' of 3';
+  document.getElementById('auHit').className     = 'v ' + (hits.length === 3 ? 'good' : '');
+  document.getElementById('auMiss').textContent  = missed.length;
+  document.getElementById('auMiss').className    = 'v ' + (missed.length ? 'bad' : 'good');
+  document.getElementById('auFalse').textContent = wrong.length;
+  document.getElementById('auFalse').className   = 'v ' + (wrong.length ? 'bad' : 'good');
+
+  const model = `<b>Factor 3</b> — the subject line is just &ldquo;tomorrow&rdquo;, which says nothing about the topic `
+              + `or the action required, and is impossible to find again later. `
+              + `<b>Factor 5</b> — two unrelated topics in one unbroken paragraph, &ldquo;enough copies for everyone&rdquo; `
+              + `is not a number, &ldquo;some of these material&rdquo; is ungrammatical, and a real due date is buried `
+              + `mid-sentence. `
+              + `<b>Factor 6</b> — no time, no room, and &ldquo;tomorrow&rdquo; is undated. `
+              + `<b>Factor 8 cannot be assessed</b>: nothing is attached.`;
+
+  const v = document.getElementById('auVerdict');
+  if(hits.length === 3 && !wrong.length){
+    v.innerHTML = `All three, and nothing over-flagged. ` + model;
+  } else if(!picked.length){
+    v.innerHTML = `Nothing ticked yet. The message fails three factors: ` + model;
+  } else {
+    v.innerHTML = `You found <b>${hits.length} of 3</b>`
+                + (wrong.length ? ` and over-flagged <b>${wrong.length}</b>` : '')
+                + `. ` + model;
+  }
+}
+
+function resetAudit(){
+  document.querySelectorAll('#factorList input').forEach(b=>{
+    b.checked = false;
+    b.parentElement.classList.remove('hit','miss');
+  });
+  ['auHit','auMiss','auFalse'].forEach(id=>{
+    document.getElementById(id).textContent = '—';
+    document.getElementById(id).className = 'v';
+  });
+  document.getElementById('auVerdict').textContent =
+    'Tick the factors you think fail, then press Score.';
+}
+
+/* ---- résumé sorter (Lesson 6) ---- */
+const SORT_LABEL = {core:'Core', optional:'Optional', exclude:'Leave out'};
+
+function sortPick(btn, choice){
+  const row = btn.closest('.sorter-row');
+  if(row.classList.contains('done')) return;
+  const right = row.dataset.correct;
+
+  row.classList.add('done');
+  row.dataset.result = (choice === right) ? 'right' : 'wrong';
+  row.querySelectorAll('.pick button').forEach(b => b.disabled = true);
+  btn.classList.add(choice === right ? 'right' : 'wrong');
+
+  /* on a miss, also light up the button that was correct */
+  if(choice !== right){
+    [...row.querySelectorAll('.pick button')]
+      .find(b => b.textContent.trim() === SORT_LABEL[right])
+      ?.classList.add('right');
+  }
+  updateSorter();
+}
+
+function updateSorter(){
+  const rows  = [...document.querySelectorAll('#resSorter .sorter-row')];
+  const done  = rows.filter(r => r.classList.contains('done'));
+  const right = done.filter(r => r.dataset.result === 'right');
+  const el = document.getElementById('resScore');
+
+  if(done.length < rows.length){
+    el.textContent = `${done.length} of ${rows.length} classified · ${right.length} correct so far`;
+  } else {
+    el.textContent = `${right.length} of ${rows.length} correct`
+      + (right.length === rows.length ? ' — all three groups right.' : ' — reread the note on any you missed.');
+  }
+}
+
+function resetSorter(){
+  document.querySelectorAll('#resSorter .sorter-row').forEach(row=>{
+    row.classList.remove('done');
+    delete row.dataset.result;
+    row.querySelectorAll('.pick button').forEach(b=>{
+      b.disabled = false;
+      b.classList.remove('right','wrong');
+    });
+  });
+  document.getElementById('resScore').textContent = '0 of 6 classified';
+}
+
+render();
+</script>
+
+</body>
+</html>

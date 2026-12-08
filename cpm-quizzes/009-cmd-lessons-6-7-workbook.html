@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Disputes &amp; Special Topics Workbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F6FA; --surface:#FFFFFF; --ink:#0A1F3D; --muted:#4A5B75; --line:#C9D6E6;
+  --navy:#001030; --sky:#A9D3F2; --chip:#E9DF3C; --chip-ink:#1F1C00;
+  --ok:#2E7D4F; --warn:#9A6412; --bad:#B3402E; --focus:#1E6FD9; --hint:#EAF4FC;
+  --display:"Big Shoulders Display","Arial Narrow","Roboto Condensed",Impact,sans-serif;
+  --body:"Public Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#001030; --surface:#0B2147; --ink:#EAF2FB; --muted:#A8BBD6; --line:#23406E;
+    --ok:#6FCF97; --warn:#F2C14E; --bad:#FF8A73; --focus:#A9D3F2; --hint:#11305E;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#001030; --surface:#0B2147; --ink:#EAF2FB; --muted:#A8BBD6; --line:#23406E;
+  --ok:#6FCF97; --warn:#F2C14E; --bad:#FF8A73; --focus:#A9D3F2; --hint:#11305E;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10}
+.bar{max-width:1200px;margin:0 auto;padding:14px 16px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:800;font-size:1.6rem;line-height:1;margin-right:auto}
+.brand small{display:block;font-family:var(--body);font-weight:400;font-size:.8rem;color:var(--sky);margin-top:4px}
+.timer{display:flex;align-items:center;gap:8px;background:#0B2147;border:1px solid #23406E;border-radius:10px;padding:6px 8px 6px 14px}
+.timer output{font-family:var(--display);font-weight:800;font-size:2rem;min-width:4.2ch;text-align:right;font-variant-numeric:tabular-nums}
+.timer output.low{color:var(--chip)}
+.timer output.over{color:#FF8A73}
+.tbtn{background:transparent;border:1px solid #3A5A8C;color:#fff;border-radius:8px;padding:6px 10px;font-size:.85rem}
+.tbtn:hover{background:#16305c}
+.tbtn.hub{text-decoration:none;color:var(--sky);white-space:nowrap}
+nav{max-width:1200px;margin:0 auto;padding:10px 8px 0;display:flex;gap:2px;overflow-x:auto}
+nav button{background:transparent;border:0;color:#C7D8EE;padding:10px 11px 12px;border-bottom:3px solid transparent;white-space:nowrap;font-size:.9rem}
+nav button[aria-selected="true"]{color:#fff;border-bottom-color:var(--chip);font-weight:700}
+nav button .n{font-family:var(--display);font-weight:800;margin-right:6px;color:var(--sky)}
+
+main{max-width:1200px;margin:0 auto;padding:26px 16px 60px}
+section[hidden]{display:none}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.3rem,6vw,3.8rem);line-height:.95;margin:0 0 10px}
+h2{font-family:var(--display);font-weight:800;font-size:1.65rem;line-height:1.05;margin:34px 0 8px}
+h3{font-size:1.02rem;margin:0 0 6px}
+p{margin:0 0 12px;max-width:74ch}
+.lede{color:var(--muted);font-size:1.06rem;max-width:72ch}
+.meta{color:var(--muted);font-size:.9rem}
+.kick{font-family:var(--display);font-weight:800;font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.btn{background:var(--navy);color:#fff;border:1px solid var(--navy);border-radius:8px;padding:8px 15px;font-weight:600}
+:root[data-theme="dark"] .btn{background:var(--sky);color:var(--navy);border-color:var(--sky)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{background:var(--sky);color:var(--navy);border-color:var(--sky)}}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.hintbtn{background:transparent;color:var(--ink);border-color:var(--focus)}
+
+.plan{width:100%;border-collapse:collapse;font-size:.95rem}
+.plan th,.plan td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.plan th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.plan td:first-child{font-family:var(--display);font-weight:800;font-size:1.1rem;white-space:nowrap}
+.scroll{overflow-x:auto}
+
+.hint{margin-top:10px;padding:10px 12px;border-left:4px solid var(--focus);background:var(--hint);border-radius:0 8px 8px 0;font-size:.95rem}
+.hint[hidden]{display:none}
+.ref{display:inline-block;font-size:.8rem;font-weight:700;background:var(--navy);color:#fff;padding:2px 9px;border-radius:999px;margin:0 6px 4px 0;white-space:nowrap}
+:root[data-theme="dark"] .ref{background:var(--sky);color:var(--navy)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ref{background:var(--sky);color:var(--navy)}}
+.model{margin-top:10px;padding:10px 12px;border-left:4px solid var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent);border-radius:0 8px 8px 0;font-size:.95rem}
+.model[hidden]{display:none}
+.where{font-size:.88rem;color:var(--muted);margin:0 0 10px}
+.where b{color:var(--ink);margin-right:6px}
+
+.chip{position:relative;display:inline-flex;align-items:center;background:var(--chip);color:var(--chip-ink);border:0;border-radius:6px;padding:9px 22px 9px 12px;margin:0 14px 10px 0;font-weight:700;font-size:.93rem;text-align:left;line-height:1.25;touch-action:manipulation}
+.chip::after{content:"";position:absolute;right:-8px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--chip)}
+.chip[aria-pressed="true"]{outline:3px solid var(--focus);outline-offset:3px;transform:rotate(-1.5deg)}
+.chip.ok{box-shadow:inset 0 -5px 0 var(--ok)}
+.chip.bad{box-shadow:inset 0 -5px 0 var(--bad)}
+.chip.dragging{opacity:.5}
+.pool{min-height:64px;padding:14px 12px 4px;border:2px dashed var(--line);border-radius:12px;margin-bottom:14px}
+.pool.empty::before{content:"All pieces placed. Press Check answers.";color:var(--muted);font-size:.9rem}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.bucket{background:var(--surface);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column}
+.bucket .hd{padding:11px 13px;border-bottom:1px solid var(--line)}
+.bucket .hd b{font-family:var(--display);font-weight:800;font-size:1.25rem;display:block;line-height:1.05}
+.bucket .hd span{font-size:.84rem;color:var(--muted)}
+.bucket .zone{padding:12px 12px 2px;min-height:64px;flex:1}
+.bucket.target{border-color:var(--focus);box-shadow:0 0 0 2px var(--focus)}
+.feedback li{margin-bottom:8px;max-width:84ch}
+.tag{font-size:.78rem;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid currentColor;margin-right:6px}
+.tag.ok{color:var(--ok)} .tag.bad{color:var(--bad)}
+
+.seqwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.seqcol{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 13px}
+.seqcol .hd{font-family:var(--display);font-weight:800;font-size:1.25rem;margin-bottom:8px}
+.seqcol .hd span{display:block;font-family:var(--body);font-weight:400;font-size:.84rem;color:var(--muted)}
+.seqcol ol{list-style:none;margin:0;padding:0;min-height:60px}
+.seqcol li{margin:0 0 8px}
+.step{display:flex;gap:10px;align-items:flex-start;width:100%;background:var(--chip);color:var(--chip-ink);border:0;border-radius:6px;padding:9px 12px;font-weight:700;font-size:.93rem;text-align:left;line-height:1.25}
+.step .num{font-family:var(--display);font-weight:800;font-size:1.2rem;min-width:1.4ch;line-height:1}
+.step.ok{box-shadow:inset 0 -5px 0 var(--ok)}
+.step.bad{box-shadow:inset 0 -5px 0 var(--bad)}
+.seqcol.empty ol::before{content:"Tap the steps on the right in the order they happen.";color:var(--muted);font-size:.9rem}
+
+.cases{display:grid;gap:14px}
+.case .qn{font-family:var(--display);font-weight:800;font-size:1.05rem;color:var(--muted)}
+.case .q{font-weight:600;margin:2px 0 6px}
+textarea{width:100%;min-height:80px;margin-top:8px;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:.95rem;resize:vertical}
+.story{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--chip);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.story ul{margin:0 0 8px;padding-left:20px}
+.story li{margin-bottom:4px}
+
+.conf{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.conf .panel{padding:12px 14px}
+.conf b{font-family:var(--display);font-weight:800;font-size:1.15rem;display:block}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:8px}
+.seg button{background:transparent;border:0;border-right:1px solid var(--line);padding:5px 12px;color:var(--ink);font-size:.88rem}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+:root[data-theme="dark"] .seg button[aria-pressed="true"]{background:var(--sky);color:var(--navy)}
+.big-q{font-family:var(--display);font-weight:800;font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.05;max-width:26ch;margin:8px 0 14px}
+.hubfoot{margin-top:38px;padding-top:22px;border-top:1px solid var(--line)}
+.hubfoot a{text-decoration:none}
+
+@media (max-width:600px){.timer output{font-size:1.6rem}.bar{gap:10px}header{position:static}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.chip[aria-pressed="true"]{transform:none}}
+@media print{
+  header,.row,.hubfoot{display:none}
+  section[hidden]{display:block}
+  section{page-break-before:always}
+  .hint[hidden]{display:block}
+  body{background:#fff;color:#000}
+  .panel,.story{border-color:#999}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand">Law &amp; Contracts II<small>009-CMD class workbook &middot; Lessons 6&ndash;7 &middot; 3 hours</small></div>
+    <a class="tbtn hub" href="index.html">&larr; Course hub</a>
+    <div class="timer" aria-label="Block timer">
+      <output id="clock" aria-live="off">10:00</output>
+      <button class="tbtn" id="tStart">Start</button>
+      <button class="tbtn" id="tReset">Reset</button>
+      <button class="tbtn" id="tBreak" title="Load the 10-minute break timer">Break</button>
+    </div>
+  </div>
+  <nav role="tablist" id="tabs"></nav>
+</header>
+
+<main>
+
+<section data-tab="start">
+  <p class="kick">0:00 &middot; 10 minutes</p>
+  <h1>Disputes, risk and the wider world</h1>
+  <p class="lede">This workbook runs Lessons 6 and 7 of 009-CMD in three hours: five working blocks, a break, and a capstone.
+  Every exercise shows a <span class="ref">Lesson &middot; slide topic &middot; page</span> line telling you where in the
+  lesson PDF the answer is, and every piece and question also has a <b>Hint</b> button with a nudge for that item. Your answers save in this browser.</p>
+  <div class="story">
+    <h3>Two running cases</h3>
+    <p style="max-width:none"><b>Westdale Dental, Hamilton.</b> The clinic addition from the Lessons 1&ndash;5 workbook is finished, 20 days late. Dr. Priya Rao has
+    deducted liquidated damages and is withholding two certified progress payments over hairline cracks in the terrazzo floor. Brant Street Builders says it is owed
+    <b>$38,000</b>. The CCDC 2 contract says disputes go to negotiation, then mediation, then arbitration.</p>
+    <p style="max-width:none;margin:0"><b>The Cartago clinic, Costa Rica.</b> Brant Street has been invited by a Toronto developer to build a 1,800 m&sup2; outpatient
+    clinic in Cartago as part of a joint venture with a Costa Rican contractor. Payments would be in colones, the HVAC and dental equipment ship from Ontario, and
+    the draft contract is in Spanish. Lesson 7 is where Brant Street decides whether to sign.</p>
+  </div>
+  <h2>The plan</h2>
+  <div class="panel scroll"><table class="plan" id="planTbl">
+    <thead><tr><th>Time</th><th>Block</th><th>Lesson</th><th>What you do</th></tr></thead><tbody></tbody>
+  </table></div>
+  <h2>Before you start: how sure are you?</h2>
+  <p class="meta">Rate each lesson now. Rate again at the end of the afternoon and compare.</p>
+  <div class="conf" id="conf"></div>
+</section>
+
+<section data-tab="b1" hidden>
+  <p class="kick">0:10 &middot; 25 minutes &middot; Lesson 6, part 1</p>
+  <h1>Talking it out</h1>
+  <p class="lede">Tap a piece, then tap the box it belongs in (or drag it). Stuck? Tap the piece, then press <b>Hint</b>.</p>
+  <h2>1.1 Negotiation, mediation, or both?</h2>
+  <div id="s-nm"></div>
+  <h2>1.2 The stages of a negotiation</h2>
+  <div id="q-neg"></div>
+  <h2>1.3 The mediation process</h2>
+  <div id="q-med"></div>
+  <h2>1.4 Apply it</h2>
+  <div class="cases" id="c-b1"></div>
+</section>
+
+<section data-tab="b2" hidden>
+  <p class="kick">0:35 &middot; 30 minutes &middot; Lesson 6, parts 2 and 3</p>
+  <h1>Arbitration or the courtroom</h1>
+  <h2>2.1 Advantage, disadvantage, or a feature of litigation?</h2>
+  <div id="s-arb"></div>
+  <h2>2.2 The stages of litigation</h2>
+  <div id="q-lit"></div>
+  <h2>2.3 Which discovery tool?</h2>
+  <p class="meta">Westdale has gone to court. Match each step in discovery to the tool being used.</p>
+  <div id="s-disc"></div>
+  <h2>2.4 Which common issue?</h2>
+  <div id="s-iss"></div>
+  <h2>2.5 Apply it</h2>
+  <div class="cases" id="c-b2"></div>
+</section>
+
+<section data-tab="b3" hidden>
+  <p class="kick">1:05 &middot; 20 minutes &middot; Lesson 6, part 4</p>
+  <h1>Experts and review boards</h1>
+  <h2>3.1 Expert determination, dispute review board, or both?</h2>
+  <div id="s-ed"></div>
+  <h2>3.2 Which mechanism fits?</h2>
+  <p class="meta">Six mechanisms from the whole lesson. Match each situation to the one that fits best.</p>
+  <div id="s-mech"></div>
+  <h2>3.3 Apply it</h2>
+  <div class="cases" id="c-b3"></div>
+</section>
+
+<section data-tab="b4" hidden>
+  <p class="kick">1:35 &middot; 30 minutes &middot; Lesson 7, parts 1 and 2</p>
+  <h1>Insurance, bonds and the environment</h1>
+  <h2>4.1 Which policy or bond responds?</h2>
+  <div id="s-ins"></div>
+  <h2>4.2 Which environmental rule or permit?</h2>
+  <div id="s-env"></div>
+  <h2>4.3 Apply it</h2>
+  <div class="cases" id="c-b4"></div>
+</section>
+
+<section data-tab="b5" hidden>
+  <p class="kick">2:05 &middot; 30 minutes &middot; Lesson 7, parts 3 and 4</p>
+  <h1>Safety on site, contracts abroad</h1>
+  <h2>5.1 Which part of health and safety law?</h2>
+  <div id="s-ohs"></div>
+  <h2>5.2 Which international concern does this clause deal with?</h2>
+  <p class="meta">Eight clauses from the Cartago draft contract.</p>
+  <div id="s-intl"></div>
+  <h2>5.3 FIDIC or ICC?</h2>
+  <div id="s-fw"></div>
+  <h2>5.4 Apply it</h2>
+  <div class="cases" id="c-b5"></div>
+</section>
+
+<section data-tab="cap" hidden>
+  <p class="kick">2:35 &middot; 25 minutes &middot; Lessons 6 and 7</p>
+  <h1>Capstone: settle Westdale, sign Cartago</h1>
+  <div class="story">
+    <h3>Where things stand</h3>
+    <ul>
+      <li><b>Westdale.</b> Brant Street claims $38,000. Dr. Rao counters that the terrazzo must be replaced ($22,000) and that all 20 late days attract liquidated damages. Both want it kept out of the news: Dr. Rao because of her patients, Brant Street because it is bidding on two hospital jobs. Brant Street&rsquo;s site records are thorough; Dr. Rao&rsquo;s emails about the millwork approvals are not flattering to her.</li>
+      <li><b>Westdale, the floor.</b> The only real question about the terrazzo is technical: is cracking of this kind a workmanship defect or normal curing behaviour?</li>
+      <li><b>Cartago.</b> The Toronto developer has sent a 60-page draft in Spanish, silent on governing law, with payments in colones over 18 months, and requiring Brant Street to import all mechanical equipment. The site is beside a river. The JV partner will supply most of the labour.</li>
+    </ul>
+  </div>
+  <div class="cases" id="c-cap"></div>
+  <h2>Exit ticket</h2>
+  <p class="big-q">Which single clause or policy would you never sign a construction contract without, after today?</p>
+  <div class="cases" id="c-exit"></div>
+  <h2>After: how sure are you now?</h2>
+  <div class="conf" id="conf2"></div>
+  <div class="hubfoot"><a href="index.html">&larr; Back to the course hub</a> &nbsp;&middot;&nbsp; <a href="009-cmd-lessons-1-7-workbook.html">Lessons 1&ndash;7 full-day workbook</a> &nbsp;&middot;&nbsp; <a href="009-cmd-lessons-1-3-quiz.html">Lessons 1&ndash;3 quiz</a></div>
+</section>
+
+</main>
+
+<script>
+(function(){
+const store = {
+  get(k,d){try{const v=localStorage.getItem('lcwb2:'+k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('lcwb2:'+k,JSON.stringify(v))}catch(e){}}
+};
+const $ = (s,r=document)=>r.querySelector(s);
+const el = (t,a={},...kids)=>{const n=document.createElement(t);for(const[k,v]of Object.entries(a)){if(k==='class')n.className=v;else if(k==='text')n.textContent=v;else if(k==='html')n.innerHTML=v;else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else n.setAttribute(k,v)}kids.forEach(c=>c&&n.append(c));return n};
+const refEl = r => el('span',{class:'ref',text:'Lesson '+r[0]+' · '+r[1]+' · p. '+r[2]});
+const whereEl = refs => {const w=el('div',{class:'where'},el('b',{text:'Where to look:'}));[...new Set(refs.map(r=>JSON.stringify(r)))].forEach(r=>w.append(refEl(JSON.parse(r))));return w};
+
+/* ---------- Blocks, tabs, timer ---------- */
+const blocks = [
+  {id:'start', n:0, label:'Start', min:10, time:'0:00', les:'All', act:'The two cases, the plan, confidence check'},
+  {id:'b1', n:1, label:'L6 Negotiation & mediation', min:25, time:'0:10', les:'6', act:'Sort characteristics; order the negotiation stages and the mediation process; three cases'},
+  {id:'b2', n:2, label:'L6 Arbitration & litigation', min:30, time:'0:35', les:'6', act:'Advantages and disadvantages; order the litigation stages; discovery tools; common issues; four cases'},
+  {id:'b3', n:3, label:'L6 Experts & DRBs', min:20, time:'1:05', les:'6', act:'Expert determination versus review boards; pick the mechanism; three cases'},
+  {id:'break', n:null, label:'Break', min:10, time:'1:25', les:'', act:'Break', noPanel:true},
+  {id:'b4', n:4, label:'L7 Insurance & environment', min:30, time:'1:35', les:'7', act:'Which policy or bond responds; environmental rules and permits; three cases'},
+  {id:'b5', n:5, label:'L7 Safety & international', min:30, time:'2:05', les:'7', act:'Health and safety law; international contract concerns; FIDIC and ICC; four cases'},
+  {id:'cap', n:6, label:'Capstone', min:25, time:'2:35', les:'All', act:'Settle Westdale, sign Cartago, exit ticket'}
+];
+const tb = $('#planTbl tbody');
+blocks.forEach(b=>tb.append(el('tr',{},el('td',{text:b.time}),el('td',{text:b.label+' ('+b.min+' min)'}),el('td',{text:b.les}),el('td',{text:b.act}))));
+tb.append(el('tr',{},el('td',{text:'3:00'}),el('td',{text:'End'}),el('td',{text:''}),el('td',{text:''})));
+
+const tabs = $('#tabs'), remaining = {};
+blocks.forEach(b=>remaining[b.id]=b.min*60);
+let timerFor='start', running=false, tick=null;
+blocks.filter(b=>!b.noPanel).forEach(b=>{
+  const btn = el('button',{role:'tab','aria-selected':b.id==='start'?'true':'false','data-id':b.id,onclick:()=>show(b.id)});
+  if(b.n!==null) btn.append(el('span',{class:'n',text:b.n}));
+  btn.append(b.label); tabs.append(btn);
+});
+function show(id){
+  document.querySelectorAll('main section').forEach(s=>s.hidden=s.dataset.tab!==id);
+  tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===id?'true':'false'));
+  if(!running) setTimer(id);
+  window.scrollTo({top:0});
+}
+function fmt(s){const neg=s<0;s=Math.abs(s);return (neg?'+':'')+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function paint(){
+  const s=remaining[timerFor], o=$('#clock');
+  o.textContent=fmt(s); o.classList.toggle('low',s<=120&&s>=0); o.classList.toggle('over',s<0);
+  o.title='Timer for: '+blocks.find(b=>b.id===timerFor).label;
+}
+function setTimer(id){timerFor=id;paint()}
+$('#tBreak').onclick=()=>setTimer('break');
+$('#tStart').onclick=()=>{running=!running;$('#tStart').textContent=running?'Pause':'Start';clearInterval(tick);if(running)tick=setInterval(()=>{remaining[timerFor]--;paint()},1000)};
+$('#tReset').onclick=()=>{remaining[timerFor]=blocks.find(x=>x.id===timerFor).min*60;paint()};
+paint();
+
+/* ---------- Confidence check ---------- */
+const lessons = [[6,'Dispute Resolution Mechanisms'],[7,'Special Topics in Construction Law']];
+function makeConf(root,key){
+  let conf = store.get(key,{});
+  lessons.forEach(([n,t],i)=>{
+    const seg = el('div',{class:'seg',role:'group','aria-label':'Confidence for lesson '+n});
+    ['Shaky','OK','Solid'].forEach(v=>{
+      const b = el('button',{'aria-pressed':conf[i]===v?'true':'false',text:v,onclick:()=>{conf[i]=v;store.set(key,conf);seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'))}});
+      seg.append(b);
+    });
+    root.append(el('div',{class:'panel'},el('b',{text:'Lesson '+n}),el('span',{class:'meta',text:t}),el('div',{},seg)));
+  });
+}
+makeConf($('#conf'),'conf'); makeConf($('#conf2'),'conf2');
+
+/* ---------- Sorter with hints ---------- */
+function makeSorter(root, cfg){
+  const place={}; let selected=null; const chips={};
+  cfg.items.forEach(i=>place[i.id]=null);
+  const pool=el('div',{class:'pool','aria-label':'Unplaced pieces'}), bucketsEl=el('div',{class:'buckets'}), zones={};
+  const hint=el('div',{class:'hint',hidden:''}), fb=el('div',{class:'feedback'});
+  cfg.items.forEach(i=>{
+    const c=el('button',{class:'chip','aria-pressed':'false',draggable:'true',text:i.label});
+    c.addEventListener('click',e=>{e.stopPropagation();selected=selected===i.id?null:i.id;
+      Object.entries(chips).forEach(([k,ch])=>ch.setAttribute('aria-pressed',k===selected?'true':'false'));
+      if(!hint.hidden) showHint();});
+    c.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',i.id);c.classList.add('dragging')});
+    c.addEventListener('dragend',()=>c.classList.remove('dragging'));
+    chips[i.id]=c;
+  });
+  function wire(t,bid){
+    t.addEventListener('dragover',e=>{e.preventDefault();t.classList.add('target')});
+    t.addEventListener('dragleave',()=>t.classList.remove('target'));
+    t.addEventListener('drop',e=>{e.preventDefault();t.classList.remove('target');move(e.dataTransfer.getData('text/plain'),bid)});
+    t.addEventListener('click',()=>{if(selected)move(selected,bid)});
+  }
+  cfg.buckets.forEach(b=>{
+    const zone=el('div',{class:'zone'});
+    const card=el('div',{class:'bucket'},el('div',{class:'hd'},el('b',{text:b.name}),el('span',{text:b.desc||''})),zone);
+    wire(card,b.id); zones[b.id]=zone; bucketsEl.append(card);
+  });
+  wire(pool,null);
+  function move(id,b){if(!(id in place))return;place[id]=b;selected=null;clear();draw()}
+  function clear(){Object.values(chips).forEach(c=>{c.classList.remove('ok','bad');c.setAttribute('aria-pressed','false')});fb.innerHTML='';hint.hidden=true}
+  function draw(){pool.innerHTML='';Object.values(zones).forEach(z=>z.innerHTML='');cfg.items.forEach(i=>(place[i.id]?zones[place[i.id]]:pool).append(chips[i.id]));pool.classList.toggle('empty',!pool.children.length)}
+  function showHint(){
+    hint.innerHTML=''; hint.hidden=false;
+    const i=cfg.items.find(x=>x.id===selected);
+    if(!i){hint.append(el('b',{text:'Hint: '}),document.createTextNode('tap a piece first, then press Hint. For this whole exercise, look at:'),el('br'));
+      [...new Set(cfg.items.map(x=>JSON.stringify(x.ref)))].forEach(r=>hint.append(refEl(JSON.parse(r))));return}
+    hint.append(refEl(i.ref),el('br'),el('b',{text:'Hint: '}),document.createTextNode(i.hint));
+  }
+  const check=el('button',{class:'btn',text:'Check answers',onclick:()=>{
+    fb.innerHTML=''; const ul=el('ul'); let placed=0, right=0;
+    cfg.items.forEach(i=>{const p=place[i.id];if(!p)return;placed++;const ok=p===i.ans;if(ok)right++;
+      chips[i.id].classList.add(ok?'ok':'bad');
+      const bn=cfg.buckets.find(b=>b.id===i.ans).name;
+      ul.append(el('li',{},el('span',{class:'tag '+(ok?'ok':'bad'),text:ok?'Correct':'Rethink'}),el('b',{text:i.label+' → '+bn+'. '}),document.createTextNode(i.why+' '),refEl(i.ref)));
+    });
+    if(!placed){fb.append(el('p',{class:'meta',text:'Place at least one piece first.'}));return}
+    fb.append(el('p',{class:'meta',text:right+' of '+placed+' placed pieces are right.'}),ul);
+  }});
+  const hb=el('button',{class:'btn hintbtn',text:'Hint',onclick:showHint});
+  const reset=el('button',{class:'btn ghost',text:'Reset',onclick:()=>{cfg.items.forEach(i=>place[i.id]=null);clear();draw()}});
+  root.append(whereEl(cfg.items.map(i=>i.ref)),pool,bucketsEl,el('div',{class:'row'},check,hb,reset),hint,fb);
+  draw();
+}
+
+/* ---------- Sequence: put steps in order ---------- */
+function makeSequence(root, cfg){
+  let order=[]; const seed=cfg.items.map((_,i)=>i);
+  for(let i=seed.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[seed[i],seed[j]]=[seed[j],seed[i]]}
+  const yours=el('ol'), poolOl=el('ol');
+  const left=el('div',{class:'seqcol'},el('div',{class:'hd',text:'Your order'},el('span',{text:'Tap a step here to send it back'})),yours);
+  const right=el('div',{class:'seqcol'},el('div',{class:'hd',text:'Steps'},el('span',{text:'Tap a step to add it next'})),poolOl);
+  const hint=el('div',{class:'hint',hidden:''}), fb=el('div',{class:'feedback'});
+  function draw(){
+    yours.innerHTML='';poolOl.innerHTML='';
+    order.forEach((idx,n)=>yours.append(el('li',{},el('button',{class:'step',onclick:()=>{order.splice(n,1);clearMarks();draw()}},el('span',{class:'num',text:n+1}),el('span',{text:cfg.items[idx].label})))));
+    seed.filter(i=>!order.includes(i)).forEach(idx=>poolOl.append(el('li',{},el('button',{class:'step',onclick:()=>{order.push(idx);clearMarks();draw()}},el('span',{class:'num',text:'+'}),el('span',{text:cfg.items[idx].label})))));
+    left.classList.toggle('empty',!order.length);
+  }
+  function clearMarks(){fb.innerHTML='';hint.hidden=true}
+  const check=el('button',{class:'btn',text:'Check order',onclick:()=>{
+    fb.innerHTML='';
+    if(order.length<cfg.items.length){fb.append(el('p',{class:'meta',text:'Place all '+cfg.items.length+' steps first.'}));return}
+    let right=0; const ul=el('ul');
+    yours.querySelectorAll('.step').forEach((b,n)=>{const ok=order[n]===n;if(ok)right++;b.classList.add(ok?'ok':'bad')});
+    cfg.items.forEach((it,n)=>ul.append(el('li',{},el('b',{text:(n+1)+'. '+it.label+'. '}),document.createTextNode(it.why+' '),refEl(it.ref))));
+    fb.append(el('p',{class:'meta',text:right+' of '+cfg.items.length+' in the right position.'}),ul);
+  }});
+  const hb=el('button',{class:'btn hintbtn',text:'Hint',onclick:()=>{hint.innerHTML='';hint.hidden=false;hint.append(el('b',{text:'Hint: '}),document.createTextNode(cfg.hint+' Look at: '),el('br'));[...new Set(cfg.items.map(x=>JSON.stringify(x.ref)))].forEach(r=>hint.append(refEl(JSON.parse(r))))}});
+  const reset=el('button',{class:'btn ghost',text:'Reset',onclick:()=>{order=[];clearMarks();yours.querySelectorAll('.step').forEach(b=>b.classList.remove('ok','bad'));draw()}});
+  root.append(whereEl(cfg.items.map(i=>i.ref)),el('div',{class:'seqwrap'},left,right),el('div',{class:'row'},check,hb,reset),hint,fb);
+  draw();
+}
+
+/* ---------- Case cards with hints and model answers ---------- */
+let notes = store.get('notes',{});
+function makeCases(root, key, items){
+  items.forEach((c,n)=>{
+    const id=key+n;
+    const ta=el('textarea',{'aria-label':'Your answer','placeholder':'Your answer'}); ta.value=notes[id]||'';
+    ta.addEventListener('input',()=>{notes[id]=ta.value;store.set('notes',notes)});
+    const hint=el('div',{class:'hint',hidden:''});
+    (c.refs||[]).forEach(r=>hint.append(refEl(r)));
+    if(c.hint) hint.append(el('br'),el('b',{text:'Hint: '}),document.createTextNode(c.hint));
+    const model=el('div',{class:'model',hidden:'',html:'<b>Model answer:</b> '+c.ans});
+    const bits=[];
+    if(c.hint){const hb=el('button',{class:'btn hintbtn',text:'Hint',onclick:()=>{hint.hidden=!hint.hidden;hb.textContent=hint.hidden?'Hint':'Hide hint'}});bits.push(hb)}
+    if(c.ans){const mb=el('button',{class:'btn ghost',text:'Model answer',onclick:()=>{model.hidden=!model.hidden;mb.textContent=model.hidden?'Model answer':'Hide model answer'}});bits.push(mb)}
+    root.append(el('div',{class:'panel case'},el('div',{class:'qn',text:(c.label||'Question '+(n+1))}),el('p',{class:'q',html:c.q}),(c.refs&&c.refs.length)?whereEl(c.refs):null,ta,bits.length?el('div',{class:'row',style:'margin-bottom:0'},...bits):null,c.hint?hint:null,c.ans?model:null));
+  });
+}
+
+/* ================= BLOCK 1: Lesson 6, negotiation and mediation ================= */
+const R_NEG=[6,'Negotiation: key characteristics',4], R_MED=[6,'Mediation: key characteristics',6], R_CMP=[6,'Comparison of Negotiation and Mediation',8];
+makeSorter($('#s-nm'),{
+  buckets:[{id:'neg',name:'Negotiation'},{id:'med',name:'Mediation'},{id:'both',name:'Both'}],
+  items:[
+    {id:'a',label:'Dr. Rao and Brant Street talk directly, with no intermediary',ans:'neg',ref:R_NEG,hint:'Direct communication is the first characteristic listed.',why:'Negotiation: the parties communicate directly without an intermediary.'},
+    {id:'b',label:'A trained neutral guides the process but does not make the decision',ans:'med',ref:R_MED,hint:'A neutral third party who facilitates but does not decide.',why:'Mediation: a neutral mediator facilitates communication but does not decide for the parties.'},
+    {id:'c',label:'What is said in the sessions is confidential',ans:'med',ref:R_MED,hint:'Voluntary and confidential go together on one slide.',why:'Mediation discussions are confidential, which promotes open and honest communication.'},
+    {id:'d',label:'Both parties must choose to take part and can walk away',ans:'both',ref:R_NEG,hint:'Voluntary appears on both the negotiation and mediation slides.',why:'Both are voluntary: negotiation (p. 4) and mediation (p. 6) require the parties to choose to participate.'},
+    {id:'e',label:'The outcome can be customized rather than following rigid, predetermined terms',ans:'neg',ref:R_NEG,hint:'Flexibility and informality.',why:'Negotiation is informal and flexible; the outcome can be tailored to the parties’ needs.'},
+    {id:'f',label:'A structured process with ground rules and an agreed timeline',ans:'med',ref:R_CMP,hint:'The formality row of the comparison.',why:'Mediation can involve a more structured process with ground rules and a timeline; negotiation is more informal.'},
+    {id:'g',label:'The parties have full control over the process and the outcome',ans:'neg',ref:R_CMP,hint:'The process-control row of the comparison.',why:'In negotiation the parties have full control; in mediation the mediator guides the process.'},
+    {id:'h',label:'A solution only exists if both sides agree to it; no one can impose one',ans:'both',ref:R_MED,hint:'Non-binding: the decision rests entirely with the parties. Does that differ in negotiation?',why:'Both are non-binding unless the parties agree. The mediator cannot impose a solution (p. 6), and negotiation may or may not produce an agreement (p. 8).'},
+    {id:'i',label:'The goal is a win-win where both benefit, not one side gaining at the other’s expense',ans:'both',ref:R_NEG,hint:'Collaborative appears on both slides.',why:'Negotiation is a collaborative approach aimed at win-win (p. 4) and mediation is collaborative problem-solving (p. 6).'},
+    {id:'j',label:'If an agreement is reached, the neutral helps the parties negotiate the terms and it is documented in writing',ans:'med',ref:[6,'Mediation: process',7],hint:'Negotiation of agreement is a stage of one process.',why:'In mediation, the mediator helps negotiate the terms and the agreement is documented in writing.'}
+  ]
+});
+makeSequence($('#q-neg'),{
+  hint:'Get ready, talk, give and take, then commit.',
+  items:[
+    {label:'Preparation: each party identifies objectives, alternatives and what it will compromise on',ref:[6,'Negotiation: stages',5],why:'Preparation comes before the parties meet.'},
+    {label:'Discussion: the parties exchange proposals and explore where they agree and disagree',ref:[6,'Negotiation: stages',5],why:'Discussion opens the exchange of proposals.'},
+    {label:'Bargaining: both sides make concessions to bridge the gap',ref:[6,'Negotiation: stages',5],why:'Bargaining narrows the gap between positions.'},
+    {label:'Closure: the terms are finalized and both parties commit to the deal',ref:[6,'Negotiation: stages',5],why:'Closure finalizes the agreement.'}
+  ]
+});
+makeSequence($('#q-med'),{
+  hint:'Ground rules, then each side speaks, then options, then terms, then the end.',
+  items:[
+    {label:'Introduction: the mediator explains the process, sets ground rules and stresses confidentiality',ref:[6,'Mediation: process',7],why:'The mediator opens with process and ground rules.'},
+    {label:'Issue identification: each party expresses its concerns so both understand the other’s position',ref:[6,'Mediation: process',7],why:'Each side is heard before solutions are explored.'},
+    {label:'Exploration of options: the mediator helps the parties brainstorm solutions and compromises',ref:[6,'Mediation: process',7],why:'Options are generated once the issues are on the table.'},
+    {label:'Negotiation of agreement: the mediator helps negotiate terms, documented in writing if reached',ref:[6,'Mediation: process',7],why:'Terms are negotiated and written down.'},
+    {label:'Closure: a resolution is reached, or the parties decide mediation is no longer productive',ref:[6,'Mediation: process',7],why:'The process ends with agreement or with a decision to stop.'}
+  ]
+});
+makeCases($('#c-b1'),'b1',[
+  {q:'Brant Street is preparing to negotiate the $38,000 claim with Dr. Rao. Using the <b>preparation</b> stage, write down the three things it should settle before the meeting, with a Westdale example of each.',
+   refs:[[6,'Negotiation: stages',5]],
+   hint:'Objectives, alternatives, and what you are willing to compromise on.',
+   ans:'<b>Objectives</b>: recover the two withheld certified payments and limit liquidated damages to the non-excusable days. <b>Alternatives</b>: if talks fail, the contract route is mediation, then arbitration; Brant Street should know what each costs and how long it takes. <b>What it will compromise on</b>: for example, repairing the terrazzo at its own cost, or accepting liquidated damages for the drywaller’s 11 days, in exchange for prompt payment of the balance.'},
+  {q:'After two meetings, the parties are stuck: Dr. Rao will not move until the floor is replaced, and Brant Street will not touch the floor until it is paid. Why might <b>mediation</b> work where negotiation has not? Give three differences that matter here.',
+   refs:[[6,'Comparison of Negotiation and Mediation',8],[6,'Mediation: key characteristics',6]],
+   hint:'Role of the third party, process control, formality, and what confidentiality does for two parties who distrust each other.',
+   ans:'A <b>neutral third party</b> facilitates communication and understanding, which breaks the direct stand-off. The mediator <b>guides the process</b> with ground rules and a timeline, so the parties cannot simply refuse to engage. Mediation is <b>structured to encourage agreement</b>, and <b>confidentiality</b> lets each side admit weaknesses (the slow approvals, the drywaller) without that being used against them later. The parties still decide the outcome, so neither loses control.'},
+  {q:'Dr. Rao asks: &ldquo;If the mediator decides I owe the money, do I have to pay?&rdquo; Answer her, and explain what happens to any deal they do reach.',
+   refs:[[6,'Mediation: key characteristics',6],[6,'Mediation: process',7]],
+   hint:'Non-binding, and the mediator cannot impose a solution. Then look at the negotiation-of-agreement stage.',
+   ans:'No. Mediation is <b>non-binding</b>: the mediator cannot impose a solution, and the decision rests entirely with the parties. A result exists only if both agree to the terms. If they do reach agreement, the mediator helps them negotiate the terms and the agreement is <b>documented in writing</b>, at which point it binds as a contract between them.'}
+]);
+
+/* ================= BLOCK 2: Lesson 6, arbitration and litigation ================= */
+makeSorter($('#s-arb'),{
+  buckets:[{id:'adv',name:'Advantage of arbitration'},{id:'dis',name:'Disadvantage of arbitration'},{id:'lit',name:'Feature of litigation'}],
+  items:[
+    {id:'a',label:'Resolved in a fraction of the time a courtroom would take',ans:'adv',ref:[6,'Advantages of Arbitration',17],hint:'Speed and efficiency.',why:'Arbitration bypasses court formalities and resolves disputes faster.'},
+    {id:'b',label:'The arbitrator is chosen for her construction expertise',ans:'adv',ref:[6,'Advantages of Arbitration',17],hint:'Expertise leads to more informed decisions.',why:'Parties can choose arbitrators with construction knowledge.'},
+    {id:'c',label:'The proceedings and the outcome are private',ans:'adv',ref:[6,'Arbitration: Confidentiality',13],hint:'Beneficial where financials or strategy are sensitive.',why:'Arbitration is confidential, unlike court cases which are open to the public.'},
+    {id:'d',label:'Few ways to challenge an award you think is wrong',ans:'dis',ref:[6,'Disadvantages of Arbitration',18],hint:'Finality cuts both ways.',why:'Limited appeal rights are the first listed disadvantage.'},
+    {id:'e',label:'A three-arbitrator panel on a technical dispute still costs a great deal',ans:'dis',ref:[6,'Disadvantages of Arbitration',18],hint:'Cheaper than litigation is not the same as cheap.',why:'Costs can be significant with multiple arbitrators or complex technical issues.'},
+    {id:'f',label:'Worry that the arbitrator a party nominated will favour that party',ans:'dis',ref:[6,'Disadvantages of Arbitration',18],hint:'Potential for bias, mitigated by an impartial selection process.',why:'Because parties select the arbitrator, there can be concerns about bias.'},
+    {id:'g',label:'Enforcing the award is complicated in some countries',ans:'dis',ref:[6,'Disadvantages of Arbitration',18],hint:'The last disadvantage, about certain jurisdictions.',why:'Enforcement in certain jurisdictions can be more complicated, especially internationally.'},
+    {id:'h',label:'Hearings and judgments are open to the public',ans:'lit',ref:[6,'Litigation: Public Process',26],hint:'Which process can expose financial details and internal communications?',why:'Litigation is a public process; judgments are made available to the public.'},
+    {id:'i',label:'Months of interrogatories, depositions and document review before any hearing',ans:'lit',ref:[6,'Litigation: Discovery',21],hint:'Extensive discovery is a feature of one process.',why:'Discovery is a crucial and costly phase of litigation.'},
+    {id:'j',label:'The losing party may ask a higher court to review the decision',ans:'lit',ref:[6,'Litigation: Judgment and Appeals',24],hint:'Appeals prolong the process.',why:'In litigation the losing party may appeal to a higher court.'},
+    {id:'k',label:'The award can be enforced across borders under the New York Convention',ans:'adv',ref:[6,'Arbitration: Enforceability',15],hint:'Valuable for international construction disputes.',why:'Arbitration awards are enforceable in court under the New York Convention in many countries.'},
+    {id:'l',label:'The decision is final, so no long appeal process hangs over the parties',ans:'adv',ref:[6,'Advantages of Arbitration',17],hint:'Finality reduces uncertainty.',why:'Finality is listed as an advantage: it reduces the uncertainty of a lengthy appeal.'}
+  ]
+});
+makeSequence($('#q-lit'),{
+  hint:'File, exchange evidence, argue preliminary points, try the case, decide and appeal.',
+  items:[
+    {label:'Filing claims: the plaintiff files a formal complaint setting out the legal basis and damages sought',ref:[6,'Litigation: Filing Claims',20],why:'Litigation begins with the complaint.'},
+    {label:'Discovery: both parties exchange information and evidence',ref:[6,'Litigation: Discovery',21],why:'Discovery follows filing and is often the most expensive phase.'},
+    {label:'Pretrial motions: a party asks the court to dismiss the case or exclude evidence',ref:[6,'Litigation: Pretrial Motions',22],why:'Pretrial motions can streamline or settle the case before trial.'},
+    {label:'Trial: evidence and arguments are presented to a judge or jury',ref:[6,'Litigation: Trial',23],why:'The trial happens only if no settlement is reached earlier.'},
+    {label:'Judgment and appeals: a verdict is issued and the losing party may appeal',ref:[6,'Litigation: Judgment and Appeals',24],why:'Judgment ends the trial, and appeals can prolong the process.'}
+  ]
+});
+const R_DISC=[6,'Litigation: Discovery',21];
+makeSorter($('#s-disc'),{
+  buckets:[{id:'int',name:'Interrogatories'},{id:'dep',name:'Depositions'},{id:'doc',name:'Document requests'},{id:'exp',name:'Expert witnesses'}],
+  items:[
+    {id:'a',label:'Dr. Rao answers written questions about payment dates, under oath, in writing',ans:'int',ref:R_DISC,hint:'Written questions answered under oath.',why:'Interrogatories are written questions that must be answered under oath.'},
+    {id:'b',label:'Brant Street’s site superintendent is questioned orally by Dr. Rao’s lawyer, under oath',ans:'dep',ref:R_DISC,hint:'Oral testimony, typically under oath.',why:'Depositions are oral testimonies taken from witnesses or parties.'},
+    {id:'c',label:'A request for every email about the millwork approvals',ans:'doc',ref:R_DISC,hint:'Contracts, emails and records that support a claim or defence.',why:'Document requests seek contracts, emails and other records.'},
+    {id:'d',label:'A flooring specialist gives an opinion on whether the terrazzo cracks are a workmanship defect',ans:'exp',ref:R_DISC,hint:'Professionals who give opinions on technical issues such as defects.',why:'Expert witnesses give opinions on technical issues such as building defects or delays.'},
+    {id:'e',label:'A request for the daily site logs and every signed change order',ans:'doc',ref:R_DISC,hint:'Records, not people.',why:'Document requests cover records such as logs and change orders.'},
+    {id:'f',label:'A scheduling consultant gives an opinion on what caused the 20-day delay',ans:'exp',ref:R_DISC,hint:'Delays are the other example of a technical issue.',why:'Expert witnesses may opine on delays as well as defects.'}
+  ]
+});
+const R_ISS=[6,'Common Issues in Construction Litigation',28];
+makeSorter($('#s-iss'),{
+  buckets:[{id:'bre',name:'Breach of contract'},{id:'def',name:'Construction defects'},{id:'del',name:'Delays'},{id:'pay',name:'Payment disputes'},{id:'saf',name:'Workplace safety'}],
+  items:[
+    {id:'a',label:'Brant Street sues for the two withheld progress payments',ans:'pay',ref:R_ISS,hint:'Contractors sue for unpaid work.',why:'Payment disputes: contractors or subcontractors sue for unpaid work.'},
+    {id:'b',label:'Dr. Rao counterclaims that the terrazzo was poorly installed',ans:'def',ref:R_ISS,hint:'Faulty materials, poor workmanship or design flaws.',why:'Construction defects: poor workmanship leads to claims for damages.'},
+    {id:'c',label:'The parties fight over who caused the 20 late days',ans:'del',ref:R_ISS,hint:'Litigation over the causes of delays and who is responsible.',why:'Delays: disputes over causes and responsibility.'},
+    {id:'d',label:'A labourer injured by an unguarded saw sues for compensation',ans:'saf',ref:R_ISS,hint:'Accidents leading to injuries on site.',why:'Workplace safety: violations or accidents result in litigation for compensation or penalties.'},
+    {id:'e',label:'Dr. Rao argues Brant Street failed to meet its contractual obligations, causing the late finish',ans:'bre',ref:R_ISS,hint:'One party fails to meet its obligations, leading to delays or defects.',why:'Breach of contract: failure to meet contractual obligations.'}
+  ]
+});
+makeCases($('#c-b2'),'b2',[
+  {q:'The CCDC 2 sends the Westdale dispute to arbitration. Dr. Rao asks whether she should insist on going to court instead. Give her <b>three reasons</b> arbitration suits this dispute and <b>one reason</b> she might regret it.',
+   refs:[[6,'Advantages of Arbitration',17],[6,'Disadvantages of Arbitration',18],[6,'Arbitration: Confidentiality',13]],
+   hint:'Think about her patients, the technical nature of the floor question, and how long she can wait for her money.',
+   ans:'For: <b>confidentiality</b> (her clinic’s finances and the dispute stay private), <b>expertise</b> (an arbitrator who understands flooring and delay analysis), and <b>speed and cost</b> (no lengthy discovery or trial, and finality). Against: <b>limited appeal rights</b>. If the award goes against her, she can challenge it only on narrow grounds such as procedural unfairness or arbitrator bias.'},
+  {q:'The arbitrator awards Brant Street $31,000. Dr. Rao wants to appeal because she thinks the arbitrator &ldquo;got the facts wrong&rdquo;. Can she?',
+   refs:[[6,'Arbitration: Binding Decision',11],[6,'Arbitration: Limited Appeal Options',16]],
+   hint:'The award is binding and appealable only on very limited grounds. Is getting the facts wrong one of them?',
+   ans:'Almost certainly not. An arbitration award is <b>binding and legally enforceable</b>, and appeals are allowed only on <b>very limited grounds</b>: <b>procedural fairness</b>, <b>errors in procedure</b>, <b>arbitrator misconduct</b> or <b>bias</b>. Disagreeing with the arbitrator’s view of the facts is not a ground. The decision is final unless both parties agree to a different resolution.'},
+  {q:'Suppose instead the case went to court. Walk Dr. Rao through what each stage would involve for Westdale, and say where in the process most cases actually end.',
+   refs:[[6,'Litigation: Filing Claims',20],[6,'Litigation: Discovery',21],[6,'Litigation: Pretrial Motions',22],[6,'Litigation: Trial',23],[6,'Litigation: Cost and Time Considerations',25]],
+   hint:'Five stages. Pretrial motions can streamline the case or result in settlement; ADR often resolves it before trial.',
+   ans:'<b>Filing</b>: Brant Street files a claim for breach of contract and non-payment; Dr. Rao counterclaims for defects and delay. <b>Discovery</b>: interrogatories on payment dates, depositions of the superintendent and Dr. Rao, requests for logs, change orders and emails, and expert reports on the floor and the schedule. <b>Pretrial motions</b>: either side might move to exclude evidence or dismiss parts of the claim. <b>Trial</b>: engineering reports, expert testimony and contract analysis before a judge, lasting weeks. <b>Judgment and appeal</b>. Most cases settle before trial, often through ADR, because discovery alone makes litigation prohibitively costly.'},
+  {q:'Why does the lesson say that <b>most construction disputes are resolved by ADR before trial</b>? Name the three drivers and the one characteristic of litigation that is a positive for some parties.',
+   refs:[[6,'Litigation: Alternative Dispute Resolution',27],[6,'Litigation: Public Process',26],[6,'Litigation: Judgment and Appeals',24]],
+   hint:'Cost, time, privacy. Then think about who might want a public judgment or a full right of appeal.',
+   ans:'ADR is used because litigation is <b>costly</b> (legal fees, expert fees, document review), <b>slow</b> (discovery, trial, appeals) and <b>public</b>, while ADR is less formal, more private and quicker. The positive side of litigation for some parties is the <b>right of appeal</b> to a higher court, and for others the public record, which can set a precedent or vindicate a reputation.'}
+]);
+
+/* ================= BLOCK 3: Lesson 6, expert determination and DRBs ================= */
+makeSorter($('#s-ed'),{
+  buckets:[{id:'ed',name:'Expert determination'},{id:'drb',name:'Dispute review board'},{id:'both',name:'Both'}],
+  items:[
+    {id:'a',label:'Appointed case by case, once a specific dispute has arisen',ans:'ed',ref:[6,'Comparison: Engagement Timing',35],hint:'The engagement-timing row of the comparison.',why:'Expert determination is engaged on a case-by-case basis when a dispute arises.'},
+    {id:'b',label:'Set up before the project starts, usually with three members',ans:'drb',ref:[6,'DRBs: Pre-Project Formation',33],hint:'Pre-project formation.',why:'DRBs are formed at the start of a project, typically with three members.'},
+    {id:'c',label:'Resolves technical questions such as quality of work or delay, not legal or procedural ones',ans:'ed',ref:[6,'Expert Determination: key features',31],hint:'The scope bullet.',why:'Expert determination focuses on technical issues and is not meant for legal or procedural disputes.'},
+    {id:'d',label:'Addresses both technical and procedural aspects of a project',ans:'drb',ref:[6,'Comparison: Scope of Expertise',35],hint:'The scope-of-expertise row of the comparison.',why:'DRBs are more comprehensive, covering technical and procedural matters.'},
+    {id:'e',label:'Offers advice throughout the job to stop issues escalating into disputes',ans:'drb',ref:[6,'DRBs: Proactive Role',33],hint:'The proactive, preventative role.',why:'A DRB’s key function is preventing disputes from escalating by addressing issues as they arise.'},
+    {id:'f',label:'Can be binding or non-binding, depending on what the parties agreed',ans:'both',ref:[6,'Comparison: Decision-Making Power',36],hint:'The decision-making-power row applies to both.',why:'Expert determination can be binding or non-binding; DRBs may give advice, recommendations or binding decisions, per the contract.'},
+    {id:'g',label:'A single expert decides, faster and cheaper than a full trial',ans:'ed',ref:[6,'Expert Determination: key features',31],hint:'The efficiency bullet.',why:'Expert determination involves a single expert without a full trial.'},
+    {id:'h',label:'Already familiar with the project, so can assess a situation quickly',ans:'drb',ref:[6,'DRBs: Cost-Effective and Timely',34],hint:'Familiarity comes from being involved throughout.',why:'Because the DRB already knows the project, it can quickly assess and resolve issues.'},
+    {id:'i',label:'Can give advice, formal recommendations, or a binding decision',ans:'drb',ref:[6,'DRBs: Dispute Resolution',33],hint:'Three forms of resolution are listed on one slide.',why:'DRBs can provide advice, non-binding recommendations, or binding decisions if the contract specifies.'},
+    {id:'j',label:'Independent of both parties, with no stake in the outcome',ans:'both',ref:[6,'Expert Determination: key features',31],hint:'Impartiality is a feature of the expert (p. 31) and of the panel of independent experts (p. 32).',why:'Both rely on independent, impartial experts.'}
+  ]
+});
+makeSorter($('#s-mech'),{
+  buckets:[{id:'neg',name:'Negotiation'},{id:'med',name:'Mediation'},{id:'arb',name:'Arbitration'},{id:'lit',name:'Litigation'},{id:'ed',name:'Expert determination'},{id:'drb',name:'Dispute review board'}],
+  items:[
+    {id:'a',label:'Two parties want to settle quietly between themselves with no third party involved',ans:'neg',ref:[6,'Negotiation: key characteristics',4],hint:'Direct communication, no intermediary.',why:'Negotiation is direct and informal.'},
+    {id:'b',label:'They want a neutral to help them talk but intend to keep control of the outcome',ans:'med',ref:[6,'Mediation: key characteristics',6],hint:'The neutral facilitates but does not decide.',why:'Mediation adds a neutral facilitator while the parties keep the decision.'},
+    {id:'c',label:'They want a binding, private decision from someone who understands construction',ans:'arb',ref:[6,'Advantages of Arbitration',17],hint:'Binding, confidential, expert.',why:'Arbitration gives a binding, confidential decision from an expert arbitrator.'},
+    {id:'d',label:'A party wants full discovery, a public judgment and the right to appeal',ans:'lit',ref:[6,'Litigation: Public Process',26],hint:'Public, with discovery and appeals.',why:'Only litigation offers full discovery, a public record and appeal to a higher court.'},
+    {id:'e',label:'The only question is whether the concrete meets the specified strength',ans:'ed',ref:[6,'Expert Determination',30],hint:'A purely technical question.',why:'Expert determination suits technical questions such as quality of work.'},
+    {id:'f',label:'A three-year, $60 million hospital wants a standing panel from day one to head off disputes',ans:'drb',ref:[6,'Dispute Review Boards (DRBs)',32],hint:'Formed before the project starts, ongoing support.',why:'A DRB is established before the project begins to resolve issues as they arise.'},
+    {id:'g',label:'A dispute with a Costa Rican partner needs a decision enforceable in both countries',ans:'arb',ref:[6,'Arbitration: Enforceability',15],hint:'The New York Convention.',why:'Arbitration awards are enforceable across borders under the New York Convention.'},
+    {id:'h',label:'A homeowner sues a contractor for an injury to a visitor and wants the case heard in open court',ans:'lit',ref:[6,'Common Issues in Construction Litigation',28],hint:'Workplace safety claims and public proceedings.',why:'Safety and injury claims commonly go to litigation, which is a public process.'}
+  ]
+});
+makeCases($('#c-b3'),'b3',[
+  {q:'The terrazzo question is purely technical. Design an <b>expert determination</b> for it: who is appointed, what question they answer, whether it should bind, and what happens next if it does not.',
+   refs:[[6,'Expert Determination: key features',31],[6,'Expert Determination',30]],
+   hint:'Independent expert, scope limited to technical issues, binding or non-binding by agreement, enforceability.',
+   ans:'Appoint an <b>independent flooring or materials expert</b> with no affiliation to either side. Scope: the technical question only, whether the cracking is a workmanship or materials defect or normal curing behaviour, and if a defect, the appropriate repair. Make it <b>binding</b> so it can be enforced in court like a contract; a <b>non-binding</b> determination is only a recommendation and may require further negotiation or formal dispute steps. The expert does not decide the legal questions of who owes what, which stay with the arbitration.'},
+  {q:'Brant Street is bidding on a $60 million, three-year hospital. The owner proposes a <b>dispute review board</b>. Explain to Brant Street’s owner what a DRB is, what it will do during the job, and why it is cheaper than waiting for disputes.',
+   refs:[[6,'Dispute Review Boards (DRBs)',32],[6,'DRBs: Pre-Project Formation',33],[6,'DRBs: Cost-Effective and Timely',34]],
+   hint:'Pre-project formation, proactive role, three forms of resolution, familiarity with the project, prevention focus.',
+   ans:'A DRB is a <b>panel of independent experts</b>, usually three, <b>formed before the project starts</b> and involved throughout. It <b>offers advice as issues arise</b> to stop them escalating, and if a dispute does arise it can give <b>advice, formal recommendations, or a binding decision</b> if the contract says so. Because the board already knows the project, it can assess a situation quickly, avoiding costly delays and legal battles, and its presence improves communication and the relationship between the parties.'},
+  {q:'Compare the two: when would you choose expert determination over a DRB, and when the reverse? Use all four comparison points.',
+   refs:[[6,'Comparison: Scope of Expertise',35],[6,'Comparison: Engagement Timing',35],[6,'Comparison: Decision-Making Power',36],[6,'Comparison: Preventative Role',36]],
+   hint:'Scope, timing, decision-making power, preventative role.',
+   ans:'<b>Scope</b>: expert determination for a narrow technical issue; a DRB where technical and procedural issues are both likely. <b>Timing</b>: expert determination after a dispute has emerged, case by case; a DRB set up at the start for ongoing support. <b>Decision-making power</b>: both can be binding or non-binding depending on the contract, so this does not decide the choice. <b>Preventative role</b>: a DRB prevents disputes; expert determination only resolves them. Westdale’s floor suits expert determination; the hospital suits a DRB.'}
+]);
+
+/* ================= BLOCK 4: Lesson 7, insurance, bonding, environment ================= */
+makeSorter($('#s-ins'),{
+  buckets:[{id:'gl',name:'General liability'},{id:'wc',name:'Workers’ compensation'},{id:'br',name:'Builder’s risk'},{id:'pb',name:'Performance bond'},{id:'pay',name:'Payment bond'},{id:'bid',name:'Bid bond'}],
+  items:[
+    {id:'a',label:'A crane drops a bundle of steel onto the neighbouring pharmacy’s roof',ans:'gl',ref:[7,'General Liability Insurance',4],hint:'Damage to a neighbouring building is the example.',why:'General liability covers property damage or injury to third parties caused by construction activities.'},
+    {id:'b',label:'A roofer falls from the scaffold and needs surgery and three months off',ans:'wc',ref:[7,'Workers’ Compensation Insurance',5],hint:'Medical bills and lost wages for an injured worker.',why:'Workers’ compensation provides medical and wage-replacement benefits to injured workers.'},
+    {id:'c',label:'A storm tears the roof membrane off the half-built wing',ans:'br',ref:[7,'Builder’s Risk Insurance',6],hint:'Damage to the project itself while under construction.',why:'Builder’s risk covers damage to the work under construction from fire, vandalism or natural disasters.'},
+    {id:'d',label:'Brant Street abandons the job; the surety pays for another contractor to finish',ans:'pb',ref:[7,'Performance Bond',7],hint:'Guarantees completion per the contract.',why:'A performance bond ensures funds are available to complete the work if the contractor defaults.'},
+    {id:'e',label:'The unpaid electrician makes a claim and the bond pays him',ans:'pay',ref:[7,'Payment Bond',8],hint:'Protects the owner from claims by unpaid subcontractors.',why:'A payment bond ensures subcontractors, suppliers and labourers are paid.'},
+    {id:'f',label:'The winning bidder refuses to sign; the owner recovers the gap to the next-lowest bid',ans:'bid',ref:[7,'Bid Bond',9],hint:'Guarantees the bidder will honour its bid.',why:'A bid bond compensates the owner for the difference between the bid and the next lowest bid.'},
+    {id:'g',label:'A passer-by is hit by debris falling from the hoarding',ans:'gl',ref:[7,'General Liability Insurance',4],hint:'Bodily injury to the public.',why:'General liability covers bodily injury to third parties.'},
+    {id:'h',label:'Vandals smash the newly installed windows overnight',ans:'br',ref:[7,'Builder’s Risk Insurance',6],hint:'Vandalism is named on the slide.',why:'Builder’s risk covers vandalism to the project under construction.'},
+    {id:'i',label:'Protects Dr. Rao from legal claims by suppliers who were never paid',ans:'pay',ref:[7,'Payment Bond',8],hint:'Claims related to non-payment.',why:'A payment bond protects the owner from claims by unpaid parties.'},
+    {id:'j',label:'Guarantees that the contractor will finish to the terms of the contract',ans:'pb',ref:[7,'Performance Bond',7],hint:'The coverage sentence.',why:'A performance bond guarantees completion according to the contract.'}
+  ]
+});
+makeSorter($('#s-env'),{
+  buckets:[{id:'waste',name:'Waste management'},{id:'poll',name:'Pollution control'},{id:'noise',name:'Noise regulations'},{id:'water',name:'Water discharge'},{id:'zone',name:'Zoning permit'},{id:'bldg',name:'Building permit'},{id:'eia',name:'Environmental impact assessment'},{id:'spec',name:'Other specialized permit'}],
+  items:[
+    {id:'a',label:'Old asbestos floor tiles must go to a licensed disposal site',ans:'waste',ref:[7,'Waste Management',13],hint:'Hazardous waste through licensed sites.',why:'Waste management rules require hazardous waste such as asbestos to go to licensed disposal sites.'},
+    {id:'b',label:'Water trucks damp down the site to control dust; low-VOC coatings are specified',ans:'poll',ref:[7,'Pollution Control',14],hint:'Particulate matter and volatile organic compounds.',why:'Pollution control covers dust, VOCs and other air contaminants.'},
+    {id:'c',label:'No jackhammering before 7 a.m. under the municipal by-law',ans:'noise',ref:[7,'Noise Regulations',15],hint:'Local ordinances limit hours.',why:'Noise regulations set acceptable levels and hours and may require barriers or quieter machinery.'},
+    {id:'d',label:'A silt fence and a stormwater pollution prevention plan before excavation',ans:'water',ref:[7,'Water Discharge Regulations',16],hint:'Best management practices and SWPPP.',why:'Water discharge rules require BMPs such as silt fences and a SWPPP.'},
+    {id:'e',label:'Confirms a clinic is a permitted use on this commercial lot and it is not in a floodplain',ans:'zone',ref:[7,'Zoning Permits',17],hint:'Land use and floodplains.',why:'Zoning permits ensure construction matches the intended land use and may restrict building in floodplains or near habitats.'},
+    {id:'f',label:'Detailed plans submitted showing code compliance, including energy efficiency',ans:'bldg',ref:[7,'Building Permits',18],hint:'Codes often incorporate environmental standards.',why:'A building permit requires detailed plans showing compliance with building codes, which include environmental standards.'},
+    {id:'g',label:'A comprehensive study of air, water, noise, wildlife and vegetation effects for a new highway',ans:'eia',ref:[7,'Environmental Impact Assessments (EIA)',19],hint:'Required for large infrastructure projects.',why:'An EIA assesses a major project’s environmental impact before construction begins.'},
+    {id:'h',label:'A permit to dig within 30 m of a wetland',ans:'spec',ref:[7,'Other Specialized Permits',20],hint:'Wetlands and protected habitats.',why:'Specialized permits are needed for work in wetlands, near protected species or near water bodies.'},
+    {id:'i',label:'Concrete and metal from demolition are separated and recycled to reduce landfill',ans:'waste',ref:[7,'Waste Management',13],hint:'Sorting, recycling and reuse.',why:'Waste management regulations dictate sorting, recycling and disposal to reduce landfill use.'},
+    {id:'j',label:'An oil/water separator before site runoff reaches the storm sewer',ans:'water',ref:[7,'Water Discharge Regulations',16],hint:'One of the three named BMPs.',why:'Oil/water separators are a listed best management practice for water discharge.'}
+  ]
+});
+makeCases($('#c-b4'),'b4',[
+  {q:'Dr. Rao asks why she had to pay for all this insurance and bonding on a $372,000 job. Give her the lesson’s <b>four reasons</b>, with a Westdale example for each.',
+   refs:[[7,'Why Construction Insurance and Bonding are Important',10],[7,'Why Construction Insurance and Bonding are Important',11]],
+   hint:'Risk management, protection for the owner, peace of mind, compliance and trust.',
+   ans:'<b>Risk management</b>: accidents, delays and financial instability are inherent, and insurance and bonds spread that risk (the storm damage). <b>Protection for the owner</b>: she does not face crippling costs for accidents, and bonding guarantees performance and payment (if Brant Street had gone bankrupt). <b>Peace of mind</b>: the financial consequences of an injury, damage or non-performance do not fall on one party alone. <b>Compliance and trust</b>: bonds and insurance meet legal requirements and demonstrate the contractor’s reliability.'},
+  {q:'For the Cartago tender, the developer requires three bonds. Name them, say <b>when</b> each one matters in the life of the job, and who each one protects.',
+   refs:[[7,'Bid Bond',9],[7,'Performance Bond',7],[7,'Payment Bond',8]],
+   hint:'One matters at tender, one during construction if the contractor defaults, one when the trades are not paid.',
+   ans:'<b>Bid bond</b>, at tender: if Brant Street wins and refuses to sign, the owner recovers the difference to the next-lowest bid. <b>Performance bond</b>, during construction: if Brant Street defaults or abandons the job, the surety funds completion or compensates the owner. <b>Payment bond</b>, throughout: if subcontractors, suppliers or labourers are not paid, the bond pays them and protects the owner from their claims. All three protect the owner; the payment bond also protects the trades.'},
+  {q:'The Cartago site sits beside a river. Before the first excavator arrives, list the <b>environmental permits and controls</b> Brant Street should expect, and which one is most likely to require a formal study.',
+   refs:[[7,'Water Discharge Regulations',16],[7,'Other Specialized Permits',20],[7,'Environmental Impact Assessments (EIA)',19],[7,'Zoning Permits',17],[7,'Building Permits',18]],
+   hint:'Water, wetlands or water bodies, the zoning check for floodplain and habitat, the building permit with environmental provisions, and the one that is a comprehensive study.',
+   ans:'A <b>zoning permit</b> confirming a clinic is a permitted use and checking floodplain and habitat restrictions; a <b>building permit</b> with environmental provisions in the submitted plans; a <b>specialized permit</b> for working near a water body; <b>water discharge</b> controls including silt fences, a sedimentation pond and a stormwater pollution prevention plan; plus waste, dust and noise controls during construction. An <b>Environmental Impact Assessment</b> is the formal study, required for large projects, and a riverside clinic in a sensitive area may trigger one.'}
+]);
+
+/* ================= BLOCK 5: Lesson 7, OHS and international ================= */
+makeSorter($('#s-ohs'),{
+  buckets:[{id:'reg',name:'The regulator',desc:'OSHA, CCOHS, HSE'},{id:'swp',name:'Safe work practices',desc:'Hazards, procedures, inspections'},{id:'eq',name:'Equipment safety'},{id:'ppe',name:'Protective gear'},{id:'rep',name:'Accident reporting'}],
+  items:[
+    {id:'a',label:'A risk assessment for falls, electrical hazards and machinery before the Cartago job starts',ans:'swp',ref:[7,'Safe Work Practices',24],hint:'Hazard identification and risk assessment.',why:'Safe work practices begin with hazard identification and risk assessment before a project starts.'},
+    {id:'b',label:'The excavator operator must hold a specific certification',ans:'eq',ref:[7,'Equipment Safety',25],hint:'Safe operation training for cranes, bulldozers and excavators.',why:'Equipment safety requires certified operators for heavy machinery.'},
+    {id:'c',label:'Checking hydraulic hoses and electrical cords before each use',ans:'eq',ref:[7,'Equipment Safety',25],hint:'Inspection requirements before using equipment.',why:'Pre-use safety checks are an equipment safety requirement.'},
+    {id:'d',label:'Harness, lanyard and anchor for anyone on the roof',ans:'ppe',ref:[7,'Protective Gear Requirements',26],hint:'Fall arrest systems.',why:'PPE includes fall arrest systems when working at heights.'},
+    {id:'e',label:'Earmuffs during concrete saw-cutting',ans:'ppe',ref:[7,'Protective Gear Requirements',26],hint:'Hearing protection.',why:'Hearing protection is part of PPE on loud sites.'},
+    {id:'f',label:'A near miss with a swinging load is logged and investigated for its root cause',ans:'rep',ref:[7,'Accident Reporting',27],hint:'Incident reporting systems cover near misses too.',why:'All accidents and near misses must be reported, documented and investigated for root causes.'},
+    {id:'g',label:'Injury and illness records kept and available to inspectors',ans:'rep',ref:[7,'Accident Reporting',27],hint:'Safety recordkeeping.',why:'Employers must maintain injury records, available to regulators on request.'},
+    {id:'h',label:'The Canadian Centre for Occupational Health and Safety, with provincial bodies like WorkSafeBC',ans:'reg',ref:[7,'Health and Safety Regulations: Similar Entities',23],hint:'Canada’s equivalent to OSHA.',why:'CCOHS oversees OHS standards in Canada; each province adds its own regulations.'},
+    {id:'i',label:'Weekly site inspections to find hazards that arise as the work changes',ans:'swp',ref:[7,'Safe Work Practices',24],hint:'Workplace inspections and monitoring.',why:'Regular inspections are a safe work practice.'},
+    {id:'j',label:'Inspections, fines and penalties for employers who do not comply',ans:'reg',ref:[7,'Health and Safety Regulations: OSHA',22],hint:'How OSHA enforces its standards.',why:'The regulator enforces compliance through inspections, fines and penalties.'}
+  ]
+});
+makeSorter($('#s-intl'),{
+  buckets:[{id:'jur',name:'Jurisdiction'},{id:'dr',name:'Dispute resolution'},{id:'lang',name:'Language barriers'},{id:'legal',name:'Differing legal systems'},{id:'cur',name:'Currency fluctuations'},{id:'cust',name:'Customs laws'},{id:'std',name:'International standards'},{id:'log',name:'Logistics'}],
+  items:[
+    {id:'a',label:'“Any dispute shall be heard by the courts of Ontario.” Costa Rica is a civil-law country; Ontario is common law.',ans:'jur',ref:[7,'Key Concerns: Jurisdiction',30],hint:'Which country’s legal system applies to the contract.',why:'Jurisdiction decides which legal system resolves disputes, complicated by civil versus common law.'},
+    {id:'b',label:'“Disputes shall go to ICC arbitration seated in Miami, enforceable under the New York Convention.”',ans:'dr',ref:[7,'Key Concerns: Dispute Resolution',31],hint:'Arbitration in a neutral country, preferred for enforceability.',why:'The dispute resolution clause specifies method, location and rules; arbitration is preferred for neutrality and cross-border enforceability.'},
+    {id:'c',label:'“The Spanish and English versions are both official; in case of conflict the English governs.”',ans:'lang',ref:[7,'Key Concerns: Language Barriers',32],hint:'Official translations and precise language.',why:'Language clauses provide official translations so all parties understand their obligations.'},
+    {id:'d',label:'“The Contractor shall comply with Costa Rican employment and safety law, interpreted in line with international norms.”',ans:'legal',ref:[7,'Key Concerns: Differing Legal Systems',33],hint:'Harmonizing legal interpretations.',why:'Differing legal systems affect enforcement and liability; contracts harmonize interpretations or refer to international norms.'},
+    {id:'e',label:'“Payments in colones shall be converted at a rate fixed at 1 CAD = 390 CRC for the life of the contract.”',ans:'cur',ref:[7,'Common Issues: Currency Fluctuations',34],hint:'Fixing the exchange rate.',why:'Currency clauses fix the exchange rate or account for fluctuations to reduce financial risk.'},
+    {id:'f',label:'“The Contractor is responsible for import approval of the HVAC units and bears all tariffs.”',ans:'cust',ref:[7,'Common Issues: Customs Laws',35],hint:'Who navigates customs and who pays.',why:'Customs clauses assign responsibility for procedures and import/export costs.'},
+    {id:'g',label:'“Mechanical work shall meet ISO standards and FIDIC norms where local codes are silent.”',ans:'std',ref:[7,'Common Issues: International Standards',36],hint:'ISO and FIDIC as a universal benchmark.',why:'International standards clauses reference ISO or FIDIC to set a universally accepted benchmark.'},
+    {id:'h',label:'“Shipping terms are CIF Puerto Limón; a hurricane delaying the vessel is force majeure.”',ans:'log',ref:[7,'Common Issues: Logistics',37],hint:'Shipping terms, delivery schedules and force majeure in transit.',why:'Logistics clauses define shipping terms, delivery schedules and force majeure for goods in transit.'}
+  ]
+});
+makeSorter($('#s-fw'),{
+  buckets:[{id:'fidic',name:'FIDIC',desc:'International Federation of Consulting Engineers'},{id:'icc',name:'ICC',desc:'International Chamber of Commerce'}],
+  items:[
+    {id:'a',label:'Publishes the Red Book and the Yellow Book',ans:'fidic',ref:[7,'Frameworks: FIDIC',38],hint:'Its most famous contract forms.',why:'The Red Book and Yellow Book are FIDIC’s best-known standard forms.'},
+    {id:'b',label:'Runs the International Court of Arbitration',ans:'icc',ref:[7,'Frameworks: ICC',39],hint:'One of the most respected global dispute resolution bodies.',why:'The ICC’s International Court of Arbitration handles international disputes.'},
+    {id:'c',label:'Standard forms known for balancing the interests of contractor and employer',ans:'fidic',ref:[7,'Frameworks: FIDIC',38],hint:'Balance is the word on the slide.',why:'FIDIC contracts are known for their balance between contractors and employers.'},
+    {id:'d',label:'Publishes the Model International Construction Contract',ans:'icc',ref:[7,'Frameworks: ICC',39],hint:'A model contract, not a book colour.',why:'The ICC publishes model contracts and rules, including the Model International Construction Contract.'},
+    {id:'e',label:'Globally recognized forms that reduce ambiguity and frame international disputes',ans:'fidic',ref:[7,'Frameworks: FIDIC',38],hint:'Why these forms are preferred.',why:'FIDIC forms are preferred because they are globally recognized and reduce ambiguity.'},
+    {id:'f',label:'Offers arbitration, dispute resolution and contract management services to global business',ans:'icc',ref:[7,'Frameworks: ICC',39],hint:'A services body as well as a publisher.',why:'The ICC provides services including arbitration and contract management.'}
+  ]
+});
+makeCases($('#c-b5'),'b5',[
+  {q:'On the Cartago site a labourer cuts his hand badly on an unguarded saw. Set out what the <b>accident reporting</b> rules require, and which insurance responds.',
+   refs:[[7,'Accident Reporting',27],[7,'Workers’ Compensation Insurance',5]],
+   hint:'Report, document, investigate root cause, keep records, and the worker’s entitlement.',
+   ans:'The incident must be <b>reported</b> through the incident reporting system no matter how minor, <b>documented</b> and <b>investigated</b> for its root cause (here an unsafe condition, the missing guard). The worker is entitled to <b>workers’ compensation</b> for medical expenses and lost wages, and the employer must meet its obligations under local compensation law. The injury goes into the <b>safety records</b>, which regulators may inspect. The fix belongs under safe work procedures and equipment safety: guard the saw and retrain.'},
+  {q:'Brant Street’s JV partner supplies most of the labour. Using the <b>four key considerations</b> for site safety, what should Brant Street insist on before work starts?',
+   refs:[[7,'Key Considerations for Construction Site Safety',28]],
+   hint:'Training, safe working environment, supervision, health and well-being.',
+   ans:'<b>Training and education</b> on procedures, hazard identification and PPE for the partner’s crews, in Spanish. A <b>safe working environment</b>: proper scaffolding, barriers, signage and clear pathways. <b>Supervision and compliance</b>: named supervisors who check PPE use and address hazards promptly. <b>Health and well-being</b>: first-aid kits, rest breaks and hydration, which matter in a tropical climate.'},
+  {q:'The draft Cartago contract says nothing about dispute resolution. Brant Street’s lawyer proposes a clause. What should it specify, which method is preferred internationally, and why?',
+   refs:[[7,'Key Concerns: Dispute Resolution',31],[7,'Frameworks: ICC',39],[6,'Arbitration: Enforceability',15]],
+   hint:'Method, location, rules. Neutral country, New York Convention.',
+   ans:'The clause should specify the <b>method</b>, the <b>location</b> and the <b>rules</b>. <b>Arbitration</b> is preferred for international projects because the arbitrator can be from a <b>neutral country</b> and the award is <b>enforceable across borders under the New York Convention</b>. A sensible choice is ICC arbitration under the ICC rules, seated in a neutral city, with mediation as a first step.'},
+  {q:'Why would Brant Street push for the Cartago contract to be written on a <b>FIDIC form</b> rather than the developer’s own 60-page Spanish draft? Give three reasons from the lesson.',
+   refs:[[7,'Frameworks: FIDIC',38],[7,'Key Concerns: Language Barriers',32]],
+   hint:'Recognition, balance, clarity of roles, and what it does for disputes.',
+   ans:'FIDIC forms are <b>globally recognized</b>, <b>balanced between contractor and employer</b>, and give <b>clear guidelines on roles, responsibilities, project management, dispute resolution and payment</b>. They <b>reduce ambiguity</b> and provide a framework for managing international disputes. A known form in an official English version also lowers the language risk compared with a bespoke Spanish draft.'}
+]);
+
+/* ================= CAPSTONE ================= */
+makeCases($('#c-cap'),'cap',[
+  {label:'Step 1 · The ladder (Lesson 6)',q:'Lay out the escalation path for the $38,000 Westdale claim as the contract requires, and say what each step adds. Why does litigation suit neither party here?',
+   refs:[[6,'Negotiation: key characteristics',4],[6,'Mediation: key characteristics',6],[6,'Advantages of Arbitration',17],[6,'Litigation: Public Process',26]],
+   hint:'Both want privacy. One has strong records, one has unflattering emails.',
+   ans:'<b>Negotiation</b> first: direct, informal, cheapest, and Brant Street can use its strong records. <b>Mediation</b> next: a neutral facilitates, sessions are confidential, and the parties keep control of the outcome. <b>Arbitration</b> last: a binding, private decision from a construction expert, faster than court. <b>Litigation</b> suits neither: it is public (bad for Dr. Rao’s patients and Brant Street’s hospital bids), discovery would expose Dr. Rao’s emails, and it is slow and expensive for a $38,000 dispute.'},
+  {label:'Step 2 · The floor (Lesson 6)',q:'The terrazzo is a technical question inside a legal dispute. Propose how to carve it out, who decides it, and how its answer feeds the money dispute.',
+   refs:[[6,'Expert Determination: key features',31],[6,'Comparison: Scope of Expertise',35]],
+   hint:'Expert determination on the technical point only, binding by agreement, then back to the main process.',
+   ans:'Agree a <b>binding expert determination</b> by an independent flooring expert on one question: defect or normal curing, and if a defect, the repair. Expert determination is designed for <b>technical issues such as quality of work</b> and not for legal questions, so the legal consequences stay in the mediation or arbitration. If the expert says defect, Brant Street repairs under the warranty and the $22,000 replacement claim falls away; if not, Dr. Rao has no basis to withhold.'},
+  {label:'Step 3 · Losing the arbitration (Lesson 6)',q:'The arbitrator rules mostly for Brant Street. Dr. Rao learns the arbitrator once worked at the same firm as Brant Street’s lawyer. Does she have a route to challenge? Compare with what she could do after a court judgment.',
+   refs:[[6,'Arbitration: Binding Decision',11],[6,'Arbitration: Limited Appeal Options',16],[6,'Disadvantages of Arbitration',18],[6,'Litigation: Judgment and Appeals',24]],
+   hint:'Bias and procedural fairness are the narrow grounds. A court judgment can be appealed on wider grounds.',
+   ans:'Possibly. Awards can be challenged only on <b>very limited grounds</b>, but <b>arbitrator bias</b> and <b>procedural fairness</b> are exactly those grounds, and <b>potential for bias</b> is a recognized disadvantage of party-selected arbitrators. She would need to show actual or reasonably apprehended bias, not just a past connection. After a court judgment she could <b>appeal to a higher court</b> on the merits, which is the trade-off she accepted for speed, privacy and finality.'},
+  {label:'Step 4 · The insurance file (Lesson 7)',q:'During Westdale four things happened: a storm damaged the unfinished roof, a passer-by tripped on the hoarding, the electrician went unpaid for a month, and a roofer sprained his back. Which policy or bond responds to each, and which one would also have mattered if Brant Street had gone bankrupt?',
+   refs:[[7,'Builder’s Risk Insurance',6],[7,'General Liability Insurance',4],[7,'Payment Bond',8],[7,'Workers’ Compensation Insurance',5],[7,'Performance Bond',7]],
+   hint:'Project, public, trades, workers, completion.',
+   ans:'Storm damage to the unfinished roof: <b>builder’s risk</b>. The passer-by: <b>general liability</b>. The unpaid electrician: the <b>payment bond</b>. The roofer’s back: <b>workers’ compensation</b>. If Brant Street had gone bankrupt, the <b>performance bond</b> would have funded completion by another contractor.'},
+  {label:'Step 5 · Signing Cartago (Lesson 7)',q:'List the clauses Brant Street must have in the Cartago contract before it signs, one per international concern, and name the framework it should ask for.',
+   refs:[[7,'Key Concerns: Jurisdiction',30],[7,'Key Concerns: Dispute Resolution',31],[7,'Key Concerns: Language Barriers',32],[7,'Common Issues: Currency Fluctuations',34],[7,'Common Issues: Customs Laws',35],[7,'Common Issues: Logistics',37],[7,'Frameworks: FIDIC',38]],
+   hint:'Governing law, arbitration, official language, exchange rate, customs responsibility, shipping and force majeure, and the standard form.',
+   ans:'<b>Jurisdiction and governing law</b> stated expressly. <b>Dispute resolution</b>: arbitration in a neutral seat under named rules, enforceable under the New York Convention. <b>Language</b>: an official English version that governs. <b>Legal systems</b>: reference to international norms where Costa Rican and Ontario law differ. <b>Currency</b>: a fixed rate or an adjustment formula for the colón payments over 18 months. <b>Customs</b>: who clears and pays for the imported HVAC and equipment. <b>Standards</b>: ISO and FIDIC norms as the benchmark. <b>Logistics</b>: shipping terms, delivery schedule and force majeure in transit. Ask for a <b>FIDIC form</b>, with ICC arbitration.'},
+  {label:'Step 6 · Opening the Cartago site (Lesson 7)',q:'Before the first day on site, what does Brant Street need in place for the environment and for safety? Name the permits and controls for a riverside site and the safety systems for a workforce it does not directly employ.',
+   refs:[[7,'Water Discharge Regulations',16],[7,'Other Specialized Permits',20],[7,'Environmental Impact Assessments (EIA)',19],[7,'Safe Work Practices',24],[7,'Protective Gear Requirements',26],[7,'Accident Reporting',27]],
+   hint:'Water controls and a water-body permit, possibly an EIA; then hazard assessment, procedures, PPE and reporting.',
+   ans:'Environment: zoning and building permits, a <b>specialized permit</b> for work near the river, <b>water discharge</b> controls (silt fence, sedimentation pond, oil/water separator, a stormwater pollution prevention plan), waste, dust and noise controls, and an <b>EIA</b> if the project’s size or the river’s sensitivity triggers one. Safety: a <b>hazard identification and risk assessment</b>, written <b>safe work procedures</b>, certified <b>equipment</b> operators and pre-use checks, mandatory <b>PPE</b>, an <b>incident reporting</b> system with records, supervision, and training for the JV partner’s crews in their own language.'}
+]);
+makeCases($('#c-exit'),'exit',[{q:'Write two or three sentences. Name the lesson and the slide you would point to.',label:'Your exit ticket'}]);
+
+})();
+</script>
+</body>
+</html>

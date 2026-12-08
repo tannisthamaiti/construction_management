@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planning &amp; Scheduling a Paint Job (PM Study Material)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0d1b3e; --navy-mid: #152347; --navy-light: #1e3060;
+    --accent: #5b9cf6; --accent-glow: rgba(91,156,246,0.18);
+    --gold: #f0c040; --green: #3ecf8e; --red: #f06565;
+    --white: #ffffff; --off-white: #e8eef8; --muted: #8fa3c8;
+    --card-bg: rgba(255,255,255,0.04); --border: rgba(91,156,246,0.2);
+  }
+  body { font-family: 'Inter', sans-serif; background: var(--navy); color: var(--off-white); min-height: 100vh; }
+  .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #1a2f6e 100%); padding: 56px 24px 40px; text-align: center; position: relative; overflow: hidden; border-bottom: 1px solid var(--border); }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(91,156,246,0.12) 0%, transparent 70%); pointer-events: none; }
+  .hero-eyebrow { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; position: relative; }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(30px, 5vw, 50px); font-weight: 800; line-height: 1.06; color: var(--white); margin-bottom: 14px; position: relative; }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub { font-size: 15px; color: var(--muted); max-width: 660px; margin: 0 auto 26px; line-height: 1.6; position: relative; }
+  .home-link { display: inline-block; font-size: 13px; color: var(--muted); text-decoration: none; border: 1px solid var(--border); padding: 6px 16px; border-radius: 20px; transition: color .2s, border-color .2s; position: relative; }
+  .home-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  .stepper { position: sticky; top: 0; z-index: 50; background: rgba(13,27,62,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 14px 24px; }
+  .stepper-inner { max-width: 960px; margin: 0 auto; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .step-chip { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; color: var(--muted); border: 1px solid var(--border); border-radius: 20px; padding: 6px 13px; background: rgba(255,255,255,0.03); cursor: pointer; transition: color .2s, border-color .2s; text-decoration: none; }
+  .step-chip:hover { color: var(--accent); border-color: var(--accent); }
+  .step-chip .n { font-family: 'Syne', sans-serif; font-weight: 800; width: 20px; height: 20px; border-radius: 50%; background: var(--accent-glow); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 11px; }
+
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px 60px; }
+  .section { padding: 46px 0 6px; scroll-margin-top: 74px; }
+  .sec-head { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+  .sec-badge { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 14px; width: 34px; height: 34px; border-radius: 10px; background: var(--accent-glow); border: 1px solid var(--border); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .sec-head h2 { font-family: 'Syne', sans-serif; font-size: clamp(22px, 3.4vw, 30px); font-weight: 800; color: var(--white); line-height: 1.1; }
+  .sec-intro { font-size: 14.5px; color: var(--muted); line-height: 1.65; margin: 6px 0 22px; }
+  .sec-intro strong { color: var(--off-white); }
+  .subhead { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: var(--white); margin: 26px 0 6px; }
+  .sub-note { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 14px; }
+
+  .panel { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 24px 26px; margin-bottom: 18px; }
+  .panel h3 { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; color: var(--white); margin-bottom: 12px; display: flex; align-items: center; gap: 9px; }
+  .panel p { font-size: 14px; color: var(--off-white); line-height: 1.65; margin-bottom: 10px; }
+  .panel p:last-child { margin-bottom: 0; }
+  .panel p.muted { color: var(--muted); }
+  .panel p b { color: var(--accent); }
+
+  ul.lst { list-style: none; display: flex; flex-direction: column; gap: 9px; margin: 6px 0 4px; }
+  ul.lst li { font-size: 14px; line-height: 1.55; color: var(--off-white); padding-left: 26px; position: relative; }
+  ul.lst li::before { content: '▸'; position: absolute; left: 6px; color: var(--accent); }
+  ul.lst li b { color: var(--accent); }
+
+  /* stat strip */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+  .stat { background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 18px 16px; text-align: center; }
+  .stat .num { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; color: var(--gold); display: block; line-height: 1.1; }
+  .stat .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 6px; display: block; line-height: 1.4; }
+  @media (max-width: 640px) { .stats { grid-template-columns: 1fr 1fr; } }
+
+  /* tables */
+  .tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; margin-bottom: 6px; }
+  table.data { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px; }
+  table.data th, table.data td { text-align: left; padding: 12px 15px; border-bottom: 1px solid var(--border); line-height: 1.5; vertical-align: top; }
+  table.data thead th { font-family: 'Syne', sans-serif; font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); background: rgba(91,156,246,0.08); }
+  table.data tbody tr:last-child td { border-bottom: none; }
+  table.data td:first-child { color: var(--gold); font-weight: 700; white-space: nowrap; font-family: 'Syne', sans-serif; }
+  table.data td b { color: var(--accent); }
+  table.data .crit { color: var(--red); font-weight: 700; }
+  table.data .idle { color: var(--muted); }
+  table.data .full { color: var(--green); font-weight: 700; }
+
+  /* MoSCoW quadrants */
+  .scope-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .scope-cell { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+  .scope-cell h4 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 10px; letter-spacing: 0.03em; }
+  .scope-cell .tag { font-size: 11px; font-weight: 600; color: var(--muted); display: block; margin-top: 2px; letter-spacing: 0.02em; }
+  .scope-cell.must { border-left: 4px solid var(--green); }
+  .scope-cell.must h4 { color: var(--green); }
+  .scope-cell.should { border-left: 4px solid var(--accent); }
+  .scope-cell.should h4 { color: var(--accent); }
+  .scope-cell.could { border-left: 4px solid var(--gold); }
+  .scope-cell.could h4 { color: var(--gold); }
+  .scope-cell.wont { border-left: 4px solid var(--red); }
+  .scope-cell.wont h4 { color: var(--red); }
+  .scope-cell ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .scope-cell li { font-size: 13px; line-height: 1.5; color: var(--off-white); padding-left: 16px; position: relative; }
+  .scope-cell li::before { content: '·'; position: absolute; left: 4px; color: var(--muted); font-weight: 700; }
+  .scope-cell li b { color: var(--white); font-family: 'Syne', sans-serif; }
+  @media (max-width: 640px) { .scope-grid { grid-template-columns: 1fr; } }
+
+  /* phases */
+  .phase-flow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .phase-flow .pf { font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-glow); border: 1px solid var(--border); border-radius: 20px; padding: 6px 14px; font-family: 'Syne', sans-serif; }
+  .phase-flow .ar { color: var(--muted); font-weight: 700; }
+  .phase-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .phase { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+  .phase h4 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+  .phase .hrs { font-size: 11.5px; color: var(--gold); font-weight: 600; margin-bottom: 8px; }
+  .phase p { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-bottom: 5px; }
+  .phase p b { color: var(--accent); }
+  @media (max-width: 640px) { .phase-grid { grid-template-columns: 1fr; } }
+
+  /* term cards */
+  .term-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 4px; }
+  .term { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; padding: 15px 17px; }
+  .term h4 { font-family: 'Syne', sans-serif; font-size: 13.5px; font-weight: 700; color: var(--gold); margin-bottom: 5px; }
+  .term p { font-size: 12.5px; color: var(--off-white); line-height: 1.5; }
+  .term p b { color: var(--accent); }
+  @media (max-width: 640px) { .term-grid { grid-template-columns: 1fr; } }
+
+  /* resource histogram */
+  .chart-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px 18px; margin-bottom: 16px; }
+  .chart-card .ct { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .chart-card.before { border-left: 4px solid var(--red); }
+  .chart-card.before .ct { color: var(--red); }
+  .chart-card.after { border-left: 4px solid var(--green); }
+  .chart-card.after .ct { color: var(--green); }
+  .chart-card .cs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; line-height: 1.5; }
+  .chart { display: flex; gap: 10px; }
+  .yaxis { display: flex; flex-direction: column; justify-content: space-between; height: 150px; padding-bottom: 4px; font-size: 11px; color: var(--muted); font-weight: 600; text-align: right; min-width: 62px; }
+  .yaxis .cap { color: var(--red); }
+  .histo-outer { flex: 1; }
+  .histo { display: flex; align-items: flex-end; gap: 4px; height: 150px; border-left: 2px solid var(--border); border-bottom: 2px solid var(--border); position: relative; padding: 0 2px; }
+  .histo .gridline { position: absolute; left: 0; right: 0; border-top: 1px dashed rgba(91,156,246,0.25); }
+  .histo .capline { position: absolute; left: 0; right: 0; border-top: 2px dashed rgba(240,101,101,0.55); }
+  .seg { display: flex; align-items: flex-end; justify-content: center; height: 100%; min-width: 0; position: relative; }
+  .bar { width: 100%; background: var(--accent); border-radius: 5px 5px 0 0; position: relative; display: flex; align-items: flex-start; justify-content: center; }
+  .bar span { font-size: 10px; font-weight: 700; color: var(--white); padding-top: 3px; font-family: 'Syne', sans-serif; }
+  .bar .waste { position: absolute; top: 0; left: 0; right: 0; height: 50%; border-radius: 5px 5px 0 0; background: repeating-linear-gradient(45deg, rgba(240,101,101,0.55), rgba(240,101,101,0.55) 5px, rgba(240,101,101,0.25) 5px, rgba(240,101,101,0.25) 10px); border-bottom: 1px dashed rgba(240,101,101,0.8); }
+  .seg.dry .dl { position: absolute; bottom: 6px; font-size: 9px; color: var(--muted); writing-mode: vertical-rl; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; font-size: 11.5px; color: var(--muted); }
+  .legend .lg { display: inline-flex; align-items: center; gap: 6px; }
+  .legend .sw { width: 14px; height: 12px; border-radius: 3px; display: inline-block; }
+  .legend .sw.need { background: var(--accent); }
+  .legend .sw.waste { background: repeating-linear-gradient(45deg, rgba(240,101,101,0.55), rgba(240,101,101,0.55) 4px, rgba(240,101,101,0.25) 4px, rgba(240,101,101,0.25) 8px); }
+
+  /* levelling vs smoothing */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .cmp { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+  .cmp.level { border-top: 3px solid var(--accent); }
+  .cmp.smooth { border-top: 3px solid var(--green); }
+  .cmp h4 { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+  .cmp .goal { font-size: 12px; color: var(--gold); font-weight: 600; margin-bottom: 10px; }
+  .cmp p { font-size: 13px; color: var(--off-white); line-height: 1.55; margin-bottom: 8px; }
+  .cmp p:last-child { margin-bottom: 0; }
+  .cmp .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-top: 6px; }
+  .cmp.level .tag { color: var(--accent); background: var(--accent-glow); border: 1px solid var(--border); }
+  .cmp.smooth .tag { color: var(--green); background: rgba(62,207,142,0.12); border: 1px solid rgba(62,207,142,0.35); }
+  @media (max-width: 640px) { .compare { grid-template-columns: 1fr; } }
+
+  /* method steps */
+  .step-list { counter-reset: step; display: flex; flex-direction: column; gap: 12px; }
+  .step-row { display: flex; gap: 14px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; padding: 15px 18px; }
+  .step-row .sn { counter-increment: step; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 14px; min-width: 32px; height: 32px; border-radius: 9px; background: var(--accent-glow); border: 1px solid var(--border); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .step-row .sn::before { content: counter(step); }
+  .step-row .stx { font-size: 13.5px; line-height: 1.55; }
+  .step-row .stx b { color: var(--white); font-family: 'Syne', sans-serif; }
+
+  /* KPI cards */
+  .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .kpi { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 14px; padding: 18px 18px; }
+  .kpi h4 { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px; }
+  .kpi .big { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 800; color: var(--white); display: block; margin-bottom: 6px; }
+  .kpi p { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  .kpi .formula { font-size: 12px; color: var(--accent); background: rgba(91,156,246,0.08); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin: 6px 0; line-height: 1.5; }
+  @media (max-width: 720px) { .kpi-grid { grid-template-columns: 1fr; } }
+
+  /* control lenses */
+  .lens-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px; }
+  .lens { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 14px; padding: 18px 18px; }
+  .lens h4 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+  .lens .sub { font-size: 11px; color: var(--accent); font-style: italic; margin-bottom: 10px; display: block; }
+  .lens ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .lens li { font-size: 12.5px; line-height: 1.5; color: var(--off-white); padding-left: 15px; position: relative; }
+  .lens li::before { content: '▸'; position: absolute; left: 2px; color: var(--accent); }
+  @media (max-width: 720px) { .lens-grid { grid-template-columns: 1fr; } }
+
+  /* callouts */
+  .discuss { background: rgba(240,192,64,0.06); border: 1px solid rgba(240,192,64,0.28); border-left: 4px solid var(--gold); border-radius: 12px; padding: 16px 20px; margin: 6px 0 16px; }
+  .discuss .dl { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .discuss p { font-size: 13.5px; color: var(--off-white); line-height: 1.62; margin-bottom: 8px; }
+  .discuss p:last-child { margin-bottom: 0; }
+  .discuss b { color: var(--gold); }
+
+  .standup { background: rgba(62,207,142,0.06); border: 1px solid rgba(62,207,142,0.3); border-left: 4px solid var(--green); border-radius: 12px; padding: 16px 20px; margin-bottom: 14px; }
+  .standup .dl { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); margin-bottom: 8px; }
+  .standup p { font-size: 13.5px; color: var(--off-white); line-height: 1.62; margin-bottom: 6px; }
+  .standup b { color: var(--green); }
+
+  /* knowledge check */
+  .quiz-block { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 24px 26px; }
+  .q { margin-bottom: 22px; }
+  .q:last-child { margin-bottom: 0; }
+  .q-q { font-size: 14.5px; font-weight: 500; line-height: 1.5; margin-bottom: 11px; }
+  .q-q .qn { color: var(--accent); font-family: 'Syne', sans-serif; font-weight: 700; margin-right: 6px; }
+  .opts { display: flex; flex-direction: column; gap: 7px; }
+  .opt { display: flex; align-items: center; gap: 11px; background: rgba(255,255,255,0.03); border: 1px solid rgba(91,156,246,0.15); border-radius: 9px; padding: 10px 14px; cursor: pointer; text-align: left; transition: all .16s; width: 100%; color: var(--off-white); font-family: 'Inter', sans-serif; font-size: 13.5px; line-height: 1.4; }
+  .opt:hover:not(:disabled) { background: var(--accent-glow); border-color: var(--accent); }
+  .opt:disabled { cursor: default; }
+  .opt.correct { background: rgba(62,207,142,0.12); border-color: var(--green); color: var(--green); }
+  .opt.wrong { background: rgba(240,101,101,0.1); border-color: var(--red); color: var(--red); }
+  .opt .ol { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; width: 24px; height: 24px; border-radius: 6px; background: rgba(91,156,246,0.12); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--accent); }
+  .opt.correct .ol { background: rgba(62,207,142,0.2); color: var(--green); border-color: var(--green); }
+  .opt.wrong .ol { background: rgba(240,101,101,0.15); color: var(--red); border-color: var(--red); }
+  .fb { font-size: 12.5px; line-height: 1.5; margin-top: 8px; display: none; color: var(--muted); }
+  .fb.show { display: block; }
+  .fb b { color: var(--off-white); }
+  .quiz-score { font-size: 13px; color: var(--muted); margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); text-align: center; }
+  .quiz-score b { color: var(--gold); }
+
+  .takeaways li b { color: var(--gold); }
+  footer { padding: 30px 24px; text-align: center; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">Construction Management Program · A1 Global College</div>
+  <h1>Planning &amp; Scheduling a <span>Paint Job</span></h1>
+  <p class="hero-sub">One small job — repainting a living-room's walls — planned end to end like a real project. Break it into tasks, estimate resources, prioritise, distribute phases, level the two-painter crew with resource histograms, then monitor, control and adapt the execution.</p>
+  <a class="home-link" href="index.html">← Back to course hub</a>
+</div>
+
+<div class="stepper">
+  <div class="stepper-inner">
+    <a class="step-chip" href="#package"><span class="n">1</span> Work package</a>
+    <a class="step-chip" href="#plan"><span class="n">2</span> Execution plan</a>
+    <a class="step-chip" href="#schedule"><span class="n">3</span> Scheduling logic</a>
+    <a class="step-chip" href="#moscow"><span class="n">4</span> Prioritisation</a>
+    <a class="step-chip" href="#phases"><span class="n">5</span> Phases</a>
+    <a class="step-chip" href="#levelling"><span class="n">6</span> Resource levelling</a>
+    <a class="step-chip" href="#monitor"><span class="n">7</span> Monitoring</a>
+    <a class="step-chip" href="#kpi"><span class="n">8</span> Dashboard KPIs</a>
+    <a class="step-chip" href="#adapt"><span class="n">9</span> Adaptive mgmt</a>
+    <a class="step-chip" href="#playbook"><span class="n">10</span> PM playbook</a>
+    <a class="step-chip" href="#check"><span class="n">11</span> Knowledge check</a>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- 1. WORK PACKAGE -->
+  <section class="section" id="package">
+    <div class="sec-head"><div class="sec-badge">1</div><h2>The work package &amp; its tasks</h2></div>
+    <p class="sec-intro">Our work package is simple: <strong>paint the walls of the living area</strong>. Breaking a room-painting job into specific, sequential tasks keeps it organised — so you don't end up with paint on the baseboards or a patchy second coat. Here are the six tasks, each with a clear deliverable.</p>
+    <div class="stats">
+      <div class="stat"><span class="num">6</span><span class="lbl">Tasks (T1–T6)</span></div>
+      <div class="stat"><span class="num">~430 ft²</span><span class="lbl">Wall area (12×15 room)</span></div>
+      <div class="stat"><span class="num">2</span><span class="lbl">Painters (crew)</span></div>
+      <div class="stat"><span class="num">2 coats</span><span class="lbl">Finish paint</span></div>
+    </div>
+    <div class="tbl-wrap">
+      <table class="data">
+        <thead><tr><th>Task</th><th>Name</th><th>Description</th><th>Key deliverable / milestone</th></tr></thead>
+        <tbody>
+          <tr><td>T1</td><td>Room Prep &amp; Protection</td><td>Clear furniture away, patch drywall holes/dents, sand smooth, mask trim, windows and baseboards with painter's tape, lay drop cloths.</td><td>Room fully protected and walls smooth.</td></tr>
+          <tr><td>T2</td><td>Priming</td><td>Apply a coat of primer to newly patched areas or bare drywall so the topcoat adheres evenly.</td><td>Primed surfaces dry and ready for colour.</td></tr>
+          <tr><td>T3</td><td>“Cutting In”</td><td>Use a brush to carefully paint along edges, corners, the ceiling line and trim where a roller can't reach.</td><td>A 2-to-3&nbsp;inch painted border around all walls.</td></tr>
+          <tr><td>T4</td><td>Wall Rolling (Coat 1)</td><td>Roll the first full coat onto the walls using a “W” or “N” pattern for even coverage.</td><td>First full coat applied consistently.</td></tr>
+          <tr><td>T5</td><td>Wall Rolling (Coat 2)</td><td>Allow proper drying (2–4 hours), then apply the second coat for deep, even colour and to hide streaks.</td><td>Final colour depth, zero patchiness.</td></tr>
+          <tr><td>T6</td><td>Clean-Up &amp; Inspection</td><td>Peel tape while the paint is slightly damp, clean brushes/rollers, replace outlet covers, move furniture back.</td><td>Completed, pristine living area ready to use.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="discuss">
+      <div class="dl">🎨 Pro tip — the secret to clean lines</div>
+      <p>Pull the painter's tape away at a <b>45-degree angle</b> while the second coat is still slightly tacky. If the paint dries completely it can form a film over the tape, and pulling it might peel the paint right off the wall with it.</p>
+    </div>
+  </section>
+
+  <!-- 2. EXECUTION PLAN -->
+  <section class="section" id="plan">
+    <div class="sec-head"><div class="sec-badge">2</div><h2>Execution plan — resources, quantities &amp; scheduling</h2></div>
+    <p class="sec-intro">To manage this well, treat each task as a mini-operation. For every task we answer three questions: <strong>who &amp; what</strong> (resource identification), <strong>how much</strong> (quantity estimation), and <strong>when &amp; after what</strong> (scheduling &amp; dependencies).</p>
+    <div class="tbl-wrap">
+      <table class="data">
+        <thead><tr><th>Task</th><th>Resources (who &amp; what)</th><th>Quantity (how much)</th><th>Duration &amp; dependency</th></tr></thead>
+        <tbody>
+          <tr><td>T1<br>Prep</td><td><b>2 painters.</b> Painter's tape, drop cloths, spackle, sandpaper, plastic sheeting.</td><td>Tape 2 rolls (60&nbsp;yds ea); spackle 1 small tub (0.5&nbsp;L); 2–3 large heavy-duty drop cloths.</td><td><b>2.5 hrs.</b> No dependency — must happen first.</td></tr>
+          <tr><td>T2<br>Priming</td><td><b>1 painter.</b> 1–2" sash brush, 9" roller frame, 3/8" nap sleeve, primer.</td><td>Primer 1 gallon (covers ~400 ft²; spot priming + light coverage).</td><td><b>1.5 hrs.</b> Starts immediately after T1 completes.</td></tr>
+          <tr><td>T3<br>Cutting in</td><td><b>1 skilled painter.</b> 2"/2.5" angled sash brush, paint pail, painter's tape.</td><td>~0.25 gallon of the main wall paint for the perimeter edges.</td><td><b>1.5 hrs.</b> Starts after T2 primer is fully dry (~1 hr cure).</td></tr>
+          <tr><td>T4<br>Coat 1</td><td><b>1 painter.</b> 9" roller frame, two 3/8" nap sleeves, extension pole, tray.</td><td>~1 gallon of finish paint for the first full coat.</td><td><b>1 hr.</b> Runs parallel with / right after T3 — roll while cut-in edges are still slightly wet to blend.</td></tr>
+          <tr><td>T5<br>Coat 2</td><td><b>1 painter.</b> Same roller setup from T4, wrapped in plastic between coats.</td><td>~1 gallon (total for T3+T4+T5 = <b>2.5 gallons</b>).</td><td><b>1 hr.</b> <span class="crit">Critical:</span> allow a 2–4 hr dry window after T4 before starting.</td></tr>
+          <tr><td>T6<br>Clean-up</td><td><b>2 painters.</b> Trash bags, warm soapy water/solvents, screwdrivers.</td><td>2 contractor trash bags; time counted entirely as labour hours.</td><td><b>1.5 hrs.</b> Begins right after T5 while paint is tacky (tape removal); finishes once dry enough to replace outlet covers.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3. SCHEDULING LOGIC -->
+  <section class="section" id="schedule">
+    <div class="sec-head"><div class="sec-badge">3</div><h2>Scheduling logic — hands-on time vs elapsed time</h2></div>
+    <p class="sec-intro">The tasks are tightly sequential — you can't paint before prepping, and you can't roll Coat 2 before Coat 1 dries. The trap is confusing <strong>active labour</strong> with <strong>elapsed schedule</strong>: the drying intervals stretch the calendar even when nobody is working.</p>
+    <div class="stats">
+      <div class="stat"><span class="num">~9 hrs</span><span class="lbl">Hands-on labour</span></div>
+      <div class="stat"><span class="num">13–14 hrs</span><span class="lbl">Elapsed schedule</span></div>
+      <div class="stat"><span class="num">1 hr</span><span class="lbl">Cure after primer</span></div>
+      <div class="stat"><span class="num">2–4 hrs</span><span class="lbl">Dry between coats</span></div>
+    </div>
+    <div class="panel">
+      <h3>📋 PM recommendation — run it as a 2-day project</h3>
+      <p><b>Day 1</b> — Complete Prep, Priming, Cutting In and Coat 1 (T1 → T4). Let it cure overnight.</p>
+      <p><b>Day 2</b> — Apply Coat 2, de-mask, clean up and conduct the final inspection (T5 &amp; T6).</p>
+      <p class="muted">Splitting the work across two days prevents rushing the dry times — the number-one cause of paint sagging or peeling.</p>
+    </div>
+  </section>
+
+  <!-- 4. MoSCoW -->
+  <section class="section" id="moscow">
+    <div class="sec-head"><div class="sec-badge">4</div><h2>Prioritisation — the MoSCoW method</h2></div>
+    <p class="sec-intro">Everything feels urgent, but a PM must separate structural requirements from aesthetic choices. MoSCoW sorts the tasks into <strong>Must / Should / Could / Won't</strong> so, if the day gets tight, you know exactly what protects the outcome and what can flex.</p>
+    <div class="scope-grid">
+      <div class="scope-cell must">
+        <h4>Must Have<span class="tag">Critical for project viability</span></h4>
+        <ul>
+          <li><b>T1 Prep</b> &amp; <b>T2 Priming</b> — without proper prep and priming the finish coats will peel, blister or show drywall damage.</li>
+          <li><b>T4 Coat 1</b> — the baseline layer of colour.</li>
+        </ul>
+      </div>
+      <div class="scope-cell should">
+        <h4>Should Have<span class="tag">Highly critical for quality</span></h4>
+        <ul>
+          <li><b>T5 Coat 2</b> — you <em>could</em> stop at one coat, but industry quality standards demand a second for complete, un-streaked coverage.</li>
+          <li><b>T3 Cutting In</b> — crucial for clean lines around trim and ceilings.</li>
+        </ul>
+      </div>
+      <div class="scope-cell could">
+        <h4>Could Have<span class="tag">Nice to have / flexible scope</span></h4>
+        <ul>
+          <li><b>T6</b> outlet-cover replacement / deep cleaning — if time runs tight, these minor items can be deferred or handled by the homeowner to protect the timeline.</li>
+        </ul>
+      </div>
+      <div class="scope-cell wont">
+        <h4>Won't Have<span class="tag">Out of scope for this package</span></h4>
+        <ul>
+          <li>Painting the trim, baseboards or ceiling — this package is strictly for the <em>walls</em> of the living area.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PHASES -->
+  <section class="section" id="phases">
+    <div class="sec-head"><div class="sec-badge">5</div><h2>Phase distribution</h2></div>
+    <p class="sec-intro">A structured lifecycle prevents a chaotic job site. The six tasks distribute across four distinct project phases.</p>
+    <div class="phase-flow">
+      <span class="pf">1 · Initiation &amp; Prep</span><span class="ar">→</span>
+      <span class="pf">2 · Application</span><span class="ar">→</span>
+      <span class="pf">3 · Curing</span><span class="ar">→</span>
+      <span class="pf">4 · Closure</span>
+    </div>
+    <div class="phase-grid">
+      <div class="phase"><h4>Phase 1 — Initiation &amp; Prep</h4><div class="hrs">Hours 0.0 – 4.0</div><p><b>Focus:</b> protecting assets &amp; establishing the foundation.</p><p><b>Tasks:</b> T1 Room Prep, T2 Priming.</p></div>
+      <div class="phase"><h4>Phase 2 — Application</h4><div class="hrs">Hours 5.0 – 7.5</div><p><b>Focus:</b> physical application of product.</p><p><b>Tasks:</b> T3 Cutting In, T4 Wall Rolling Coat 1.</p></div>
+      <div class="phase"><h4>Phase 3 — Curing</h4><div class="hrs">Hours 7.5 – 11.5</div><p><b>Focus:</b> monitored waiting &amp; final application.</p><p><b>Tasks:</b> mandatory dry window, then T5 Coat 2.</p></div>
+      <div class="phase"><h4>Phase 4 — Closure &amp; Handover</h4><div class="hrs">Hours 11.5 – 13.0</div><p><b>Focus:</b> quality assurance &amp; site demobilisation.</p><p><b>Tasks:</b> T6 Clean-Up &amp; Inspection.</p></div>
+    </div>
+  </section>
+
+  <!-- 6. RESOURCE LEVELLING -->
+  <section class="section" id="levelling">
+    <div class="sec-head"><div class="sec-badge">6</div><h2>Resource levelling &amp; balancing</h2></div>
+    <p class="sec-intro">We have a fixed crew of <strong>2 painters (A &amp; B)</strong>. Scheduling tells us the work <em>can</em> be done in 13 hours; <strong>resource levelling</strong> asks whether two people can physically do it without being in two places at once — or sitting idle on the clock. A <strong>resource histogram</strong> makes the answer visible.</p>
+
+    <div class="term-grid">
+      <div class="term"><h4>Capacity</h4><p>How much resource you have. Here: <b>2 painters</b> — the ceiling nobody can exceed.</p></div>
+      <div class="term"><h4>Demand &amp; over-allocation</h4><p>What a task <em>needs</em>. When demand tops capacity, you're <b>over-allocated</b> — the clash levelling fixes.</p></div>
+      <div class="term"><h4>Resource histogram</h4><p>A bar chart of demand over time. Bars over the <b>capacity line</b> = over-allocation; deep dips = paid idle time.</p></div>
+      <div class="term"><h4>Float (slack)</h4><p>How long a task can slip without delaying the finish. Levelling spends float to move work off a busy period.</p></div>
+    </div>
+
+    <p class="sub-note" style="margin-top:16px;">First, note how many painters each task really needs — two tasks need both hands, four need only one. That mismatch is what we level.</p>
+
+    <h3 class="subhead">Before levelling — both painters on everything</h3>
+    <p class="sub-note">Keep both painters on every active task “to be safe” and the histogram exposes the cost: the hatched-red caps are a painter who is paid but has nothing to do.</p>
+    <div class="chart-card before">
+      <div class="ct">Before · both painters on every task</div>
+      <div class="cs">Bar height = painters assigned. Hatched red = a painter with nothing to do (waste). Gaps = mandatory paint-drying windows.</div>
+      <div class="chart">
+        <div class="yaxis">
+          <span class="cap">2 · capacity</span>
+          <span>1</span>
+          <span>0</span>
+        </div>
+        <div class="histo-outer">
+          <div class="histo">
+            <div class="capline" style="top:0;"></div>
+            <div class="gridline" style="top:50%;"></div>
+            <div class="seg" style="flex-grow:2.5;"><div class="bar" style="height:100%;"><span>T1</span></div></div>
+            <div class="seg" style="flex-grow:1.5;"><div class="bar" style="height:100%;"><span>T2</span><div class="waste"></div></div></div>
+            <div class="seg dry" style="flex-grow:1;"><span class="dl">dry</span></div>
+            <div class="seg" style="flex-grow:1.5;"><div class="bar" style="height:100%;"><span>T3</span><div class="waste"></div></div></div>
+            <div class="seg" style="flex-grow:1;"><div class="bar" style="height:100%;"><span>T4</span><div class="waste"></div></div></div>
+            <div class="seg dry" style="flex-grow:3;"><span class="dl">dry window</span></div>
+            <div class="seg" style="flex-grow:1;"><div class="bar" style="height:100%;"><span>T5</span><div class="waste"></div></div></div>
+            <div class="seg" style="flex-grow:1.5;"><div class="bar" style="height:100%;"><span>T6</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="legend">
+        <span class="lg"><span class="sw need"></span> Painter working (needed)</span>
+        <span class="lg"><span class="sw waste"></span> Painter idle (double-charged)</span>
+      </div>
+    </div>
+    <div class="discuss">
+      <div class="dl">💸 Count the waste</div>
+      <p>Two painters across all six tasks bills <b>2 × 9 = 18 painter-hours</b>. But four of those tasks only ever needed one person — so roughly <b>5 painter-hours are pure idle cost</b>, and the two crowd each other in a small room. The critical path isn't broken; the <em>resource plan</em> is.</p>
+    </div>
+
+    <h3 class="subhead">The levelling decisions</h3>
+    <p class="sub-note">Reshape the workload task by task — stand a painter down when one will do, and re-mobilise both only where the work genuinely needs four hands.</p>
+    <div class="tbl-wrap">
+      <table class="data">
+        <thead><tr><th>Task</th><th>Painter A</th><th>Painter B</th><th>Levelling decision</th></tr></thead>
+        <tbody>
+          <tr><td>T1 Prep</td><td class="full">100% (2.5h)</td><td class="full">100% (2.5h)</td><td><b>Full mobilisation</b> — masking &amp; taping need both hands to finish in the 2.5-hour window.</td></tr>
+          <tr><td>T2 Priming</td><td>100% (1.5h)</td><td class="idle">0% — stood down</td><td><b>De-escalation</b> — room too small for two rollers; B off the clock to lower labour cost.</td></tr>
+          <tr><td>Dry window</td><td class="idle">0%</td><td class="idle">0%</td><td><b>Mandatory downtime</b> — material-driven, no labour billed.</td></tr>
+          <tr><td>T3 Cutting in</td><td>100% (1.5h)</td><td class="idle">0% — stood down</td><td><b>Skill-based</b> — A (highly skilled) owns the precision edge work.</td></tr>
+          <tr><td>T4 Coat 1</td><td class="idle">0% — standby</td><td>100% (1.0h)</td><td><b>“Wet-edge” tag team</b> — B rolls right behind A's fresh cut-in lines so they blend.</td></tr>
+          <tr><td>Dry window</td><td class="idle">0%</td><td class="idle">0%</td><td><b>Mandatory downtime</b> — 3-hour cure, a natural crew lunch break.</td></tr>
+          <tr><td>T5 Coat 2</td><td>100% (1.0h)</td><td class="idle">0% — standby</td><td><b>Single-resource roll</b> — A rapidly lays the final coat.</td></tr>
+          <tr><td>T6 Clean-up</td><td class="full">100% (1.5h)</td><td class="full">100% (1.5h)</td><td><b>Re-mobilisation</b> — both pull tape at 45°, clean tools, reset furniture, inspect.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="discuss">
+      <div class="dl">💡 PM takeaway</div>
+      <p>By staggering the painters during the application phases (T2–T5), we eliminate physical crowding in the living area and prevent double-charging labour for single-person work — keeping the project cost-effective while the timeline stays intact.</p>
+    </div>
+
+    <h3 class="subhead">After levelling — staffed to real demand</h3>
+    <p class="sub-note">The same timeline, now staffed to what each task actually needs. The deadline hasn't moved — the bars just match need, and the idle red caps are gone.</p>
+    <div class="chart-card after">
+      <div class="ct">After · staffed to real demand</div>
+      <div class="cs">Every bar now sits at the number of painters the task genuinely needs. No bar exceeds capacity; no painter is billed for idle time. Peaks (2 painters) survive only at T1 &amp; T6.</div>
+      <div class="chart">
+        <div class="yaxis">
+          <span class="cap" style="color:var(--muted);">2 · capacity</span>
+          <span>1</span>
+          <span>0</span>
+        </div>
+        <div class="histo-outer">
+          <div class="histo">
+            <div class="gridline" style="top:0;"></div>
+            <div class="gridline" style="top:50%;"></div>
+            <div class="seg" style="flex-grow:2.5;"><div class="bar" style="height:100%;"><span>T1</span></div></div>
+            <div class="seg" style="flex-grow:1.5;"><div class="bar" style="height:50%;"><span>T2</span></div></div>
+            <div class="seg dry" style="flex-grow:1;"><span class="dl">dry</span></div>
+            <div class="seg" style="flex-grow:1.5;"><div class="bar" style="height:50%;"><span>T3</span></div></div>
+            <div class="seg" style="flex-grow:1;"><div class="bar" style="height:50%;"><span>T4</span></div></div>
+            <div class="seg dry" style="flex-grow:3;"><span class="dl">dry window</span></div>
+            <div class="seg" style="flex-grow:1;"><div class="bar" style="height:50%;"><span>T5</span></div></div>
+            <div class="seg" style="flex-grow:1.5;"><div class="bar" style="height:100%;"><span>T6</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="legend">
+        <span class="lg"><span class="sw need"></span> Painter working (needed)</span>
+        <span class="lg">No idle caps — every hour billed is an hour worked.</span>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="num">18 hrs</span><span class="lbl">Naïve billed labour</span></div>
+      <div class="stat"><span class="num" style="color:var(--green);">13 hrs</span><span class="lbl">Levelled labour</span></div>
+      <div class="stat"><span class="num" style="color:var(--green);">~28%</span><span class="lbl">Labour cost cut</span></div>
+      <div class="stat"><span class="num">0 days</span><span class="lbl">Added to deadline</span></div>
+    </div>
+
+    <h3 class="subhead">Levelling vs smoothing — which did we just do?</h3>
+    <p class="sub-note">These two words are constantly mixed up. The difference is what you're allowed to touch: the <strong>deadline</strong>, or only the <strong>float</strong>.</p>
+    <div class="compare">
+      <div class="cmp level">
+        <h4>Resource Levelling</h4>
+        <div class="goal">Goal: never exceed capacity</div>
+        <p>Used when demand is <em>over</em> capacity. You delay tasks to bring peaks down — even if the finish date has to move.</p>
+        <p>Priority: <b>the resource limit wins</b>, the schedule flexes.</p>
+        <span class="tag">May extend the finish date</span>
+      </div>
+      <div class="cmp smooth">
+        <h4>Resource Smoothing</h4>
+        <div class="goal">Goal: even out the peaks &amp; dips</div>
+        <p>Used when you're already within capacity. You shuffle tasks <em>within their float</em> to flatten demand — without moving the deadline.</p>
+        <p>Priority: <b>the deadline wins</b>, only slack is spent.</p>
+        <span class="tag">Finish date stays fixed</span>
+      </div>
+    </div>
+    <div class="discuss">
+      <div class="dl">🎯 So which was the paint job?</div>
+      <p>Because demand never truly exceeded our two-painter capacity — and the deadline never moved — the paint crew is really a <b>resource-smoothing</b> example: we flattened idle peaks and cut double-charging using the slack the drying windows already gave us. It becomes true <b>levelling</b> the moment demand outstrips the crew — say a third simultaneous task appears and someone must wait.</p>
+    </div>
+
+    <h3 class="subhead">The five-step method (works on any project)</h3>
+    <div class="step-list">
+      <div class="step-row"><div class="sn"></div><div class="stx"><b>Build the schedule first.</b> Lay out tasks, durations and dependencies before worrying about people.</div></div>
+      <div class="step-row"><div class="sn"></div><div class="stx"><b>Load the resources.</b> Note who and how many each task needs, then plot demand as a <b>resource histogram</b> over time.</div></div>
+      <div class="step-row"><div class="sn"></div><div class="stx"><b>Spot the clashes.</b> Find bars above the capacity line (over-allocation) and the deep dips (idle waste).</div></div>
+      <div class="step-row"><div class="sn"></div><div class="stx"><b>Reshape the load.</b> Move tasks within their <b>float</b>, stand resources down when one will do, re-mobilise only where needed. Extend the deadline only if capacity truly can't stretch.</div></div>
+      <div class="step-row"><div class="sn"></div><div class="stx"><b>Re-check and re-plot.</b> Redraw the histogram to confirm no bar exceeds capacity and the profile is even — then lock and monitor.</div></div>
+    </div>
+  </section>
+
+  <!-- 7. MONITORING -->
+  <section class="section" id="monitor">
+    <div class="sec-head"><div class="sec-badge">7</div><h2>Monitoring &amp; control</h2></div>
+    <p class="sec-intro">Once the work starts, planning turns into <strong>tracking</strong>. We watch project health through three controls — what we consume, how efficiently we work, and whether the output meets the plan.</p>
+    <div class="lens-grid">
+      <div class="lens">
+        <h4>Usage Tracking</h4><span class="sub">What we consume</span>
+        <ul>
+          <li>Actual labour hours vs the budgeted hours per task.</li>
+          <li>Volume of primer &amp; finish paint used vs the estimate.</li>
+          <li>Materials drawn — tape, drop cloths, waste bags.</li>
+        </ul>
+      </div>
+      <div class="lens">
+        <h4>Utilization Metrics</h4><span class="sub">How efficiently we work</span>
+        <ul>
+          <li>Direct vs indirect time — painting, or hunting for tools?</li>
+          <li>Application rate — is priming hitting ~260&nbsp;ft²/hr?</li>
+          <li>Skill-match — is our skilled painter cutting in, not rolling?</li>
+          <li>Idle-time &amp; rework — did B time the “wet edge”; any streaks to redo?</li>
+        </ul>
+      </div>
+      <div class="lens">
+        <h4>Performance Measurement</h4><span class="sub">Quality &amp; schedule health</span>
+        <ul>
+          <li>Schedule Variance (SV) — did each task finish in its window?</li>
+          <li>Quality gates — zero wall dust before priming; no bleed-through.</li>
+          <li>Defect rate — drips or bleed lines caught at walkthrough.</li>
+          <li>Client acceptance — 100% sign-off on the package.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. KPIs -->
+  <section class="section" id="kpi">
+    <div class="sec-head"><div class="sec-badge">8</div><h2>High-level dashboard KPIs</h2></div>
+    <p class="sec-intro">Roll the micro-tasks up into three headline numbers a project manager can watch at a glance.</p>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <h4>Materials Yield</h4>
+        <span class="big">Paint Yield Ratio</span>
+        <p>If Coat 2 finishes having used only 1.5 gal instead of the estimated 2.5, the paint went on too thin — threatening durability. Run out before Coat 2 is done, and you're over-applying or wasting material.</p>
+      </div>
+      <div class="kpi">
+        <h4>Labor Utilization</h4>
+        <span class="big">Target 69%</span>
+        <div class="formula">Direct painting &amp; prep hours ÷ total clocked hours on-site × 100</div>
+        <p>9 active labour hours over a 13-hour project. The other 31% is mandatory dry time. Below 69% → wasted active time; above → likely cutting corners on drying.</p>
+      </div>
+      <div class="kpi">
+        <h4>Schedule Performance</h4>
+        <span class="big">SPI (EVM)</span>
+        <div class="formula">Earned Value ÷ Planned Value</div>
+        <p>SPI = 1.0 means perfectly on schedule. Less than 1.0 signals a delay — an SPI of 0.85 means you're running 15% behind, likely from a task overrunning its estimate.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. ADAPTIVE MANAGEMENT -->
+  <section class="section" id="adapt">
+    <div class="sec-head"><div class="sec-badge">9</div><h2>Adaptive management</h2></div>
+    <p class="sec-intro">Even a pristine plan collapses the moment real-world variables hit the site — spackle dries slowly on humid days, a painter calls in sick, a spill threatens the timeline. Agility comes from three moves: <strong>dynamic reallocation</strong> (moving resources on the fly), <strong>scenario planning</strong> (pre-planned “what-ifs”), and <strong>collaboration</strong> (team syncs &amp; handoffs).</p>
+    <div class="tbl-wrap">
+      <table class="data">
+        <thead><tr><th>Task</th><th>Dynamic reallocation</th><th>Scenario planning (“what-if”)</th><th>Collaboration</th></tr></thead>
+        <tbody>
+          <tr><td>T1<br>Prep</td><td>If wall damage is worse than expected, pull B off masking to help A with rapid-setting drywall compounding.</td><td><b>Deep cracks behind furniture</b> → switch from 2-hr spackle to a 20-minute hot-mud compound to preserve the schedule.</td><td>Kickoff huddle (5&nbsp;min) to assign room zones — “A takes N/E walls, B takes S/W and floor protection.”</td></tr>
+          <tr><td>T2<br>Priming</td><td>If A finishes priming early, reassign them to prep/clean the rolling equipment for T4.</td><td><b>Old paint bleeds through</b> → immediately pivot to a high-hide stain-blocking primer.</td><td>Technical handoff — A flags any “thirsty” drywall spots so B rolls heavier there during finish coats.</td></tr>
+          <tr><td>T3<br>Cutting in</td><td>If A's hand fatigues or line speed slows, pull B in early to cut the lower baseboards while A stays on the high ceiling lines.</td><td><b>Textured plaster wrecking crisp ceiling lines</b> → pivot from a tape mask to a free-hand “beading” brush technique with a damp rag.</td><td>Quality check — B reviews A's cut-in lines for “holidays” (missed spots) before rolling begins.</td></tr>
+          <tr><td>T4 &amp; T5<br>Rolling</td><td>If B bottlenecks or fatigues on Coat 1, swap roles for Coat 2 — A rolls, B manages material staging &amp; clean cuts.</td><td><b>High humidity doubles drying time</b> → bring in air movers/fans; if still delayed, push Coat 2 to an early Day 2 rather than rushing a wet wall.</td><td>The “wet-edge” sync — ongoing verbal cues while rolling so the coat doesn't “picture-frame”.</td></tr>
+          <tr><td>T6<br>Clean-up</td><td>If a spill or touch-up appears, split the crew — A handles remediation while B continues standard tape removal.</td><td><b>Paint peels off with the tape</b> → stop pulling; use a utility knife to score the tape line at a sharp angle to break the paint film cleanly.</td><td>Closeout walkthrough — joint inspection with the homeowner using a flashlight to build a punch-list and secure sign-off.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 10. PLAYBOOK -->
+  <section class="section" id="playbook">
+    <div class="sec-head"><div class="sec-badge">10</div><h2>PM playbook — collaboration protocols</h2></div>
+    <p class="sec-intro">To make two people act like a single unit rather than two disjointed workers, embed collaborative checkpoints throughout the lifecycle.</p>
+    <div class="standup">
+      <div class="dl">🕘 Daily standups (the daily scrum)</div>
+      <p>Before a brush touches paint on Day 1 and Day 2, hold a <b>3-minute standup</b> inside the living area:</p>
+      <p><b>What did we achieve yesterday?</b> — “Walls prepped, primed, and Coat 1 is dry.”</p>
+      <p><b>What is the target today?</b> — “Roll Coat 2, de-mask, clean, and hand over.”</p>
+      <p><b>What are the blockers?</b> — “The client added an extra outlet-cover change.”</p>
+    </div>
+    <div class="discuss">
+      <div class="dl">🛑 The “stop-work” authority</div>
+      <p>Both painters have absolute authority to halt the project if a quality or safety threshold is breached. For example, if <b>Painter B</b> notices the primer is still tacky under the roller during Coat 1, they <b>must</b> stop work immediately, collaborate with Painter A, and dynamically re-schedule the rolling window rather than pushing through a failing task.</p>
+    </div>
+  </section>
+
+  <!-- 11. KNOWLEDGE CHECK -->
+  <section class="section" id="check">
+    <div class="sec-head"><div class="sec-badge">11</div><h2>Knowledge check</h2></div>
+    <p class="sec-intro">Nine questions across the whole plan — from task breakdown through resource levelling to adaptive control. Pick an answer for instant feedback.</p>
+    <div class="quiz-block" id="quiz"></div>
+
+    <div class="section" id="takeaways" style="padding-top:34px;">
+      <div class="sec-head"><div class="sec-badge">★</div><h2>Key takeaways</h2></div>
+      <ul class="lst takeaways">
+        <li>A tidy <b>work package</b> = sequential tasks, each with its own deliverable, resources, quantity and dependency.</li>
+        <li><b>Active labour ≠ elapsed schedule</b> — mandatory drying stretches a 9-hour job into a 13–14-hour, two-day plan.</li>
+        <li><b>Resource levelling</b> staffs each task to real demand: a histogram exposed 5 idle painter-hours, and levelling cut billed labour from 18 to 13 (~28%) with no schedule slip.</li>
+        <li><b>Levelling</b> may move the deadline to respect capacity; <b>smoothing</b> only flattens demand within float and keeps it — the paint job is a smoothing win.</li>
+        <li>Control the job with <b>usage, utilisation and performance</b> metrics — then stay agile with reallocation, “what-if” scenarios and constant collaboration.</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+
+<footer>Prepared as a teaching example · Construction Management Program · A1 Global College</footer>
+
+<script>
+  const QUESTIONS = [
+    {
+      q: "In the MoSCoW prioritisation, which tasks are classified as <em>Must Have</em> (critical for viability)?",
+      opts: [
+        "T3 Cutting In and T5 Coat 2",
+        "T1 Prep, T2 Priming and T4 Coat 1",
+        "T6 Clean-Up only",
+        "Every task is a Must Have"
+      ],
+      answer: 1,
+      fb: "Prep and priming stop the finish from peeling or blistering, and Coat 1 is the baseline colour — these are the non-negotiable Must-Haves. Coat 2 and cutting-in are “Should”, clean-up is “Could”."
+    },
+    {
+      q: "Total hands-on labour is about 9 hours, yet the elapsed schedule needs 13–14 hours. Why the gap?",
+      opts: [
+        "The painters take long breaks",
+        "Mandatory paint drying / curing intervals between steps",
+        "The room is unusually large",
+        "Extra coats are always added"
+      ],
+      answer: 1,
+      fb: "The 1-hour cure after primer and the 2–4 hour window between coats are non-negotiable material constraints — nobody works, but the clock keeps running. That's why it's scheduled as a 2-day job."
+    },
+    {
+      q: "On a resource histogram, what does a bar rising <em>above the capacity line</em> represent?",
+      opts: [
+        "Idle, paid-for time",
+        "A task that finished early",
+        "Over-allocation — more of the resource is demanded than exists",
+        "The project's total budget"
+      ],
+      answer: 2,
+      fb: "Bars above the capacity line mean demand exceeds what you have — over-allocation, the main clash resource levelling sets out to remove. Deep dips below the line are the opposite problem: paid idle time."
+    },
+    {
+      q: "During Priming (T2) and Cutting In (T3), Painter B is levelled to 0%. What's the reasoning?",
+      opts: [
+        "B is less skilled and not trusted",
+        "The room is too small for two, and the task needs one person — standing B down avoids double-charging labour",
+        "B is on a mandatory safety break",
+        "B is handling a different room"
+      ],
+      answer: 1,
+      fb: "Resource de-escalation and skill-based allocation: only one painter is needed, so B stands down. Staggering the crew during T2–T5 prevents crowding and keeps the job cost-effective."
+    },
+    {
+      q: "After levelling, billed labour dropped from 18 to 13 painter-hours. What happened to the 13-hour deadline?",
+      opts: [
+        "It got 5 hours longer",
+        "It stayed exactly the same",
+        "It was cut in half",
+        "It became impossible to meet"
+      ],
+      answer: 1,
+      fb: "The deadline didn't move. We only staffed each task to its real need — the peaks (T1, T6) stayed, the middle became a single painter, and the schedule was untouched."
+    },
+    {
+      q: "What is the key difference between resource <em>levelling</em> and resource <em>smoothing</em>?",
+      opts: [
+        "Levelling is for money, smoothing is for people",
+        "Levelling may extend the finish date to respect capacity; smoothing only shifts tasks within float and keeps the deadline",
+        "They are two names for the same thing",
+        "Smoothing always makes the project longer"
+      ],
+      answer: 1,
+      fb: "Levelling lets the deadline flex so capacity is never exceeded. Smoothing protects the deadline and only spends existing float to even out demand. The paint job — demand within capacity, deadline held — is smoothing."
+    },
+    {
+      q: "The Labor Utilization target is 69%. What does the remaining 31% represent?",
+      opts: [
+        "Wasted time hunting for tools",
+        "Mandatory material dry time when no active work happens",
+        "Time spent on quality inspections",
+        "Overtime hours"
+      ],
+      answer: 1,
+      fb: "Utilization = active hours ÷ total on-site hours. 9 active hours over 13 total = ~69%; the other 31% is unavoidable drying. Drop below 69% and you're wasting work time; go above and you're likely cutting corners on drying."
+    },
+    {
+      q: "A Schedule Performance Index (SPI) of 0.85 tells the PM that the project is…",
+      opts: [
+        "15% ahead of schedule",
+        "Exactly on schedule",
+        "Running about 15% behind schedule",
+        "Over budget on materials"
+      ],
+      answer: 2,
+      fb: "SPI = Earned Value ÷ Planned Value. 1.0 is perfectly on schedule; 0.85 means only 85% of the planned work is done — roughly 15% behind, usually from a task overrunning its estimate."
+    },
+    {
+      q: "Scenario: during clean-up (T6) the paint starts peeling off <em>with</em> the tape. What's the correct adaptive response?",
+      opts: [
+        "Keep pulling faster to finish before more peels",
+        "Stop pulling and score the tape line with a utility knife at a sharp angle to break the paint film cleanly",
+        "Repaint the whole wall",
+        "Leave the tape on permanently"
+      ],
+      answer: 1,
+      fb: "The film has bonded tape to wall. Stop, then score the edge with a utility knife so the tape releases without tearing the finish — the scenario-planning fix for this exact “what-if”."
+    }
+  ];
+
+  const quiz = document.getElementById('quiz');
+  let answered = 0, correct = 0;
+  const letters = ['A','B','C','D'];
+
+  QUESTIONS.forEach((item, qi) => {
+    const qEl = document.createElement('div');
+    qEl.className = 'q';
+    qEl.innerHTML = '<div class="q-q"><span class="qn">Q' + (qi + 1) + '</span>' + item.q + '</div>';
+    const opts = document.createElement('div');
+    opts.className = 'opts';
+    item.opts.forEach((text, oi) => {
+      const btn = document.createElement('button');
+      btn.className = 'opt';
+      btn.innerHTML = '<span class="ol">' + letters[oi] + '</span><span>' + text + '</span>';
+      btn.onclick = () => {
+        if (qEl.dataset.done) return;
+        qEl.dataset.done = '1';
+        answered++;
+        if (oi === item.answer) correct++;
+        Array.from(opts.children).forEach((b, bi) => {
+          b.disabled = true;
+          if (bi === item.answer) b.classList.add('correct');
+          else if (bi === oi) b.classList.add('wrong');
+        });
+        fb.classList.add('show');
+        updateScore();
+      };
+      opts.appendChild(btn);
+    });
+    qEl.appendChild(opts);
+    const fb = document.createElement('div');
+    fb.className = 'fb';
+    fb.innerHTML = item.fb;
+    qEl.appendChild(fb);
+    quiz.appendChild(qEl);
+  });
+
+  const scoreEl = document.createElement('div');
+  scoreEl.className = 'quiz-score';
+  quiz.appendChild(scoreEl);
+  function updateScore() {
+    scoreEl.innerHTML = 'Answered <b>' + answered + '</b> / ' + QUESTIONS.length + ' · Correct <b>' + correct + '</b>';
+  }
+  updateScore();
+</script>
+
+</body>
+</html>

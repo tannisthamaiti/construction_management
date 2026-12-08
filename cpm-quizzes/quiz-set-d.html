@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Construction PM Quiz — Set D (Module 5: Written Response)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0d1b3e; --navy-mid: #152347; --navy-light: #1e3060;
+    --accent: #5b9cf6; --accent-glow: rgba(91,156,246,0.18);
+    --gold: #f0c040; --green: #3ecf8e; --red: #f06565;
+    --white: #ffffff; --off-white: #e8eef8; --muted: #8fa3c8;
+    --card-bg: rgba(255,255,255,0.04); --border: rgba(91,156,246,0.2);
+  }
+  body { font-family: 'Inter', sans-serif; background: var(--navy); color: var(--off-white); min-height: 100vh; }
+  .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #1a2f6e 100%); padding: 60px 24px 48px; text-align: center; position: relative; overflow: hidden; border-bottom: 1px solid var(--border); }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(91,156,246,0.12) 0%, transparent 70%); pointer-events: none; }
+  .hero-eyebrow { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(32px, 5vw, 56px); font-weight: 800; line-height: 1.05; color: var(--white); margin-bottom: 14px; }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub { font-size: 15px; color: var(--muted); max-width: 540px; margin: 0 auto 32px; line-height: 1.6; }
+  .hero-tags { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px; }
+  .tag { font-size: 12px; font-weight: 600; padding: 5px 14px; border-radius: 20px; border: 1px solid var(--border); color: var(--accent); background: var(--accent-glow); }
+  .home-link { display: inline-block; margin-bottom: 28px; font-size: 13px; color: var(--muted); text-decoration: none; border: 1px solid var(--border); padding: 6px 16px; border-radius: 20px; transition: color .2s, border-color .2s; }
+  .home-link:hover { color: var(--accent); border-color: var(--accent); }
+  .scoreboard { display: inline-flex; gap: 32px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 14px; padding: 16px 32px; backdrop-filter: blur(8px); }
+  .score-item { text-align: center; }
+  .score-num { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; color: var(--white); display: block; }
+  .score-num.gold { color: var(--gold); }
+  .score-label { font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+  .progress-wrap { max-width: 820px; margin: 28px auto 0; padding: 0 24px; }
+  .progress-bar-outer { height: 6px; background: rgba(255,255,255,0.08); border-radius: 6px; overflow: hidden; }
+  .progress-bar-inner { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); border-radius: 6px; transition: width 0.5s cubic-bezier(.4,0,.2,1); width: 0%; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .note-bar { max-width: 820px; margin: 18px auto 0; padding: 14px 20px; background: rgba(240,192,64,0.08); border: 1px solid rgba(240,192,64,0.3); border-radius: 12px; font-size: 13px; color: var(--off-white); line-height: 1.5; display: flex; gap: 10px; align-items: flex-start; }
+  .note-bar span.ico { font-size: 16px; }
+  .section-header { max-width: 820px; margin: 40px auto 0; padding: 0 24px; display: flex; align-items: center; gap: 12px; }
+  .section-pill { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; background: var(--accent-glow); border: 1px solid var(--border); color: var(--accent); padding: 4px 12px; border-radius: 20px; white-space: nowrap; }
+  .section-line { flex: 1; height: 1px; background: var(--border); }
+  .section-count { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .quiz-area { max-width: 820px; margin: 0 auto; padding: 24px 24px 60px; display: flex; flex-direction: column; gap: 20px; }
+  .q-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: border-color 0.25s; }
+  .q-card:hover { border-color: rgba(91,156,246,0.4); }
+  .q-card.reviewed { border-color: var(--green); box-shadow: 0 0 0 1px rgba(62,207,142,0.2); }
+  .q-header { display: flex; align-items: flex-start; gap: 14px; padding: 22px 24px 18px; border-bottom: 1px solid var(--border); }
+  .q-num { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-glow); border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; white-space: nowrap; flex-shrink: 0; margin-top: 2px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .q-marks { font-size: 10px; color: var(--gold); font-weight: 700; }
+  .q-text { font-size: 15px; font-weight: 500; line-height: 1.55; color: var(--off-white); }
+  .q-body { padding: 18px 24px 22px; }
+  .answer-box { width: 100%; min-height: 110px; resize: vertical; background: rgba(255,255,255,0.03); border: 1px solid rgba(91,156,246,0.15); border-radius: 10px; padding: 14px 16px; color: var(--off-white); font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.55; transition: border-color 0.18s; }
+  .answer-box::placeholder { color: var(--muted); opacity: 0.7; }
+  .answer-box:focus { outline: none; border-color: var(--accent); }
+  .q-foot { display: flex; align-items: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+  .wc { font-size: 11px; color: var(--muted); margin-left: auto; }
+  .act-btn { font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; border-radius: 9px; padding: 9px 16px; cursor: pointer; transition: background 0.18s, border-color 0.18s, transform 0.12s; border: 1px solid var(--border); background: rgba(255,255,255,0.03); color: var(--off-white); }
+  .act-btn:hover { transform: translateY(-1px); }
+  .act-btn.hint-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .act-btn.model-btn:hover { border-color: var(--green); color: var(--green); }
+  .reveal { display: none; margin-top: 14px; border-radius: 10px; padding: 14px 16px; font-size: 13px; line-height: 1.6; }
+  .reveal.show { display: block; }
+  .reveal.hint { background: rgba(240,192,64,0.08); border: 1px solid rgba(240,192,64,0.3); color: var(--off-white); }
+  .reveal.model { background: rgba(62,207,142,0.08); border: 1px solid rgba(62,207,142,0.3); color: var(--off-white); }
+  .reveal .lbl { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; display: block; margin-bottom: 6px; }
+  .reveal.hint .lbl { color: var(--gold); }
+  .reveal.model .lbl { color: var(--green); }
+  @media (max-width: 600px) {
+    .scoreboard { gap: 18px; padding: 14px 18px; }
+    .q-header { padding: 16px 16px 14px; }
+    .q-body { padding: 14px 16px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">Construction Project Management</div>
+  <h1>Quiz <span>Set D</span><br>Written Response</h1>
+  <p class="hero-sub">25 short-answer and discussion questions on Module 5 — write your own answer, reveal a one-line hint when you're stuck, then check it against a model answer.</p>
+  <div class="hero-tags">
+    <span class="tag">25 Questions</span>
+    <span class="tag">Module 5</span>
+    <span class="tag">Set D · Written</span>
+  </div>
+  <br>
+  <a class="home-link" href="index.html">← Back to quiz home</a>
+  <div class="scoreboard">
+    <div class="score-item"><span class="score-num gold" id="reviewed-display">0</span><span class="score-label">Reviewed</span></div>
+    <div class="score-item"><span class="score-num" id="total-display">25</span><span class="score-label">Questions</span></div>
+    <div class="score-item"><span class="score-num" id="marks-display">110</span><span class="score-label">Total Marks</span></div>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar-outer"><div class="progress-bar-inner" id="progress-bar"></div></div>
+  <div class="progress-label"><span id="progress-text">0 of 25 reviewed</span><span id="progress-pct">0%</span></div>
+</div>
+
+<div class="note-bar"><span class="ico">✍️</span><span>These are open-ended exam-style questions. Draft your answer in the box, tap <strong>💡 Hint</strong> for a one-line nudge, then <strong>✓ Model answer</strong> to self-check. Nothing is auto-graded — use the model answers and mark allocation to score yourself.</span></div>
+
+<div id="quiz-root"></div>
+
+<script>
+const questions = [
+  // ── STAKEHOLDERS, COMMUNICATION & QUALITY ──
+  { section: "Communication & Quality", marks: 4, q: "In a construction project many stakeholders are involved. Briefly explain two strategies you would employ to ensure effective communication and engagement with stakeholders.",
+    hint: "Think about who needs what information, how often, and through which channel.",
+    model: "(1) Develop a stakeholder communication plan — map each stakeholder's power/interest and tailor the message, channel and frequency to them. (2) Hold regular structured engagement (progress meetings, reports, workshops) with feedback loops so concerns are captured and acted on early, building trust and reducing disputes." },
+  { section: "Communication & Quality", marks: 6, q: "List and briefly explain three key considerations for ensuring quality management in construction projects.",
+    hint: "Cover planning, control and assurance — standards, inspection and audits.",
+    model: "(1) Quality planning — define standards, specifications and acceptance criteria up front. (2) Quality control — inspect, test and snag the works against those standards during delivery. (3) Quality assurance — audit/review procedures at key stages to confirm the quality management system is being followed and is effective." },
+  { section: "Communication & Quality", marks: 4, q: "Explain the difference between quality assurance (QA) and quality control (QC) in a construction programme.",
+    hint: "One is process-focused and preventive; the other is product-focused and detective.",
+    model: "QA is proactive and process-oriented — the systems, procedures and audits that prevent defects from occurring. QC is reactive and product-oriented — the inspection and testing of completed work that detects defects so they can be corrected." },
+  { section: "Communication & Quality", marks: 4, q: "Explain why random audits are introduced at key stages of the programme life cycle.",
+    hint: "They test whether the quality procedures actually work — not just that they exist.",
+    model: "Random audits at key stages test the adequacy and effectiveness of the quality management procedures. They provide independent assurance that processes are being followed in practice and surface gaps or non-conformances before they affect cost, time or quality of delivery." },
+
+  // ── PROGRAMME DEFINITION & VISION ──
+  { section: "Programme Definition & Vision", marks: 5, q: "Discuss the key attributes of a successful programme vision statement.",
+    hint: "It should paint the future end-state clearly, briefly and compellingly.",
+    model: "A good vision statement is clear and simple, future-focused (describes the desired end-state), compelling and motivating, aligned with the organisation's strategic objectives, and concise enough to be easily communicated to and remembered by all stakeholders." },
+  { section: "Programme Definition & Vision", marks: 3, q: "Identify the main components of the programme brief as outlined in the document.",
+    hint: "Think viability — benefits, financial and technical.",
+    model: "The programme brief establishes overall viability: benefits viability, financial viability and technical viability, together with high-level objectives, scope and key constraints — confirming the programme is worth taking forward." },
+  { section: "Programme Definition & Vision", marks: 5, q: "Identify the stages of programme management.",
+    hint: "Inception → Initiation → Definition → Delivery → Closure/benefits realisation.",
+    model: "The key stages are: Stage A — Inception, Stage B — Initiation, Stage C — Definition, then Implementation/Delivery, and finally Closure/Benefits Realisation. Each stage has defined deliverables and review gates before progressing." },
+  { section: "Programme Definition & Vision", marks: 4, q: "Explain the purpose of the programme mandate in Stage A: Inception.",
+    hint: "It is the top-level authority that gives confidence the programme should start.",
+    model: "The programme mandate provides the high-level rationale and authority to proceed. It generates confidence among sponsors and stakeholders that the programme is justified, aligned with strategic objectives, and worth committing resources to investigate further." },
+  { section: "Programme Definition & Vision", marks: 4, q: "Explain the purpose of the feasibility study report in Stage B: Initiation.",
+    hint: "It tests the brief thoroughly before any major commitment.",
+    model: "The feasibility study report considers the programme brief thoroughly — assessing options, viability, risks and indicative costs — to confirm the programme is viable and worth pursuing before significant time and money are committed." },
+  { section: "Programme Definition & Vision", marks: 4, q: "Describe the main focus of Stage C: Definition in the programme management process.",
+    hint: "Activities, deliverables and resources — plus a governance plan to deliver the design.",
+    model: "Stage C focuses on identifying the activities, deliverables and resources required to deliver the programme, and on establishing a governance plan that puts into action the activities and costs needed to complete the design phase under clear oversight." },
+
+  // ── BENEFITS & FUNDING ──
+  { section: "Benefits & Funding", marks: 4, q: "Discuss two possible measures for the financial benefit type in the context of programme management.",
+    hint: "Think in money terms — e.g. revenue growth and cost savings / ROI.",
+    model: "(1) Increased revenue — measured as additional turnover or sales attributable to the programme. (2) Cost savings / efficiency — measured as reduced operating costs or improved return on investment (ROI)/payback against the baseline. Both should have a baseline, target and owner." },
+  { section: "Benefits & Funding", marks: 4, q: "Explain the purpose of a benefits map and benefit profiles in a programme.",
+    hint: "They link outputs to outcomes and assign ownership of each benefit.",
+    model: "The benefits map links programme outputs to the business changes and outcomes needed to realise benefits. Benefit profiles then describe each benefit in detail — its measure, baseline, target, timing and owner — so realisation can be tracked and managed." },
+  { section: "Benefits & Funding", marks: 5, q: "Discuss the key considerations for the programme mandate to secure funding.",
+    hint: "Sponsors fund a clear case — benefits, costs, risk and strategic fit.",
+    model: "To secure funding the mandate must present a clear business case: the expected benefits and their value, realistic cost and contingency estimates, the key risks and mitigations, strategic alignment, and the level of confidence (e.g. P80) that costs will not be exceeded." },
+  { section: "Benefits & Funding", marks: 4, q: "Explain why an 80% (P80) confidence level is typically used for the contingency requirement.",
+    hint: "It balances the risk of under-funding against tying up too much capital.",
+    model: "A P80 level means there is an 80% likelihood that the contingency (inclusive of VAT) will not be exceeded. It gives sponsors reasonable confidence against overrun while avoiding over-allocating funds that could be deployed more productively elsewhere." },
+
+  // ── PROCUREMENT & TENDER EVALUATION ──
+  { section: "Procurement & Tender Evaluation", marks: 5, q: "In the final tender bids evaluation process, what specific criteria are considered under the cost appraisal and how do they influence the decision-making process?",
+    hint: "Not just the headline price — look at pricing realism and whole-life cost.",
+    model: "Cost appraisal considers the tender sum, the realism and balance of the pricing breakdown (no front-loading or abnormal rates), whole-life/operating costs, provisional sums and contingencies, and overall value for money. It steers selection toward the most economically advantageous bid rather than simply the cheapest." },
+  { section: "Procurement & Tender Evaluation", marks: 5, q: "Discuss the importance of conducting thorough evaluations of contractor submissions before placing the contract order. How do these evaluations mitigate risk?",
+    hint: "It de-risks selection — capability, capacity, finances and compliance.",
+    model: "Thorough evaluation confirms the contractor's technical capability, financial stability, capacity and past performance, and that the bid is compliant and realistic. This mitigates the risk of failure, delay, poor quality or claims, and helps ensure the most qualified contractor is appointed." },
+  { section: "Procurement & Tender Evaluation", marks: 6, q: "What key considerations should project managers keep in mind when finalising the tender list before inviting tenders, and how does this ensure a competitive and transparent process?",
+    hint: "The right number of capable, pre-qualified bidders, all treated equally.",
+    model: "PMs should shortlist an appropriate number of pre-qualified contractors with proven capability, capacity and financial standing, check for conflicts of interest, and give all bidders identical information and timelines. This produces genuine competition while keeping the process fair, consistent and auditable." },
+  { section: "Procurement & Tender Evaluation", marks: 7, q: "How do the technical appraisal criteria in the evaluation of tender bids contribute to assessing the feasibility, quality and innovation of proposed methods? Provide examples of technical aspects typically evaluated.",
+    hint: "Technical scoring tests whether they can actually build it — and build it well.",
+    model: "Technical appraisal assesses whether the proposed methods are feasible, high-quality and innovative. Aspects typically evaluated include method statements, programme/sequencing, resourcing, buildability, health & safety plans, quality plans, and proposed innovations (e.g. offsite/MMC, BIM/digital delivery, sustainability). Combined with cost (via weighted scoring), it ensures the chosen bid can deliver to standard, not just on price." },
+  { section: "Procurement & Tender Evaluation", marks: 3, q: "Explain the purpose of compiling a provisional contractor list in the project management process.",
+    hint: "It is the long-list of who might be invited to bid.",
+    model: "A provisional contractor list identifies potential contractors capable of delivering the project. It forms the basis for pre-qualification and shortlisting before formal tenders are invited." },
+  { section: "Procurement & Tender Evaluation", marks: 4, q: "Describe the role of pre-qualification interviews in the contractor selection process.",
+    hint: "A check on financial health and capability before shortlisting.",
+    model: "Pre-qualification interviews assess a contractor's financial stability, technical capability, capacity and relevant experience. They help filter the list down to genuinely capable bidders and reduce downstream delivery risk before tenders are invited." },
+  { section: "Procurement & Tender Evaluation", marks: 4, q: "What type of information is typically included in a contractor selection questionnaire, and why is it required?",
+    hint: "Mostly financial and capability evidence to prove they can deliver.",
+    model: "It typically gathers financial information (accounts, turnover, insurance), plus experience, resources, and health & safety and quality records. This verifies that the contractor is financially stable and capable of delivering before being shortlisted." },
+  { section: "Procurement & Tender Evaluation", marks: 4, q: "Explain the difference between cost appraisal and technical appraisal in tender evaluation.",
+    hint: "Price/value versus method/quality — usually weighted and combined.",
+    model: "Cost appraisal evaluates price, pricing realism and value for money. Technical appraisal evaluates method, quality, programme and capability. The two are usually combined with predetermined weightings to identify the most economically advantageous tender." },
+  { section: "Procurement & Tender Evaluation", marks: 4, q: "Discuss the value of a post-completion review at the end of a project.",
+    hint: "Capture lessons and confirm the benefits actually landed.",
+    model: "A post-completion review evaluates the project's performance and outcomes against its objectives, confirms whether the planned benefits were realised, and captures lessons learned to improve the planning and delivery of future projects." },
+  { section: "Procurement & Tender Evaluation", marks: 4, q: "Explain how value engineering supports the delivery of a construction programme.",
+    hint: "Same function, best whole-life cost — without sacrificing quality.",
+    model: "Value engineering systematically reviews the design and methods to deliver the required functions at the lowest whole-life cost without sacrificing quality or performance, thereby improving overall value for money." },
+  { section: "Procurement & Tender Evaluation", marks: 4, q: "Describe the purpose of a programme governance structure.",
+    hint: "Who decides what, and who is accountable.",
+    model: "A governance structure defines decision-making authority, roles, responsibilities and accountability, with review gates and clear reporting lines. It ensures the programme is directed and controlled effectively and that risks and issues are escalated appropriately." }
+];
+
+const total = questions.length;
+const totalMarks = questions.reduce((s, q) => s + q.marks, 0);
+const reviewed = new Set();
+
+function buildQuiz() {
+  const root = document.getElementById('quiz-root');
+  root.innerHTML = '';
+  document.getElementById('total-display').textContent = total;
+  document.getElementById('marks-display').textContent = totalMarks;
+  let currentSection = '';
+  let sectionCount = {};
+  questions.forEach(q => { sectionCount[q.section] = (sectionCount[q.section] || 0) + 1; });
+  questions.forEach((q, i) => {
+    if (q.section !== currentSection) {
+      currentSection = q.section;
+      const startNum = i + 1;
+      const endNum = i + sectionCount[currentSection];
+      const sh = document.createElement('div');
+      sh.className = 'section-header';
+      sh.innerHTML = `<span class="section-pill">${q.section}</span><div class="section-line"></div><span class="section-count">Q${startNum}–Q${endNum}</span>`;
+      root.appendChild(sh);
+      const qa = document.createElement('div');
+      qa.className = 'quiz-area';
+      root.appendChild(qa);
+    }
+    const qa = root.querySelector('.quiz-area:last-child');
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = 'card-' + i;
+    card.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">Q${i+1}<span class="q-marks">${q.marks} mark${q.marks > 1 ? 's' : ''}</span></span>
+        <span class="q-text">${q.q}</span>
+      </div>
+      <div class="q-body">
+        <textarea class="answer-box" id="ans-${i}" placeholder="Type your answer here…" oninput="countWords(${i})"></textarea>
+        <div class="q-foot">
+          <button class="act-btn hint-btn" onclick="toggleReveal(${i}, 'hint')">💡 Hint</button>
+          <button class="act-btn model-btn" onclick="toggleReveal(${i}, 'model')">✓ Model answer</button>
+          <span class="wc" id="wc-${i}">0 words</span>
+        </div>
+        <div class="reveal hint" id="hint-${i}"><span class="lbl">Hint</span>${q.hint}</div>
+        <div class="reveal model" id="model-${i}"><span class="lbl">Model answer · ${q.marks} marks</span>${q.model}</div>
+      </div>`;
+    qa.appendChild(card);
+  });
+}
+
+function countWords(i) {
+  const text = document.getElementById('ans-' + i).value.trim();
+  const words = text ? text.split(/\s+/).length : 0;
+  document.getElementById('wc-' + i).textContent = words + (words === 1 ? ' word' : ' words');
+}
+
+function toggleReveal(i, type) {
+  const el = document.getElementById(type + '-' + i);
+  el.classList.toggle('show');
+  if (type === 'model' && el.classList.contains('show')) {
+    reviewed.add(i);
+    document.getElementById('card-' + i).classList.add('reviewed');
+    updateProgress();
+  }
+}
+
+function updateProgress() {
+  const n = reviewed.size;
+  document.getElementById('reviewed-display').textContent = n;
+  const pct = Math.round((n / total) * 100);
+  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = `${n} of ${total} reviewed`;
+  document.getElementById('progress-pct').textContent = pct + '%';
+}
+
+buildQuiz();
+</script>
+</body>
+</html>

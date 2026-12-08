@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Project Management Review Workbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F6FA; --surface:#FFFFFF; --ink:#0A1F3D; --muted:#4A5B75; --line:#C9D6E6;
+  --navy:#001030; --sky:#A9D3F2; --chip:#E9DF3C; --chip-ink:#1F1C00;
+  --ok:#2E7D4F; --warn:#9A6412; --bad:#B3402E; --focus:#1E6FD9; --hint:#EAF4FC;
+  --display:"Big Shoulders Display","Arial Narrow","Roboto Condensed",Impact,sans-serif;
+  --body:"Public Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#001030; --surface:#0B2147; --ink:#EAF2FB; --muted:#A8BBD6; --line:#23406E;
+    --ok:#6FCF97; --warn:#F2C14E; --bad:#FF8A73; --focus:#A9D3F2; --hint:#11305E;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#001030; --surface:#0B2147; --ink:#EAF2FB; --muted:#A8BBD6; --line:#23406E;
+  --ok:#6FCF97; --warn:#F2C14E; --bad:#FF8A73; --focus:#A9D3F2; --hint:#11305E;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10}
+.bar{max-width:1200px;margin:0 auto;padding:14px 16px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:800;font-size:1.6rem;line-height:1;margin-right:auto}
+.brand small{display:block;font-family:var(--body);font-weight:400;font-size:.8rem;color:var(--sky);margin-top:4px}
+.timer{display:flex;align-items:center;gap:8px;background:#0B2147;border:1px solid #23406E;border-radius:10px;padding:6px 8px 6px 14px}
+.timer output{font-family:var(--display);font-weight:800;font-size:2rem;min-width:4.2ch;text-align:right;font-variant-numeric:tabular-nums}
+.timer output.low{color:var(--chip)}
+.timer output.over{color:#FF8A73}
+.tbtn{background:transparent;border:1px solid #3A5A8C;color:#fff;border-radius:8px;padding:6px 10px;font-size:.85rem}
+.tbtn:hover{background:#16305c}
+.tbtn.hub{text-decoration:none;color:var(--sky);white-space:nowrap}
+nav{max-width:1200px;margin:0 auto;padding:10px 8px 0;display:flex;gap:2px;overflow-x:auto}
+nav button{background:transparent;border:0;color:#C7D8EE;padding:10px 11px 12px;border-bottom:3px solid transparent;white-space:nowrap;font-size:.9rem}
+nav button[aria-selected="true"]{color:#fff;border-bottom-color:var(--chip);font-weight:700}
+nav button .n{font-family:var(--display);font-weight:800;margin-right:6px;color:var(--sky)}
+main{max-width:1200px;margin:0 auto;padding:26px 16px 60px}
+section[hidden]{display:none}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.3rem,6vw,3.8rem);line-height:.95;margin:0 0 10px}
+h2{font-family:var(--display);font-weight:800;font-size:1.65rem;line-height:1.05;margin:34px 0 8px}
+h3{font-size:1.02rem;margin:0 0 6px}
+p{margin:0 0 12px;max-width:74ch}
+.lede{color:var(--muted);font-size:1.06rem;max-width:72ch}
+.meta{color:var(--muted);font-size:.9rem}
+.kick{font-family:var(--display);font-weight:800;font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.btn{background:var(--navy);color:#fff;border:1px solid var(--navy);border-radius:8px;padding:8px 15px;font-weight:600}
+:root[data-theme="dark"] .btn{background:var(--sky);color:var(--navy);border-color:var(--sky)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{background:var(--sky);color:var(--navy);border-color:var(--sky)}}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.hintbtn{background:transparent;color:var(--ink);border-color:var(--focus)}
+.btn.key{background:transparent;color:var(--ok);border-color:var(--ok)}
+.keybar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0 0;padding:10px 12px;border:1px dashed var(--line);border-radius:10px}
+.keybar span{font-size:.88rem;color:var(--muted)}
+.plan{width:100%;border-collapse:collapse;font-size:.95rem}
+.plan th,.plan td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.plan th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.plan td:first-child{font-family:var(--display);font-weight:800;font-size:1.1rem;white-space:nowrap}
+.plan tr.brk td{color:var(--muted);font-style:italic}
+.scroll{overflow-x:auto}
+.hint{margin-top:10px;padding:10px 12px;border-left:4px solid var(--focus);background:var(--hint);border-radius:0 8px 8px 0;font-size:.95rem}
+.hint[hidden]{display:none}
+.ref{display:inline-block;font-size:.8rem;font-weight:700;background:var(--navy);color:#fff;padding:2px 9px;border-radius:999px;margin:0 6px 4px 0;white-space:nowrap}
+:root[data-theme="dark"] .ref{background:var(--sky);color:var(--navy)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ref{background:var(--sky);color:var(--navy)}}
+.model{margin-top:10px;padding:10px 12px;border-left:4px solid var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent);border-radius:0 8px 8px 0;font-size:.95rem}
+.model[hidden]{display:none}
+.where{font-size:.88rem;color:var(--muted);margin:0 0 10px}
+.where b{color:var(--ink);margin-right:6px}
+.chip{position:relative;display:inline-flex;align-items:center;background:var(--chip);color:var(--chip-ink);border:0;border-radius:6px;padding:9px 22px 9px 12px;margin:0 14px 10px 0;font-weight:700;font-size:.93rem;text-align:left;line-height:1.25;touch-action:manipulation}
+.chip::after{content:"";position:absolute;right:-8px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--chip)}
+.chip[aria-pressed="true"]{outline:3px solid var(--focus);outline-offset:3px;transform:rotate(-1.5deg)}
+.chip.ok{box-shadow:inset 0 -5px 0 var(--ok)}
+.chip.bad{box-shadow:inset 0 -5px 0 var(--bad)}
+.chip.dragging{opacity:.5}
+.pool{min-height:64px;padding:14px 12px 4px;border:2px dashed var(--line);border-radius:12px;margin-bottom:14px}
+.pool.empty::before{content:"All pieces placed. Press Check answers.";color:var(--muted);font-size:.9rem}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.bucket{background:var(--surface);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column}
+.bucket .hd{padding:11px 13px;border-bottom:1px solid var(--line)}
+.bucket .hd b{font-family:var(--display);font-weight:800;font-size:1.25rem;display:block;line-height:1.05}
+.bucket .hd span{font-size:.84rem;color:var(--muted)}
+.bucket .zone{padding:12px 12px 2px;min-height:64px;flex:1}
+.bucket.target{border-color:var(--focus);box-shadow:0 0 0 2px var(--focus)}
+.feedback li{margin-bottom:8px;max-width:84ch}
+.tag{font-size:.78rem;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid currentColor;margin-right:6px}
+.tag.ok{color:var(--ok)} .tag.bad{color:var(--bad)} .tag.key{color:var(--focus)}
+.seqwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.seqcol{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 13px}
+.seqcol .hd{font-family:var(--display);font-weight:800;font-size:1.25rem;margin-bottom:8px}
+.seqcol .hd span{display:block;font-family:var(--body);font-weight:400;font-size:.84rem;color:var(--muted)}
+.seqcol ol{list-style:none;margin:0;padding:0;min-height:60px}
+.seqcol li{margin:0 0 8px}
+.step{display:flex;gap:10px;align-items:flex-start;width:100%;background:var(--chip);color:var(--chip-ink);border:0;border-radius:6px;padding:9px 12px;font-weight:700;font-size:.93rem;text-align:left;line-height:1.25}
+.step .num{font-family:var(--display);font-weight:800;font-size:1.2rem;min-width:1.4ch;line-height:1}
+.step.ok{box-shadow:inset 0 -5px 0 var(--ok)}
+.step.bad{box-shadow:inset 0 -5px 0 var(--bad)}
+.seqcol.empty ol::before{content:"Tap the steps on the right in the order they happen.";color:var(--muted);font-size:.9rem}
+.qc{display:grid;gap:12px}
+.qc .q{font-weight:600;margin:0 0 8px}
+.qc .qn{font-family:var(--display);font-weight:800;font-size:1.05rem;color:var(--muted)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:.95rem;line-height:1.35}
+.opt .l{font-family:var(--display);font-weight:800;font-size:1.1rem;color:var(--muted);min-width:1.4ch}
+.opt:hover{border-color:var(--focus)}
+.opt[disabled]{cursor:default}
+.opt.correct{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.opt.wrong{border-color:var(--bad);box-shadow:inset 4px 0 0 var(--bad)}
+.opt.picked{font-weight:700}
+.why{margin-top:8px;font-size:.92rem;color:var(--muted)}
+.score{font-family:var(--display);font-weight:800;font-size:1.3rem}
+.cases{display:grid;gap:14px}
+.case .qn{font-family:var(--display);font-weight:800;font-size:1.05rem;color:var(--muted)}
+.case .q{font-weight:600;margin:2px 0 6px}
+textarea{width:100%;min-height:80px;margin-top:8px;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:.95rem;resize:vertical}
+.story{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--chip);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.story ul{margin:0 0 8px;padding-left:20px}
+.story li{margin-bottom:4px}
+.conf{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.conf .panel{padding:12px 14px}
+.conf b{font-family:var(--display);font-weight:800;font-size:1.15rem;display:block}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:8px}
+.seg button{background:transparent;border:0;border-right:1px solid var(--line);padding:5px 12px;color:var(--ink);font-size:.88rem}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+:root[data-theme="dark"] .seg button[aria-pressed="true"]{background:var(--sky);color:var(--navy)}
+.big-q{font-family:var(--display);font-weight:800;font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.05;max-width:26ch;margin:8px 0 14px}
+.hubfoot{margin-top:38px;padding-top:22px;border-top:1px solid var(--line)}
+.hubfoot a{text-decoration:none}
+@media (max-width:600px){.timer output{font-size:1.6rem}.bar{gap:10px}header{position:static}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.chip[aria-pressed="true"]{transform:none}}
+@media print{
+  header,.row,.hubfoot,.keybar{display:none}
+  section[hidden]{display:block}
+  section{page-break-before:always}
+  .hint[hidden]{display:block}
+  body{background:#fff;color:#000}
+  .panel,.story{border-color:#999}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand">Project Management<small>005-CMD review workbook · Lessons 1–6 · 3 hours</small></div>
+    <a class="tbtn hub" href="index.html">← Course hub</a>
+    <div class="timer" aria-label="Block timer">
+      <output id="clock" aria-live="off">10:00</output>
+      <button class="tbtn" id="tStart">Start</button>
+      <button class="tbtn" id="tReset">Reset</button>
+      <button class="tbtn" id="tBreak" title="Load the 15-minute break timer">Break</button>
+    </div>
+  </div>
+  <nav role="tablist" id="tabs"></nav>
+</header>
+
+<main>
+
+<section data-tab="start">
+  <p class="kick">0:00 · 10 minutes</p>
+  <h1>Three hours, one aquatic centre, six lessons</h1>
+  <p class="lede">This workbook reviews all six lessons of 005-CMD in a single afternoon: seven working blocks, a break, and a capstone.
+  Every exercise carries a <span class="ref">Lesson · slide topic · page</span> line telling you where in the lesson
+  PDF the answer lives, and every piece and question also has a <b>Hint</b> button with a nudge for that item. Your answers save in
+  this browser, so you can close the tab and come back. Every exercise has a <b>Show answers</b> button, so try it first and
+  then check yourself.</p>
+  <div class="story">
+    <h3>The running case: Harbourview Aquatic Centre, Oshawa</h3>
+    <p style="max-width:none">The City of Oshawa wants a <b>$24.6 million</b> aquatic centre on a former rail yard beside the harbour:
+    a 25 m eight-lane competition pool, a leisure pool, change rooms, a fitness studio and 120 parking stalls, roughly
+    4,200 m². Council has approved funds for a feasibility study only. The target is a ribbon-cutting <b>28 months</b> from
+    the day the project is authorized, and council has resolved that the building must reach <b>LEED Gold</b>.</p>
+    <p style="max-width:none;margin:0">You are <b>Dana Okonjo</b>, the project manager hired by the City. Your construction manager is
+    <b>Ray Belanger</b>. The cast you will meet through the afternoon: Councillor Hema Varma (chair of the community services
+    committee), the Harbourside Residents’ Association, the Oshawa Otters swim club, the Ministry of the Environment,
+    Conservation and Parks, Lakeshore Mechanical (the pool and HVAC subcontractor), and Kestrel Construction (the general
+    contractor who eventually wins the job).</p>
+  </div>
+  <h2>The plan</h2>
+  <div class="panel scroll"><table class="plan" id="planTbl">
+    <thead><tr><th>Time</th><th>Block</th><th>Lesson</th><th>What you do</th></tr></thead><tbody></tbody>
+  </table></div>
+  <h2>Before you start: how sure are you?</h2>
+  <p class="meta">Rate each lesson now. Rate again at the end of the afternoon and compare.</p>
+  <div class="conf" id="conf"></div>
+</section>
+
+<section data-tab="b1" hidden>
+  <p class="kick">0:10 · 30 minutes · Lesson 1, parts 1 to 4</p>
+  <h1>Getting the project off the ground</h1>
+  <p class="lede">Tap a piece, then tap the box it belongs in (or drag it). Stuck? Tap the piece, then press <b>Hint</b>.</p>
+  <h2>1.1 Which phase is this?</h2>
+  <p class="meta">Twelve things that happen on the Harbourview project. Put each one in the phase it belongs to.</p>
+  <div id="s-phase"></div>
+  <h2>1.2 Who does this job?</h2>
+  <div id="s-roles"></div>
+  <h2>1.3 Which dimension of feasibility?</h2>
+  <p class="meta">Eight findings from the Harbourview feasibility study.</p>
+  <div id="s-feas"></div>
+  <h2>1.4 The initiation sequence</h2>
+  <div id="q-init"></div>
+  <h2>1.5 R, A, C or I?</h2>
+  <p class="meta">One row of the Harbourview RACI chart: approving the change order that adds a splash pad.</p>
+  <div id="s-raci"></div>
+  <h2>1.6 Which level of the WBS?</h2>
+  <div id="s-wbs"></div>
+  <h2>1.7 Quick check</h2>
+  <div class="qc" id="qc-b1"></div>
+  <h2>1.8 Apply it</h2>
+  <div class="cases" id="c-b1"></div>
+</section>
+
+<section data-tab="b2" hidden>
+  <p class="kick">0:40 · 20 minutes · Lesson 1, part 5</p>
+  <h1>Planning techniques: the numbers</h1>
+  <p class="lede">The one block of the afternoon with arithmetic. Everything here comes from the four planning techniques on
+  pages 34 to 37 of Lesson 1.</p>
+  <h2>2.1 Which planning tool?</h2>
+  <div id="s-plan"></div>
+  <h2>2.2 The Harbourview pool shell schedule</h2>
+  <p class="meta">Eight activities from Kestrel’s first schedule for the pool shell. Durations are in working days.
+  Use this table for the quick check below.</p>
+  <div class="panel scroll"><table class="plan">
+    <thead><tr><th>ID</th><th>Activity</th><th>Duration</th><th>Depends on</th></tr></thead>
+    <tbody>
+      <tr><td>A</td><td>Site hoarding and survey</td><td>5</td><td>—</td></tr>
+      <tr><td>B</td><td>Excavate pool basin</td><td>20</td><td>A</td></tr>
+      <tr><td>C</td><td>Relocate storm sewer</td><td>8</td><td>A</td></tr>
+      <tr><td>D</td><td>Pool shell formwork and rebar</td><td>25</td><td>B</td></tr>
+      <tr><td>E</td><td>Underslab mechanical rough-in</td><td>10</td><td>C</td></tr>
+      <tr><td>F</td><td>Place and cure pool shell concrete</td><td>15</td><td>D, E</td></tr>
+      <tr><td>G</td><td>Waterproof and tile</td><td>18</td><td>F</td></tr>
+      <tr><td>H</td><td>Fill, balance and commission</td><td>12</td><td>G</td></tr>
+    </tbody>
+  </table></div>
+  <h2>2.3 Quick check: float, the critical path and PERT</h2>
+  <div class="qc" id="qc-b2"></div>
+  <h2>2.4 Apply it</h2>
+  <div class="cases" id="c-b2"></div>
+</section>
+
+<section data-tab="b3" hidden>
+  <p class="kick">1:00 · 25 minutes · Lesson 2</p>
+  <h1>Running the team and the clock</h1>
+  <h2>3.1 Which part of project organization?</h2>
+  <p class="meta">Ten moves Dana makes in the first month on site.</p>
+  <div id="s-org"></div>
+  <h2>3.2 Which resource management step?</h2>
+  <div id="s-res"></div>
+  <h2>3.3 Building the schedule, in order</h2>
+  <div id="q-sched"></div>
+  <h2>3.4 Quick check</h2>
+  <div class="qc" id="qc-b3"></div>
+  <h2>3.5 Apply it</h2>
+  <div class="cases" id="c-b3"></div>
+</section>
+
+<section data-tab="b4" hidden>
+  <p class="kick">1:40 · 30 minutes · Lesson 3</p>
+  <h1>Cost, quality, risk and safety</h1>
+  <p class="lede">The longest lesson of the six, and the one the test leans on hardest. Six exercises, including the earned-value
+  arithmetic.</p>
+  <h2>4.1 Which estimating technique?</h2>
+  <div id="s-est"></div>
+  <h2>4.2 Which quality tool?</h2>
+  <div id="s-qual"></div>
+  <h2>4.3 Avoid, reduce, transfer or accept?</h2>
+  <p class="meta">Eight entries from the Harbourview risk register, each with the response Dana chose.</p>
+  <div id="s-risk"></div>
+  <h2>4.4 Which health and safety practice?</h2>
+  <div id="s-ohs"></div>
+  <h2>4.5 The Harbourview earned-value report, month 14</h2>
+  <div class="panel scroll"><table class="plan">
+    <thead><tr><th>Metric</th><th>Value</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td>PV</td><td>$11,400,000</td><td>Budgeted cost of the work scheduled to month 14</td></tr>
+      <tr><td>EV</td><td>$10,250,000</td><td>Budgeted cost of the work actually completed</td></tr>
+      <tr><td>AC</td><td>$11,900,000</td><td>What has actually been spent</td></tr>
+    </tbody>
+  </table></div>
+  <h2>4.6 Quick check: monitoring, control and closure</h2>
+  <div class="qc" id="qc-b4"></div>
+  <h2>4.7 Closing the project, in order</h2>
+  <div id="q-close"></div>
+  <h2>4.8 Apply it</h2>
+  <div class="cases" id="c-b4"></div>
+</section>
+
+<section data-tab="b5" hidden>
+  <p class="kick">2:10 · 20 minutes · Lessons 4 and 5</p>
+  <h1>Green building, and buying it</h1>
+  <h2>5.1 Which principle of sustainable construction?</h2>
+  <div id="s-sus"></div>
+  <h2>5.2 Environmental, economic or social benefit?</h2>
+  <p class="meta">Nine things council is told it will get from LEED Gold.</p>
+  <div id="s-ben"></div>
+  <h2>5.3 The procurement sequence</h2>
+  <div id="q-proc"></div>
+  <h2>5.4 Which component of the contract?</h2>
+  <p class="meta">Seven clauses from the Kestrel contract.</p>
+  <div id="s-contract"></div>
+  <h2>5.5 Quick check</h2>
+  <div class="qc" id="qc-b5"></div>
+  <h2>5.6 Apply it</h2>
+  <div class="cases" id="c-b5"></div>
+</section>
+
+<section data-tab="b6" hidden>
+  <p class="kick">2:30 · 15 minutes · Lesson 6</p>
+  <h1>Talking to people, and disagreeing well</h1>
+  <h2>6.1 Identification, analysis or involvement?</h2>
+  <div id="s-eng"></div>
+  <h2>6.2 Which conflict technique?</h2>
+  <p class="meta">Lakeshore Mechanical and Kestrel are fighting over who pays for a two-week delay to the pool tile.</p>
+  <div id="s-conf"></div>
+  <h2>6.3 Resolving the conflict, in order</h2>
+  <div id="q-cres"></div>
+  <h2>6.4 Quick check</h2>
+  <div class="qc" id="qc-b6"></div>
+  <h2>6.5 Apply it</h2>
+  <div class="cases" id="c-b6"></div>
+</section>
+
+<section data-tab="cap" hidden>
+  <p class="kick">2:45 · 15 minutes · Lessons 1 to 6</p>
+  <h1>Capstone: month 20 at Harbourview</h1>
+  <div class="story">
+    <h3>Where things stand</h3>
+    <ul>
+      <li><b>Schedule.</b> Month 20 of 28. The pool shell cured late because the storm sewer relocation hit undocumented
+      foundations from the rail yard. Kestrel has given notice of a 23-day delay claim.</li>
+      <li><b>Cost.</b> The month 14 earned-value report has not improved: EV is still behind PV and AC is above both. The
+      contingency, set at 8% of a $24.6 million budget, is 71% spent with eight months to go.</li>
+      <li><b>Quality.</b> The independent commissioning agent has flagged that the pool dehumidification units Lakeshore
+      installed are one model below the specified unit. Lakeshore says the specified unit had a 40-week lead time and that it
+      told the site superintendent verbally.</li>
+      <li><b>Sustainability.</b> The LEED Gold target now depends on a rooftop solar array that was value-engineered out in
+      month 9 to save $410,000.</li>
+      <li><b>People.</b> The Harbourside Residents’ Association has started appearing at council with a petition about
+      6 a.m. concrete trucks. Councillor Varma wants an answer before the next committee meeting. The Otters swim club has
+      already sold memberships for a pool opening on the original date.</li>
+    </ul>
+  </div>
+  <div class="cases" id="c-cap"></div>
+  <h2>Exit ticket</h2>
+  <p class="big-q">Of everything in these six lessons, what would you put in place on day one of your next project?</p>
+  <div class="cases" id="c-exit"></div>
+  <h2>After: how sure are you now?</h2>
+  <div class="conf" id="conf2"></div>
+  <div class="hubfoot"><a href="index.html">← Back to the course hub</a>  ·  <a href="005-cmd-foundations-of-project-management.html">Lesson 1 workbook</a>  ·  <a href="005-cmd-lessons-1-6-quiz.html">Lessons 1–6 quiz</a>  ·  <a href="005-cmd-lesson-1-pre-assessment.html">Pre-assessment</a></div>
+</section>
+
+<section data-tab="test" hidden>
+  <p class="kick">Extra practice · 20 minutes · Test Section B</p>
+  <h1>Test practice: short questions</h1>
+  <div class="cases" id="c-test"></div>
+  <div class="hubfoot"><a href="index.html">← Back to the course hub</a> · <a href="005-cmd-lessons-1-6-quiz.html">Lessons 1–6 quiz</a></div>
+</section>
+
+</main>
+
+<script>
+(function(){
+const store = {
+  get(k,d){try{const v=localStorage.getItem('cpmwb3:'+k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('cpmwb3:'+k,JSON.stringify(v))}catch(e){}}
+};
+const $ = (s,r=document)=>r.querySelector(s);
+const el = (t,a={},...kids)=>{const n=document.createElement(t);for(const[k,v]of Object.entries(a)){if(k==='class')n.className=v;else if(k==='text')n.textContent=v;else if(k==='html')n.innerHTML=v;else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else n.setAttribute(k,v)}kids.forEach(c=>c&&n.append(c));return n};
+/* reference badge: [lesson, slide topic, page] */
+const refEl = r => el('span',{class:'ref',text:'Lesson '+r[0]+' · '+r[1]+' · p. '+r[2]});
+const whereEl = refs => {const w=el('div',{class:'where'},el('b',{text:'Where to look:'}));[...new Set(refs.map(r=>JSON.stringify(r)))].forEach(r=>w.append(refEl(JSON.parse(r))));return w};
+
+/* ---------- Answer-key registry: every widget registers a reveal() and a reset() under its block ---------- */
+const keyReg = {};
+function register(root, reveal, reset){
+  const sec = root.closest('section'); if(!sec) return;
+  const id = sec.dataset.tab; (keyReg[id]=keyReg[id]||[]).push({reveal,reset});
+}
+document.querySelectorAll('.keybar').forEach(bar=>{
+  const id = bar.dataset.key;
+  bar.append(
+    el('button',{class:'btn key',text:'Answer key: fill in this block',onclick:()=>(keyReg[id]||[]).forEach(w=>w.reveal())}),
+    el('button',{class:'btn ghost',text:'Clear this block',onclick:()=>(keyReg[id]||[]).forEach(w=>w.reset())}),
+    el('span',{text:'The key places every piece, orders every sequence, marks every quick-check answer and opens every model answer.'})
+  );
+});
+
+/* ---------- Blocks, tabs, timer ---------- */
+const blocks = [
+  {id:'start', n:0, label:'Start', min:10, time:'0:00', les:'All', act:'The Harbourview case, the plan, confidence check'},
+  {id:'b1', n:1, label:'L1 Foundations', min:30, time:'0:10', les:'1', act:'The five phases; who does what; feasibility dimensions; the initiation sequence; RACI; WBS levels; quick check; three cases'},
+  {id:'b2', n:2, label:'L1 Planning techniques', min:20, time:'0:40', les:'1', act:'Gantt, network diagrams, CPM and PERT; float and the critical path on the pool shell schedule; a PERT calculation; two cases'},
+  {id:'b3', n:3, label:'L2 Execution & control', min:25, time:'1:00', les:'2', act:'Project organization and team dynamics; resource management steps; building the schedule in order; quick check; three cases'},
+  {id:'break', n:null, label:'Break', min:15, time:'1:25', les:'', act:'Break', noPanel:true},
+  {id:'b4', n:4, label:'L3 Project control', min:30, time:'1:40', les:'3', act:'Estimating techniques; quality tools; risk responses; health and safety; earned value; closure in order; three cases'},
+  {id:'b5', n:5, label:'L4 & L5 Green and procurement', min:20, time:'2:10', les:'4, 5', act:'Sustainability principles and benefits; the procurement sequence; contract components; quick check; two cases'},
+  {id:'b6', n:6, label:'L6 Communication', min:15, time:'2:30', les:'6', act:'Stakeholder engagement steps; conflict techniques; resolving a conflict in order; quick check; two cases'},
+  {id:'cap', n:7, label:'Capstone', min:15, time:'2:45', les:'All', act:'Month 20 at Harbourview: five integrated decisions, exit ticket, confidence check'},
+  {id:'test', n:8, label:'Test practice', min:20, time:'Extra', les:'All', act:'The 11 short questions from the 005-CMD test, with marks and model answers', extra:true}
+];
+const tb = $('#planTbl tbody');
+const planRow = b=>tb.append(el('tr',{class:b.noPanel?'brk':''},el('td',{text:b.time}),el('td',{text:b.label+' ('+b.min+' min)'}),el('td',{text:b.les}),el('td',{text:b.act})));
+blocks.filter(b=>!b.extra).forEach(planRow);
+tb.append(el('tr',{},el('td',{text:'3:00'}),el('td',{text:'End'}),el('td',{text:''}),el('td',{text:''})));
+blocks.filter(b=>b.extra).forEach(planRow);
+
+const tabs = $('#tabs'), remaining = {};
+blocks.forEach(b=>remaining[b.id]=b.min*60);
+let timerFor='start', running=false, tick=null;
+blocks.filter(b=>!b.noPanel).forEach(b=>{
+  const btn = el('button',{role:'tab','aria-selected':b.id==='start'?'true':'false','data-id':b.id,onclick:()=>show(b.id)});
+  if(b.n!==null) btn.append(el('span',{class:'n',text:b.n}));
+  btn.append(b.label); tabs.append(btn);
+});
+function show(id){
+  document.querySelectorAll('main section').forEach(s=>s.hidden=s.dataset.tab!==id);
+  tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===id?'true':'false'));
+  if(!running) setTimer(id);
+  window.scrollTo({top:0});
+}
+function fmt(s){const neg=s<0;s=Math.abs(s);return (neg?'+':'')+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function paint(){
+  const s=remaining[timerFor], o=$('#clock');
+  o.textContent=fmt(s); o.classList.toggle('low',s<=120&&s>=0); o.classList.toggle('over',s<0);
+  o.title='Timer for: '+blocks.find(b=>b.id===timerFor).label;
+}
+function setTimer(id){timerFor=id;paint()}
+$('#tBreak').onclick=()=>setTimer('break');
+$('#tStart').onclick=()=>{running=!running;$('#tStart').textContent=running?'Pause':'Start';clearInterval(tick);if(running)tick=setInterval(()=>{remaining[timerFor]--;paint()},1000)};
+$('#tReset').onclick=()=>{remaining[timerFor]=blocks.find(x=>x.id===timerFor).min*60;paint()};
+paint();
+
+/* ---------- Confidence check ---------- */
+const lessons = ['Foundations of Project Management','Execution & Control','Project Control','Sustainable Projects','Procurement and Contracts','Communication Management'];
+function makeConf(root,key){
+  let conf = store.get(key,{});
+  lessons.forEach((t,i)=>{
+    const seg = el('div',{class:'seg',role:'group','aria-label':'Confidence for lesson '+(i+1)});
+    ['Shaky','OK','Solid'].forEach(v=>{
+      const b = el('button',{'aria-pressed':conf[i]===v?'true':'false',text:v,onclick:()=>{conf[i]=v;store.set(key,conf);seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'))}});
+      seg.append(b);
+    });
+    root.append(el('div',{class:'panel'},el('b',{text:'Lesson '+(i+1)}),el('span',{class:'meta',text:t}),el('div',{},seg)));
+  });
+}
+makeConf($('#conf'),'conf'); makeConf($('#conf2'),'conf2');
+
+/* ---------- Sorter with hints and answer key ---------- */
+function makeSorter(root, cfg){
+  const place={}; let selected=null; const chips={};
+  cfg.items.forEach(i=>place[i.id]=null);
+  const pool=el('div',{class:'pool','aria-label':'Unplaced pieces'}), bucketsEl=el('div',{class:'buckets'}), zones={};
+  const hint=el('div',{class:'hint',hidden:''}), fb=el('div',{class:'feedback'});
+  cfg.items.forEach(i=>{
+    const c=el('button',{class:'chip','aria-pressed':'false',draggable:'true',text:i.label});
+    c.addEventListener('click',e=>{e.stopPropagation();selected=selected===i.id?null:i.id;
+      Object.entries(chips).forEach(([k,ch])=>ch.setAttribute('aria-pressed',k===selected?'true':'false'));
+      if(!hint.hidden) showHint();});
+    c.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',i.id);c.classList.add('dragging')});
+    c.addEventListener('dragend',()=>c.classList.remove('dragging'));
+    chips[i.id]=c;
+  });
+  function wire(t,bid){
+    t.addEventListener('dragover',e=>{e.preventDefault();t.classList.add('target')});
+    t.addEventListener('dragleave',()=>t.classList.remove('target'));
+    t.addEventListener('drop',e=>{e.preventDefault();t.classList.remove('target');move(e.dataTransfer.getData('text/plain'),bid)});
+    t.addEventListener('click',()=>{if(selected)move(selected,bid)});
+  }
+  cfg.buckets.forEach(b=>{
+    const zone=el('div',{class:'zone'});
+    const card=el('div',{class:'bucket'},el('div',{class:'hd'},el('b',{text:b.name}),el('span',{text:b.desc||''})),zone);
+    wire(card,b.id); zones[b.id]=zone; bucketsEl.append(card);
+  });
+  wire(pool,null);
+  function move(id,b){if(!(id in place))return;place[id]=b;selected=null;clear();draw()}
+  function clear(){Object.values(chips).forEach(c=>{c.classList.remove('ok','bad');c.setAttribute('aria-pressed','false')});fb.innerHTML='';hint.hidden=true}
+  function draw(){pool.innerHTML='';Object.values(zones).forEach(z=>z.innerHTML='');cfg.items.forEach(i=>(place[i.id]?zones[place[i.id]]:pool).append(chips[i.id]));pool.classList.toggle('empty',!pool.children.length)}
+  function showHint(){
+    hint.innerHTML=''; hint.hidden=false;
+    const i=cfg.items.find(x=>x.id===selected);
+    if(!i){hint.append(el('b',{text:'Hint: '}),document.createTextNode('tap a piece first, then press Hint. For this whole exercise, look at:'),el('br'));
+      [...new Set(cfg.items.map(x=>JSON.stringify(x.ref)))].forEach(r=>hint.append(refEl(JSON.parse(r))));return}
+    hint.append(refEl(i.ref),el('br'),el('b',{text:'Hint: '}),document.createTextNode(i.hint));
+  }
+  function check(keyMode){
+    fb.innerHTML=''; const ul=el('ul'); let placed=0, right=0;
+    cfg.items.forEach(i=>{const p=place[i.id];if(!p)return;placed++;const ok=p===i.ans;if(ok)right++;
+      chips[i.id].classList.add(ok?'ok':'bad');
+      const bn=cfg.buckets.find(b=>b.id===i.ans).name;
+      ul.append(el('li',{},el('span',{class:'tag '+(keyMode?'key':(ok?'ok':'bad')),text:keyMode?'Answer':(ok?'Correct':'Rethink')}),el('b',{text:i.label+' → '+bn+'. '}),document.createTextNode(i.why+' '),refEl(i.ref)));
+    });
+    if(!placed){fb.append(el('p',{class:'meta',text:'Place at least one piece first.'}));return}
+    fb.append(el('p',{class:'meta',text:keyMode?'Answer key: every piece is in its correct box.':right+' of '+placed+' placed pieces are right.'}),ul);
+  }
+  const checkBtn=el('button',{class:'btn',text:'Check answers',onclick:()=>check(false)});
+  const hb=el('button',{class:'btn hintbtn',text:'Hint',onclick:showHint});
+  const resetAll=()=>{cfg.items.forEach(i=>place[i.id]=null);clear();draw()};
+  const reveal=()=>{cfg.items.forEach(i=>place[i.id]=i.ans);selected=null;clear();draw();check(true)};
+  const reset=el('button',{class:'btn ghost',text:'Reset',onclick:resetAll});
+  const keyBtn=el('button',{class:'btn key',text:'Show answers',onclick:reveal});
+  root.append(whereEl(cfg.items.map(i=>i.ref)),pool,bucketsEl,el('div',{class:'row'},checkBtn,hb,keyBtn,reset),hint,fb);
+  draw(); register(root,reveal,resetAll);
+}
+
+/* ---------- Sequence: put steps in order ---------- */
+function makeSequence(root, cfg){
+  let order=[]; const seed=cfg.items.map((_,i)=>i);
+  for(let i=seed.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[seed[i],seed[j]]=[seed[j],seed[i]]}
+  const yours=el('ol'), poolOl=el('ol');
+  const left=el('div',{class:'seqcol'},el('div',{class:'hd',text:'Your order',},el('span',{text:'Tap a step here to send it back'})),yours);
+  const right=el('div',{class:'seqcol'},el('div',{class:'hd',text:'Steps'},el('span',{text:'Tap a step to add it next'})),poolOl);
+  const hint=el('div',{class:'hint',hidden:''}), fb=el('div',{class:'feedback'});
+  function draw(){
+    yours.innerHTML='';poolOl.innerHTML='';
+    order.forEach((idx,n)=>yours.append(el('li',{},el('button',{class:'step',onclick:()=>{order.splice(n,1);clearMarks();draw()}},el('span',{class:'num',text:n+1}),el('span',{text:cfg.items[idx].label})))));
+    seed.filter(i=>!order.includes(i)).forEach(idx=>poolOl.append(el('li',{},el('button',{class:'step',onclick:()=>{order.push(idx);clearMarks();draw()}},el('span',{class:'num',text:'+'}),el('span',{text:cfg.items[idx].label})))));
+    left.classList.toggle('empty',!order.length);
+  }
+  function clearMarks(){fb.innerHTML='';hint.hidden=true}
+  function check(keyMode){
+    fb.innerHTML='';
+    if(order.length<cfg.items.length){fb.append(el('p',{class:'meta',text:'Place all '+cfg.items.length+' steps first.'}));return}
+    let right=0; const ul=el('ul');
+    yours.querySelectorAll('.step').forEach((b,n)=>{const ok=order[n]===n;if(ok)right++;b.classList.add(ok?'ok':'bad')});
+    cfg.items.forEach((it,n)=>ul.append(el('li',{},el('b',{text:(n+1)+'. '+it.label+'. '}),document.createTextNode(it.why+' '),refEl(it.ref))));
+    fb.append(el('p',{class:'meta',text:keyMode?'Answer key: the correct order.':right+' of '+cfg.items.length+' in the right position.'}),ul);
+  }
+  const checkBtn=el('button',{class:'btn',text:'Check order',onclick:()=>check(false)});
+  const hb=el('button',{class:'btn hintbtn',text:'Hint',onclick:()=>{hint.innerHTML='';hint.hidden=false;hint.append(el('b',{text:'Hint: '}),document.createTextNode(cfg.hint+' Look at: '),el('br'));[...new Set(cfg.items.map(x=>JSON.stringify(x.ref)))].forEach(r=>hint.append(refEl(JSON.parse(r))))}});
+  const resetAll=()=>{order=[];clearMarks();draw()};
+  const reveal=()=>{order=cfg.items.map((_,i)=>i);clearMarks();draw();check(true)};
+  const reset=el('button',{class:'btn ghost',text:'Reset',onclick:resetAll});
+  const keyBtn=el('button',{class:'btn key',text:'Show answers',onclick:reveal});
+  root.append(whereEl(cfg.items.map(i=>i.ref)),el('div',{class:'seqwrap'},left,right),el('div',{class:'row'},checkBtn,hb,keyBtn,reset),hint,fb);
+  draw(); register(root,reveal,resetAll);
+}
+
+/* ---------- Quick check: multiple choice, locks on answer ---------- */
+let qcState = store.get('qc',{});
+function makeQuiz(root, key, items){
+  const cards=[]; const scoreP=el('p',{class:'score'});
+  function paintCard(c,i,n){
+    const pick=qcState[key+n];
+    c.btns.forEach((b,j)=>{b.classList.remove('correct','wrong','picked');b.disabled=pick!==undefined;
+      if(pick!==undefined){if(j===i.a)b.classList.add('correct');if(j===pick){b.classList.add('picked');if(j!==i.a)b.classList.add('wrong')}}});
+    c.why.hidden=pick===undefined; if(pick!==undefined){c.why.innerHTML='';c.why.append(el('span',{class:'tag '+(pick===i.a?'ok':'bad'),text:pick===i.a?'Correct':'Not quite'}),el('span',{html:i.why+' '}),refEl(i.ref))}
+    const done=items.filter((_,k)=>qcState[key+k]!==undefined).length, right=items.filter((it,k)=>qcState[key+k]===it.a).length;
+    scoreP.textContent=done?right+' of '+done+' answered correctly'+(done<items.length?' ('+(items.length-done)+' to go)':''):'';
+  }
+  items.forEach((i,n)=>{
+    const btns=i.opts.map((o,j)=>el('button',{class:'opt',onclick:()=>{if(qcState[key+n]!==undefined)return;qcState[key+n]=j;store.set('qc',qcState);paintCard(c,i,n)}},el('span',{class:'l',text:'ABCD'[j]}),el('span',{html:o})));
+    const why=el('div',{class:'why',hidden:''});
+    const c={btns,why};
+    cards.push(c);
+    root.append(el('div',{class:'panel'},el('div',{class:'qn',text:'Question '+(n+1)}),el('p',{class:'q',html:i.q}),el('div',{class:'opts'},...btns),why));
+    paintCard(c,i,n);
+  });
+  const resetAll=()=>{items.forEach((_,n)=>delete qcState[key+n]);store.set('qc',qcState);items.forEach((i,n)=>paintCard(cards[n],i,n))};
+  const reveal=()=>{items.forEach((i,n)=>{qcState[key+n]=i.a});store.set('qc',qcState);items.forEach((i,n)=>paintCard(cards[n],i,n))};
+  root.append(el('div',{class:'row'},scoreP,el('button',{class:'btn key',text:'Show answers',onclick:reveal}),el('button',{class:'btn ghost',text:'Reset',onclick:resetAll})));
+  register(root,reveal,resetAll);
+}
+
+/* ---------- Case cards with hints and model answers ---------- */
+let notes = store.get('notes',{});
+function makeCases(root, key, items){
+  const models=[];
+  items.forEach((c,n)=>{
+    const id=key+n;
+    const ta=el('textarea',{'aria-label':'Your answer','placeholder':'Your answer'}); ta.value=notes[id]||'';
+    ta.addEventListener('input',()=>{notes[id]=ta.value;store.set('notes',notes)});
+    const hint=el('div',{class:'hint',hidden:''});
+    (c.refs||[]).forEach(r=>hint.append(refEl(r)));
+    if(c.hint) hint.append(el('br'),el('b',{text:'Hint: '}),document.createTextNode(c.hint));
+    const model=el('div',{class:'model',hidden:'',html:'<b>Model answer:</b> '+c.ans});
+    const bits=[];
+    if(c.hint){const hb=el('button',{class:'btn hintbtn',text:'Hint',onclick:()=>{hint.hidden=!hint.hidden;hb.textContent=hint.hidden?'Hint':'Hide hint'}});bits.push(hb)}
+    if(c.ans){const mb=el('button',{class:'btn ghost',text:'Model answer',onclick:()=>{model.hidden=!model.hidden;mb.textContent=model.hidden?'Model answer':'Hide model answer'}});bits.push(mb);models.push({model,mb})}
+    root.append(el('div',{class:'panel case'},el('div',{class:'qn',text:(c.label||'Question '+(n+1))}),el('p',{class:'q',html:c.q}),(c.refs&&c.refs.length)?whereEl(c.refs):null,ta,bits.length?el('div',{class:'row',style:'margin-bottom:0'},...bits):null,c.hint?hint:null,c.ans?model:null));
+  });
+  register(root,()=>models.forEach(m=>{m.model.hidden=false;m.mb.textContent='Hide model answer'}),()=>models.forEach(m=>{m.model.hidden=true;m.mb.textContent='Model answer'}));
+}
+
+/* ================= BLOCK 1: Lesson 1, parts 1 to 4 ================= */
+const R_PH8=[1,'Key Phases of Construction Project Management',8], R_PH9=[1,'Key Phases of Construction Project Management',9];
+makeSorter($('#s-phase'),{
+  buckets:[
+    {id:'init',name:'Initiation',desc:'Is it worth doing, and who cares?'},
+    {id:'plan',name:'Planning',desc:'Plans, schedules, budgets, risk'},
+    {id:'exec',name:'Execution',desc:'The work happens'},
+    {id:'mon',name:'Monitoring & Control',desc:'Track, correct, report'},
+    {id:'close',name:'Closure',desc:'Inspect, hand over, learn'}
+  ],
+  items:[
+    {id:'a',label:'Council commissions a study to find out whether the harbour site can carry an aquatic centre at all',ans:'init',ref:R_PH8,hint:'Feasibility is assessed in only one phase.',why:'Initiation: project feasibility is assessed and the objectives, goals and scope are defined.'},
+    {id:'b',label:'Dana lists every party with an interest, from the Otters swim club to the Ministry',ans:'init',ref:R_PH8,hint:'Two things happen in this phase: feasibility, and finding out who the players are.',why:'Initiation: stakeholders are identified and the initial business case is prepared.'},
+    {id:'c',label:'Kestrel’s 28-month baseline schedule and the $24.6 million budget are set',ans:'plan',ref:R_PH8,hint:'Schedules and budgets are developed, not executed, in this phase.',why:'Planning: detailed project plans, schedules and budgets are developed.'},
+    {id:'d',label:'The 8% contingency and the procurement strategy for the pool package are written down',ans:'plan',ref:R_PH8,hint:'Procurement strategy and risk management plans share a phase.',why:'Planning: resource allocation, procurement strategies and risk management plans are outlined.'},
+    {id:'e',label:'Hoarding goes up and the excavator arrives at the old rail yard',ans:'exec',ref:R_PH8,hint:'Site preparation is named explicitly on the slide.',why:'Execution: teams are mobilized and tasks such as site preparation and construction activities are carried out.'},
+    {id:'f',label:'Kestrel mobilizes the forming crews and orders the pool shell rebar',ans:'exec',ref:R_PH8,hint:'Mobilization and material procurement.',why:'Execution: the physical construction work begins, following the plans and specifications.'},
+    {id:'g',label:'Dana compares what has been spent to month 14 against the budgeted cost of the work actually completed',ans:'mon',ref:R_PH9,hint:'Progress is tracked against KPIs such as time, cost and quality.',why:'Monitoring & Control: progress is tracked against key performance indicators such as time, cost and quality.'},
+    {id:'h',label:'The 23-day delay claim is logged, assessed, and a recovery plan agreed',ans:'mon',ref:R_PH9,hint:'Deviations from the plan are identified and mitigated in one phase.',why:'Monitoring & Control: issues, risks and deviations from plans are identified and mitigated.'},
+    {id:'i',label:'The monthly progress report goes to Councillor Varma’s committee',ans:'mon',ref:R_PH9,hint:'Regular reporting to stakeholders is part of a phase, not a separate activity.',why:'Monitoring & Control: regular reporting and communication with stakeholders ensure transparency.'},
+    {id:'j',label:'The commissioning agent tests the dehumidification plant and the pool is filled for the last time',ans:'close',ref:R_PH9,hint:'Final inspections and testing.',why:'Closure: final inspections, testing and handover of the completed project to the client.'},
+    {id:'k',label:'The City signs for the building, Kestrel hands over the keys, and the contracts are closed out',ans:'close',ref:R_PH9,hint:'Handover and closing the contracts.',why:'Closure: handover to the client, and contracts are closed.'},
+    {id:'l',label:'Dana writes up what went wrong with the storm sewer so the next City project knows',ans:'close',ref:R_PH9,hint:'Lessons learned are documented in one phase, and it is not the first one.',why:'Closure: project documentation is reviewed and lessons learned are documented, so that future CPM practice improves.'}
+  ]
+});
+const R_RL6=[1,'Key Roles in Construction Project Management',6], R_RL7=[1,'Key Roles in Construction Project Management',7];
+makeSorter($('#s-roles'),{
+  buckets:[
+    {id:'pm',name:'Project Manager',desc:'Dana Okonjo'},
+    {id:'cm',name:'Construction Manager',desc:'Ray Belanger'},
+    {id:'eng',name:'Engineers',desc:'Structural, mechanical, electrical, civil'},
+    {id:'arch',name:'Architects',desc:'Design and layout'},
+    {id:'con',name:'Contractors & Subcontractors',desc:'Kestrel, Lakeshore'}
+  ],
+  items:[
+    {id:'a',label:'Carries the budget, the schedule and the risk mitigation strategies',ans:'pm',ref:R_RL6,hint:'Timelines, budgets and risk belong to one central figure.',why:'Project Manager: manages project timelines, budgets and risk mitigation strategies.'},
+    {id:'b',label:'Makes sure Councillor Varma’s expectations are met and monitors progress across every phase',ans:'pm',ref:R_RL6,hint:'Stakeholder expectations plus progress across all phases.',why:'Project Manager: ensures stakeholders’ expectations are met while monitoring progress across all phases.'},
+    {id:'c',label:'Runs the day-to-day work on site and supervises the construction team',ans:'cm',ref:R_RL6,hint:'On-site activities, not overall execution.',why:'Construction Manager: focuses on on-site construction activities and supervises the construction team.'},
+    {id:'d',label:'Allocates the tower crane hours and enforces the safety protocols at the excavation',ans:'cm',ref:R_RL6,hint:'Resource allocation, safety protocols and day-to-day operations are one role’s bullet.',why:'Construction Manager: oversees resource allocation, safety protocols and day-to-day operations.'},
+    {id:'e',label:'Works out how the pool shell will span the undocumented rail yard foundations',ans:'eng',ref:R_RL6,hint:'A technical problem in structural terms.',why:'Engineers: provide structural, mechanical, electrical and civil expertise and solve technical problems.'},
+    {id:'f',label:'Confirms the dehumidification unit meets the design specification and the safety standards',ans:'eng',ref:R_RL6,hint:'Adherence to design specifications and safety standards.',why:'Engineers: ensure adherence to design specifications and safety standards.'},
+    {id:'g',label:'Draws the change room layout from the City’s brief',ans:'arch',ref:R_RL7,hint:'Design plans and layouts from project requirements.',why:'Architects: develop design plans and layouts based on project requirements.'},
+    {id:'h',label:'Works with the engineers and Kestrel to keep the pool hall functional, attractive and buildable',ans:'arch',ref:R_RL7,hint:'Functional, aesthetic and feasible, all three at once.',why:'Architects: work with engineers and contractors to ensure designs are functional, aesthetic and feasible.'},
+    {id:'i',label:'Supplies the labour, materials and tools to install the pool filtration systems',ans:'con',ref:R_RL7,hint:'Managing labour, materials and tools.',why:'Contractors and Subcontractors: manage the labour, materials and tools needed for project completion.'},
+    {id:'j',label:'Executes the work in accordance with the drawings and specifications',ans:'con',ref:R_RL7,hint:'Executing work based on plans and specifications.',why:'Contractors and Subcontractors: execute construction work based on project plans and specifications.'}
+  ]
+});
+const R_FE16=[1,'Key Dimensions of Feasibility Analysis',16], R_FE17=[1,'Key Dimensions of Feasibility Analysis',17];
+makeSorter($('#s-feas'),{
+  buckets:[
+    {id:'tech',name:'Technical',desc:'Infrastructure, tools, expertise'},
+    {id:'fin',name:'Financial',desc:'Cost, funding, ROI'},
+    {id:'ops',name:'Operational',desc:'Fit with how the City already works'},
+    {id:'env',name:'Environmental',desc:'Regulations, impact, reputation'}
+  ],
+  items:[
+    {id:'a',label:'Only two Ontario contractors have built a competition pool of this size in the last decade',ans:'tech',ref:R_FE16,hint:'Expertise to execute the project.',why:'Technical: assess whether the organization has the technological infrastructure, tools and expertise to execute the project.'},
+    {id:'b',label:'The City’s existing pool management software will not read the new filtration controllers',ans:'tech',ref:R_FE16,hint:'Availability and compatibility of software and hardware.',why:'Technical: evaluate the availability and compatibility of software, hardware and other technological resources.'},
+    {id:'c',label:'At $24.6 million against 40 years of operating savings, the return on investment holds at 6.2%',ans:'fin',ref:R_FE16,hint:'ROI is named on one of the two dimension slides.',why:'Financial: consider funding availability, return on investment and the project’s overall financial viability.'},
+    {id:'d',label:'A high-level budget splits the cost into materials, labour, technology and an 8% contingency',ans:'fin',ref:R_FE16,hint:'Preparing a high-level budget with cost categories and contingency.',why:'Financial: prepare a high-level budget outlining key cost categories such as materials, labour, technology and contingency funds.'},
+    {id:'e',label:'Parks and Recreation will need four newly certified aquatic staff and a training budget',ans:'ops',ref:R_FE17,hint:'Staff readiness and training needs.',why:'Operational: assess staff readiness, training needs and operational capacity to support the project.'},
+    {id:'f',label:'Running the centre changes the City’s recreation booking workflow in every other facility',ans:'ops',ref:R_FE17,hint:'Integration into existing processes and workflows.',why:'Operational: determine whether the project can be integrated seamlessly into existing organizational processes and workflows.'},
+    {id:'g',label:'The rail yard soil must be tested and contaminated fill removed under provincial rules',ans:'env',ref:R_FE17,hint:'Compliance with regulations and sustainability guidelines.',why:'Environmental: ensure the project complies with environmental regulations and sustainability guidelines.'},
+    {id:'h',label:'Council would be embarrassed publicly if the building missed the City’s own climate targets',ans:'env',ref:R_FE17,hint:'The reputational risk of non-compliance.',why:'Environmental: consider the reputational risks of non-compliance and the benefits of adopting eco-friendly practices.'}
+  ]
+});
+const R_INIT=[1,'Key Activities in Project Initiation',14];
+makeSequence($('#q-init'),{
+  hint:'Why, then who, then what, then the document that authorizes it, then the detail and the conversations.',
+  items:[
+    {label:'Define the project purpose: what problem is an aquatic centre solving?',ref:R_INIT,why:'Understand why the project is needed and what problem it aims to solve.'},
+    {label:'Identify the key stakeholders: sponsors, end users, team members',ref:R_INIT,why:'Determine who has a vested interest, including sponsors, end users and team members.'},
+    {label:'Outline SMART objectives to guide the project',ref:R_INIT,why:'Set specific, measurable, achievable, relevant and time-bound objectives.'},
+    {label:'Create the project charter that formally authorizes the project',ref:R_INIT,why:'A high-level document that formally authorizes the project: title, business case, objectives, deliverables, roles, and high-level timeline and budget.'},
+    {label:'Gather the high-level requirements for what the building must do',ref:R_INIT,why:'Understand what is expected in terms of functionality, features and outcomes.'},
+    {label:'Conduct stakeholder meetings to align everyone on scope and objectives',ref:R_INIT,why:'Facilitate discussions to ensure alignment on the project scope and objectives.'}
+  ]
+});
+const R_RACI=[1,'Tools for Stakeholder Management: RACI Chart',25];
+makeSorter($('#s-raci'),{
+  buckets:[
+    {id:'r',name:'Responsible',desc:'Who does the task?'},
+    {id:'a',name:'Accountable',desc:'Who ensures it is done?'},
+    {id:'c',name:'Consulted',desc:'Who provides input?'},
+    {id:'i',name:'Informed',desc:'Who is kept updated?'}
+  ],
+  items:[
+    {id:'a1',label:'Dana’s scheduler redraws the schedule to show the splash pad’s effect on the pool deck pour',ans:'r',ref:R_RACI,hint:'Who actually does the work?',why:'Responsible: the person who performs the task.'},
+    {id:'a2',label:'Ray’s quantity surveyor prices the extra concrete, drainage and tile',ans:'r',ref:R_RACI,hint:'Doing the pricing is doing a task.',why:'Responsible: the person who performs the task.'},
+    {id:'a3',label:'Dana answers to council for whether the change order was properly assessed and issued',ans:'a',ref:R_RACI,hint:'Only one name belongs in this column.',why:'Accountable: the person who ensures the task is done, and who answers for it.'},
+    {id:'a4',label:'If the splash pad blows the budget, this is the person council calls',ans:'a',ref:R_RACI,hint:'The buck stops with one role.',why:'Accountable: ultimately answerable for the outcome, which is why only one person holds it.'},
+    {id:'a5',label:'The Otters swim club is asked whether a splash pad would cut into competition lane time',ans:'c',ref:R_RACI,hint:'Asked for input, but not deciding.',why:'Consulted: provides input before the decision is made.'},
+    {id:'a6',label:'The mechanical consultant is asked whether the filtration plant can carry the extra load',ans:'c',ref:R_RACI,hint:'Technical input into the decision.',why:'Consulted: provides input before the decision is made.'},
+    {id:'a7',label:'The Harbourside Residents’ Association is sent the approved change for information only',ans:'i',ref:R_RACI,hint:'Told after the fact, with no input sought.',why:'Informed: kept updated on the outcome, without providing input.'},
+    {id:'a8',label:'Kestrel’s site superintendent is told the new scope once it has been signed',ans:'i',ref:R_RACI,hint:'Needs to know, was not asked.',why:'Informed: kept updated once the decision is made.'}
+  ]
+});
+const R_WBS=[1,'Structure of a WBS',30];
+makeSorter($('#s-wbs'),{
+  buckets:[
+    {id:'l1',name:'Level 1',desc:'Project title'},
+    {id:'l2',name:'Level 2',desc:'Major phases'},
+    {id:'l3',name:'Level 3',desc:'Deliverables / work packages'},
+    {id:'l4',name:'Level 4',desc:'Activities / tasks'}
+  ],
+  items:[
+    {id:'a',label:'Harbourview Aquatic Centre',ans:'l1',ref:R_WBS,hint:'The whole project as a single entity.',why:'Level 1 is the project title: the entire project as one entity.'},
+    {id:'b',label:'Planning',ans:'l2',ref:R_WBS,hint:'Initiation, planning, execution and closure sit at one level.',why:'Level 2 is the major phases: high-level categories such as Initiation, Planning, Execution and Closure.'},
+    {id:'c',label:'Execution',ans:'l2',ref:R_WBS,hint:'A phase, not a thing you can hand over.',why:'Level 2 is the major phases.'},
+    {id:'d',label:'Closure',ans:'l2',ref:R_WBS,hint:'A phase name.',why:'Level 2 is the major phases.'},
+    {id:'e',label:'Pool shell',ans:'l3',ref:R_WBS,hint:'A specific output needed to complete a phase.',why:'Level 3 is the deliverables or work packages: specific outputs or sub-deliverables needed to complete each phase.'},
+    {id:'f',label:'Change room fit-out',ans:'l3',ref:R_WBS,hint:'Something you could hand over as a unit.',why:'Level 3 is the deliverables or work packages.'},
+    {id:'g',label:'Parking and landscaping',ans:'l3',ref:R_WBS,hint:'A sub-deliverable of the execution phase.',why:'Level 3 is the deliverables or work packages.'},
+    {id:'h',label:'Tie the pool basin rebar',ans:'l4',ref:R_WBS,hint:'A detailed, actionable task.',why:'Level 4 is the activities or tasks: detailed, actionable work required to produce a deliverable.'},
+    {id:'i',label:'Place and finish the pool shell concrete',ans:'l4',ref:R_WBS,hint:'Something a crew does in a day or a week.',why:'Level 4 is the activities or tasks.'}
+  ]
+});
+makeQuiz($('#qc-b1'),'b1',[
+  {q:'Lesson 1 lists what a project charter contains. Which of these is <b>not</b> on that list?',
+   opts:['The business case or justification','Key deliverables','High-level timeline and budget estimates','The detailed earned-value baseline'],a:3,
+   why:'The charter holds the project title and description, the business case, objectives and success criteria, key deliverables, roles and responsibilities, and high-level timeline and budget estimates. An earned-value baseline is a monitoring and control tool from Lesson 3, built long after the charter.',ref:[1,'Create a Project Charter',14]},
+  {q:'After reading Dana’s study, council decides the rail yard cannot be remediated within the approved funding and redirects the money to the Civic arena. What does Lesson 1 call this?',
+   opts:['A No-Go decision','A scope change','A charter amendment','A closure review'],a:0,
+   why:'Feasibility analysis concludes with a Go/No-Go decision. No-Go means the project is deemed unviable and resources are redirected to alternative initiatives, which is exactly what council has done.',ref:[1,'Outcome of Feasibility Analysis',18]},
+  {q:'Dana writes into the scope statement: “the pool water must meet the stated clarity and chemistry standards for three consecutive days before the City will accept the pool.” Which element of a scope statement is that?',
+   opts:['Project goals','Deliverables','Constraints','Acceptance criteria'],a:3,
+   why:'Acceptance criteria are the specific standards or conditions that must be met for deliverables to be accepted by stakeholders. Deliverables are what is produced; acceptance criteria are the test it has to pass.',ref:[1,'Scope Statement',28]},
+  {q:'Kestrel breaks the pool shell into eight work packages and prices each one separately. Which purpose of the WBS is this?',
+   opts:['Stakeholder communication','Time and cost estimation','Risk identification','Progress tracking'],a:1,
+   why:'The WBS breaks work into smaller components, which enables more accurate time and cost estimates. The same breakdown also serves the other three purposes, but pricing each package is estimation.',ref:[1,'Purpose of the WBS',31]},
+  {q:'Councillor Varma chairs the committee that votes on the budget and attends every site meeting. Where does she sit on a power/interest grid?',
+   opts:['High power, high interest','Low power, high interest','High power, low interest','She is not a stakeholder'],a:0,
+   why:'The power/interest grid categorizes stakeholders into high and low power and high and low interest in order to prioritize engagement. A committee chair who controls the budget and turns up to everything is the top-right corner, and gets the most frequent and most detailed communication.',ref:[1,'Stakeholder Identification',22]}
+]);
+makeCases($('#c-b1'),'b1',[
+  {label:'Case 1.1 · The feasibility study',
+   q:'Name the four areas a feasibility study must cover.',
+   refs:[R_FE16,R_FE17,[1,'Outcome of Feasibility Analysis',18]],
+   hint:'Four words ending in “feasibility”.',
+   ans:'Technical, financial, operational and environmental (pp. 16–17). The study ends in a Go/No-Go decision (p. 18). On a former rail yard, environmental is the one most likely to force a No-Go.'},
+  {label:'Case 1.2 · Making the objective SMART',
+   q:'Councillor Varma wants the objective to be “build a great new pool as soon as possible.” Rewrite it as a SMART objective.',
+   refs:[R_INIT,[1,'Deliverables',15]],
+   hint:'SMART: specific, measurable, achievable, relevant, time-bound.',
+   ans:'For example: “Open a 4,200 m² LEED Gold aquatic centre with a 25 m eight-lane pool within 28 months, for no more than $24.6 million.” “Great” and “as soon as possible” can’t be measured, so they can’t be reported on.'},
+  {label:'Case 1.3 · Two awkward stakeholders',
+   q:'The residents’ association cares a lot but has no vote. The Ministry of the Environment doesn’t care about the pool but can stop the work. Place each one on a power/interest grid.',
+   refs:[[1,'Stakeholder Identification',22],[1,'Stakeholder Management: Engagement Plan',23],[1,'Balancing Expectations',24]],
+   hint:'Power and interest are two separate axes.',
+   ans:'Residents: low power, high interest, so keep them informed with frequent, plain-language updates. Ministry: high power, low interest, so keep them satisfied with formal compliance updates when the rules require them (p. 23).'}
+]);
+
+/* ================= BLOCK 2: Lesson 1, part 5 ================= */
+const R_GANTT=[1,'Gantt Charts',34], R_NET=[1,'Network Diagrams',35], R_CPM=[1,'Critical Path Method (CPM)',36], R_PERT=[1,'Program Evaluation and Review Technique (PERT)',37];
+makeSorter($('#s-plan'),{
+  buckets:[
+    {id:'g',name:'Gantt chart',desc:'Bars on a calendar'},
+    {id:'n',name:'Network diagram',desc:'Nodes and arrows'},
+    {id:'c',name:'Critical path method',desc:'What sets the duration'},
+    {id:'p',name:'PERT',desc:'Three estimates, weighted'}
+  ],
+  items:[
+    {id:'a',label:'Shows bars across a calendar so the committee can see at a glance what overlaps',ans:'g',ref:R_GANTT,hint:'Visual representation of tasks over a timeline.',why:'Gantt charts are bar charts showing tasks over the project timeline, with start and end dates, duration and progress.'},
+    {id:'b',label:'Marks “pool shell complete” as a critical point on the timeline',ans:'g',ref:R_GANTT,hint:'Milestones are a named key feature of one tool.',why:'Milestones are a key feature of a Gantt chart, highlighting critical points such as phases or deliverables.'},
+    {id:'c',label:'Microsoft Project, Smartsheet, Asana and Trello are the named tools for building it',ans:'g',ref:R_GANTT,hint:'One slide names four software packages.',why:'Lesson 1 names Microsoft Project, Smartsheet, Asana and Trello as the widely used tools for creating and managing Gantt charts.'},
+    {id:'d',label:'Draws each activity as a node, with arrows between them for the dependencies',ans:'n',ref:R_NET,hint:'Activity on Node.',why:'Network diagram, Activity on Node (AON): tasks are nodes and dependencies are the arrows connecting them.'},
+    {id:'e',label:'Draws each activity as an arrow, with the nodes standing for milestones or events',ans:'n',ref:R_NET,hint:'Activity on Arrow.',why:'Network diagram, Activity on Arrow (AOA): activities are arrows and nodes indicate milestones or events.'},
+    {id:'f',label:'Used to spot the bottleneck activities that are squeezing the timeline',ans:'n',ref:R_NET,hint:'Identifying bottlenecks is named as a purpose.',why:'Network diagrams clarify task sequences and dependencies and help identify bottlenecks or critical activities affecting the timeline.'},
+    {id:'g',label:'Finds the sequence of tasks that determines the minimum possible project duration',ans:'c',ref:R_CPM,hint:'Minimum duration is the definition of one technique.',why:'CPM identifies the sequence of critical tasks that determines the minimum duration of the project.'},
+    {id:'h',label:'Tells Dana that relocating the storm sewer can slip without moving the opening date',ans:'c',ref:R_CPM,hint:'Float, or slack.',why:'Float or slack is the amount of time a task can be delayed without affecting the project’s overall duration, and it comes out of CPM.'},
+    {id:'i',label:'Takes an optimistic, a most likely and a pessimistic duration and weights them into one number',ans:'p',ref:R_PERT,hint:'O, M and P.',why:'PERT uses probabilistic estimates: (O + 4M + P) ÷ 6 gives a weighted average of the possible durations.'},
+    {id:'j',label:'The right choice when nobody has ever cleared fill from this rail yard before',ans:'p',ref:R_PERT,hint:'Which technique is built for high uncertainty?',why:'PERT is useful for projects with high uncertainty or risk, because it incorporates uncertainty in the activity durations instead of pretending there is one right number.'}
+  ]
+});
+makeQuiz($('#qc-b2'),'b2',[
+  {q:'Using the table above, how long is the pool shell schedule, and which activities make up the critical path?',
+   opts:['95 days; A–B–D–F–G–H','113 days; A–B–C–D–E–F–G–H','83 days; A–B–D–F–G','68 days; A–C–E–F–G–H'],a:0,
+   why:'A(5) + B(20) + D(25) + F(15) + G(18) + H(12) = 95 days. The other route into F, A–C–E, totals only 23 days, so it is not critical. Adding every duration together (113) assumes nothing happens in parallel, which is what a network diagram exists to prevent.',ref:R_CPM},
+  {q:'How much total float does activity C, relocating the storm sewer, have?',
+   opts:['None: it is on the critical path','27 days','12 days','37 days'],a:1,
+   why:'F cannot start until both D and E are finished. D finishes on day 50; the chain A–C–E finishes on day 23. The 27-day difference is float shared by C and E, so C can slip up to 27 days (if E does not slip) before the project date moves.',ref:R_CPM},
+  {q:'Activity D, pool shell formwork and rebar, has an early start of day 25. What is its early finish?',
+   opts:['Day 45','Day 50','Day 30','Day 25'],a:1,
+   why:'Early finish is the early start plus the duration: 25 + 25 = day 50. ES is the earliest a task can start, EF the earliest it can finish, and the difference between EF and the late finish is the float.',ref:R_CPM},
+  {q:'Dana asks the remediation contractor for three estimates to clear the rail yard fill: optimistic 12 days, most likely 20 days, pessimistic 46 days. What is the PERT estimate?',
+   opts:['26 days','23 days','20 days','19.3 days'],a:1,
+   why:'(O + 4M + P) ÷ 6 = (12 + 80 + 46) ÷ 6 = 138 ÷ 6 = 23 days. The weighting gives the most likely estimate four times the pull of the other two, so the answer sits near 20 but is dragged up by the long tail of the pessimistic case. A simple average of the three would give 26.',ref:R_PERT},
+  {q:'Kestrel reports that activity G, waterproofing and tiling, will run three days late. What happens to the 95-day duration?',
+   opts:['Nothing: G has float','It becomes 98 days','It stays at 95 days unless H also slips','It cannot be determined from the table'],a:1,
+   why:'G is on the critical path, and any delay to a task on the critical path directly impacts the project’s completion. There is no float to absorb it, so three days late on G is three days late on the project.',ref:R_CPM}
+]);
+makeCases($('#c-b2'),'b2',[
+  {label:'Case 2.1 · “We have lost 22 days”',
+   q:'Activity C will take 30 days instead of 8. Does the 95-day project finish 22 days late? Explain why or why not.',
+   refs:[R_CPM],
+   hint:'Is C on the critical path? How much float does it have?',
+   ans:'No. C is not on the critical path (A–B–D–F–G–H = 95 days) and has 27 days of float. A 22-day delay uses up float but leaves the finish date at 95 days. Only 5 days of float are left, though.'},
+  {label:'Case 2.2 · One picture, one analysis',
+   q:'Which planning technique should Dana use to show the schedule to the committee, and why?',
+   refs:[R_GANTT,R_NET,R_CPM,R_PERT],
+   hint:'One technique is built for communicating with stakeholders.',
+   ans:'A Gantt chart. It shows tasks, dates and progress on a timeline that anyone can read without training. (For her own analysis, Dana would use the critical path method.)'}
+]);
+
+/* ================= BLOCK 3: Lesson 2 ================= */
+const R_O4=[2,'Define Roles and Responsibilities',4], R_O5=[2,'Build Team Dynamics',5], R_O6=[2,'Provide Training and Resources',6], R_O7=[2,'Monitor Performance',7];
+makeSorter($('#s-org'),{
+  buckets:[
+    {id:'roles',name:'Define roles & responsibilities',desc:'Clarity, structure, accountability'},
+    {id:'team',name:'Build team dynamics',desc:'Collaboration, communication, trust'},
+    {id:'train',name:'Provide training & resources',desc:'Skills, tools, support'},
+    {id:'mon',name:'Monitor performance',desc:'Metrics, reviews, feedback'}
+  ],
+  items:[
+    {id:'a',label:'Dana writes one sheet per team member: tasks, deliverables, and what they may decide without asking',ans:'roles',ref:R_O4,hint:'Clarity in roles: tasks, deliverables and decision-making authority.',why:'Define roles and responsibilities: clearly outline each person’s tasks, deliverables and decision-making authority so there is no overlap or confusion.'},
+    {id:'b',label:'She draws the reporting lines: who reports to Ray, who reports to her, who reports to council',ans:'roles',ref:R_O4,hint:'A hierarchy or matrix structure.',why:'Define roles and responsibilities: develop a hierarchy or matrix structure that defines the reporting relationships.'},
+    {id:'c',label:'Every outcome gets one named owner, so nobody can say it was somebody else’s job',ans:'roles',ref:R_O4,hint:'Accountability encourages ownership.',why:'Define roles and responsibilities: assign accountability for specific outcomes to encourage ownership and initiative.'},
+    {id:'d',label:'A Friday problem-solving session, and the whole team on one shared project board',ans:'team',ref:R_O5,hint:'Fostering collaboration through meetings and collaborative tools.',why:'Build team dynamics: create opportunities for teamwork through regular meetings, brainstorming sessions and collaborative tools.'},
+    {id:'e',label:'A site channel is opened so the trades can raise a problem the same day it appears',ans:'team',ref:R_O5,hint:'Open communication channels and the named messaging tools.',why:'Build team dynamics: implement open communication channels so ideas, concerns and updates are shared promptly.'},
+    {id:'f',label:'Dana names the scheduler publicly for catching the sewer conflict, and handles the resulting argument in the open',ans:'team',ref:R_O5,hint:'Trust is built by recognizing contributions and addressing conflict constructively.',why:'Build team dynamics: develop trust by recognizing contributions, addressing conflicts constructively and promoting a supportive environment.'},
+    {id:'g',label:'Everyone can state the 28-month deadline, the LEED target and what success looks like',ans:'team',ref:R_O5,hint:'Alignment on goals, timelines and success metrics.',why:'Build team dynamics: team alignment means everyone understands the project goals, timelines and success metrics.'},
+    {id:'h',label:'Ray finds two formers who have never used this pool shell system and books them on a course',ans:'train',ref:R_O6,hint:'Skill assessment first, then a training programme.',why:'Provide training and resources: identify training needs to address skill gaps, then offer workshops, courses or mentoring.'},
+    {id:'i',label:'Dana buys three more scheduling software licences so the subtrades can see the plan themselves',ans:'train',ref:R_O6,hint:'Access to the tools and software required to execute tasks.',why:'Provide training and resources: provide the necessary tools, software and equipment required to execute tasks effectively.'},
+    {id:'j',label:'A target for tasks completed on time, reviewed month by month with each lead',ans:'mon',ref:R_O7,hint:'KPIs such as task completion rates and adherence to deadlines.',why:'Monitor performance: establish KPIs for individual and team contributions, such as task completion rates, quality scores or adherence to deadlines.'},
+    {id:'k',label:'A standing item where the team tells Dana what is not working about her own process',ans:'mon',ref:R_O7,hint:'A two-way feedback system.',why:'Monitor performance: create a two-way feedback loop where team members can share concerns or suggestions for improving processes.'}
+  ]
+});
+const R_R9=[2,'Identify and Prioritize Resources',9], R_R10=[2,'Optimize Resource Utilization',10], R_R11=[2,'Manage Constraints',11], R_R12=[2,'Track Resource Usage',12];
+makeSorter($('#s-res'),{
+  buckets:[
+    {id:'id',name:'Identify & prioritize',desc:'What do we need, and what matters most?'},
+    {id:'opt',name:'Optimize utilization',desc:'Not overloaded, not idle'},
+    {id:'con',name:'Manage constraints',desc:'Budget, time, physical assets'},
+    {id:'trk',name:'Track usage',desc:'Measure against the plan'}
+  ],
+  items:[
+    {id:'a',label:'Dana lists the skills, equipment and materials the pool shell needs, and ranks them against the milestones',ans:'id',ref:R_R9,hint:'Assess what is needed, then categorize by importance to critical tasks and milestones.',why:'Identify and prioritize: assess the resources needed, then categorize them by importance to critical tasks and project milestones.'},
+    {id:'b',label:'The tower crane and the two certified shell formers are tagged critical and locked to the critical path',ans:'id',ref:R_R9,hint:'Prioritization puts high-priority resources on the activities that decide success.',why:'Identify and prioritize: prioritization ensures high-priority resources are allocated to the key activities that directly affect project success.'},
+    {id:'c',label:'Ray spots the same superintendent assigned to the pool deck and the parking pour in week 30, and splits the work',ans:'opt',ref:R_R10,hint:'One of the two opposite mistakes on this slide.',why:'Optimize utilization: avoid overloading individuals, which leads to burnout or inefficiency.'},
+    {id:'d',label:'The tile crew would have sat idle for three weeks, so its work is pulled forward',ans:'opt',ref:R_R10,hint:'The other of the two opposite mistakes.',why:'Optimize utilization: avoid underutilization, which wastes potential productivity.'},
+    {id:'e',label:'A resource allocation matrix is built to map who is on what across the whole 28 months',ans:'opt',ref:R_R10,hint:'The two named tools for mapping resource distribution.',why:'Optimize utilization: use tools such as Gantt charts or resource allocation matrices to map resource distribution across tasks.'},
+    {id:'f',label:'Resource leveling moves the landscaping crew two weeks later so it does not collide with paving',ans:'con',ref:R_R11,hint:'Resource leveling is named on exactly one slide.',why:'Manage constraints: resource leveling adjusts tasks and resource assignments to avoid conflicts or overuse.'},
+    {id:'g',label:'The 8% contingency and the 28-month deadline are revisited every quarter for new risks',ans:'con',ref:R_R11,hint:'Revisit and reassess the limitations to mitigate risk early.',why:'Manage constraints: regularly revisit and reassess constraints to identify and mitigate risks early.'},
+    {id:'h',label:'Personnel hours, concrete delivered and crane downtime are reported monthly against plan',ans:'trk',ref:R_R12,hint:'The three examples named are hours, material usage and equipment downtime.',why:'Track usage: monitor consumption using performance metrics — personnel hours, material usage, equipment downtime — to pinpoint areas for improvement.'},
+    {id:'i',label:'Month 14 shows formwork hours running 18% over, so crews are reassigned the same week',ans:'trk',ref:R_R12,hint:'Measuring deviations and then adjusting allocations promptly.',why:'Track usage: measure efficiency, identify deviations from the plan, and adjust allocations promptly to optimize resource use.'}
+  ]
+});
+const R_SCH=[2,'Develop a Project Schedule',15];
+makeSequence($('#q-sched'),{
+  hint:'You cannot sequence work you have not broken down, and you cannot resource a timeline that does not exist yet.',
+  items:[
+    {label:'Break the project into work packages using a WBS',ref:R_SCH,why:'Task breakdown: divide the project into smaller, manageable tasks or work packages, organized with a WBS.'},
+    {label:'Establish the dependencies between the tasks',ref:R_SCH,why:'Establish dependencies: identify which tasks must be completed before others can begin, which gives the logical sequence.'},
+    {label:'Create the timeline on a Gantt chart',ref:R_SCH,why:'Create timelines: use scheduling tools such as Gantt charts to represent tasks, durations and dependencies.'},
+    {label:'Assign the resources to the tasks',ref:R_SCH,why:'Resource allocation: assign personnel, equipment and materials to tasks, ensuring optimal usage without overloading people or causing delays.'}
+  ]
+});
+makeQuiz($('#qc-b3'),'b3',[
+  {q:'Kestrel cannot place the pool shell concrete until the formwork and rebar are finished. Lesson 2 gives this relationship a name. What is it?',
+   opts:['A finish-to-start dependency','A milestone','A resource constraint','Resource leveling'],a:0,
+   why:'Establishing dependencies means identifying which tasks must be completed before others can begin, and Lesson 2 gives finish-to-start as the example. Getting the dependencies right is what makes the sequence logical rather than wishful.',ref:R_SCH},
+  {q:'Lesson 2 gives three reasons for setting milestones. Which of these is <b>not</b> one of them?',
+   opts:['Key checkpoints that mark major stages','Progress tracking against the schedule','Motivation and focus for the team','Transferring schedule risk to the contractor'],a:3,
+   why:'Milestones are key checkpoints, progress indicators and benchmarks for reporting, and short-term goals that keep the team motivated and focused. Transferring risk is a contractual device from Lesson 3 and Lesson 5, not a function of a milestone.',ref:[2,'Set Milestones',16]},
+  {q:'Lesson 2 warns against two opposite mistakes in resource utilization. What are they?',
+   opts:['Overloading, which causes burnout, and underutilization, which wastes productivity','Over-budgeting and under-budgeting','Too many milestones and too few','Hiring too early and hiring too late'],a:0,
+   why:'Assign resources strategically: avoid overloading individuals, which leads to burnout or inefficiency, and avoid underutilization, which wastes potential productivity. Both are failures of the same practice, and both show up on a resource allocation matrix.',ref:R_R10},
+  {q:'Councillor Varma complains that she only hears about a slipped date when she gets to committee. Which of the four practices under “Communicate Deadlines” answers her complaint most directly?',
+   opts:['Regular updates through consistent channels','Clear expectations','Stakeholder alignment','Accountability through shared tools'],a:0,
+   why:'Keep stakeholders informed of changes to the schedule through consistent communication channels such as meetings, emails or dashboards. The problem is not that she does not understand the schedule, it is that changes to it are not reaching her between committee meetings.',ref:[2,'Communicate Deadlines',18]},
+  {q:'The remediation runs long and two trades become unavailable. What does Lesson 2 say the project manager should be prepared to do?',
+   opts:['Hold the baseline and absorb the delay','Revise the schedule, adjust priorities and reallocate resources','Escalate to council for a new budget','Issue a change order to the contractor'],a:1,
+   why:'Flexibility: be prepared to revise schedules when unforeseen circumstances arise, such as resource unavailability, and adjust priorities and reallocate resources to keep the project on track. Continuous improvement then means learning from the delay to schedule better next time.',ref:[2,'Monitor and Adjust',17]}
+]);
+makeCases($('#c-b3'),'b3',[
+  {label:'Case 3.1 · Three weeks in, and it is not working',
+   q:'Two crews blame each other for a lost week, and Ray approves every decision himself. Which area of project organization is failing?',
+   refs:[R_O4,R_O5,R_O6,R_O7],
+   hint:'Who is responsible for what?',
+   ans:'Defining roles and responsibilities (p. 4). Nobody knows who owns which task or decision, so the crews overlap and Ray becomes the bottleneck.'},
+  {label:'Case 3.2 · Two resource problems',
+   q:'One superintendent is booked on two pours in the same week. The tile crew has nothing to do for three weeks. What is each problem called, and what technique fixes both?',
+   refs:[R_R10,R_R11],
+   hint:'Two opposite mistakes, one fix.',
+   ans:'The double-booked superintendent is overloading. The idle tile crew is underutilization (p. 10). Resource leveling fixes both (p. 11).'},
+  {label:'Case 3.3 · Building the schedule in the right order',
+   q:'List the four steps for developing a project schedule, in order.',
+   refs:[R_SCH],
+   hint:'Page 15.',
+   ans:'1. Break the work into packages with a WBS. 2. Set the dependencies. 3. Build the timeline with a Gantt chart. 4. Assign resources.'}
+]);
+
+/* ================= BLOCK 4: Lesson 3 ================= */
+const R_EST=[3,'Cost Estimation Techniques',6], R_HIST=[3,'Leverage Historical Data',5];
+makeSorter($('#s-est'),{
+  buckets:[
+    {id:'ana',name:'Analogous',desc:'Like the last one'},
+    {id:'par',name:'Parametric',desc:'A rate times a quantity'},
+    {id:'bot',name:'Bottom-up',desc:'Price everything, add it up'},
+    {id:'thr',name:'Three-point',desc:'Optimistic, likely, pessimistic'}
+  ],
+  items:[
+    {id:'a',label:'Harbourview is priced off the Ajax aquatic centre built in 2021, adjusted for inflation',ans:'ana',ref:R_EST,hint:'Based on the costs of a previous, similar project.',why:'Analogous estimating is based on the costs of previous, similar projects: quick, but less precise.'},
+    {id:'b',label:'Chosen because council needed a number in four days and there was no design to price',ans:'ana',ref:R_EST,hint:'Which technique is described as quick but less precise?',why:'Analogous estimating is the quick, low-precision method, which is exactly what an early decision-grade figure needs.'},
+    {id:'c',label:'The quantity surveyor applies $5,850 per square metre of aquatic space to 4,200 m²',ans:'par',ref:R_EST,hint:'Cost per square metre is the named construction example.',why:'Parametric estimating uses statistical relationships between project variables, such as cost per square metre for construction, and is more accurate than analogous.'},
+    {id:'d',label:'Uses a statistical relationship between a project variable and the cost',ans:'par',ref:R_EST,hint:'The definition names statistical relationships.',why:'Parametric estimating uses statistical relationships between project variables, offering improved accuracy over analogous methods.'},
+    {id:'e',label:'All 340 work packages are priced individually and the prices added together',ans:'bot',ref:R_EST,hint:'Estimating individual work items and aggregating them.',why:'Bottom-up estimating prices individual work items and aggregates them: highly detailed and accurate, but time-intensive.'},
+    {id:'f',label:'Three weeks of the quantity surveyor’s time, and the most accurate number available',ans:'bot',ref:R_EST,hint:'Highly detailed and accurate but time-intensive.',why:'Bottom-up estimating is the most accurate and the most expensive in effort, which is why it waits for a design.'},
+    {id:'g',label:'The remediation is priced at $0.9M optimistic, $1.4M most likely and $3.1M pessimistic, then averaged',ans:'thr',ref:R_EST,hint:'Three numbers in, one number out.',why:'Three-point estimating incorporates optimistic, pessimistic and most-likely estimates to calculate an average, which accounts for uncertainty.'},
+    {id:'h',label:'Used because the rail yard fill is genuinely unknown, not because the estimator is lazy',ans:'thr',ref:R_EST,hint:'Which technique explicitly accounts for uncertainty?',why:'Three-point estimating accounts for uncertainties rather than pretending a single figure is reliable.'},
+    {id:'i',label:'Past City project data is mined for cost trends, benchmarks and where the variances came from',ans:'ana',ref:R_HIST,hint:'This is a key practice that feeds one technique in particular.',why:'Leveraging historical data means using past project data to understand cost trends, benchmarks and variances, which is the raw material analogous estimating runs on.'}
+  ]
+});
+const R_QT=[3,'Tools for Quality Management',11];
+makeSorter($('#s-qual'),{
+  buckets:[
+    {id:'ck',name:'Checklists',desc:'Did we do all of it?'},
+    {id:'spc',name:'Statistical process control',desc:'Is the process drifting?'},
+    {id:'ca',name:'Corrective action',desc:'Why did it happen, and did the fix hold?'}
+  ],
+  items:[
+    {id:'a',label:'A sheet the commissioning agent ticks off item by item before the pool is accepted',ans:'ck',ref:R_QT,hint:'Ensuring all required activities and deliverables meet the standard.',why:'Checklists ensure all required activities and deliverables meet the established quality standards.'},
+    {id:'b',label:'Breaks the 400-step commissioning process into manageable, verifiable steps',ans:'ck',ref:R_QT,hint:'Simplifying a complex process into verifiable steps.',why:'Checklists simplify complex processes by breaking them into manageable, verifiable steps.'},
+    {id:'c',label:'Concrete cylinder strengths from 40 pours are plotted to see whether the mix is drifting',ans:'spc',ref:R_QT,hint:'Monitoring process variation with statistical methods.',why:'Statistical process control monitors and controls process variations using statistical methods.'},
+    {id:'d',label:'Identifies a trend before any single result actually fails the specification',ans:'spc',ref:R_QT,hint:'Identifying trends, deviations and areas for optimization.',why:'SPC identifies trends, deviations and areas for process optimization — the point being that you see it coming.'},
+    {id:'e',label:'The wrong dehumidification unit is traced back to a verbal instruction, and the substitution process is rewritten',ans:'ca',ref:R_QT,hint:'Identifying root causes, not just replacing the part.',why:'Corrective action procedures address non-conformance systematically by identifying root causes and developing solutions that prevent recurrence.'},
+    {id:'f',label:'Six months later, Dana checks whether the rewritten process actually stopped it happening again',ans:'ca',ref:R_QT,hint:'Tracking and evaluating effectiveness over time.',why:'Corrective action procedures track and evaluate the effectiveness of corrective measures over time.'}
+  ]
+});
+const R_MIT=[3,'Mitigation Strategies',16];
+makeSorter($('#s-risk'),{
+  buckets:[
+    {id:'av',name:'Avoidance',desc:'Do not do the thing'},
+    {id:'re',name:'Reduction',desc:'Make it less likely or less bad'},
+    {id:'tr',name:'Transfer',desc:'Someone else carries it'},
+    {id:'ac',name:'Acceptance',desc:'Note it, watch it, spend nothing'}
+  ],
+  items:[
+    {id:'a',label:'The planned 10 m diving tower is dropped from the scope rather than carry the specialist structural risk',ans:'av',ref:R_MIT,hint:'Eliminate the activity that introduces the risk.',why:'Avoidance: eliminate the activities that introduce the risk.'},
+    {id:'b',label:'The pool shell is poured in cooler months and cured under blankets to cut the cracking risk',ans:'re',ref:R_MIT,hint:'Controls that lower the likelihood or the impact.',why:'Reduction: implement controls to minimize the likelihood or impact of the risk.'},
+    {id:'c',label:'A second spotter and tighter protocols are added at the deep excavation',ans:'re',ref:R_MIT,hint:'Enhancing safety protocols is the named example.',why:'Reduction: the slide’s own example is enhancing safety protocols to reduce likelihood or impact.'},
+    {id:'d',label:'A second aggregate supplier is lined up so one plant breakdown cannot stop the pours',ans:'re',ref:R_MIT,hint:'Redundant systems and secondary suppliers are given as examples of mitigation.',why:'Reduction: establishing redundant systems, such as secondary suppliers, to ensure continuity is given as a mitigation example.'},
+    {id:'e',label:'A builder’s risk policy is bought, so fire during construction becomes the insurer’s problem',ans:'tr',ref:R_MIT,hint:'Insurance is the named example.',why:'Transfer: shift the risk to another party, for example through insurance.'},
+    {id:'f',label:'The pool tile is subcontracted to a specialist who warranties the installation',ans:'tr',ref:R_MIT,hint:'Outsourcing is the other named example.',why:'Transfer: shift the risk to another party, for example by outsourcing to a party who takes responsibility for it.'},
+    {id:'g',label:'The risk that the ribbon-cutting lands in a rainy week is logged, monitored, and nothing is spent on it',ans:'ac',ref:R_MIT,hint:'Low priority risks are acknowledged and monitored.',why:'Acceptance: acknowledge and monitor low-priority risks without immediate action.'},
+    {id:'h',label:'Minor frost damage to the February landscaping is accepted as a cost of working in winter',ans:'ac',ref:R_MIT,hint:'Some risks are simply not worth spending on.',why:'Acceptance: acknowledge and monitor the risk without immediate action, because the cost of responding exceeds the exposure.'}
+  ]
+});
+const R_H22=[3,'Develop a Health and Safety Management Plan',22], R_H23=[3,'Conduct Safety Training for Workers',23], R_H24=[3,'Perform Regular Site Inspections and Risk Assessments',24], R_H25=[3,'Use Personal Protective Equipment (PPE)',25];
+makeSorter($('#s-ohs'),{
+  buckets:[
+    {id:'plan',name:'Management plan',desc:'Policies, roles, emergency response'},
+    {id:'train',name:'Safety training',desc:'Workers know the hazards'},
+    {id:'insp',name:'Inspections & risk assessments',desc:'Walk the site, score the hazards'},
+    {id:'ppe',name:'PPE',desc:'Equipment on the body'}
+  ],
+  items:[
+    {id:'a',label:'One document holding the safety policies, named responsibilities, emergency response and reporting route',ans:'plan',ref:R_H22,hint:'The four components of one document.',why:'Health and safety management plan: clear policies and procedures, assignment of roles and responsibilities, emergency response plans, and communication and reporting mechanisms.'},
+    {id:'b',label:'Reviewed and updated as the project moves from excavation to fit-out',ans:'plan',ref:R_H22,hint:'Implementation means regular reviews and updates.',why:'Health and safety management plan: implemented through regular reviews and updates to address evolving project requirements.'},
+    {id:'c',label:'A toolbox talk every Monday on the hazard of the coming week',ans:'train',ref:R_H23,hint:'Toolbox talks are a named methodology.',why:'Safety training: delivered through practical demonstrations, toolbox talks and periodic refresher courses.'},
+    {id:'d',label:'The forming crew is shown hands-on how to handle the shell panels and the lifting gear',ans:'train',ref:R_H23,hint:'Proper use of equipment and safe handling of materials.',why:'Safety training covers proper use of equipment, hazard identification and response, safe handling of materials and emergency protocols.'},
+    {id:'e',label:'Ray walks the whole site every morning looking for anything new and dangerous',ans:'insp',ref:R_H24,hint:'Daily walk-throughs.',why:'Inspections: daily walk-throughs to identify hazards and verify compliance with the safety protocols.'},
+    {id:'f',label:'Each hazard found is scored for likelihood and impact, then ranked for action',ans:'insp',ref:R_H24,hint:'Risk assessment evaluates likelihood and impact and prioritizes.',why:'Risk assessments: evaluate the likelihood and impact of potential hazards, then prioritize risks and develop mitigation strategies.'},
+    {id:'g',label:'Records of every walk-through are kept, because accountability and the law both need them',ans:'insp',ref:R_H24,hint:'Documentation for accountability and legal compliance.',why:'Inspections and risk assessments: maintain records for accountability and legal compliance.'},
+    {id:'h',label:'Hard hats, steel-toed boots, high-visibility vests, and respirators for the remediation crew',ans:'ppe',ref:R_H25,hint:'The list of equipment types.',why:'PPE: helmets, gloves, safety boots with reinforced toes, high-visibility clothing, goggles or face shields, and respiratory masks for dust or hazardous fumes.'},
+    {id:'i',label:'Workers are taught how to wear and look after the equipment they are issued',ans:'ppe',ref:R_H25,hint:'Even the equipment needs training attached to it.',why:'PPE: training must ensure proper usage and maintenance of the equipment.'}
+  ]
+});
+makeQuiz($('#qc-b4'),'b4',[
+  {q:'From the month 14 report above, what is the schedule variance?',
+   opts:['−$1,150,000','+$1,150,000','−$1,650,000','−$500,000'],a:0,
+   why:'SV = EV − PV = $10,250,000 − $11,400,000 = −$1,150,000. A negative schedule variance means less work has been earned than was scheduled by this date: the project is behind.',ref:[3,'Earned Value Management (EVM)',32]},
+  {q:'And the cost variance?',
+   opts:['−$1,650,000','−$1,150,000','+$1,650,000','−$2,800,000'],a:0,
+   why:'CV = EV − AC = $10,250,000 − $11,900,000 = −$1,650,000. A negative cost variance means more has been spent than the completed work was budgeted to cost.',ref:[3,'Earned Value Management (EVM)',32]},
+  {q:'What do those two numbers together tell Dana?',
+   opts:['Behind schedule and over budget','Ahead of schedule but over budget','Behind schedule but under budget','On schedule and on budget'],a:0,
+   why:'Both variances are negative, which is the worst of the four combinations: less work done than planned, and more money spent than that work was worth. It also means the overspend is on work that is not finished, so the remaining budget has to cover more than the plan assumed.',ref:[3,'Use of Key Performance Indicators (KPIs)',30]},
+  {q:'Lesson 3 defines three EVM values. Which one is the budgeted cost of the work actually completed?',
+   opts:['Planned Value','Earned Value','Actual Cost','Cost Variance'],a:1,
+   why:'Planned Value is the budgeted cost of the work scheduled, Earned Value is the budgeted cost of the work completed, and Actual Cost is what was actually spent on that completed work. Earned value is the one that measures progress in money rather than in opinion.',ref:[3,'Earned Value Management (EVM)',32]},
+  {q:'Councillor Varma asks Dana to just add the splash pad now and sort out the paperwork afterwards. What does Lesson 3’s change management practice require?',
+   opts:['Evaluate the impact and secure approvals before implementation','Implement first to protect the schedule, then document it','Refuse every change once the baseline is set','Pass the request to the contractor to price and proceed'],a:0,
+   why:'Change management means a formal process for handling changes to scope, schedule or budget: evaluate the impact of the change and secure approvals before implementation. Not every change is refused — it is assessed and authorized, which is the opposite of both “just do it” and “no”.',ref:[3,'Change Management',33]},
+  {q:'Lesson 3 says the size of the contingency budget should be based on what?',
+   opts:['A standard 10% of every project','The project’s risk assessment and complexity','How much the client is willing to spend','The length of the schedule'],a:1,
+   why:'Allocate a percentage of the total budget to cover unforeseen risks or scope changes, and base the contingency on the project’s risk assessment and complexity. A remediated brownfield site with a specialist pool shell earns a larger contingency than a warehouse, which is exactly why Harbourview’s 8% deserved scrutiny.',ref:[3,'Incorporate a Contingency Budget',5]},
+  {q:'Before the City accepts the building, Lesson 3 requires one thing in particular from the stakeholders at closure. What?',
+   opts:['A post-project survey','Formal sign-off confirming acceptance of the deliverables','A lessons learned report','The release of the project team'],a:1,
+   why:'Deliver all project outputs to stakeholders: ensure the deliverables meet the agreed quality standards, provide documentation and training if required, and obtain formal sign-off from stakeholders confirming acceptance. The survey, the lessons learned report and releasing the team all happen, but the sign-off is what makes the handover real.',ref:[3,'Key Practices: Deliver All Project Outputs',39]}
+]);
+const R_CL39=[3,'Key Practices: Conduct a Final Project Review Meeting',39], R_CL40=[3,'Document Lessons Learned',40];
+makeSequence($('#q-close'),{
+  hint:'Review it, hand it over, write down what you learned, then let go of the people and the paper.',
+  items:[
+    {label:'Hold the final project review meeting: performance against scope, timeline and budget',ref:R_CL39,why:'Assess whether the goals were achieved: review performance against scope, timeline and budget, discuss successes and challenges, and gather insights from the team and stakeholders.'},
+    {label:'Deliver all outputs, with documentation and training, and obtain formal sign-off',ref:R_CL39,why:'Ensure the deliverables meet the agreed quality standards, provide comprehensive documentation and training if required, and obtain formal stakeholder sign-off confirming acceptance.'},
+    {label:'Document the lessons learned in a report and share it',ref:R_CL40,why:'Record the success factors, the challenges and how they were addressed, and the recommendations for future projects, then share the report with stakeholders and archive it.'},
+    {label:'Archive the records, release the resources, and conduct exit interviews',ref:R_CL40,why:'Safely store contracts, reports and communication logs; release team members, tools and materials; and conduct exit interviews to gather feedback on the experience.'}
+  ]
+});
+makeCases($('#c-b4'),'b4',[
+  {label:'Case 4.1 · Why the estimate moved',
+   q:'Dana’s first estimate came from a similar past pool. Her current one came from pricing every work package. Name both estimating techniques.',
+   refs:[R_EST,R_HIST],
+   hint:'One is quick and rough. The other is slow and detailed.',
+   ans:'The first is analogous estimating, based on a similar past project. The second is bottom-up estimating, which prices every item and adds them up (p. 6).'},
+  {label:'Case 4.2 · The wrong dehumidification units',
+   q:'Lakeshore installed a cheaper unit than specified, after mentioning it only verbally to the superintendent. What process should this change have gone through?',
+   refs:[[3,'Develop a Quality Management Plan',10],R_QT,[3,'Change Management',33],[3,'Quality Control',34]],
+   hint:'Any change to scope needs a formal process.',
+   ans:'Change management (p. 33): assess the impact of the change and get approval before it is made. A verbal mention is neither.'},
+  {label:'Case 4.3 · The broken wrist',
+   q:'A worker trips over a hose and breaks a wrist. Which safety practice should have caught the hazard, and what must happen now?',
+   refs:[R_H22,R_H23,R_H24,R_H25,[3,'Regulations',26],[3,'Accident Reporting and Investigation',27]],
+   hint:'Look at pages 24 and 27.',
+   ans:'Regular site inspections and risk assessments (p. 24) should have found the hose. Now the accident must be reported and investigated to find the root cause (p. 27).'}
+]);
+
+/* ================= BLOCK 5: Lessons 4 and 5 ================= */
+const R_SUS=[4,'Key Principles',5];
+makeSorter($('#s-sus'),{
+  buckets:[
+    {id:'res',name:'Resource efficiency',desc:'Waste, reuse, recycling'},
+    {id:'en',name:'Energy efficiency',desc:'Renewables, lower consumption'},
+    {id:'wa',name:'Water efficiency',desc:'Saving and recycling water'},
+    {id:'mat',name:'Eco-friendly materials',desc:'Low-impact material choices'},
+    {id:'dur',name:'Durability & adaptability',desc:'Long life, future uses'}
+  ],
+  items:[
+    {id:'a',label:'Demolition rubble from the rail yard is crushed on site and reused as granular base',ans:'res',ref:R_SUS,hint:'Minimize waste, maximize reuse or recycling.',why:'Resource efficiency: minimize waste and maximize the reuse or recycling of materials.'},
+    {id:'b',label:'The pool shell formwork is reused across all eight pours instead of being scrapped',ans:'res',ref:R_SUS,hint:'Reuse rather than waste.',why:'Resource efficiency: maximize the reuse of materials rather than treating them as consumables.'},
+    {id:'c',label:'A high-performance envelope and triple glazing cut the pool hall heating load',ans:'en',ref:R_SUS,hint:'Designing the building to reduce consumption.',why:'Energy efficiency: design buildings to reduce energy consumption.'},
+    {id:'d',label:'A rooftop solar array covers part of the building’s electricity demand',ans:'en',ref:R_SUS,hint:'Renewable energy sources.',why:'Energy efficiency: use renewable energy sources, which Lesson 4 also lists as an implementation strategy.'},
+    {id:'e',label:'Pool backwash is recovered and used to irrigate the landscaping',ans:'wa',ref:R_SUS,hint:'Recycling systems.',why:'Water efficiency: implement water-saving technologies and recycling systems.'},
+    {id:'f',label:'Low-flow fixtures throughout the change rooms',ans:'wa',ref:R_SUS,hint:'Water-saving technologies.',why:'Water efficiency: implement water-saving technologies.'},
+    {id:'g',label:'The structure uses recycled-content steel and certified sustainably sourced timber',ans:'mat',ref:R_SUS,hint:'The slide names recycled steel and sustainably sourced timber.',why:'Eco-friendly materials: use materials with low environmental impact, such as sustainably sourced timber or recycled steel.'},
+    {id:'h',label:'The fitness studio is a clear span so it can become a gymnasium in thirty years',ans:'dur',ref:R_SUS,hint:'Adaptable for future uses.',why:'Durability and adaptability: design structures to be adaptable for future uses.'},
+    {id:'i',label:'The pool deck finish is specified for a 40-year life in a chlorine atmosphere',ans:'dur',ref:R_SUS,hint:'A long lifespan.',why:'Durability and adaptability: design structures to have a long lifespan.'}
+  ]
+});
+const R_BE6=[4,'Environmental Benefits',6], R_BE7=[4,'Economic Benefits',7], R_BE8=[4,'Social Benefits',8];
+makeSorter($('#s-ben'),{
+  buckets:[
+    {id:'env',name:'Environmental',desc:'Carbon, habitat, air and water'},
+    {id:'eco',name:'Economic',desc:'Costs, value, ROI'},
+    {id:'soc',name:'Social',desc:'People, communities, jobs'}
+  ],
+  items:[
+    {id:'a',label:'A smaller carbon footprint over the life of the building',ans:'env',ref:R_BE6,hint:'The first environmental benefit listed.',why:'Environmental: reduction in carbon footprint.'},
+    {id:'b',label:'The remaining harbour wetland and the birds that use it are left intact',ans:'env',ref:R_BE6,hint:'Habitat and biodiversity.',why:'Environmental: preservation of natural habitats and biodiversity.'},
+    {id:'c',label:'Measurably better air and water quality around the site',ans:'env',ref:R_BE6,hint:'Air and water quality through sustainable practices.',why:'Environmental: improved air and water quality through sustainable practices.'},
+    {id:'d',label:'Utility bills roughly 30% lower than the Civic arena’s',ans:'eco',ref:R_BE7,hint:'Lower operational costs from energy and resource savings.',why:'Economic: lower operational costs due to energy and resource savings.'},
+    {id:'e',label:'LEED Gold certification lifts the value of the asset on the City’s books',ans:'eco',ref:R_BE7,hint:'Property value and eco-friendly certifications.',why:'Economic: increased property value through eco-friendly certifications such as LEED or BREEAM.'},
+    {id:'f',label:'A better return on investment over forty years than the uncertified option',ans:'eco',ref:R_BE7,hint:'ROI for green-certified projects.',why:'Economic: enhanced return on investment for green-certified projects.'},
+    {id:'g',label:'Daylight into the pool hall and better air for the children who swim in it',ans:'soc',ref:R_BE8,hint:'Healthier environments from air quality and natural lighting.',why:'Social: healthier living and working environments due to better air quality and natural lighting.'},
+    {id:'h',label:'The harbour district plan becomes a genuinely sustainable neighbourhood',ans:'soc',ref:R_BE8,hint:'Sustainable communities through eco-conscious planning.',why:'Social: promotion of sustainable communities through eco-conscious urban planning.'},
+    {id:'i',label:'Local green-trades jobs, during construction and after it',ans:'soc',ref:R_BE8,hint:'Job creation in the green construction industry.',why:'Social: job creation in the green construction industry.'}
+  ]
+});
+const R_PROC=[5,'Key Steps in Procurement',4];
+makeSequence($('#q-proc'),{
+  hint:'Work out what you need and what it should cost before you ask anybody for a price.',
+  items:[
+    {label:'Needs assessment: identify what is required, and why',ref:R_PROC,why:'Needs assessment: identify what is required and why, before anything else.'},
+    {label:'Market research: suppliers, market conditions and price trends',ref:R_PROC,why:'Market research: explore the suppliers, the market conditions and the price trends.'},
+    {label:'Budgeting: allocate funds against the assessed need',ref:R_PROC,why:'Budgeting: allocate funds based on the assessed needs.'},
+    {label:'Supplier selection: who meets the cost, quality, reliability and compliance criteria',ref:R_PROC,why:'Supplier selection: choose suppliers against criteria such as cost, quality, reliability and compliance with standards.'},
+    {label:'Tendering: issue the RFP or RFQ and invite the bids',ref:R_PROC,why:'Tendering or bidding: issue a request for proposal or request for quotation to invite suppliers to bid.'},
+    {label:'Evaluation: assess the bids against the criteria set beforehand',ref:R_PROC,why:'Evaluation: assess the bids against predetermined criteria to ensure value for money.'},
+    {label:'Negotiation: finalize the terms and conditions with the chosen supplier',ref:R_PROC,why:'Negotiation: finalize the terms and conditions with the selected supplier.'}
+  ]
+});
+const R_CRIT=[5,'Critical Components',7];
+makeSorter($('#s-contract'),{
+  buckets:[
+    {id:'sow',name:'Scope of work',desc:'What is to be done'},
+    {id:'sla',name:'Service-level agreement',desc:'How well it must perform'},
+    {id:'pay',name:'Payment terms',desc:'When money moves'},
+    {id:'term',name:'Termination clause',desc:'How it can end early'},
+    {id:'disp',name:'Dispute resolution',desc:'What happens when they disagree'}
+  ],
+  items:[
+    {id:'a',label:'A detailed description of the tasks, responsibilities and deliverables Kestrel owes the City',ans:'sow',ref:R_CRIT,hint:'Tasks, responsibilities and deliverables.',why:'Scope of work: a detailed description of the tasks, responsibilities and deliverables.'},
+    {id:'b',label:'Nine pages describing precisely what is in, and what is out of, Kestrel’s work',ans:'sow',ref:R_CRIT,hint:'The boundaries of the work itself.',why:'Scope of work: the detailed statement of what the contractor is and is not responsible for.'},
+    {id:'c',label:'Pool water must be returned to specified clarity within four hours of a shock treatment',ans:'sla',ref:R_CRIT,hint:'A level of service performance, not a task.',why:'Service-level agreement: defines the expected levels of service performance.'},
+    {id:'d',label:'The filtration plant must achieve 99% uptime in any rolling three-month period',ans:'sla',ref:R_CRIT,hint:'A measurable performance standard for a service.',why:'Service-level agreement: defines the expected levels of service performance.'},
+    {id:'e',label:'Progress payments at eight named milestones, with a stated penalty for each week late',ans:'pay',ref:R_CRIT,hint:'Milestones, schedules and penalties for delay.',why:'Payment terms: specify the milestones, the payment schedules and the penalties for delays.'},
+    {id:'f',label:'The conditions under which the City may end the contract before completion',ans:'term',ref:R_CRIT,hint:'How the contract can be ended.',why:'Termination clause: the conditions under which the contract can be ended.'},
+    {id:'g',label:'Disagreements go to mediation, then arbitration, before anyone goes to court',ans:'disp',ref:R_CRIT,hint:'Arbitration and mediation are the named mechanisms.',why:'Dispute resolution: the mechanisms for resolving disagreements, such as arbitration or mediation.'}
+  ]
+});
+makeQuiz($('#qc-b5'),'b5',[
+  {q:'The City buys concrete, rebar and the pool filtration plant for Harbourview. It also buys toner and cleaning supplies for the site office. Which is which?',
+   opts:['Concrete and filtration plant are direct; toner and cleaning are indirect','Concrete and filtration plant are indirect; toner and cleaning are direct','Both are direct procurement','Both are indirect procurement'],a:0,
+   why:'Direct procurement is goods and services directly related to core operations, such as raw materials. Indirect procurement is supportive goods and services, such as office supplies and maintenance. On a construction project the building materials are the core; the site office consumables keep the core running.',ref:[5,'Procurement Types',5]},
+  {q:'Dana invites four shortlisted contractors to submit priced proposals against the design. Which procurement step is this?',
+   opts:['Market research','Tendering or bidding, via an RFP','Evaluation','Negotiation'],a:1,
+   why:'Tendering or bidding means issuing a request for proposal or a request for quotation to invite suppliers to bid. Evaluation is what Dana does to the proposals once they arrive, and negotiation is what she does with the winner.',ref:R_PROC},
+  {q:'Lesson 5 gives five phases of contract management. Which one comes immediately after monitoring and compliance?',
+   opts:['Approval and execution','Amendments and modifications','Contract drafting and negotiation','Closure and renewal'],a:1,
+   why:'The five phases are drafting and negotiation, approval and execution, monitoring and compliance, amendments and modifications, then closure and renewal. Amendments sit where they do because monitoring is what reveals that an amendment is needed — and they require mutual agreement, not a site instruction.',ref:[5,'Key Phases in Contract Management',6]},
+  {q:'LEED Gold needs a solar array that costs $410,000 now and saves money for forty years. Lesson 4 names both this problem and its answer. What are they?',
+   opts:['High initial costs, offset by long-term savings in operations and maintenance','Knowledge gaps, solved by training and education','Regulatory barriers, solved by advocacy for green building codes','A failed lifecycle assessment'],a:0,
+   why:'Lesson 4 lists three challenges with their solutions: high initial costs, offset by long-term savings in operations and maintenance; knowledge gaps, addressed by training and education; and regulatory barriers, addressed by advocating for supportive policies and green building codes. The solar array is the first one exactly.',ref:[4,'Challenges and Solutions',10]},
+  {q:'Lesson 4 lists lifecycle assessment as an implementation strategy. What does an LCA evaluate?',
+   opts:['The environmental impact of materials and construction techniques','The whole-life financial cost of the building','The contractor’s safety record','The social value the project creates'],a:0,
+   why:'Lifecycle assessment evaluates the environmental impact of materials and construction techniques. It is easy to confuse with whole-life costing, which is financial; the LCA in Lesson 4 is about impact, and it is what tells you whether a “green” material really is one.',ref:[4,'Strategies for Implementation',9]},
+  {q:'Which of these does Lesson 4 name explicitly as an example of sustainable practice?',
+   opts:['Prefabricated and modular construction to minimize waste','Night-shift concrete pours to reduce traffic','Design-build procurement','Earned value management'],a:0,
+   why:'The three examples given are prefabricated and modular construction to minimize waste, rainwater harvesting and greywater recycling, and green walls and vertical gardens for insulation and aesthetics. The others are good practice from other lessons, but not sustainability examples from Lesson 4.',ref:[4,'Examples of Sustainable Practices',11]}
+]);
+makeCases($('#c-b5'),'b5',[
+  {label:'Case 5.1 · Getting the solar array back',
+   q:'Council dropped the $410,000 solar array because of its upfront cost. Using Lesson 4, give one argument for putting it back.',
+   refs:[R_BE7,[4,'Challenges and Solutions',10],[4,'Strategies for Implementation',9],R_BE8],
+   hint:'Lesson 4 names “high initial costs” as a challenge and gives the answer.',
+   ans:'Long-term savings: the array pays back its cost through 40 years of lower energy bills (p. 10). It is also needed for LEED Gold, which adds property value (p. 7).'},
+  {label:'Case 5.2 · Buying the pool and HVAC package',
+   q:'Name three clauses every contract for the pool and HVAC package should include.',
+   refs:[R_PROC,[5,'Key Phases in Contract Management',6],R_CRIT],
+   hint:'Look at the critical components of a contract.',
+   ans:'Any three of: a clear scope of work, payment terms tied to milestones, a dispute resolution process, and a service level agreement (SLA).'}
+]);
+
+/* ================= BLOCK 6: Lesson 6 ================= */
+const R_EN5=[6,'Steps for Engagement: Identification and Analysis',5], R_EN6=[6,'Steps for Engagement: Involvement',6];
+makeSorter($('#s-eng'),{
+  buckets:[
+    {id:'id',name:'Identification',desc:'Who are they?'},
+    {id:'an',name:'Analysis',desc:'How much influence, interest, and what do they expect?'},
+    {id:'in',name:'Involvement',desc:'Collaborate, communicate, address concerns'}
+  ],
+  items:[
+    {id:'a',label:'Dana writes down every group affected: the Otters, the residents, the Ministry, the staff, the suppliers',ans:'id',ref:R_EN5,hint:'A comprehensive list comes first.',why:'Identification: create a comprehensive list of all stakeholders — individuals, groups or organizations affected by the project.'},
+    {id:'b',label:'She includes groups with no money in the project but the power to influence the outcome',ans:'id',ref:R_EN5,hint:'Affected by the project, or able to influence it.',why:'Identification: consider those affected by the project <i>and</i> those with the power to influence its outcomes.'},
+    {id:'c',label:'Each group is placed on an influence-interest matrix',ans:'an',ref:R_EN5,hint:'Stakeholder maps, influence-interest matrices and power grids.',why:'Analysis: use tools such as stakeholder maps, influence-interest matrices or power grids to classify stakeholders.'},
+    {id:'d',label:'Dana works out what each group actually expects from the finished pool',ans:'an',ref:R_EN5,hint:'Assessing influence, interest <i>and</i> expectations.',why:'Analysis: assess each stakeholder’s level of influence, interest and expectations regarding the project.'},
+    {id:'e',label:'The swim club is brought into the decision on the lane configuration',ans:'in',ref:R_EN6,hint:'Collaborate on the matters that directly affect them.',why:'Involvement — collaborate: include key stakeholders in decision-making, especially on matters that directly affect them.'},
+    {id:'f',label:'A monthly newsletter goes to the residents’ association in the format they asked for',ans:'in',ref:R_EN6,hint:'Regular updates tailored to their preferences.',why:'Involvement — communicate: provide regular updates tailored to stakeholders’ preferences and needs.'},
+    {id:'g',label:'The complaint about 6 a.m. trucks gets an answer in three days and a change to the pour window',ans:'in',ref:R_EN6,hint:'Respond promptly and take steps to resolve.',why:'Involvement — address concerns: respond to feedback promptly and take steps to resolve the issues raised.'}
+  ]
+});
+const R_TEC=[6,'Techniques',12];
+makeSorter($('#s-conf'),{
+  buckets:[
+    {id:'col',name:'Collaborative approach',desc:'Win-win, shared interests'},
+    {id:'cmp',name:'Compromise',desc:'Each side concedes something'},
+    {id:'med',name:'Mediation',desc:'A neutral third party guides'},
+    {id:'lis',name:'Active listening',desc:'Full attention, validated feelings'}
+  ],
+  items:[
+    {id:'a',label:'Dana looks for a resequencing that lets both Kestrel and Lakeshore recover time, so neither loses',ans:'col',ref:R_TEC,hint:'Win-win, where all parties feel their needs are met.',why:'Collaborative approach: aim for win-win solutions where all parties feel their needs are met.'},
+    {id:'b',label:'She pushes both sides to get creative about the one thing they both want, a June opening',ans:'col',ref:R_TEC,hint:'Creativity in problem-solving, focused on shared interests.',why:'Collaborative approach: encourage creativity in problem-solving and focus on shared interests.'},
+    {id:'c',label:'Kestrel absorbs one week, Lakeshore absorbs one week, and both get back to work',ans:'cmp',ref:R_TEC,hint:'A middle ground where each party concedes.',why:'Compromise: seek a middle ground where each party concedes something.'},
+    {id:'d',label:'The deal has to be even-handed enough that it will still hold in three months',ans:'cmp',ref:R_TEC,hint:'The compromise must be fair and sustainable.',why:'Compromise: ensure the compromise is fair and sustainable, or it will simply reopen.'},
+    {id:'e',label:'A neutral consulting engineer sits in to clarify the technical misunderstanding and help them agree',ans:'med',ref:R_TEC,hint:'A neutral third party who guides discussion but does not impose.',why:'Mediation: engage a neutral third party to guide discussions and promote understanding, clarifying misunderstandings and fostering agreement.'},
+    {id:'f',label:'Dana lets each superintendent speak without interruption, then repeats back what she heard',ans:'lis',ref:R_TEC,hint:'Full attention without interruption.',why:'Active listening: pay full attention to each person without interruption.'},
+    {id:'g',label:'She says out loud that Lakeshore’s frustration about the late tile approvals is legitimate',ans:'lis',ref:R_TEC,hint:'Validating feelings and perspectives.',why:'Active listening: validate feelings and perspectives, showing empathy and understanding.'}
+  ]
+});
+const R_CRS=[6,'Conflict Resolution Steps',11];
+makeSequence($('#q-cres'),{
+  hint:'Find out what the fight is actually about before you put anybody in a room.',
+  items:[
+    {label:'Identify: separate the symptoms from the real issue and gather the facts',ref:R_CRS,why:'Identify: understand the root cause, separate the symptoms of the conflict from the actual issues, and gather all the relevant information.'},
+    {label:'Engage: both parties in open dialogue, under agreed ground rules',ref:R_CRS,why:'Engage: involve all parties in open, honest dialogue, establish ground rules for respectful communication, and encourage each to express their needs and expectations.'},
+    {label:'Resolve: explore solutions together and agree a clear plan of action',ref:R_CRS,why:'Resolve: explore potential solutions collaboratively, apply the appropriate technique, and develop a clear plan of action that satisfies all parties as far as possible.'}
+  ]
+});
+makeQuiz($('#qc-b6'),'b6',[
+  {q:'Before meeting Lakeshore, Dana works out what the City will do if no deal is reached: pay another installer $95,000 and accept three more weeks of delay. Lesson 6 has a name for that. What is it?',
+   opts:['Her BATNA','Her reservation price','Her mediation position','Her compromise'],a:0,
+   why:'Prepare thoroughly: understand your needs, your goals and your alternatives — your BATNA, the Best Alternative to a Negotiated Agreement. Knowing it is what tells Dana when to accept a deal and when to walk, which is why it is preparation rather than tactics.',ref:[6,'Negotiation Tips: Prepare Thoroughly',13]},
+  {q:'Lakeshore’s position is “we will not pay a cent”. Dana works out that what Lakeshore actually needs is to protect its prequalification standing with the City. Lesson 6 names this shift. What is it?',
+   opts:['Focusing on interests, not positions','Building rapport','Compromise','Active listening'],a:0,
+   why:'Focus on interests, not positions: explore the underlying interests behind each party’s stance, because addressing interests often leads to innovative and satisfying solutions. “Not a cent” is a position; protecting a prequalification score is an interest, and there are several ways to satisfy it.',ref:[6,'Negotiation Tips',14]},
+  {q:'Lesson 6’s first best practice for stakeholder engagement warns against one thing in particular. What?',
+   opts:['Withholding critical information, which erodes trust and creates resistance','Meeting stakeholders too often','Letting stakeholders into decisions','Sending written rather than verbal updates'],a:0,
+   why:'Maintain transparency: share information openly about objectives, timelines, challenges and progress, and avoid withholding critical information, as this can erode trust and create resistance. The warning is specific — it is not that bad news must be softened, it is that it must be shared.',ref:[6,'Best Practices: Maintain Transparency',7]},
+  {q:'Councillor Varma asks Dana to prove the community engagement is actually working. Lesson 6 names three ways to assess it. Which?',
+   opts:['Surveys, feedback sessions and performance metrics','The number of newsletters sent','The number of names on the stakeholder register','The absence of complaints at council'],a:0,
+   why:'Measure engagement effectiveness: regularly assess the quality of stakeholder relationships and the impact of engagement efforts using surveys, feedback sessions and performance metrics. Counting outputs, like newsletters sent, measures effort rather than effect — and silence is not evidence of satisfaction.',ref:[6,'Measure Engagement Effectiveness',8]},
+  {q:'Near the end of the meeting Dana restates the key points and confirms what has been agreed. Which negotiation tip is that?',
+   opts:['Summarize and clarify','Keep emotions in check','Be flexible yet assertive','Build rapport'],a:0,
+   why:'Summarize and clarify: periodically restate the key points to ensure mutual understanding, and confirm the agreements to prevent misinterpretation or disputes later. On a construction project it is also what turns a meeting into a record.',ref:[6,'Negotiation Tips',14]}
+]);
+makeCases($('#c-b6'),'b6',[
+  {label:'Case 6.1 · The 6 a.m. concrete trucks',
+   q:'Residents complain about 6 a.m. concrete trucks. Instead of saying “the permit allows it,” give two things Dana could do from Lesson 6.',
+   refs:[R_EN6,[6,'Best Practices: Maintain Transparency',7],[6,'Be Adaptable',8],R_TEC],
+   hint:'Address concerns, be transparent, be adaptable.',
+   ans:'Any two of: respond quickly and take steps to fix the concern (p. 6); explain honestly why early pours are needed (p. 7); adapt, for example by starting later on non-critical pours or giving residents notice the day before (p. 8).'},
+  {label:'Case 6.2 · Kestrel against Lakeshore',
+   q:'Kestrel and Lakeshore each blame the other for a two-week delay. What are the three steps Dana should follow to resolve the conflict?',
+   refs:[R_CRS,R_TEC,[6,'Negotiation Tips: Prepare Thoroughly',13],[6,'Negotiation Tips',14]],
+   hint:'Page 11: three steps.',
+   ans:'1. Identify the real issue. 2. Engage both parties and listen actively. 3. Resolve by agreeing on a plan of action together (p. 11).'}
+]);
+
+/* ================= CAPSTONE ================= */
+makeCases($('#c-cap'),'cap',[
+  {label:'Capstone 1 · The 23-day delay claim',
+   q:'Kestrel claims a 23-day delay on the storm sewer work. What should Dana check first before accepting it?',
+   refs:[R_CPM,[2,'Monitor and Adjust',17],[3,'Change Management',33]],
+   hint:'Float, not fault.',
+   ans:'Whether the delayed activity is on the critical path. The storm sewer had 27 days of float, so a 23-day delay may not push back the finish date at all. Any claim then goes through change management (Lesson 3, p. 33).'},
+  {label:'Capstone 2 · The money conversation',
+   q:'The month 14 report shows SV = −$1.15M and CV = −$1.65M. In plain words, what do these two numbers mean?',
+   refs:[[3,'Earned Value Management (EVM)',32],[3,'Use of Key Performance Indicators (KPIs)',30],[3,'Incorporate a Contingency Budget',5],[3,'Regular Status Meetings and Reviews',31],R_EST],
+   hint:'Negative SV means behind schedule. Negative CV means…?',
+   ans:'The project is behind schedule (negative SV) and over budget (negative CV). Dana should tell council now and ask for more contingency, backed by a fresh estimate.'},
+  {label:'Capstone 3 · One control, two failures',
+   q:'The dehumidification units and the solar array were both changed without approval. What one process would have caught both?',
+   refs:[[3,'Change Management',33],[3,'Develop a Quality Management Plan',10],[1,'Scope Statement',28],R_RACI],
+   hint:'Both were unapproved changes to scope.',
+   ans:'A formal change control (change management) process: every change is assessed for impact and approved before it happens (Lesson 3, p. 33).'},
+  {label:'Capstone 4 · A date Councillor Varma can say out loud',
+   q:'Councillor Varma wants a new opening date she can announce publicly. What kind of date should Dana give her?',
+   refs:[[1,'Stakeholder Management: Engagement Plan',23],[1,'Balancing Expectations',24],[6,'Best Practices: Maintain Transparency',7],[3,'Stakeholder Communication',34]],
+   hint:'Think about transparency.',
+   ans:'One realistic date she can defend, with the reasons behind it. Not the most optimistic date, and not a vague range. Being honest now protects trust (Lesson 6, p. 7).'},
+  {label:'Capstone 5 · Closing it out',
+   q:'The project is finished. Which closure document helps the next project the most?',
+   refs:[R_CL39,R_CL40,[3,'Tools',41],R_PH9],
+   hint:'It records what went well and what didn’t.',
+   ans:'The lessons learned report: what worked, what went wrong, and recommendations for next time (pp. 39–41).'}
+]);
+makeCases($('#c-exit'),'exit',[
+  {label:'Exit ticket',
+   q:'Name one thing from Lessons 1–6 that would have helped Harbourview, and say what problem it would have prevented.'}
+]);
+
+/* ================= TEST PRACTICE: 005-CMD test, Section B ================= */
+makeCases($('#c-test'),'test',[
+  {label:'Question 1 · (4 marks)',
+   q:'In a construction project, various stakeholders are involved. Briefly explain two strategies you would use to ensure effective communication and engagement with stakeholders.',
+   hint:'2 marks each. Think about how and how often you keep people informed.',
+   ans:'<ul><li><b>Regular progress reports:</b> keep stakeholders informed of project status, schedule and budget, tailored to each stakeholder’s needs and interests.</li><li><b>Scheduled meetings:</b> hold regular meetings with key stakeholders to keep communication open, address concerns and questions, and allow collaborative decision-making.</li></ul>'},
+  {label:'Question 2 · (6 marks)',
+   q:'List three key considerations for ensuring quality management in construction projects.',
+   hint:'2 marks each. Think about inspections, specifications and people.',
+   ans:'<ul><li><b>Quality control inspections:</b> inspect regularly throughout construction to find and fix quality issues early.</li><li><b>Clear construction specifications:</b> clear, detailed specifications for materials, workmanship and performance standards.</li><li><b>Qualified personnel:</b> a qualified, experienced team that builds to the specifications.</li></ul>'},
+  {label:'Question 3 · (5 marks)',
+   q:'Discuss the key attributes of a successful programme vision statement.',
+   hint:'1 mark per valid attribute. What makes a vision easy to understand and inspiring?',
+   ans:'A successful vision statement is focused, motivational, feasible, easily conveyed, high-level, unambiguous and free from technical jargon. It should also be inspirational and use common, plain language.'},
+  {label:'Question 4 · (3 marks)',
+   q:'Identify the main components of the programme brief.',
+   hint:'1 mark each. Outcomes, benefits, and how viability is checked.',
+   ans:'<ul><li>The statement of intended outcome(s)</li><li>The statement of the benefits required from the programme</li><li>The identification process: technical viability, financial viability, benefits viability and contingency options</li></ul>'},
+  {label:'Question 5 · (5 marks)',
+   q:'Identify the stages of programme management.',
+   hint:'1 mark each. Five stages, from start to finish.',
+   ans:'<ol><li>Inception</li><li>Initiation</li><li>Definition</li><li>Implementation &amp; Transition</li><li>Closure</li></ol>'},
+  {label:'Question 6 · (4 marks)',
+   q:'Discuss two possible measures for the financial benefit type in programme management.',
+   hint:'2 marks each. One raises money coming in; one cuts money going out.',
+   ans:'<ul><li><b>Revenue enhancement:</b> for example, increase revenue by 20%.</li><li><b>Capital expenditure reduction:</b> for example, reduce capex by 20%.</li></ul>'},
+  {label:'Question 7 · (5 marks)',
+   q:'Discuss the key considerations for the programme mandate to secure funding.',
+   hint:'Think about strategy, dependencies, value and stakeholders.',
+   ans:'<ul><li>Demonstrating strategic alignment</li><li>Identifying internal and external dependencies or funding</li><li>Ensuring good value for money</li><li>Having appropriate and sufficient arrangements for stakeholders to understand the programme</li></ul>'},
+  {label:'Question 8 · (5 marks)',
+   q:'In the final tender bids evaluation (CIOB Code of Practice for Project Management for Construction and Development), what criteria are considered under the cost appraisal, and how do they influence decision-making?',
+   hint:'Three things about the price are examined.',
+   ans:'The cost appraisal examines <b>cost breakdowns</b>, <b>pricing strategies</b> and <b>value engineering proposals</b>. Understanding these helps the project manager make informed decisions about cost-effectiveness and budget allocation.'},
+  {label:'Question 9 · (5 marks)',
+   q:'Why is it important to evaluate contractor submissions thoroughly before placing the contract order? How do these evaluations reduce risk and help select the most qualified contractor?',
+   hint:'What aspects of a submission get checked?',
+   ans:'Thorough evaluations check <b>cost, schedule, technical capability and compliance</b> with project requirements. Doing this carefully reduces risk, supports informed decisions, and selects the contractor best suited to deliver the project successfully.'},
+  {label:'Question 10 · (6 marks)',
+   q:'What should project managers consider when finalizing the tender list before inviting contractors to tender? How does this make procurement competitive and transparent?',
+   hint:'Who gets invited, and why does that matter for fairness?',
+   ans:'Finalizing the tender list means verifying each contractor’s <b>qualifications, capabilities and readiness</b> to tender. Inviting only qualified, competent contractors keeps the process competitive and transparent, and creates a fair and open procurement environment.'},
+  {label:'Question 11 · (7 marks)',
+   q:'How do the technical appraisal criteria help assess the feasibility, quality and innovation of the methods proposed in tender bids? Give examples of technical aspects that are evaluated.',
+   hint:'Give at least four examples of technical aspects.',
+   ans:'The technical appraisal checks whether the proposed methods are feasible, of good quality and innovative. Typical aspects assessed: <b>construction methodologies, materials selection, engineering solutions, compliance with specifications, and adherence to industry standards</b>. Scrutinizing these ensures the selected contractor can deliver the project and meet the required quality standards.'}
+]);
+
+})();
+</script>
+</body>
+</html>

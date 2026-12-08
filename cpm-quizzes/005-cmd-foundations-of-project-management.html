@@ -1,0 +1,1686 @@
+<title>Foundations of Project Management</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:ital,wght@0,400..700;1,400&display=swap">
+<style>
+/* Layout: a drawing set. Each part of the lesson is a sheet laid on a gridded drafting table, with legend-style notes and a title block. The critical path sheet is the centrepiece. */
+:root{
+  --paper:#edf1f4; --grid:#e0e6eb; --sheet:#ffffff; --sheet-2:#f5f7f9;
+  --ink:#15202c; --muted:#55626f; --line:#d3dae1; --line-strong:#9aa7b4;
+  --accent:#1c5ea8; --accent-ink:#ffffff; --accent-soft:#e2ecf8;
+  --critical:#c13f28; --critical-soft:#fae7e2;
+  --ok:#2b7649; --ok-soft:#e1f1e7; --bad:#b0302a; --bad-soft:#f9e3e1;
+  --caution:#9a6400; --caution-soft:#fbefd6; --hatch:#c3ccd5;
+  --font-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --font-body:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0d131a; --grid:#151e28; --sheet:#141d27; --sheet-2:#1a2531;
+    --ink:#e4eaf0; --muted:#9aa8b6; --line:#2a3745; --line-strong:#4c5c6d;
+    --accent:#6ea9ec; --accent-ink:#0b1420; --accent-soft:#1a2c42;
+    --critical:#ff7d61; --critical-soft:#3b211b;
+    --ok:#5fc48c; --ok-soft:#163125; --bad:#ff7f76; --bad-soft:#3b1d1c;
+    --caution:#f0b54a; --caution-soft:#392c12; --hatch:#34424f;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0d131a; --grid:#151e28; --sheet:#141d27; --sheet-2:#1a2531;
+  --ink:#e4eaf0; --muted:#9aa8b6; --line:#2a3745; --line-strong:#4c5c6d;
+  --accent:#6ea9ec; --accent-ink:#0b1420; --accent-soft:#1a2c42;
+  --critical:#ff7d61; --critical-soft:#3b211b;
+  --ok:#5fc48c; --ok-soft:#163125; --bad:#ff7f76; --bad-soft:#3b1d1c;
+  --caution:#f0b54a; --caution-soft:#392c12; --hatch:#34424f;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+  color:var(--ink); font-family:var(--font-body); font-size:16px; line-height:1.55;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--sheet)}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{text-wrap:balance}
+p{margin:0}
+.prose{max-width:70ch;display:grid;gap:12px}
+.muted{color:var(--muted)}
+.mono{font-family:var(--font-mono)}
+
+/* Header */
+.top .wrap{padding-block:36px 22px;display:grid;gap:18px}
+.eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--font-display);font-stretch:70%;font-weight:850;text-transform:uppercase;font-size:clamp(40px,7vw,78px);line-height:.92;letter-spacing:.005em;margin:6px 0 0}
+.lede{font-size:18px;max-width:62ch;color:var(--ink)}
+.strip{display:flex;flex-wrap:wrap;border:1px solid var(--line-strong);background:var(--sheet);width:fit-content;max-width:100%}
+.strip div{padding:8px 14px;border-right:1px solid var(--line);display:grid;gap:1px;min-width:0}
+.strip div:last-child{border-right:0}
+.strip span{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.strip b{font-weight:600;font-size:14px}
+
+/* Tabs */
+.tabs-band{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--sheet);border-block:1px solid var(--line)}
+.tabs-row{display:flex;align-items:center;gap:12px}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.tabs::-webkit-scrollbar{display:none}
+.tab{font:600 14px var(--font-body);background:none;border:0;border-bottom:3px solid transparent;padding:13px 10px 10px;color:var(--muted);white-space:nowrap;cursor:pointer;display:flex;gap:7px;align-items:baseline}
+.tab .n{font-family:var(--font-mono);font-size:11px;font-weight:500}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.switch{display:flex;align-items:center;gap:8px;background:none;border:1px solid var(--line-strong);border-radius:3px;padding:6px 10px;font:600 13px var(--font-body);color:var(--ink);cursor:pointer;white-space:nowrap}
+.switch .track{width:28px;height:16px;border-radius:8px;background:var(--line-strong);position:relative;flex:none}
+.switch .track::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--sheet);transition:left .15s}
+.switch[aria-pressed="true"] .track{background:var(--accent)}
+.switch[aria-pressed="true"] .track::after{left:14px}
+
+/* Sheets */
+main .wrap{padding-block:26px 72px}
+.sheet{background:var(--sheet);border:1px solid var(--line-strong)}
+.sheet-head{padding:30px clamp(16px,3.2vw,40px) 6px;display:grid;gap:8px}
+.sheet-head h2{font-family:var(--font-display);font-stretch:72%;font-weight:800;text-transform:uppercase;font-size:clamp(32px,4.4vw,48px);line-height:1;margin:0}
+.sheet-body{padding:18px clamp(16px,3.2vw,40px) 34px;display:grid;gap:40px}
+.part{display:grid;gap:16px;min-width:0}
+.part > h3,.part-h{font-family:var(--font-display);font-stretch:85%;font-weight:750;font-size:24px;line-height:1.15;margin:0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.tag{font:500 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);padding:1px 6px;border-radius:2px;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px;align-items:start}
+.cols > *{min-width:0}
+
+/* Legend-style note box, as on drawings */
+.gn{border:1px solid var(--line-strong);padding:18px 18px 16px;position:relative;display:grid;gap:10px;min-width:0}
+.gn::before{content:attr(data-label);position:absolute;top:-9px;left:12px;background:var(--sheet);padding:0 6px;font:500 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* Data list */
+.dl{display:grid;grid-template-columns:minmax(110px,170px) 1fr;border-top:1px solid var(--line)}
+.dl dt,.dl dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line)}
+.dl dt{font:500 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:13px;padding-right:12px}
+.dl dd{min-width:0}
+@media (max-width:520px){.dl{grid-template-columns:1fr}.dl dt{border-bottom:0;padding-bottom:0}}
+
+ol.goals{margin:0;padding:0;list-style:none;counter-reset:g;display:grid;gap:10px}
+ol.goals li{counter-increment:g;display:grid;grid-template-columns:30px 1fr;gap:8px}
+ol.goals li::before{content:counter(g);font:600 13px var(--font-mono);color:var(--accent);border:1px solid var(--accent);width:24px;height:24px;display:grid;place-items:center;border-radius:50%;margin-top:1px}
+ul.plain{margin:0;padding-left:20px;display:grid;gap:6px}
+
+/* Tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.tile{border:1px solid var(--line);padding:14px;display:grid;gap:4px;align-content:start;background:var(--sheet-2)}
+.tile .k{font-family:var(--font-display);font-stretch:80%;font-weight:750;font-size:20px}
+.tile .v{font-size:14.5px}
+.tile .s{font:500 11px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+/* Phase strip */
+.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.ph{background:var(--sheet-2);border:1px solid var(--line-strong);padding:10px 12px;display:grid;gap:4px}
+.ph b{font-family:var(--font-display);font-stretch:85%;font-weight:750;font-size:18px}
+.ph span{font-size:13.5px;color:var(--muted)}
+.ph.mc{grid-column:2 / 4;border-style:dashed;background:var(--accent-soft);border-color:var(--accent)}
+@media (max-width:640px){.phases{grid-template-columns:1fr}.ph.mc{grid-column:auto}}
+
+/* Buttons and options */
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{font:600 14px var(--font-body);padding:8px 14px;border:1px solid var(--line-strong);background:var(--sheet);color:var(--ink);border-radius:3px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.result{font-weight:600;min-height:1.5em}
+.q{border-top:1px solid var(--line);padding:14px 0 12px;display:grid;gap:10px}
+.q-text{font-weight:500}
+.q-n{font:500 12px var(--font-mono);color:var(--muted);margin-right:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{font:500 14px var(--font-body);padding:7px 12px;border:1px solid var(--line-strong);background:var(--sheet);color:var(--ink);border-radius:3px;cursor:pointer;text-align:left}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.opt:disabled{cursor:default;color:var(--muted)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ink)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--ink)}
+.fb{font-size:15px;max-width:75ch}
+.fb-right strong{color:var(--ok)}
+.fb-wrong strong{color:var(--bad)}
+.set-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+
+/* Match rows */
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,250px) 24px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.mrow .mk{font-weight:700;text-align:center}
+.mrow.right .mk{color:var(--ok)}
+.mrow.wrong .mk{color:var(--bad)}
+.mrow.right select{border-color:var(--ok);background:var(--ok-soft)}
+.mrow.wrong select{border-color:var(--bad);background:var(--bad-soft)}
+select,input[type=number]{font:500 14px var(--font-body);padding:6px 8px;border:1px solid var(--line-strong);background:var(--sheet);color:var(--ink);border-radius:3px;max-width:100%}
+input[type=number]{font-family:var(--font-mono);width:64px;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.mrow{grid-template-columns:minmax(0,1fr) 24px}.mrow select{grid-column:1;grid-row:2}.mrow .mk{grid-row:1 / 3;grid-column:2}}
+
+/* Hidden answers, drawn like section hatching */
+.ans{position:relative}
+.ans.covered{cursor:pointer;color:transparent;min-height:44px;border:1px solid var(--line-strong);background-image:repeating-linear-gradient(45deg,var(--hatch) 0 1px,transparent 1px 8px)}
+.ans.covered *{visibility:hidden}
+.ans.covered::after{content:"Hidden answer, select to reveal";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--sheet);border:1px solid var(--line);padding:3px 10px;font:500 11.5px var(--font-mono);letter-spacing:.03em;color:var(--muted);white-space:nowrap;visibility:visible}
+.ans.covered:hover::after{color:var(--accent);border-color:var(--accent)}
+
+
+/* Tables */
+.scroll{overflow-x:auto;max-width:100%}
+.tbl{border-collapse:collapse;width:100%;font-size:14.5px}
+.tbl th{font:500 11px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line-strong);vertical-align:bottom;white-space:nowrap}
+.tbl td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl .num{font-family:var(--font-mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.tbl th.num{text-align:right}
+.tbl tr.crit td:first-child{color:var(--critical);font-weight:700}
+.tbl tfoot td{font-weight:600;border-bottom:0;border-top:1px solid var(--line-strong)}
+.hid{color:var(--muted)}
+
+/* Feasibility */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+.fcard{border:1px solid var(--line-strong);padding:16px;display:grid;gap:12px;align-content:start}
+.fcard h4{margin:0;font-family:var(--font-display);font-stretch:85%;font-weight:750;font-size:20px}
+.fcard .ask{font-size:14px;color:var(--muted);margin-top:-6px}
+.fcard ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:15px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:600 13px var(--font-body);padding:6px 11px;border:1px solid var(--line-strong);background:var(--sheet);color:var(--ink);border-radius:3px;cursor:pointer}
+.seg button[aria-pressed="true"][data-v="yes"]{background:var(--ok-soft);border-color:var(--ok)}
+.seg button[aria-pressed="true"][data-v="cond"]{background:var(--caution-soft);border-color:var(--caution)}
+.seg button[aria-pressed="true"][data-v="no"]{background:var(--bad-soft);border-color:var(--bad)}
+.model{font-size:14.5px;background:var(--sheet-2);border:1px solid var(--line);padding:10px 12px}
+.model b{font-weight:600}
+.decision{border:2px solid var(--line-strong);padding:18px;display:grid;gap:8px}
+.decision .word{font-family:var(--font-display);font-stretch:70%;font-weight:850;text-transform:uppercase;font-size:clamp(30px,4.5vw,44px);line-height:1}
+.decision[data-state="go"]{border-color:var(--ok)} .decision[data-state="go"] .word{color:var(--ok)}
+.decision[data-state="cond"]{border-color:var(--caution)} .decision[data-state="cond"] .word{color:var(--caution)}
+.decision[data-state="no"]{border-color:var(--bad)} .decision[data-state="no"] .word{color:var(--bad)}
+.decision[data-state="none"] .word{color:var(--muted)}
+
+/* Site plan */
+figure{margin:0;display:grid;gap:8px;min-width:0}
+figcaption{font-size:13px;color:var(--muted)}
+.siteplan{width:100%;height:auto;display:block;border:1px solid var(--line);background:var(--sheet)}
+.sp-lot{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:16 4 3 4}
+.sp-hatch{stroke:var(--caution);stroke-width:1;opacity:.75}
+.sp-reg-edge{fill:none;stroke:var(--caution);stroke-width:1.5;stroke-dasharray:6 4}
+.sp-bldg{fill:var(--accent-soft);stroke:var(--ink);stroke-width:1.6}
+.sp-play{fill:var(--ok-soft);stroke:var(--ok);stroke-width:1.6;stroke-dasharray:6 3}
+.sp-park{fill:var(--sheet-2);stroke:var(--line-strong);stroke-width:1.2}
+.sp-tree{fill:var(--ok-soft);stroke:var(--ok);stroke-width:1.2}
+.sp-road{fill:var(--sheet-2);stroke:var(--line-strong)}
+.sp-cl{stroke:var(--line-strong);stroke-dasharray:10 8}
+.sp-creek{fill:none;stroke:var(--accent);stroke-width:3}
+.sp-line{stroke:var(--ink);stroke-width:1;fill:none}
+.sp-fill{fill:var(--ink)}
+.sp-empty{fill:var(--sheet);stroke:var(--ink);stroke-width:1}
+.sp-text{font:500 12px var(--font-body);fill:var(--ink);paint-order:stroke;stroke:var(--sheet);stroke-width:4px;stroke-linejoin:round}
+.sp-small{font:500 11px var(--font-body);fill:var(--muted);paint-order:stroke;stroke:var(--sheet);stroke-width:4px;stroke-linejoin:round}
+.sp-bold{font:700 13px var(--font-body);fill:var(--ink)}
+
+/* Stakeholder grid */
+.tray{border:1px dashed var(--line-strong);padding:10px;display:grid;gap:8px}
+.tray .lbl{font:500 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.drop{display:flex;flex-wrap:wrap;gap:6px;min-height:32px;align-content:flex-start}
+.chip{font:500 13px var(--font-body);border:1px solid var(--line-strong);background:var(--sheet-2);color:var(--ink);border-radius:999px;padding:5px 11px;cursor:grab;text-align:left}
+.chip.sel{outline:2px solid var(--accent);outline-offset:1px;background:var(--accent-soft)}
+.chip.right{border-color:var(--ok);background:var(--ok-soft)}
+.chip.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.sh-wrap{display:grid;grid-template-columns:26px minmax(0,1fr);grid-template-rows:auto 26px;gap:6px}
+.sh-y{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;justify-content:space-between;font:500 11px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sh-x{grid-column:2;display:flex;justify-content:space-between;font:500 11px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sh-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.quad{border:1px solid var(--line-strong);padding:10px;min-height:160px;display:grid;grid-template-rows:auto 1fr;gap:8px;background:var(--sheet)}
+.quad .qh{display:grid;gap:2px}
+.quad .qh b{font-family:var(--font-display);font-stretch:85%;font-weight:750;font-size:18px}
+.quad .qh span{font-size:12.5px;color:var(--muted)}
+.sh-grid.picking .quad{border-style:dashed;border-color:var(--accent);cursor:pointer}
+.sh-grid.picking .quad:hover{background:var(--accent-soft)}
+.quad.over{background:var(--accent-soft)}
+.whylist{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:14.5px}
+.whylist li{display:grid;grid-template-columns:22px 1fr;gap:6px}
+.whylist .ok{color:var(--ok);font-weight:700}
+.whylist .no{color:var(--bad);font-weight:700}
+
+/* RACI */
+.raci td,.raci th{text-align:center}
+.raci td:first-child,.raci th:first-child{text-align:left}
+.rc{width:48px;height:34px;font:600 13px var(--font-mono);border:1px solid var(--line-strong);background:var(--sheet);color:var(--ink);border-radius:3px;cursor:pointer}
+.rc[data-v="R"]{background:var(--accent-soft);border-color:var(--accent)}
+.rc[data-v="A"],.rc[data-v="A/R"]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.rc[data-v="C"]{background:var(--caution-soft);border-color:var(--caution)}
+.rc[data-v="I"]{background:var(--sheet-2);color:var(--muted)}
+.pill{font:600 12px var(--font-body);padding:2px 8px;border-radius:999px;white-space:nowrap;border:1px solid var(--line)}
+.pill.ok{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
+.pill.no{color:var(--bad);border-color:var(--bad);background:var(--bad-soft)}
+.pill.idle{color:var(--muted)}
+.keyrow{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px}
+.keyrow span{display:flex;gap:6px;align-items:center}
+.keyrow .rc{width:36px;height:26px;cursor:default;font-size:12px}
+
+/* Scope document */
+.doc{border:1px solid var(--line-strong);background:var(--sheet-2)}
+.doc-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line-strong);font:500 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.doc .dl{border-top:0;padding:0 16px}
+.doc .dl > dd:last-of-type,.doc .dl > dt:last-of-type{border-bottom:0}
+
+/* WBS */
+.wbs{display:grid;gap:14px}
+.wbs-root{justify-self:start;border:2px solid var(--ink);padding:8px 14px;font-weight:700;background:var(--sheet)}
+.wbs-root .c,.wbs-l2 .c,.wbs-l2 li .c{font-family:var(--font-mono);font-weight:500;font-size:12px;color:var(--muted);margin-right:6px}
+.wbs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px;border-top:1px solid var(--line-strong);padding-top:14px}
+.wbs-l2{border:1px solid var(--line-strong);background:var(--sheet)}
+.wbs-l2 > div{padding:8px 10px;border-bottom:1px solid var(--line);font-weight:650;background:var(--sheet-2)}
+.wbs-l2 ul{margin:0;padding:8px 10px;list-style:none;display:grid;gap:4px;font-size:14px}
+
+/* CPM */
+.cpm-bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.stepinfo{font:500 12px var(--font-mono);letter-spacing:.04em;color:var(--muted)}
+.explain{min-height:64px;font-size:15.5px}
+.explain b{font-weight:650}
+.netscroll{overflow-x:auto;border:1px solid var(--line);background:var(--sheet)}
+.net{display:block;width:100%;min-width:1040px;height:auto}
+.n-box{fill:var(--sheet);stroke:var(--line-strong);stroke-width:1.3}
+.node.crit .n-box{stroke:var(--critical);stroke-width:2.4}
+.node.cur .n-box{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.4}
+.n-div{stroke:var(--line);stroke-width:1}
+.n-num{font:500 13px var(--font-mono);fill:var(--ink);text-anchor:middle}
+.n-num.dur{font-weight:600}
+.n-num.q{fill:var(--line-strong)}
+.n-id{font:800 16px var(--font-display);font-stretch:80%;fill:var(--ink);text-anchor:middle}
+.node.crit .n-id{fill:var(--critical)}
+.n-name{font:500 11.5px var(--font-body);fill:var(--muted);text-anchor:middle}
+.edge{fill:none;stroke:var(--line-strong);stroke-width:1.4}
+.edge.crit{stroke:var(--critical);stroke-width:2.6}
+.m-norm{fill:var(--line-strong)}
+.m-crit{fill:var(--critical)}
+.legend-node{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:13.5px}
+.legend-node svg{width:150px;height:auto;flex:none}
+.lg-txt{font:500 10px var(--font-mono);fill:var(--muted);text-anchor:middle}
+.scen{display:flex;flex-wrap:wrap;gap:8px}
+.scen .btn{font-weight:500}
+.scen .btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.finish{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:baseline}
+.big{font-family:var(--font-display);font-stretch:75%;font-weight:800;font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
+.big small{font-family:var(--font-body);font-size:15px;font-weight:500;color:var(--muted);margin-left:6px}
+.delta-up{color:var(--bad);font-weight:600}
+.delta-down{color:var(--ok);font-weight:600}
+.formulas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:8px 24px;font-size:14.5px}
+.formulas div{display:grid;gap:2px}
+.formulas code{font:500 14px var(--font-mono);color:var(--ink)}
+.formulas span{color:var(--muted);font-size:13.5px}
+
+/* Gantt */
+.gantt{min-width:640px;display:grid;gap:3px;padding-right:18px}
+.g-row{display:grid;grid-template-columns:190px 1fr;gap:10px;align-items:center}
+.g-lab{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-lab b{font-family:var(--font-mono);font-weight:600;margin-right:6px}
+.g-row.crit .g-lab b{color:var(--critical)}
+.g-track{position:relative;height:22px;border-left:1px solid var(--line-strong)}
+.g-bar{position:absolute;top:3px;height:16px;background:var(--accent);border-radius:2px}
+.g-row.crit .g-bar{background:var(--critical)}
+.g-float{position:absolute;top:8px;height:6px;border:1px dashed var(--line-strong);border-left:0;border-radius:0 2px 2px 0}
+.g-axis{position:relative;height:18px;font:500 11px var(--font-mono);color:var(--muted)}
+.g-axis span{position:absolute;transform:translateX(-50%);top:0}
+.g-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted)}
+.g-legend i{display:inline-block;width:22px;height:10px;margin-right:6px;vertical-align:middle;border-radius:2px}
+
+/* PERT */
+.pert-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
+.stat{border:1px solid var(--line);padding:12px 14px;display:grid;gap:2px;background:var(--sheet-2)}
+.stat .s{font:500 11px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.stat .v{font-family:var(--font-display);font-stretch:75%;font-weight:800;font-size:32px;line-height:1.05;font-variant-numeric:tabular-nums}
+.stat .d{font-size:13px;color:var(--muted)}
+.stat.key{border-color:var(--accent);background:var(--accent-soft)}
+.curve{width:100%;height:auto;display:block}
+.c-area{fill:var(--accent-soft)}
+.c-line{fill:none;stroke:var(--accent);stroke-width:2.2}
+.c-axis{stroke:var(--line-strong);stroke-width:1}
+.c-mu{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4}
+.c-t{stroke:var(--ink);stroke-width:1.6}
+.c-lab{font:500 11px var(--font-mono);fill:var(--muted);text-anchor:middle}
+.c-lab2{font:600 12px var(--font-body);fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--sheet);stroke-width:4px}
+tr.bad td{background:var(--bad-soft)}
+
+/* Score */
+.score{font-family:var(--font-display);font-stretch:75%;font-weight:800;font-size:28px}
+
+/* Footer title block */
+.sheet-foot{border-top:1px solid var(--line-strong);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:stretch}
+.tb{display:flex;flex-wrap:wrap;min-width:0}
+.tb div{padding:8px 14px;border-right:1px solid var(--line);display:grid;gap:1px}
+.tb span{font:500 10px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tb b{font-size:13px;font-weight:600}
+.pager{display:flex;gap:8px;align-items:center;padding:10px 14px}
+@media (max-width:640px){.tb div:nth-child(2){display:none}.pager{width:100%;justify-content:space-between;border-top:1px solid var(--line)}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>.hub-back{max-width:1100px;margin:0 auto;padding:12px 16px;box-sizing:border-box;width:100%;font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;z-index:5}.hub-back a{color:inherit;opacity:.85;text-decoration:none;border-bottom:1px solid currentColor}.hub-back a:hover,.hub-back a:focus-visible{opacity:1}@media print{.hub-back{display:none}}</style>
+<nav class="hub-back" aria-label="Course hub"><a href="index.html">&larr; Back to course hub</a></nav>
+
+
+<header class="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Lesson 1 · Construction Project Management</div>
+      <h1>Foundations of Project Management</h1>
+    </div>
+    <p class="lede">One project, followed from the first idea to a scheduled plan. Each sheet covers one part of the lesson and ends with an exercise on the Brookfield Child Care Centre.</p>
+    <div class="strip" aria-label="Case project">
+      <div><span>Project</span><b>Brookfield Child Care Centre</b></div>
+      <div><span>Capacity</span><b>88 children</b></div>
+      <div><span>Budget</span><b>$4.2 million</b></div>
+      <div><span>Occupancy</span><b>30 Nov 2027</b></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs-band" aria-label="Lesson sheets">
+  <div class="wrap tabs-row">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <button class="switch" id="classToggle" type="button" aria-pressed="false" title="Cover the model answers so you can try first. Select a covered answer to reveal it.">
+      <span class="track" aria-hidden="true"></span>Hide answers
+    </button>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+<!-- 00 BRIEF -->
+<section class="sheet" data-tab="brief" data-title="Project brief" aria-labelledby="h-brief">
+  <div class="sheet-head"><div class="eyebrow">Sheet 00 of 08</div><h2 id="h-brief">The Brookfield project</h2></div>
+  <div class="sheet-body">
+    <div class="cols">
+      <div class="part">
+        <p class="prose">Every exercise in this lesson uses the same project. Read the brief first, then keep it open as a reference.</p>
+        <dl class="dl">
+          <dt>Project</dt><dd>New licensed child care centre, one storey</dd>
+          <dt>Owner</dt><dd>Brookfield Community Child Care, a non-profit that already runs two centres in town</dd>
+          <dt>Site</dt><dd>0.6 ha vacant lot, 112 Brookfield Road, Town of Westbrook, Ontario</dd>
+          <dt>Building</dt><dd>610 m² gross floor area</dd>
+          <dt>Capacity</dt><dd>88 children: one infant room (10), two toddler rooms (15 each), two preschool rooms (24 each)</dd>
+          <dt>Budget</dt><dd>$4.2 million for design, approvals and construction</dd>
+          <dt>Targets</dt><dd>Occupancy permit by 30 November 2027. Centre opens in January 2028.</dd>
+          <dt>Delivery</dt><dd>Design-bid-build. The owner hires an architect, then tenders construction to a general contractor.</dd>
+        </dl>
+      </div>
+      <figure>
+        <div class="sp-host" data-sfx="a"></div>
+        <figcaption>Site plan, schematic. North is up. The hatched band is the conservation authority regulated area beside the creek.</figcaption>
+      </figure>
+    </div>
+
+    <div class="part">
+      <h3>Lesson goals</h3>
+      <p class="muted">By the end of this lesson you will be able to:</p>
+      <ol class="goals">
+        <li>Explain what construction project management covers, who does what, and the five phases of a project.</li>
+        <li>Start a project: write SMART objectives and a project charter, and assess feasibility.</li>
+        <li>Identify stakeholders, plan how to engage them, and assign responsibilities with a RACI chart.</li>
+        <li>Define scope and break the work into a deliverable-based work breakdown structure (WBS).</li>
+        <li>Build a schedule with the critical path method and estimate schedule risk with PERT.</li>
+      </ol>
+      <p class="muted" style="font-size:13.5px">The project, town, people and figures are fictional and were prepared for this lesson.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 01 FOUNDATIONS -->
+<section class="sheet" data-tab="foundations" data-title="Foundations" aria-labelledby="h-found" hidden>
+  <div class="sheet-head"><div class="eyebrow">Sheet 01 of 08</div><h2 id="h-found">Foundations</h2></div>
+  <div class="sheet-body">
+    <div class="part">
+      <h3>What construction project management covers</h3>
+      <div class="prose">
+        <p>Construction project management is the planning, coordination and control of a construction project from the first idea to handover. It brings together technical knowledge, management tools and people skills so the project is delivered as agreed.</p>
+        <p>The project manager balances four targets. A change to one usually affects the others.</p>
+      </div>
+      <div class="tiles">
+        <div class="tile"><span class="s">Time</span><span class="k">On schedule</span><span class="v">Brookfield: occupancy permit by 30 November 2027</span></div>
+        <div class="tile"><span class="s">Cost</span><span class="k">Within budget</span><span class="v">Brookfield: final cost at or below $4.2 million</span></div>
+        <div class="tile"><span class="s">Scope</span><span class="k">Complete</span><span class="v">Brookfield: 88 spaces, 610 m² building, fenced play area</span></div>
+        <div class="tile"><span class="s">Quality</span><span class="k">To standard</span><span class="v">Brookfield: Ontario Building Code, licensing rules, owner's design standards</span></div>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>The five phases</h3>
+      <div class="phases" role="img" aria-label="Initiation, planning, execution and closure in sequence. Monitoring and control runs alongside planning and execution.">
+        <div class="ph"><b>Initiation</b><span>Define the purpose, check feasibility, identify stakeholders, get approval to proceed.</span></div>
+        <div class="ph"><b>Planning</b><span>Set scope, schedule, budget, procurement approach and risk plan.</span></div>
+        <div class="ph"><b>Execution</b><span>Mobilize the team, prepare the site and build.</span></div>
+        <div class="ph"><b>Closure</b><span>Inspections, handover, lessons learned, contract close-out.</span></div>
+        <div class="ph mc"><b>Monitoring and control</b><span>Track time, cost and quality against the plan and act on variances. Runs alongside planning and execution.</span></div>
+      </div>
+      <div class="gn" data-label="Exercise">
+        <div class="part-h">Put each task in its phase</div>
+        <div id="phaseSet"></div>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>Who does what</h3>
+      <dl class="dl">
+        <dt>Project manager</dt><dd>Leads the whole project. Owns the schedule, budget, risks and communication with the owner and other stakeholders.</dd>
+        <dt>Construction manager</dt><dd>Runs the site day to day. Coordinates crews, equipment, deliveries and site safety so the work follows the plan.</dd>
+        <dt>Engineers</dt><dd>Structural, geotechnical, mechanical, electrical and civil design. Solve technical problems and check work against the design and safety standards.</dd>
+        <dt>Architect</dt><dd>Designs the building and leads the design team. Makes sure the design is functional, buildable and meets code.</dd>
+        <dt>Contractors and subcontractors</dt><dd>Build the work. Manage their own labour, materials and tools, and coordinate with the other trades.</dd>
+      </dl>
+      <div class="gn" data-label="Exercise">
+        <div class="set-head"><div class="part-h">Who handles it?</div><button class="btn" type="button" id="rolesReset">Reset</button></div>
+        <div id="roleSet"></div>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>Common challenges</h3>
+      <div class="tiles">
+        <div class="tile"><span class="s">Cost overruns</span><span class="v">Steel prices rise 8% between the estimate and the purchase order.</span></div>
+        <div class="tile"><span class="s">Delays</span><span class="v">A wet April floods the excavation and stops foundation work for a week.</span></div>
+        <div class="tile"><span class="s">Resource constraints</span><span class="v">Most electricians in the region are booked on a hospital project.</span></div>
+        <div class="tile"><span class="s">Complex teams</span><span class="v">An architect, four engineering consultants, a general contractor and about 15 subcontractors.</span></div>
+        <div class="tile"><span class="s">Stakeholder expectations</span><span class="v">After the design is frozen, the operator asks for two more storage rooms.</span></div>
+        <div class="tile"><span class="s">Risk</span><span class="v">High groundwater, work beside an open excavation, and a creek at the rear of the site.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 INITIATION -->
+<section class="sheet" data-tab="initiation" data-title="Initiation" aria-labelledby="h-init" hidden>
+  <div class="sheet-head"><div class="eyebrow">Sheet 02 of 08</div><h2 id="h-init">Initiation</h2></div>
+  <div class="sheet-body">
+    <div class="cols">
+      <div class="part">
+        <h3>What happens in initiation</h3>
+        <p class="prose">Initiation is the first phase. It sets out why the project exists, what it must achieve, and who has to agree. It ends with formal approval to proceed.</p>
+        <ul class="plain">
+          <li>Define the purpose: the need or problem the project solves.</li>
+          <li>Identify the key stakeholders: sponsor, users, approvers, team.</li>
+          <li>Set SMART objectives.</li>
+          <li>Gather high-level requirements.</li>
+          <li>Hold stakeholder meetings to agree on purpose and objectives.</li>
+          <li>Assess feasibility and decide go or no-go (sheet 03).</li>
+          <li>Write the project charter and get it signed.</li>
+        </ul>
+      </div>
+      <div class="part">
+        <h3>Outputs</h3>
+        <dl class="dl">
+          <dt>Project charter</dt><dd>Formally authorizes the project and gives the project manager authority to use resources.</dd>
+          <dt>Goals and objectives</dt><dd>What the project must achieve, written so success can be checked.</dd>
+          <dt>High-level requirements</dt><dd>The main functions, features and outcomes expected, before detailed design.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>SMART objectives</h3>
+      <div class="tiles">
+        <div class="tile"><span class="k">Specific</span><span class="v">States exactly what will be delivered.</span></div>
+        <div class="tile"><span class="k">Measurable</span><span class="v">Has a number or test that shows it is done.</span></div>
+        <div class="tile"><span class="k">Achievable</span><span class="v">Realistic with the time, money and people available.</span></div>
+        <div class="tile"><span class="k">Relevant</span><span class="v">Supports the reason the project exists.</span></div>
+        <div class="tile"><span class="k">Time-bound</span><span class="v">Has a date.</span></div>
+      </div>
+      <div class="gn" data-label="Exercise">
+        <div class="set-head"><div class="part-h">SMART or needs work?</div><button class="btn" type="button" id="smartReset">Reset</button></div>
+        <div id="smartSet"></div>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>Project charter <span class="tag">Model answer</span></h3>
+      <div class="doc">
+        <div class="doc-h"><span>Project charter</span><span>Brookfield Community Child Care · Rev 0</span></div>
+        <dl class="dl">
+          <dt>Project title</dt><dd class="ans"><p>Brookfield Child Care Centre</p></dd>
+          <dt>Sponsor</dt><dd class="ans"><p>Chair of the board, Brookfield Community Child Care</p></dd>
+          <dt>Project manager</dt><dd class="ans"><p>Dana Okafor, owner's project manager. Authority to approve changes up to $25,000.</p></dd>
+          <dt>Purpose and business case</dt><dd class="ans"><p>More than 300 children in Westbrook are waiting for a licensed space, and the operator's two centres are full. A provincial capital grant covers $2.6 million of the cost. The operator funds the rest from reserves and a loan.</p></dd>
+          <dt>Objectives</dt><dd class="ans"><ol style="margin:0;padding-left:20px"><li>Obtain the occupancy permit for an 88-space centre by 30 November 2027.</li><li>Keep the final project cost at or below $4.2 million.</li><li>Receive the child care licence by 15 December 2027 so the centre opens in January 2028.</li></ol></dd>
+          <dt>Success criteria</dt><dd class="ans"><p>Occupancy permit and licence issued on time. Final cost within budget. No lost-time injuries on site. Licensing inspection passed on the first visit.</p></dd>
+          <dt>Key deliverables</dt><dd class="ans"><p>Approved design and permits. Completed building and site work. Fenced outdoor play area. Commissioning records, as-built drawings and maintenance manuals.</p></dd>
+          <dt>Roles</dt><dd class="ans"><p>Sponsor approves the budget and any change over $25,000. Project manager runs the project day to day. Architect leads the design team. General contractor builds the work.</p></dd>
+          <dt>High-level timeline</dt><dd class="ans"><p>Design and approvals: November 2026 to March 2027. Construction: April to November 2027. Licensing and move-in: December 2027. Open: January 2028.</p></dd>
+          <dt>High-level budget</dt><dd class="ans"><p>$4.2 million total for design, approvals, construction and contingency.</p></dd>
+          <dt>Approval</dt><dd class="ans"><p>Signed by the sponsor following the board's resolution.</p></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 FEASIBILITY -->
+<section class="sheet" data-tab="feasibility" data-title="Feasibility" aria-labelledby="h-feas" hidden>
+  <div class="sheet-head"><div class="eyebrow">Sheet 03 of 08</div><h2 id="h-feas">Feasibility</h2></div>
+  <div class="sheet-body">
+    <div class="cols">
+      <div class="part">
+        <p class="prose">A feasibility study asks whether the project can be built, paid for, run and approved, and whether it should go ahead. For a construction project, check five dimensions and give each one a rating: feasible, feasible with conditions, or not feasible.</p>
+        <dl class="dl">
+          <dt>Technical</dt><dd>Can it be built on this site with available methods, equipment and trades? Ground conditions, constructability, utility servicing.</dd>
+          <dt>Financial</dt><dd>Is the money there, with enough contingency for the accuracy of the estimate? Does the benefit justify the cost?</dd>
+          <dt>Operational</dt><dd>Can the owner run the finished building? Staff, training, and fit with the organization's other operations.</dd>
+          <dt>Environmental</dt><dd>What is the effect on the site and surroundings, and what controls are needed? Natural features, erosion, waste, emissions.</dd>
+          <dt>Regulatory</dt><dd>Which approvals are needed and how long will they take? Zoning, building code, permits, licences.</dd>
+        </dl>
+      </div>
+      <figure>
+        <div class="sp-host" data-sfx="b"></div>
+        <figcaption>Site plan, schematic. The play area as first sketched extends 8 m into the regulated area.</figcaption>
+      </figure>
+    </div>
+
+    <div class="part">
+      <h3>Site report <span class="tag">Exercise</span></h3>
+      <p class="prose muted">Read the findings for each dimension and choose a rating. The recommendation below updates as you go.</p>
+      <div class="fgrid" id="feasGrid"></div>
+      <div class="decision" id="decision" data-state="none" aria-live="polite">
+        <span class="eyebrow">Recommendation</span>
+        <span class="word" id="decWord">Not rated yet</span>
+        <p id="decText">Rate all five dimensions to see the recommendation.</p>
+      </div>
+      <div class="btns"><button class="btn" type="button" id="feasReset">Clear ratings</button></div>
+    </div>
+
+    <div class="part">
+      <h3>The outcome</h3>
+      <dl class="dl">
+        <dt>Go</dt><dd>The project is feasible and fits the organization's objectives. Move into detailed planning.</dd>
+        <dt>Go with conditions</dt><dd>Proceed, but only once named conditions are met or managed. Each condition gets an owner and a date.</dd>
+        <dt>No-go</dt><dd>The project is not viable as defined. Money and people go to other work. A no-go is a valid result of a feasibility study.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- 04 STAKEHOLDERS -->
+<section class="sheet" data-tab="stakeholders" data-title="Stakeholders" aria-labelledby="h-stake" hidden>
+  <div class="sheet-head"><div class="eyebrow">Sheet 04 of 08</div><h2 id="h-stake">Stakeholders</h2></div>
+  <div class="sheet-body">
+    <div class="cols">
+      <div class="part">
+        <p class="prose">Stakeholders are people, groups or organizations that are affected by the project or can influence it. They differ in how much power they hold and how much they care about the outcome. Managing them well means meeting their needs while keeping the project on its objectives.</p>
+        <p class="prose">On a construction project they usually include the client, contractors, government agencies, the project team, suppliers and the public.</p>
+      </div>
+      <div class="part">
+        <h3>How to identify them</h3>
+        <dl class="dl">
+          <dt>Brainstorm</dt><dd>List everyone affected, with the project team and the sponsor.</dd>
+          <dt>Power/interest grid</dt><dd>Sort stakeholders by power over the project and interest in it to decide how much attention each needs.</dd>
+          <dt>Influence/impact grid</dt><dd>Compare how much each can change the outcome with how much the project affects them.</dd>
+          <dt>Stakeholder register</dt><dd>Record each stakeholder's role, interests, influence and engagement approach. Update it as the project moves.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>Power/interest grid <span class="tag">Exercise</span></h3>
+      <p class="prose muted">Select a stakeholder, then select a quadrant to place it. On a computer you can also drag. Then check your placement.</p>
+      <div class="tray" id="shTray"><span class="lbl">Stakeholders to place</span><div class="drop"></div></div>
+      <div class="sh-wrap">
+        <div class="sh-y" aria-hidden="true"><span>Low power</span><span>High power</span></div>
+        <div class="sh-grid" id="shGrid"></div>
+        <div class="sh-x" aria-hidden="true"><span>Low interest</span><span>High interest</span></div>
+      </div>
+      <div class="btns">
+        <button class="btn primary" type="button" id="shCheck">Check placement</button>
+        <button class="btn" type="button" id="shModel">Show model placement</button>
+        <button class="btn" type="button" id="shReset">Reset</button>
+        <span class="result" id="shResult" aria-live="polite"></span>
+      </div>
+      <ul class="whylist" id="shWhy"></ul>
+      <p class="prose muted" style="font-size:14.5px">Positions change over the project. The neighbours have little power most of the time, but they can object at the minor variance hearing. Licensing staff have little involvement during construction and become central near the end.</p>
+    </div>
+
+    <div class="part">
+      <h3>Stakeholder register</h3>
+      <div class="scroll">
+        <table class="tbl">
+          <thead><tr><th>Stakeholder</th><th>Role in project</th><th>Main interest</th><th>Influence</th><th>Engagement</th></tr></thead>
+          <tbody>
+            <tr><td>Operator board</td><td>Owner and sponsor</td><td>Opening date, cost, licence</td><td>High</td><td>Monthly board report. Project manager attends board meetings.</td></tr>
+            <tr><td>Town building department</td><td>Permits and inspections</td><td>Code compliance</td><td>High</td><td>Pre-application meeting. Inspections booked 48 hours ahead.</td></tr>
+            <tr><td>Brookfield Road neighbours</td><td>Live beside the site</td><td>Noise, traffic, trees</td><td>Low, high at the variance hearing</td><td>Letter before work starts. Site sign with a contact number.</td></tr>
+            <tr><td>Parents on the waitlist</td><td>Future users</td><td>Opening date</td><td>Low</td><td>Email update each quarter.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div class="part">
+        <h3>Engagement plan</h3>
+        <dl class="dl">
+          <dt>Frequency</dt><dd>Regular, detailed contact for high-power, high-interest stakeholders. Periodic summaries for the rest.</dd>
+          <dt>Channel</dt><dd>Meetings, email, reports, site signs or online dashboards, depending on what each group uses.</dd>
+          <dt>Content</dt><dd>Technical detail for specialists. Effects on people, cost and dates for everyone else.</dd>
+        </dl>
+      </div>
+      <div class="part">
+        <h3>Balancing expectations</h3>
+        <ul class="plain">
+          <li><b>Prioritize</b> the stakeholders whose needs are closest to the project objectives.</li>
+          <li><b>Negotiate</b> a workable middle where needs conflict.</li>
+          <li><b>Be transparent</b> about limits and trade-offs.</li>
+        </ul>
+        <p class="prose muted" style="font-size:14.5px">Example: the neighbours want no work before 8:00. The contractor wants 7:00 starts so concrete is placed before the afternoon heat. The agreement: 7:00 starts on pour days only, with two days' notice to the neighbours.</p>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>RACI chart <span class="tag">Exercise</span></h3>
+      <div class="keyrow">
+        <span><button class="rc" data-v="R" tabindex="-1" aria-hidden="true">R</button>Responsible: does the work</span>
+        <span><button class="rc" data-v="A" tabindex="-1" aria-hidden="true">A</button>Accountable: answers for it and signs off</span>
+        <span><button class="rc" data-v="C" tabindex="-1" aria-hidden="true">C</button>Consulted: gives input before</span>
+        <span><button class="rc" data-v="I" tabindex="-1" aria-hidden="true">I</button>Informed: told after</span>
+      </div>
+      <p class="prose muted">Select a cell to cycle through R, A, A/R, C and I. Each task needs exactly one A and at least one R. The first row is a worked example.</p>
+      <div class="scroll"><table class="tbl raci" id="raci"></table></div>
+      <div class="btns">
+        <button class="btn" type="button" id="raciModel">Show model answer</button>
+        <button class="btn" type="button" id="raciClear">Clear</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 SCOPE AND WBS -->
+<section class="sheet" data-tab="scope" data-title="Scope and WBS" aria-labelledby="h-scope" hidden>
+  <div class="sheet-head"><div class="eyebrow">Sheet 05 of 08</div><h2 id="h-scope">Scope and WBS</h2></div>
+  <div class="sheet-body">
+    <div class="part">
+      <p class="prose">Scope definition sets out what the project includes and what it does not. Clear limits keep stakeholders aligned and give you a basis for handling change requests. The key elements are the deliverables, the boundaries and the objectives.</p>
+    </div>
+
+    <div class="cols">
+      <div class="part">
+        <h3>Scope statement</h3>
+        <div class="doc">
+          <div class="doc-h"><span>Scope statement</span><span>Brookfield Child Care Centre</span></div>
+          <dl class="dl">
+            <dt>Goal</dt><dd>Deliver a licensed 88-space child care centre that the operator can open in January 2028.</dd>
+            <dt>Deliverables</dt><dd>Approved design and permits. A 610 m² one-storey building with site services. An 18-space parking lot. A fenced outdoor play area of at least 616 m² with fixed play structures. Commissioning records, as-built drawings and maintenance manuals.</dd>
+            <dt>In scope</dt><dd>Design, approvals and permits. All construction inside the property line. Fixed equipment such as kitchen equipment and built-in millwork. Data cabling inside the building. Landscaping inside the property line.</dd>
+            <dt>Out of scope</dt><dd>Furniture, toys and other loose equipment (bought by the operator). Computers and phones. Staff recruitment and training. Work on municipal roads and sidewalks.</dd>
+            <dt>Constraints</dt><dd>$4.2 million budget. Occupancy by 30 November 2027. No excavation in the regulated area. Work hours 7:00 to 19:00 under the town noise bylaw.</dd>
+            <dt>Acceptance criteria</dt><dd>Occupancy permit issued. All systems commissioned with signed reports. Deficiency list closed. Licensing pre-inspection passed.</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="part">
+        <div class="gn" data-label="Exercise">
+          <div class="set-head"><div class="part-h">In or out?</div><button class="btn" type="button" id="scopeReset">Reset</button></div>
+          <div id="scopeSet"></div>
+        </div>
+        <div class="gn" data-label="Scope creep">
+          <p>Midway through construction the operator asks the contractor to widen the sidewalk in front of the site. It is out of scope, so it goes through change control: a written change request, an estimate of cost and schedule impact, and a decision by the sponsor. Work added without that process is scope creep.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>Work breakdown structure</h3>
+      <div class="prose">
+        <p>The WBS breaks the total scope into smaller, manageable pieces. Level 1 is the whole project. Level 2 holds the major deliverables. Level 3 holds the work packages: pieces small enough to estimate, assign to one owner and track.</p>
+        <p>Two rules keep a WBS sound. The 100% rule: the children of any element add up to all of that element's work, with nothing missing and nothing extra. And the WBS stops at work packages. The activities needed to produce each work package are listed in the schedule (sheet 06), where they get durations and dependencies.</p>
+      </div>
+      <dl class="dl">
+        <dt>Resources</dt><dd>Shows which people, money and materials each piece of work needs.</dd>
+        <dt>Estimates</dt><dd>Small pieces are easier to estimate for time and cost than the whole.</dd>
+        <dt>Tracking</dt><dd>Gives clear deliverables to measure progress against.</dd>
+        <dt>Risk</dt><dd>Makes it easier to spot risks tied to specific parts of the work.</dd>
+        <dt>Communication</dt><dd>Gives everyone the same picture of what the project includes.</dd>
+      </dl>
+    </div>
+
+    <div class="part">
+      <h3>Brookfield WBS <span class="tag">Model answer</span></h3>
+      <div class="ans" id="wbsModel"></div>
+      <p class="prose muted" style="font-size:14.5px">A WBS can be shown as a tree, as an indented outline with codes, or as a table. A Gantt chart is built from the schedule activities that come from these work packages.</p>
+    </div>
+
+    <div class="gn" data-label="Exercise">
+      <div class="part-h">Where does each work package go?</div>
+      <p class="muted" style="font-size:14.5px">Choose the level 2 deliverable each work package belongs to.</p>
+      <div id="wbsSet"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 CRITICAL PATH -->
+<section class="sheet" data-tab="schedule" data-title="Critical path" aria-labelledby="h-cpm" hidden>
+  <div class="sheet-head"><div class="eyebrow">Sheet 06 of 08</div><h2 id="h-cpm">Critical path</h2></div>
+  <div class="sheet-body">
+    <div class="cols">
+      <div class="part">
+        <div class="prose">
+          <p>The critical path method (CPM) finds the longest chain of dependent activities in a schedule. That chain sets the shortest possible project duration, so any delay on it delays the finish. Activities off the critical path have float: time they can slip without moving the finish.</p>
+          <p class="muted" style="font-size:14.5px">In scheduling, CPM means critical path method. You may also see the letters used for construction project management in general.</p>
+        </div>
+      </div>
+      <div class="part">
+        <h3>Network diagrams</h3>
+        <dl class="dl">
+          <dt>Activity on node (AON)</dt><dd>Each activity is a box. Arrows show dependencies. Primavera P6 and Microsoft Project use this method, also called the precedence diagramming method. This sheet uses AON.</dd>
+          <dt>Activity on arrow (AOA)</dt><dd>Activities are arrows and the nodes are events. It often needs dummy activities to show dependencies and is rarely used today.</dd>
+          <dt>Dependencies</dt><dd>This network uses finish-to-start: the next activity starts when its predecessor finishes. Start-to-start, finish-to-finish and start-to-finish also exist.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="gn" data-label="Formulas">
+      <div class="formulas">
+        <div><code>ES = largest EF of predecessors</code><span>Early start. The first activity starts at 0.</span></div>
+        <div><code>EF = ES + duration</code><span>Early finish.</span></div>
+        <div><code>LF = smallest LS of successors</code><span>Late finish. The last activity's LF is the project finish.</span></div>
+        <div><code>LS = LF − duration</code><span>Late start.</span></div>
+        <div><code>Total float = LS − ES = LF − EF</code><span>How far it can slip without moving the project finish.</span></div>
+        <div><code>Free float = smallest ES of successors − EF</code><span>How far it can slip without delaying any successor.</span></div>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>Brookfield construction schedule <span class="tag">Interactive</span></h3>
+      <div class="cpm-bar">
+        <div class="btns">
+          <button class="btn primary" type="button" id="stepStart">Start step-through</button>
+          <button class="btn" type="button" id="stepBack">Back</button>
+          <button class="btn" type="button" id="stepNext">Next step</button>
+          <button class="btn" type="button" id="stepAll">Show all</button>
+        </div>
+        <span class="stepinfo" id="stepInfo"></span>
+      </div>
+      <div class="gn explain" data-label="Calculation" id="explain" aria-live="polite"></div>
+      <div class="netscroll"><svg class="net" id="net" role="img" aria-label="Activity on node network diagram for the Brookfield construction schedule"></svg></div>
+      <div class="legend-node">
+        <svg viewBox="0 0 150 92" aria-hidden="true">
+          <rect class="n-box" x="1" y="1" width="148" height="90"/>
+          <line class="n-div" x1="1" y1="24" x2="149" y2="24"/><line class="n-div" x1="1" y1="68" x2="149" y2="68"/>
+          <line class="n-div" x1="50" y1="1" x2="50" y2="24"/><line class="n-div" x1="100" y1="1" x2="100" y2="24"/>
+          <line class="n-div" x1="50" y1="68" x2="50" y2="91"/><line class="n-div" x1="100" y1="68" x2="100" y2="91"/>
+          <text class="lg-txt" x="25" y="16">ES</text><text class="lg-txt" x="75" y="16">Duration</text><text class="lg-txt" x="125" y="16">EF</text>
+          <text class="lg-txt" x="75" y="44">ID</text><text class="lg-txt" x="75" y="58">Activity</text>
+          <text class="lg-txt" x="25" y="83">LS</text><text class="lg-txt" x="75" y="83">Total float</text><text class="lg-txt" x="125" y="83">LF</text>
+        </svg>
+        <p class="muted" style="max-width:52ch">Durations are in working days. Day 0 is the start of construction, so an activity with EF 10 hands over to its successor at day 10. Some textbooks count from day 1 instead. The critical path comes out the same either way.</p>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>What if?</h3>
+      <p class="prose muted">Predict the new finish date before you select a scenario. You can also type your own durations in the table.</p>
+      <div class="scen" id="scen"></div>
+      <div class="finish" aria-live="polite">
+        <div><div class="eyebrow">Project finish</div><div class="big" id="finishBig"></div></div>
+        <div style="min-width:0"><div class="eyebrow">Critical path</div><div id="cpText" style="font-weight:600"></div></div>
+      </div>
+      <div class="scroll"><table class="tbl" id="cpmTable"></table></div>
+    </div>
+
+    <div class="part">
+      <h3>Gantt chart</h3>
+      <div class="g-legend"><span><i style="background:var(--critical)"></i>Critical activity</span><span><i style="background:var(--accent)"></i>Activity with float</span><span><i style="border:1px dashed var(--line-strong)"></i>Total float</span></div>
+      <div class="scroll" id="ganttHost"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 PERT -->
+<section class="sheet" data-tab="pert" data-title="PERT" aria-labelledby="h-pert" hidden>
+  <div class="sheet-head"><div class="eyebrow">Sheet 07 of 08</div><h2 id="h-pert">PERT</h2></div>
+  <div class="sheet-body">
+    <div class="cols">
+      <div class="part">
+        <div class="prose">
+          <p>The Program Evaluation and Review Technique (PERT) handles uncertain durations. Each activity gets three estimates, which are combined into a weighted average and a measure of spread. It is most useful where durations are hard to predict, such as excavation in poor ground or weather-dependent work.</p>
+          <p>Summing the critical path gives an expected project duration and a standard deviation. From those you can estimate the probability of finishing by a target date.</p>
+        </div>
+      </div>
+      <div class="gn" data-label="Formulas">
+        <div class="formulas" style="grid-template-columns:1fr">
+          <div><code>TE = (O + 4M + P) / 6</code><span>Expected duration. O optimistic, M most likely, P pessimistic.</span></div>
+          <div><code>σ = (P − O) / 6</code><span>Standard deviation of one activity.</span></div>
+          <div><code>Path σ = √(sum of σ² on the critical path)</code><span>Variances add, standard deviations do not.</span></div>
+          <div><code>Z = (target − path TE) / path σ</code><span>Look up Z in a normal table to get the probability.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>Critical path estimates <span class="tag">Interactive</span></h3>
+      <p class="prose muted">These are the eight critical activities from sheet 06. M matches the duration used in the schedule. Change any estimate to see the effect.</p>
+      <div class="scroll"><table class="tbl" id="pertTable"></table></div>
+    </div>
+
+    <div class="part">
+      <h3>Chance of finishing on time</h3>
+      <div class="btns"><label for="target" style="font-weight:600">Target finish (working days)</label><input type="number" id="target" min="1" max="400" value="150"></div>
+      <div class="pert-res" id="pertRes"></div>
+      <figure>
+        <svg class="curve" id="curve" viewBox="0 0 640 230" role="img" aria-label="Normal distribution of project duration with the area up to the target shaded"></svg>
+        <figcaption>Distribution of project duration. The shaded area is the probability of finishing by the target.</figcaption>
+      </figure>
+      <div class="gn" data-label="Limits">
+        <p>PERT assumes the critical path stays critical. Exterior walls (H) have only 5 days of float, so if they run long they can take over the critical path and the real risk is higher than the calculation shows. PERT also assumes activity durations are independent, which is not true when one cause, such as a wet spring, delays several activities at once.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 QUIZ -->
+<section class="sheet" data-tab="quiz" data-title="Quiz" aria-labelledby="h-quiz" hidden>
+  <div class="sheet-head"><div class="eyebrow">Sheet 08 of 08</div><h2 id="h-quiz">Check your understanding</h2></div>
+  <div class="sheet-body">
+    <div class="part">
+      <div class="set-head"><div class="score" id="score" aria-live="polite"></div><button class="btn" type="button" id="quizReset">Start again</button></div>
+      <div id="quizSet"></div>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<script>
+(function(){
+'use strict';
+const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const store = {
+  get(k){ try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v){ try { window.localStorage.setItem(k, v); } catch (e) {} }
+};
+function el(tag, attrs, ...kids){
+  const e = document.createElement(tag);
+  if (attrs) for (const k in attrs){
+    const v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k === 'html') e.innerHTML = v;
+    else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  kids.flat().forEach(c => { if (c != null) e.append(c.nodeType ? c : document.createTextNode(String(c))); });
+  return e;
+}
+
+/* ---------- Tabs ---------- */
+const TABS = [
+  ['brief','00','Brief'],['foundations','01','Foundations'],['initiation','02','Initiation'],
+  ['feasibility','03','Feasibility'],['stakeholders','04','Stakeholders'],['scope','05','Scope and WBS'],
+  ['schedule','06','Critical path'],['pert','07','PERT'],['quiz','08','Quiz']
+];
+const tabsEl = $('#tabs');
+TABS.forEach(([id, n, label]) => {
+  const b = el('button', {class:'tab', type:'button', role:'tab', 'data-tab':id, 'aria-controls':'sheet-'+id, id:'tab-'+id},
+    el('span', {class:'n'}, n), label);
+  b.addEventListener('click', () => showTab(id, true));
+  tabsEl.append(b);
+});
+tabsEl.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const ids = TABS.map(t => t[0]);
+  const cur = ids.indexOf(document.activeElement && document.activeElement.dataset.tab);
+  if (cur < 0) return;
+  const next = ids[(cur + (e.key === 'ArrowRight' ? 1 : ids.length - 1)) % ids.length];
+  showTab(next, false); $('#tab-' + next).focus(); e.preventDefault();
+});
+$$('.sheet').forEach((s, i) => {
+  const id = s.dataset.tab; s.id = 'sheet-' + id; s.setAttribute('role', 'tabpanel');
+  const prev = TABS[i - 1], next = TABS[i + 1];
+  const foot = el('footer', {class:'sheet-foot'},
+    el('div', {class:'tb'},
+      el('div', null, el('span', null, 'Project'), el('b', null, 'Brookfield Child Care Centre')),
+      el('div', null, el('span', null, 'Lesson'), el('b', null, '1 · Foundations')),
+      el('div', null, el('span', null, 'Sheet'), el('b', null, TABS[i][1] + ' of 08 · ' + s.dataset.title))),
+    el('div', {class:'pager'},
+      prev ? el('button', {class:'btn', type:'button', onclick: () => showTab(prev[0], true)}, '← ' + prev[2]) : null,
+      next ? el('button', {class:'btn primary', type:'button', onclick: () => showTab(next[0], true)}, next[2] + ' →') : null));
+  s.append(foot);
+});
+function showTab(id, scroll){
+  if (!TABS.some(t => t[0] === id)) id = 'brief';
+  $$('.sheet').forEach(s => { s.hidden = s.dataset.tab !== id; });
+  $$('.tab').forEach(t => { const on = t.dataset.tab === id; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+  try { history.replaceState(null, '', '#' + id); } catch (e) {}
+  store.set('bf-tab', id);
+  const active = $('#tab-' + id);
+  if (active) tabsEl.scrollLeft = Math.max(0, active.offsetLeft - 24);
+  if (scroll){
+    const top = $('.tabs-band').getBoundingClientRect().top + window.scrollY;
+    if (window.scrollY > top) window.scrollTo({top: top, behavior: reduceMotion ? 'auto' : 'smooth'});
+  }
+}
+
+/* ---------- Hide answers ---------- */
+let classMode = store.get('bf-classmode') === '1';
+const toggle = $('#classToggle');
+function applyClassMode(){
+  toggle.setAttribute('aria-pressed', String(classMode));
+  $$('.ans').forEach(a => {
+    a.classList.toggle('covered', classMode);
+    if (classMode){ a.tabIndex = 0; a.setAttribute('role', 'button'); a.setAttribute('aria-label', 'Hidden answer. Select to reveal.'); }
+    else uncover(a);
+  });
+}
+function uncover(a){ a.classList.remove('covered'); a.removeAttribute('tabindex'); a.removeAttribute('role'); a.removeAttribute('aria-label'); }
+toggle.addEventListener('click', () => { classMode = !classMode; store.set('bf-classmode', classMode ? '1' : '0'); applyClassMode(); });
+document.addEventListener('click', e => { const a = e.target.closest('.ans.covered'); if (a){ e.preventDefault(); uncover(a); } });
+document.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('covered')){ e.preventDefault(); uncover(e.target); }
+});
+
+/* ---------- Reusable exercises ---------- */
+function mcqSet(host, items, defaultOpts, onChange, numbered){
+  function render(){
+    host.innerHTML = '';
+    items.forEach((it, i) => {
+      const opts = it.opts || defaultOpts;
+      const card = el('div', {class:'q'});
+      card.append(el('p', {class:'q-text'}, numbered ? el('span', {class:'q-n'}, 'Q' + (i + 1)) : null, it.q));
+      const row = el('div', {class:'opts', role:'group', 'aria-label':'Answer options'});
+      const fb = el('p', {class:'fb', 'aria-live':'polite'}); fb.hidden = true;
+      opts.forEach((o, j) => {
+        const b = el('button', {class:'opt', type:'button'}, o);
+        b.addEventListener('click', () => {
+          if (card.dataset.done) return;
+          const right = j === it.a;
+          card.dataset.done = right ? 'right' : 'wrong';
+          $$('.opt', row).forEach((x, k) => { x.disabled = true; if (k === it.a) x.classList.add('right'); });
+          if (!right) b.classList.add('wrong');
+          fb.innerHTML = '';
+          fb.append(el('strong', null, right ? 'Correct. ' : 'Not quite. '), it.why);
+          fb.className = 'fb ' + (right ? 'fb-right' : 'fb-wrong');
+          fb.hidden = false;
+          if (onChange) onChange();
+        });
+        row.append(b);
+      });
+      card.append(row, fb);
+      host.append(card);
+    });
+    if (onChange) onChange();
+  }
+  render();
+  return render;
+}
+function matchSet(host, items, options, prefix){
+  host.innerHTML = '';
+  const rows = items.map((it, i) => {
+    const sel = el('select', {id: prefix + '-' + i, 'aria-label': it[0]});
+    sel.append(el('option', {value:''}, 'Choose…'));
+    options.forEach((o, k) => sel.append(el('option', {value: String(k)}, o)));
+    const mk = el('span', {class:'mk', 'aria-hidden':'true'});
+    const row = el('div', {class:'mrow'}, el('span', {class:'mtext'}, it[0]), sel, mk);
+    sel.addEventListener('change', () => { row.classList.remove('right', 'wrong'); mk.textContent = ''; });
+    host.append(row);
+    return {row, sel, mk, a: it[1]};
+  });
+  const res = el('p', {class:'result', 'aria-live':'polite'});
+  function check(){
+    let right = 0, done = 0;
+    rows.forEach(r => {
+      r.row.classList.remove('right', 'wrong');
+      if (r.sel.value === ''){ r.mk.textContent = ''; return; }
+      done++;
+      const ok = Number(r.sel.value) === r.a;
+      if (ok) right++;
+      r.row.classList.add(ok ? 'right' : 'wrong');
+      r.mk.textContent = ok ? '✓' : '✗';
+    });
+    res.textContent = right + ' of ' + rows.length + ' correct' + (done < rows.length ? ', ' + (rows.length - done) + ' not answered.' : '.');
+  }
+  host.append(el('div', {class:'btns', style:'margin-top:12px'},
+    el('button', {class:'btn primary', type:'button', onclick: check}, 'Check'),
+    el('button', {class:'btn', type:'button', onclick: () => { rows.forEach(r => r.sel.value = String(r.a)); check(); }}, 'Show answers'),
+    el('button', {class:'btn', type:'button', onclick: () => { rows.forEach(r => { r.sel.value = ''; r.row.classList.remove('right','wrong'); r.mk.textContent = ''; }); res.textContent = ''; }}, 'Clear'),
+    res));
+}
+
+/* ---------- 01 Foundations ---------- */
+const PHASES = ['Initiation','Planning','Execution','Monitoring and control','Closure'];
+matchSet($('#phaseSet'), [
+  ['Prepare the project charter', 0],
+  ['Make the go or no-go decision after the feasibility study', 0],
+  ['Build the schedule and set the budget baseline', 1],
+  ['Decide how the trade packages will be tendered', 1],
+  ['Pour the footings and foundation walls', 2],
+  ['Compare actual cost with the budget each month and report variances', 3],
+  ['Review a change request for two extra storage rooms', 3],
+  ['Final inspections, occupancy permit and handover to the owner', 4],
+  ['Record lessons learned and close out contracts', 4]
+], PHASES, 'ph');
+
+const ROLES = ['Project manager','Construction manager','Engineer','Architect','Contractor or subcontractor'];
+const resetRoles = mcqSet($('#roleSet'), [
+  {q:'The owner asks whether opening can move up by one month. Someone has to weigh schedule, cost and risk and give the owner an answer.', a:0, why:'The project manager owns the overall schedule, budget and risk picture and is the owner\'s main contact.'},
+  {q:'Two trades both want the north side of the site on Monday morning, and the crane is booked for only one of them.', a:1, why:'Day-to-day coordination of crews, equipment and site access belongs to the construction manager.'},
+  {q:'A field test shows the soil can carry less load than the foundation design assumed.', a:2, why:'The geotechnical and structural engineers assess the new data and revise the footing design.'},
+  {q:'The operator wants more daylight in the playrooms without changing the building footprint.', a:3, why:'Layout, windows and how the space looks and works are design decisions led by the architect.'},
+  {q:'The drywall crew needs two more workers and another delivery of board next week to hold its dates.', a:4, why:'Contractors and subcontractors manage their own labour, materials and tools to deliver their scope.'},
+  {q:'Before roof work starts, someone checks that guardrails and fall protection are in place and runs the morning safety talk.', a:1, why:'Site safety and daily supervision are part of the construction manager\'s role. The project manager makes sure a safety program exists and is followed.'}
+], ROLES);
+$('#rolesReset').addEventListener('click', () => resetRoles());
+
+/* ---------- 02 Initiation ---------- */
+const resetSmart = mcqSet($('#smartSet'), [
+  {q:'"Build a good child care centre as quickly as possible."', a:1, why:'"Good" and "quickly" cannot be measured, and there is no date. A SMART version names the capacity, the permit and a deadline.'},
+  {q:'"Obtain the occupancy permit for an 88-space child care centre by 30 November 2027."', a:0, why:'It names the deliverable and the test (occupancy permit), it is realistic for the schedule, it serves the project purpose, and it has a date.'},
+  {q:'"Complete construction of the centre in six weeks."', a:1, why:'Not achievable. Foundations, structure, envelope and services for a 610 m² building take months. The baseline schedule is 140 working days.'},
+  {q:'"Make the building more sustainable."', a:1, why:'Not specific or measurable and has no date. A better version sets a modelled energy target and the date it must be confirmed in design.'},
+  {q:'"Receive the child care licence for 88 spaces by 15 December 2027 so the centre can open in January 2028."', a:0, why:'Specific, measurable (licence issued for 88 spaces), achievable after a November occupancy permit, relevant to opening, and dated.'},
+  {q:'"Add a rooftop swimming pool by July 2027."', a:1, why:'Specific and dated, but not relevant to the purpose of a child care centre, and outside the budget.'}
+], ['SMART','Needs work']);
+$('#smartReset').addEventListener('click', () => resetSmart());
+
+/* ---------- Site plan ---------- */
+function sitePlan(sfx){
+  const trees = Array.from({length:9}, (_, k) => '<circle class="sp-tree" cx="618" cy="' + (162 + k * 30) + '" r="9"/>').join('');
+  let ticks = '';
+  for (let k = 0; k <= 9; k++){ const x = (330 + k * 25.78).toFixed(1); ticks += '<line class="sp-line" x1="'+x+'" y1="332" x2="'+x+'" y2="352"/><line class="sp-line" x1="'+x+'" y1="400" x2="'+x+'" y2="420"/>'; }
+  return '<svg class="siteplan" viewBox="0 0 700 500" role="img" aria-label="Site plan: 100 by 60 metre lot on Brookfield Road. The building sits at the west side, parking at the south, the play area at the north extends 8 metres into the regulated area beside the creek, and nine trees line the east boundary.">' +
+    '<defs><pattern id="hatch-' + sfx + '" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="sp-hatch" x1="0" y1="0" x2="0" y2="9"/></pattern></defs>' +
+    '<path class="sp-creek" d="M20 46 C 90 30, 150 60, 220 46 S 360 30, 430 46 S 570 60, 680 42"/>' +
+    '<text class="sp-text" x="24" y="28">Creek</text>' +
+    '<rect class="sp-play" x="330" y="84" width="168" height="144"/>' +
+    '<rect class="sp-bldg" x="100" y="200" width="183" height="120"/>' +
+    '<rect class="sp-park" x="330" y="332" width="232" height="88"/>' + ticks +
+    '<rect class="sp-park" x="340" y="420" width="34" height="20"/>' +
+    trees +
+    '<rect x="40" y="70" width="600" height="72" fill="url(#hatch-' + sfx + ')"/>' +
+    '<line class="sp-reg-edge" x1="40" y1="142" x2="640" y2="142"/>' +
+    '<rect class="sp-lot" x="40" y="70" width="600" height="360"/>' +
+    '<rect class="sp-road" x="0" y="440" width="700" height="34"/><line class="sp-cl" x1="0" y1="457" x2="700" y2="457"/>' +
+    '<text class="sp-text" x="350" y="462" text-anchor="middle">Brookfield Road</text>' +
+    '<text class="sp-text" x="52" y="96">Conservation authority regulated area</text>' +
+    '<text class="sp-small" x="52" y="112">Rear 12 m of the lot</text>' +
+    '<text class="sp-bold" x="191.5" y="256" text-anchor="middle">Child care centre</text>' +
+    '<text class="sp-small" x="191.5" y="274" text-anchor="middle">610 m², one storey</text>' +
+    '<text class="sp-text" x="414" y="174" text-anchor="middle">Outdoor play area</text>' +
+    '<text class="sp-small" x="414" y="190" text-anchor="middle">672 m², fenced</text>' +
+    '<text class="sp-text" x="446" y="381" text-anchor="middle">Parking, 18 spaces</text>' +
+    '<text class="sp-small" x="604" y="152" text-anchor="end">9 mature trees</text>' +
+    '<text class="sp-small" x="52" y="420">Lot 100 m × 60 m (0.6 ha)</text>' +
+    '<line class="sp-line" x1="498" y1="84" x2="522" y2="84"/><line class="sp-line" x1="512" y1="84" x2="512" y2="142"/>' +
+    '<line class="sp-line" x1="507" y1="89" x2="517" y2="79"/><line class="sp-line" x1="507" y1="147" x2="517" y2="137"/>' +
+    '<text class="sp-text" x="520" y="118">8 m</text>' +
+    '<circle class="sp-empty" cx="672" cy="104" r="13"/><path class="sp-fill" d="M672 92 L665 112 L672 107 L679 112 Z"/>' +
+    '<text class="sp-bold" x="672" y="84" text-anchor="middle">N</text>' +
+    '<rect class="sp-fill" x="40" y="480" width="60" height="6"/><rect class="sp-empty" x="100" y="480" width="60" height="6"/>' +
+    '<text class="sp-small" x="40" y="498" text-anchor="middle">0</text><text class="sp-small" x="100" y="498" text-anchor="middle">10</text><text class="sp-small" x="166" y="498" text-anchor="middle">20 m</text>' +
+    '</svg>';
+}
+$$('.sp-host').forEach(h => { h.innerHTML = sitePlan(h.dataset.sfx); });
+
+/* ---------- 03 Feasibility ---------- */
+const FEAS = [
+  {k:'tech', t:'Technical', ask:'Can it be built here?', facts:[
+    'Borehole logs show silty clay with groundwater 1.2 m below grade. Footings go down to 1.5 m.',
+    'Local excavation contractors have dewatered similar sites in Westbrook.',
+    'Steel erectors, masons and mechanical trades are available within 50 km.'],
+    m:'cond', note:'The groundwater can be handled with dewatering during excavation and a perimeter drain, and the geotechnical engineer must confirm the footing design. It adds cost and schedule risk but does not stop the project.', c:'dewatering plan and footing design confirmed by the geotechnical engineer'},
+  {k:'fin', t:'Financial', ask:'Is the money there?', facts:[
+    'Funding: $2.6 million provincial capital grant plus $1.6 million from operator reserves and a loan, $4.2 million in total.',
+    'Design, permits and fees: $0.38 million. Construction (Class C estimate, accuracy about ±15%): $3.58 million. Groundwater works: $0.12 million.',
+    'That leaves $0.12 million of contingency, about 3% of construction cost.'],
+    m:'cond', note:'Three per cent is thin for an estimate at this stage. Before tender, cut about $0.15 million through value engineering (simpler roof, standard window sizes) or secure more funding, so contingency reaches 7 to 10%.', c:'contingency raised to 7 to 10% before tender'},
+  {k:'op', t:'Operational', ask:'Can the owner run it?', facts:[
+    'The operator runs two licensed centres with no outstanding licensing issues.',
+    'The new centre needs about 14 registered early childhood educators (RECEs) and a supervisor.',
+    'Both existing centres currently have RECE vacancies.'],
+    m:'cond', note:'The operator knows how to run a centre. Staffing is the risk: without enough RECEs to meet staff-to-child ratios, a finished building cannot open. Start recruiting at least six months before opening.', c:'recruitment starts six months before opening'},
+  {k:'env', t:'Environmental', ask:'What is the effect on the site?', facts:[
+    'The rear 12 m of the lot is in the conservation authority regulated area beside the creek.',
+    'The building is outside it. The play area as sketched extends 8 m into it.',
+    'Nine mature trees stand along the east property line.'],
+    m:'cond', note:'Shift the play area south, out of the regulated area, or apply for a conservation authority permit, which adds time. Protect the boundary trees with hoarding and install erosion and sediment controls during earthworks. Licensing needs at least 7 m² of outdoor play space per child (616 m²), so check the shifted play area still meets that.', c:'play area moved out of the regulated area, tree protection in place'},
+  {k:'reg', t:'Regulatory', ask:'Can it be approved in time?', facts:[
+    'Zoning permits a child care centre on this lot.',
+    'The bylaw requires 22 parking spaces and the site plan fits 18, so a minor variance from the Committee of Adjustment is needed. This usually takes 2 to 3 months.',
+    'Site plan approval, a building permit and a child care licence from the Ministry of Education are also required.'],
+    m:'cond', note:'Apply for the minor variance now, because the building permit depends on it. Meet licensing staff before the design is frozen to confirm room sizes and play space.', c:'minor variance application filed now'}
+];
+const RATE = [['yes','Feasible'],['cond','Feasible with conditions'],['no','Not feasible']];
+const RATE_LABEL = {yes:'Feasible', cond:'Feasible with conditions', no:'Not feasible'};
+const feas = {};
+function renderFeas(){
+  const grid = $('#feasGrid'); grid.innerHTML = '';
+  FEAS.forEach(f => {
+    const seg = el('div', {class:'seg', role:'group', 'aria-label':'Rating for ' + f.t});
+    RATE.forEach(([v, label]) => {
+      const b = el('button', {type:'button', 'data-v':v, 'aria-pressed': String(feas[f.k] === v)}, label);
+      b.addEventListener('click', () => { feas[f.k] = feas[f.k] === v ? null : v; renderFeas(); updateDecision(); });
+      seg.append(b);
+    });
+    grid.append(el('div', {class:'fcard'},
+      el('h4', null, f.t), el('p', {class:'ask'}, f.ask),
+      el('ul', null, f.facts.map(x => el('li', null, x))),
+      seg,
+      el('div', {class:'ans model'}, el('p', null, el('b', null, 'Suggested rating: ' + RATE_LABEL[f.m] + '. '), f.note))));
+  });
+  applyClassMode();
+}
+function updateDecision(){
+  const box = $('#decision'), word = $('#decWord'), text = $('#decText');
+  const rated = FEAS.filter(f => feas[f.k]);
+  if (rated.length < FEAS.length){
+    box.dataset.state = 'none'; word.textContent = rated.length ? rated.length + ' of 5 rated' : 'Not rated yet';
+    text.textContent = 'Rate all five dimensions to see the recommendation.'; return;
+  }
+  const no = FEAS.filter(f => feas[f.k] === 'no'), cond = FEAS.filter(f => feas[f.k] === 'cond');
+  if (no.length){
+    box.dataset.state = 'no'; word.textContent = 'No-go as scoped';
+    text.textContent = 'Not feasible: ' + no.map(f => f.t.toLowerCase()).join(', ') + '. Before stopping, ask whether a change to scope, budget or schedule would fix it.';
+  } else if (cond.length){
+    box.dataset.state = 'cond'; word.textContent = 'Go with conditions';
+    text.textContent = 'Proceed once these are resolved: ' + cond.map(f => f.c).join('; ') + '.';
+  } else {
+    box.dataset.state = 'go'; word.textContent = 'Go';
+    text.textContent = 'All five dimensions are feasible. Move into detailed planning.';
+  }
+}
+$('#feasReset').addEventListener('click', () => { FEAS.forEach(f => feas[f.k] = null); renderFeas(); updateDecision(); });
+
+/* ---------- 04 Stakeholders ---------- */
+const QUADS = {
+  ks:{n:'Keep satisfied', s:'High power, low interest', e:'Consult early on their requirements. Short updates at milestones.'},
+  mc:{n:'Manage closely', s:'High power, high interest', e:'Involve in key decisions. Regular meetings and full reports.'},
+  mo:{n:'Monitor', s:'Low power, low interest', e:'General notices. Watch for changes in their position.'},
+  ki:{n:'Keep informed', s:'Low power, high interest', e:'Regular updates: newsletters, site signs, a named contact.'}
+};
+const SH = [
+  {id:'owner', n:'Operator board (owner)', q:'mc', w:'Funds and approves the project and will run the centre.'},
+  {id:'funder', n:'Capital grant funder', q:'mc', w:'Releases grant money at milestones and can hold payments, so it follows progress closely.'},
+  {id:'gc', n:'General contractor', q:'mc', w:'Controls how the work is done every day and has a direct stake in cost and schedule.'},
+  {id:'cbo', n:'Town building department', q:'ks', w:'Issues the building and occupancy permits. Its interest is limited to code compliance and inspections.'},
+  {id:'cofa', n:'Committee of Adjustment', q:'ks', w:'Decides the parking variance. Decisive at one point, otherwise not involved.'},
+  {id:'ca', n:'Conservation authority', q:'ks', w:'Can refuse work in the regulated area. Interested only in the floodplain part of the site.'},
+  {id:'lic', n:'Ministry child care licensing', q:'ks', w:'The centre cannot open without a licence. Interest rises near the end of construction.'},
+  {id:'neigh', n:'Brookfield Road neighbours', q:'ki', w:'Care about noise, traffic and trees. Little formal power, except at the minor variance hearing.'},
+  {id:'parents', n:'Parents on the waitlist', q:'ki', w:'Care a lot about the opening date but have little say in how the project runs.'},
+  {id:'subs', n:'Subcontractors', q:'ki', w:'Need clear dates and site access to plan their crews. Each controls only its own scope.'},
+  {id:'supp', n:'Material suppliers', q:'mo', w:'Interested mainly in their own orders and payment. Watch for delivery risk.'},
+  {id:'media', n:'Local news outlet', q:'mo', w:'Little interest unless something goes wrong. Keep a short project fact sheet ready.'}
+];
+const place = {}; let selected = null; let checked = false;
+SH.forEach(s => place[s.id] = null);
+const shGrid = $('#shGrid');
+['ks','mc','mo','ki'].forEach(q => {
+  const quad = el('div', {class:'quad', 'data-q':q, tabindex:'0', role:'button', 'aria-label':'Place selected stakeholder in ' + QUADS[q].n},
+    el('div', {class:'qh'}, el('b', null, QUADS[q].n), el('span', null, QUADS[q].s + '. ' + QUADS[q].e)),
+    el('div', {class:'drop'}));
+  quad.addEventListener('click', e => { if (e.target.closest('.chip')) return; moveTo(q); });
+  quad.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === quad){ e.preventDefault(); moveTo(q); } });
+  quad.addEventListener('dragover', e => { e.preventDefault(); quad.classList.add('over'); });
+  quad.addEventListener('dragleave', () => quad.classList.remove('over'));
+  quad.addEventListener('drop', e => { e.preventDefault(); quad.classList.remove('over'); let id = null; try { id = e.dataTransfer.getData('text/plain'); } catch (_) {} if (id) { selected = id; moveTo(q); } });
+  shGrid.append(quad);
+});
+const tray = $('#shTray');
+tray.addEventListener('click', e => { if (!e.target.closest('.chip') && selected) moveTo(null); });
+tray.addEventListener('dragover', e => e.preventDefault());
+tray.addEventListener('drop', e => { e.preventDefault(); let id = null; try { id = e.dataTransfer.getData('text/plain'); } catch (_) {} if (id){ selected = id; moveTo(null); } });
+function moveTo(q){
+  if (!selected) return;
+  const id = selected; place[id] = q; selected = null; checked = false; $('#shWhy').innerHTML = ''; $('#shResult').textContent = '';
+  renderSH(id);
+}
+function renderSH(focusId){
+  $$('.drop', tray).concat($$('.quad .drop', shGrid)).forEach(d => d.innerHTML = '');
+  SH.forEach(s => {
+    const q = place[s.id];
+    const box = q ? $('.quad[data-q="' + q + '"] .drop', shGrid) : $('.drop', tray);
+    const chip = el('button', {class:'chip', type:'button', draggable:'true', 'data-id':s.id, 'aria-pressed':String(selected === s.id)}, s.n);
+    if (selected === s.id) chip.classList.add('sel');
+    if (checked && q) chip.classList.add(q === s.q ? 'right' : 'wrong');
+    chip.addEventListener('click', e => { e.stopPropagation(); selected = selected === s.id ? null : s.id; renderSH(s.id); });
+    chip.addEventListener('dragstart', e => { try { e.dataTransfer.setData('text/plain', s.id); e.dataTransfer.effectAllowed = 'move'; } catch (_) {} });
+    box.append(chip);
+  });
+  shGrid.classList.toggle('picking', !!selected);
+  if (focusId){ const c = $('.chip[data-id="' + focusId + '"]'); if (c) c.focus({preventScroll:true}); }
+}
+function checkSH(){
+  checked = true; selected = null; renderSH();
+  const placed = SH.filter(s => place[s.id]);
+  const right = placed.filter(s => place[s.id] === s.q).length;
+  $('#shResult').textContent = right + ' of ' + SH.length + ' placed correctly' + (placed.length < SH.length ? ', ' + (SH.length - placed.length) + ' not placed.' : '.');
+  const ul = $('#shWhy'); ul.innerHTML = '';
+  SH.forEach(s => {
+    const ok = place[s.id] === s.q;
+    ul.append(el('li', null, el('span', {class: ok ? 'ok' : 'no', 'aria-label': ok ? 'Correct' : 'Check'}, ok ? '✓' : '✗'),
+      el('span', null, el('b', null, s.n + ': ' + QUADS[s.q].n + '. '), s.w)));
+  });
+}
+$('#shCheck').addEventListener('click', checkSH);
+$('#shModel').addEventListener('click', () => { SH.forEach(s => place[s.id] = s.q); checkSH(); });
+$('#shReset').addEventListener('click', () => { SH.forEach(s => place[s.id] = null); selected = null; checked = false; $('#shWhy').innerHTML = ''; $('#shResult').textContent = ''; renderSH(); });
+
+/* RACI */
+const RACI_ROLES = ['Owner','Project manager','Architect','General contractor','Structural engineer'];
+const RACI_TASKS = [
+  {t:'Apply for the parking minor variance', m:['A','R','C','','']},
+  {t:'Approve the baseline schedule', m:['A','R','I','C','']},
+  {t:'Pour footings and foundation walls', m:['I','I','','A/R','C']},
+  {t:'Approve a change order over $25,000', m:['A','R','C','C','']},
+  {t:'Hand over as-built drawings and maintenance manuals', m:['I','A','C','R','']}
+];
+const CYCLE = ['','R','A','A/R','C','I'];
+let raci = RACI_TASKS.map((t, i) => i === 0 ? t.m.slice() : ['','','','','']);
+function raciStatus(row){
+  if (row.every(v => v === '')) return ['idle','Not started'];
+  const a = row.filter(v => v === 'A' || v === 'A/R').length;
+  const r = row.filter(v => v === 'R' || v === 'A/R').length;
+  if (a === 0) return ['no','Needs one A'];
+  if (a > 1) return ['no','Only one A allowed'];
+  if (r === 0) return ['no','Needs an R'];
+  return ['ok','Valid'];
+}
+function renderRaci(){
+  const t = $('#raci'); t.innerHTML = '';
+  t.append(el('thead', null, el('tr', null, el('th', null, 'Task'), RACI_ROLES.map(r => el('th', null, r)), el('th', null, 'Check'))));
+  const tb = el('tbody');
+  RACI_TASKS.forEach((task, i) => {
+    const st = raciStatus(raci[i]);
+    tb.append(el('tr', null,
+      el('td', null, task.t, i === 0 ? el('div', {class:'muted', style:'font-size:12.5px'}, 'Worked example') : null),
+      RACI_ROLES.map((role, j) => {
+        const v = raci[i][j];
+        const b = el('button', {class:'rc', type:'button', 'data-v':v, id:'raci-' + i + '-' + j, 'aria-label': task.t + ', ' + role + ': ' + (v || 'blank')}, v);
+        b.addEventListener('click', () => { raci[i][j] = CYCLE[(CYCLE.indexOf(raci[i][j]) + 1) % CYCLE.length]; renderRaci(); $('#raci-' + i + '-' + j).focus(); });
+        return el('td', null, b);
+      }),
+      el('td', null, el('span', {class:'pill ' + st[0]}, st[1]))));
+  });
+  t.append(tb);
+}
+$('#raciModel').addEventListener('click', () => { raci = RACI_TASKS.map(t => t.m.slice()); renderRaci(); });
+$('#raciClear').addEventListener('click', () => { raci = RACI_TASKS.map(() => ['','','','','']); renderRaci(); });
+
+/* ---------- 05 Scope and WBS ---------- */
+const resetScope = mcqSet($('#scopeSet'), [
+  {q:'Data cabling inside the walls', a:0, why:'The scope statement includes data cabling inside the building.'},
+  {q:'Laptops and tablets for staff', a:1, why:'Computers and phones are excluded. The operator buys them.'},
+  {q:'Fixed play structures in the outdoor play area', a:0, why:'Listed as a deliverable with the fenced play area.'},
+  {q:'Cribs, children\'s tables and toys', a:1, why:'Furniture, toys and loose equipment are bought by the operator.'},
+  {q:'Widening the sidewalk along Brookfield Road', a:1, why:'Work on municipal roads and sidewalks is out of scope.'},
+  {q:'Sod and planting inside the property line', a:0, why:'Landscaping inside the property line is in scope.'},
+  {q:'Recruiting early childhood educators', a:1, why:'Staff recruitment and training are excluded.'},
+  {q:'Kitchen exhaust hood', a:0, why:'Fixed kitchen equipment is in scope.'}
+], ['In scope','Out of scope']);
+$('#scopeReset').addEventListener('click', () => resetScope());
+
+const WBS = [
+  ['1.1','Project management',['Plans and progress reports','Contract administration','Health and safety program']],
+  ['1.2','Design and approvals',['Architectural and engineering design','Minor variance and site plan approval','Building permit']],
+  ['1.3','Site work',['Clearing and grading','Underground services','Paving and parking']],
+  ['1.4','Foundations',['Excavation and dewatering','Footings and foundation walls','Slab on grade']],
+  ['1.5','Structure',['Structural steel','Roof deck']],
+  ['1.6','Building envelope',['Exterior walls','Windows and doors','Roofing']],
+  ['1.7','Mechanical and electrical',['Plumbing','Heating, ventilation and air conditioning','Electrical and fire alarm']],
+  ['1.8','Interior',['Partitions and drywall','Flooring','Millwork and kitchen']],
+  ['1.9','Outdoor play area',['Grading and safety surfacing','Fixed play structures','Fencing and landscaping']],
+  ['1.10','Commissioning and handover',['Systems commissioning','Inspections and occupancy permit','As-built drawings and manuals']]
+];
+const wbsHost = $('#wbsModel');
+wbsHost.append(el('div', {class:'wbs'},
+  el('div', {class:'wbs-root'}, el('span', {class:'c'}, '1'), 'Brookfield Child Care Centre'),
+  el('div', {class:'wbs-grid'}, WBS.map(([c, n, wp]) => el('div', {class:'wbs-l2'},
+    el('div', null, el('span', {class:'c'}, c), n),
+    el('ul', null, wp.map((w, k) => el('li', null, el('span', {class:'c'}, c + '.' + (k + 1)), w))))))));
+const L2 = WBS.map(w => w[1]);
+matchSet($('#wbsSet'), [
+  ['Roofing', 5], ['Roof deck', 4], ['Underground services', 2], ['Electrical and fire alarm', 6],
+  ['Fixed play structures', 8], ['Building permit', 1], ['Slab on grade', 3], ['Contract administration', 0],
+  ['Millwork and kitchen', 7], ['Systems commissioning', 9], ['Windows and doors', 5], ['Paving and parking', 2]
+], L2, 'wbs');
+
+/* ---------- 06 Critical path ---------- */
+const ACTS = [
+  {id:'A', name:'Site clearing and grading', s:'Site clearing', d:10, pre:[], pos:[0,1]},
+  {id:'B', name:'Underground services', s:'Site services', d:15, pre:['A'], pos:[1,0]},
+  {id:'C', name:'Excavation and dewatering', s:'Excavation', d:12, pre:['A'], pos:[1,1]},
+  {id:'D', name:'Footings and foundation walls', s:'Foundations', d:15, pre:['C'], pos:[2,1]},
+  {id:'E', name:'Slab on grade', s:'Slab on grade', d:8, pre:['B','D'], pos:[3,1]},
+  {id:'F', name:'Structural steel and roof deck', s:'Steel & roof deck', d:20, pre:['E'], pos:[4,1]},
+  {id:'G', name:'Roofing', s:'Roofing', d:10, pre:['F'], pos:[5,0]},
+  {id:'H', name:'Exterior walls, windows and doors', s:'Exterior walls', d:25, pre:['F'], pos:[5,2]},
+  {id:'I', name:'Mechanical, electrical and plumbing rough-in', s:'MEP rough-in', d:30, pre:['F'], pos:[5,1]},
+  {id:'J', name:'Interior finishes', s:'Interior finishes', d:35, pre:['G','H','I'], pos:[6,1]},
+  {id:'K', name:'Outdoor play area and landscaping', s:'Play area', d:20, pre:['H'], pos:[6,2]},
+  {id:'L', name:'Paving and parking', s:'Paving', d:10, pre:['K'], pos:[7,2]},
+  {id:'M', name:'Commissioning, inspections and handover', s:'Commissioning', d:10, pre:['J','L'], pos:[8,1]}
+];
+const BASE = {}; ACTS.forEach(a => BASE[a.id] = a.d);
+const dur = Object.assign({}, BASE);
+const N = ACTS.length, TOTAL_STEPS = 2 * N;
+let step = TOTAL_STEPS;
+function computeCPM(){
+  const by = {};
+  ACTS.forEach(a => by[a.id] = {id:a.id, d:dur[a.id], pre:a.pre, succ:[]});
+  ACTS.forEach(a => a.pre.forEach(p => by[p].succ.push(a.id)));
+  ACTS.forEach(a => { const n = by[a.id]; n.es = n.pre.length ? Math.max(...n.pre.map(p => by[p].ef)) : 0; n.ef = n.es + n.d; });
+  const finish = Math.max(...ACTS.map(a => by[a.id].ef));
+  ACTS.slice().reverse().forEach(a => {
+    const n = by[a.id];
+    n.lf = n.succ.length ? Math.min(...n.succ.map(s => by[s].ls)) : finish;
+    n.ls = n.lf - n.d; n.tf = n.ls - n.es;
+    n.ff = (n.succ.length ? Math.min(...n.succ.map(s => by[s].es)) : finish) - n.ef;
+    n.crit = n.tf === 0;
+  });
+  return {by, finish};
+}
+function critPath(by){
+  const path = []; let cur = ACTS.find(a => by[a.id].crit && a.pre.length === 0);
+  while (cur){
+    path.push(cur.id);
+    const n = by[cur.id];
+    const nx = n.succ.find(s => by[s].crit && by[s].es === n.ef);
+    cur = nx ? ACTS.find(a => a.id === nx) : null;
+  }
+  return path;
+}
+const idx = id => ACTS.findIndex(a => a.id === id);
+const fwdShown = id => step >= idx(id) + 1;
+const bwdShown = id => step >= N + (N - idx(id));
+function currentAct(){
+  if (step === 0 || step === TOTAL_STEPS && stepMode === false) return null;
+  if (step <= N) return ACTS[step - 1].id;
+  return ACTS[N - (step - N)].id;
+}
+let stepMode = false;
+function list(ids, by, key){ return ids.map(i => i + ' (' + key + ' ' + by[i][key] + ')').join(', '); }
+function explainText(r){
+  const by = r.by;
+  if (!stepMode) return 'The full schedule is shown. Select <b>Start step-through</b> to work through the forward and backward passes one activity at a time.';
+  if (step === 0) return '<b>Forward pass.</b> Work from left to right to find the earliest start and finish of each activity. Select <b>Next step</b> to begin with A.';
+  if (step <= N){
+    const a = ACTS[step - 1], n = by[a.id];
+    let t;
+    if (!a.pre.length) t = '<b>' + a.id + '</b> has no predecessors, so ES = 0. EF = 0 + ' + n.d + ' = ' + n.ef + '.';
+    else if (a.pre.length === 1) t = '<b>' + a.id + '</b> follows ' + list(a.pre, by, 'EF') + ', so ES = ' + n.es + '. EF = ' + n.es + ' + ' + n.d + ' = ' + n.ef + '.';
+    else t = '<b>' + a.id + '</b> follows ' + list(a.pre, by, 'EF') + '. It cannot start until all of them finish, so ES is the largest: ' + n.es + '. EF = ' + n.es + ' + ' + n.d + ' = ' + n.ef + '.';
+    if (step === N) t += ' <b>Forward pass done.</b> The project takes ' + r.finish + ' working days. Next, the backward pass from M.';
+    return t;
+  }
+  const a = ACTS[N - (step - N)], n = by[a.id];
+  let t;
+  if (!n.succ.length) t = '<b>Backward pass.</b> <b>' + a.id + '</b> has no successors, so LF = project finish = ' + n.lf + '. LS = ' + n.lf + ' − ' + n.d + ' = ' + n.ls + '.';
+  else if (n.succ.length === 1) t = '<b>' + a.id + '</b> is followed by ' + list(n.succ, by, 'LS') + ', so LF = ' + n.lf + '. LS = ' + n.lf + ' − ' + n.d + ' = ' + n.ls + '.';
+  else t = '<b>' + a.id + '</b> is followed by ' + list(n.succ, by, 'LS') + '. It must finish before the earliest of these starts, so LF is the smallest: ' + n.lf + '. LS = ' + n.lf + ' − ' + n.d + ' = ' + n.ls + '.';
+  t += ' Total float = LS − ES = ' + n.ls + ' − ' + n.es + ' = ' + n.tf + '.';
+  t += n.tf === 0 ? ' Zero float, so ' + a.id + ' is on the critical path.' : ' ' + a.id + ' can slip ' + n.tf + (n.tf === 1 ? ' day' : ' days') + ' without moving the finish.';
+  if (step === TOTAL_STEPS) t += ' <b>Backward pass done.</b> Critical path: ' + critPath(by).join(' → ') + '.';
+  return t;
+}
+const NW = 116, NH = 88, CX = 154, CY = 118, OX = 16, OY = 14;
+const nodeXY = a => [OX + a.pos[0] * CX, OY + a.pos[1] * CY];
+function elbow(x1, y1, x2, y2, xm){
+  if (y1 === y2) return 'M' + x1 + ' ' + y1 + ' H' + x2;
+  const r = 7, dir = y2 > y1 ? 1 : -1;
+  return 'M' + x1 + ' ' + y1 + ' H' + (xm - r) + ' Q' + xm + ' ' + y1 + ' ' + xm + ' ' + (y1 + dir * r) +
+    ' V' + (y2 - dir * r) + ' Q' + xm + ' ' + y2 + ' ' + (xm + r) + ' ' + y2 + ' H' + x2;
+}
+function drawNet(r){
+  const by = r.by, cur = stepMode ? currentAct() : null;
+  const W = OX * 2 + 8 * CX + NW, H = OY * 2 + 2 * CY + NH;
+  let edges = '', critEdges = '', nodes = '';
+  ACTS.forEach(a => a.pre.forEach(p => {
+    const s = ACTS[idx(p)], [sx, sy] = nodeXY(s), [tx, ty] = nodeXY(a);
+    const x1 = sx + NW, y1 = sy + NH / 2, x2 = tx - 3, y2 = ty + NH / 2, xm = tx - (CX - NW) / 2;
+    const isCrit = bwdShown(a.id) && bwdShown(p) && by[a.id].crit && by[p].crit && by[p].ef === by[a.id].es;
+    const path = '<path class="edge' + (isCrit ? ' crit' : '') + '" d="' + elbow(x1, y1, x2, y2, xm) + '" marker-end="url(#' + (isCrit ? 'arC' : 'arN') + ')"/>';
+    if (isCrit) critEdges += path; else edges += path;
+  }));
+  ACTS.forEach(a => {
+    const n = by[a.id], [x, y] = nodeXY(a), f = fwdShown(a.id), b = bwdShown(a.id);
+    const cls = 'node' + (b && n.crit ? ' crit' : '') + (cur === a.id ? ' cur' : '');
+    const num = (v, cx, cy, show, extra) => '<text class="n-num' + (extra || '') + (show ? '' : ' q') + '" x="' + cx + '" y="' + cy + '">' + (show ? v : '?') + '</text>';
+    const c1 = NW / 6, c2 = NW / 2, c3 = NW * 5 / 6;
+    nodes += '<g class="' + cls + '" transform="translate(' + x + ',' + y + ')">' +
+      '<title>' + a.id + ': ' + a.name + '</title>' +
+      '<rect class="n-box" width="' + NW + '" height="' + NH + '" rx="3"/>' +
+      '<line class="n-div" x1="0" y1="22" x2="' + NW + '" y2="22"/><line class="n-div" x1="0" y1="66" x2="' + NW + '" y2="66"/>' +
+      '<line class="n-div" x1="' + NW / 3 + '" y1="0" x2="' + NW / 3 + '" y2="22"/><line class="n-div" x1="' + NW * 2 / 3 + '" y1="0" x2="' + NW * 2 / 3 + '" y2="22"/>' +
+      '<line class="n-div" x1="' + NW / 3 + '" y1="66" x2="' + NW / 3 + '" y2="' + NH + '"/><line class="n-div" x1="' + NW * 2 / 3 + '" y1="66" x2="' + NW * 2 / 3 + '" y2="' + NH + '"/>' +
+      num(n.es, c1, 16, f) + num(n.d, c2, 16, true, ' dur') + num(n.ef, c3, 16, f) +
+      '<text class="n-id" x="' + c2 + '" y="41">' + a.id + '</text>' +
+      '<text class="n-name" x="' + c2 + '" y="58">' + a.s.replace('&', '&amp;') + '</text>' +
+      num(n.ls, c1, 81, b) + num(n.tf, c2, 81, b) + num(n.lf, c3, 81, b) +
+      '</g>';
+  });
+  const svg = $('#net');
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  svg.innerHTML = '<defs>' +
+    '<marker id="arN" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="m-norm" d="M0 0 L10 5 L0 10 Z"/></marker>' +
+    '<marker id="arC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="m-crit" d="M0 0 L10 5 L0 10 Z"/></marker>' +
+    '</defs>' + edges + critEdges + nodes;
+}
+function drawTable(r){
+  const by = r.by, t = $('#cpmTable'), active = document.activeElement && document.activeElement.id;
+  t.innerHTML = '';
+  t.append(el('thead', null, el('tr', null,
+    ['ID','Activity','Predecessors','Duration','ES','EF','LS','LF','Total float','Free float'].map((h, i) => el('th', {class: i >= 3 ? 'num' : null}, h)))));
+  const tb = el('tbody');
+  ACTS.forEach(a => {
+    const n = by[a.id], f = fwdShown(a.id), b = bwdShown(a.id);
+    const inp = el('input', {type:'number', id:'dur-' + a.id, min:'1', max:'200', value:String(dur[a.id]), 'aria-label':'Duration of ' + a.id + ', ' + a.name});
+    inp.addEventListener('change', () => {
+      const v = Math.round(Number(inp.value));
+      dur[a.id] = isFinite(v) && v >= 1 ? Math.min(v, 200) : BASE[a.id];
+      activeScen = null; refreshCPM(); const again = $('#dur-' + a.id); if (again) again.focus();
+    });
+    const cell = (v, show) => el('td', {class:'num' + (show ? '' : ' hid')}, show ? String(v) : '?');
+    tb.append(el('tr', {class: b && n.crit ? 'crit' : null},
+      el('td', {class:'mono'}, a.id), el('td', null, a.name), el('td', {class:'mono'}, a.pre.join(', ') || 'None'),
+      el('td', {class:'num'}, inp),
+      cell(n.es, f), cell(n.ef, f), cell(n.ls, b), cell(n.lf, b), cell(n.tf, b), cell(n.ff, b)));
+  });
+  t.append(tb);
+  if (active && active.indexOf('dur-') === 0){ const x = $('#' + active); if (x) x.focus(); }
+}
+function drawGantt(r){
+  const host = $('#ganttHost'), by = r.by;
+  if (stepMode && step < TOTAL_STEPS){ host.innerHTML = ''; host.append(el('p', {class:'muted'}, 'The Gantt chart appears when the step-through is complete.')); return; }
+  const max = Math.ceil(Math.max(r.finish, 10) / 10) * 10, pct = v => (v / max * 100) + '%';
+  const tickPct = 10 / max * 100;
+  const g = el('div', {class:'gantt'});
+  const axis = el('div', {class:'g-axis'});
+  for (let d = 0; d <= max; d += 20) axis.append(el('span', {style:'left:' + pct(d)}, String(d)));
+  g.append(el('div', {class:'g-row'}, el('span', {class:'g-lab muted'}, 'Working day'), axis));
+  ACTS.forEach(a => {
+    const n = by[a.id];
+    const track = el('div', {class:'g-track', style:'background-image:repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px ' + tickPct + '%)'});
+    track.append(el('div', {class:'g-bar', style:'left:' + pct(n.es) + ';width:' + pct(n.d), title: a.id + ': day ' + n.es + ' to ' + n.ef}));
+    if (n.tf > 0) track.append(el('div', {class:'g-float', style:'left:' + pct(n.ef) + ';width:' + pct(n.tf), title: n.tf + ' days total float'}));
+    g.append(el('div', {class:'g-row' + (n.crit ? ' crit' : '')}, el('span', {class:'g-lab', title:a.name}, el('b', null, a.id), a.name), track));
+  });
+  host.innerHTML = ''; host.append(g);
+}
+const SCEN = [
+  {k:'base', label:'Baseline', set:{}},
+  {k:'gw', label:'Groundwater: excavation takes 20 days', set:{C:20}},
+  {k:'win', label:'Late windows: exterior walls take 32 days', set:{H:32}},
+  {k:'rain', label:'Wet spring: play area takes 28 days', set:{K:28}},
+  {k:'crew', label:'Extra MEP crew: rough-in takes 24 days', set:{I:24}}
+];
+let activeScen = 'base';
+const scenHost = $('#scen');
+SCEN.forEach(s => {
+  const b = el('button', {class:'btn', type:'button', 'data-k':s.k, 'aria-pressed':'false'}, s.label);
+  b.addEventListener('click', () => { Object.assign(dur, BASE, s.set); activeScen = s.k; refreshCPM(); });
+  scenHost.append(b);
+});
+function refreshCPM(){
+  const r = computeCPM();
+  $$('.btn', scenHost).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === activeScen)));
+  drawNet(r); drawTable(r); drawGantt(r);
+  $('#explain').innerHTML = '<p>' + explainText(r) + '</p>';
+  $('#stepInfo').textContent = stepMode ? (step === 0 ? 'Ready' : 'Step ' + step + ' of ' + TOTAL_STEPS + (step <= N ? ' · forward pass' : ' · backward pass')) : 'All values shown';
+  $('#stepBack').disabled = !stepMode || step === 0;
+  $('#stepNext').disabled = !stepMode || step === TOTAL_STEPS;
+  $('#stepAll').disabled = !stepMode;
+  const fin = $('#finishBig'), base = 140;
+  if (stepMode && step < N){ fin.textContent = '?'; $('#cpText').textContent = 'Finish the forward pass first.'; return; }
+  const diff = r.finish - base;
+  fin.innerHTML = '';
+  fin.append(String(r.finish), el('small', null, 'working days'));
+  const cpEl = $('#cpText');
+  if (stepMode && step < TOTAL_STEPS){ cpEl.textContent = 'Finish the backward pass to find it.'; }
+  else cpEl.textContent = critPath(r.by).join(' → ');
+  if (diff !== 0) fin.append(el('small', {class: diff > 0 ? 'delta-up' : 'delta-down'}, (diff > 0 ? '+' : '−') + Math.abs(diff) + ' vs 140-day baseline'));
+}
+$('#stepStart').addEventListener('click', () => { stepMode = true; step = 0; refreshCPM(); });
+$('#stepNext').addEventListener('click', () => { if (step < TOTAL_STEPS){ step++; refreshCPM(); } });
+$('#stepBack').addEventListener('click', () => { if (step > 0){ step--; refreshCPM(); } });
+$('#stepAll').addEventListener('click', () => { stepMode = false; step = TOTAL_STEPS; refreshCPM(); });
+
+/* ---------- 07 PERT ---------- */
+const PERT = [
+  {id:'A', n:'Site clearing and grading', o:8, m:10, p:15},
+  {id:'C', n:'Excavation and dewatering', o:9, m:12, p:24},
+  {id:'D', n:'Footings and foundation walls', o:12, m:15, p:21},
+  {id:'E', n:'Slab on grade', o:6, m:8, p:12},
+  {id:'F', n:'Structural steel and roof deck', o:16, m:20, p:30},
+  {id:'I', n:'MEP rough-in', o:24, m:30, p:42},
+  {id:'J', n:'Interior finishes', o:30, m:35, p:46},
+  {id:'M', n:'Commissioning and handover', o:8, m:10, p:16}
+];
+function erf(x){
+  const s = Math.sign(x); x = Math.abs(x);
+  const t = 1 / (1 + 0.3275911 * x);
+  const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+  return s * y;
+}
+const phi = z => 0.5 * (1 + erf(z / Math.SQRT2));
+const fmt = (v, d) => v.toFixed(d);
+function pertCalc(){
+  let te = 0, vr = 0;
+  const rows = PERT.map(r => {
+    const t = (r.o + 4 * r.m + r.p) / 6, s = (r.p - r.o) / 6, v = s * s;
+    te += t; vr += v;
+    return {t, s, v, bad: !(r.o <= r.m && r.m <= r.p)};
+  });
+  return {rows, te, sd: Math.sqrt(vr), vr};
+}
+function buildPertTable(){
+  const t = $('#pertTable'); t.innerHTML = '';
+  t.append(el('thead', null, el('tr', null, ['ID','Activity','O','M','P','TE','σ','σ²'].map((h, i) => el('th', {class: i >= 2 ? 'num' : null}, h)))));
+  const tb = el('tbody');
+  PERT.forEach((r, i) => {
+    const mk = key => {
+      const inp = el('input', {type:'number', id:'p' + key + '-' + r.id, min:'1', max:'300', value:String(r[key]), 'aria-label': key.toUpperCase() + ' estimate for ' + r.n});
+      inp.addEventListener('input', () => { const v = Number(inp.value); if (isFinite(v) && v > 0){ r[key] = v; updatePert(); } });
+      return el('td', {class:'num'}, inp);
+    };
+    tb.append(el('tr', {id:'prow-' + r.id}, el('td', {class:'mono'}, r.id), el('td', null, r.n), mk('o'), mk('m'), mk('p'),
+      el('td', {class:'num', id:'pte-' + r.id}), el('td', {class:'num', id:'psd-' + r.id}), el('td', {class:'num', id:'pvr-' + r.id})));
+  });
+  t.append(tb);
+  t.append(el('tfoot', null,
+    el('tr', null, el('td', {colspan:'5'}, 'Critical path total'), el('td', {class:'num', id:'pteSum'}), el('td', {class:'num'}, ''), el('td', {class:'num', id:'pvrSum'})),
+    el('tr', null, el('td', {colspan:'7'}, 'Path standard deviation, √(sum of σ²)'), el('td', {class:'num', id:'psdPath'}))));
+}
+function stat(label, value, detail, key){
+  return el('div', {class:'stat' + (key ? ' key' : '')}, el('span', {class:'s'}, label), el('span', {class:'v'}, value), detail ? el('span', {class:'d'}, detail) : null);
+}
+function updatePert(){
+  const c = pertCalc();
+  PERT.forEach((r, i) => {
+    const x = c.rows[i];
+    $('#pte-' + r.id).textContent = fmt(x.t, 1);
+    $('#psd-' + r.id).textContent = fmt(x.s, 2);
+    $('#pvr-' + r.id).textContent = fmt(x.v, 2);
+    $('#prow-' + r.id).classList.toggle('bad', x.bad);
+    $('#prow-' + r.id).title = x.bad ? 'Estimates should satisfy O ≤ M ≤ P' : '';
+  });
+  $('#pteSum').textContent = fmt(c.te, 1);
+  $('#pvrSum').textContent = fmt(c.vr, 2);
+  $('#psdPath').textContent = fmt(c.sd, 2);
+  let T = Number($('#target').value); if (!isFinite(T) || T <= 0) T = 150;
+  const sd = c.sd > 0 ? c.sd : 1e-9;
+  const z = (T - c.te) / sd, p = phi(z), p140 = phi((140 - c.te) / sd), t90 = c.te + 1.2816 * c.sd;
+  const res = $('#pertRes'); res.innerHTML = '';
+  res.append(
+    stat('Expected duration', fmt(c.te, 1), 'working days, sum of TE'),
+    stat('Standard deviation', fmt(c.sd, 2), 'days, along the path'),
+    stat('Z for day ' + T, fmt(z, 2), '(' + T + ' − ' + fmt(c.te, 1) + ') / ' + fmt(c.sd, 2)),
+    stat('Chance by day ' + T, fmt(p * 100, 1) + '%', 'probability of finishing on time', true),
+    stat('Chance by day 140', fmt(p140 * 100, 1) + '%', 'the CPM baseline finish'),
+    stat('90% confidence', 'Day ' + Math.ceil(t90), 'expected + 1.28 × σ'));
+  drawCurve(c.te, c.sd, T);
+}
+function drawCurve(mu, sd, T){
+  const svg = $('#curve'), X0 = 40, X1 = 620, Y0 = 186, Y1 = 26;
+  const s = Math.max(sd, 0.5), lo = mu - 3.6 * s, hi = mu + 3.6 * s;
+  const sx = v => X0 + (v - lo) / (hi - lo) * (X1 - X0);
+  const peak = 1 / (s * Math.sqrt(2 * Math.PI));
+  const sy = v => Y0 - (v / peak) * (Y0 - Y1);
+  const pdf = v => Math.exp(-0.5 * Math.pow((v - mu) / s, 2)) / (s * Math.sqrt(2 * Math.PI));
+  let line = '', area = '';
+  const steps = 160, tc = Math.min(Math.max(T, lo), hi);
+  for (let i = 0; i <= steps; i++){
+    const v = lo + (hi - lo) * i / steps;
+    line += (i ? ' L' : 'M') + sx(v).toFixed(1) + ' ' + sy(pdf(v)).toFixed(1);
+  }
+  if (tc > lo){
+    area = 'M' + sx(lo).toFixed(1) + ' ' + Y0;
+    for (let i = 0; i <= steps; i++){ const v = lo + (tc - lo) * i / steps; area += ' L' + sx(v).toFixed(1) + ' ' + sy(pdf(v)).toFixed(1); }
+    area += ' L' + sx(tc).toFixed(1) + ' ' + Y0 + ' Z';
+  }
+  let ticks = '';
+  const stepD = (hi - lo) > 60 ? 10 : 5;
+  for (let d = Math.ceil(lo / stepD) * stepD; d <= hi; d += stepD){
+    ticks += '<line class="c-axis" x1="' + sx(d).toFixed(1) + '" y1="' + Y0 + '" x2="' + sx(d).toFixed(1) + '" y2="' + (Y0 + 5) + '"/>' +
+      '<text class="c-lab" x="' + sx(d).toFixed(1) + '" y="' + (Y0 + 18) + '">' + d + '</text>';
+  }
+  const inRange = T >= lo && T <= hi;
+  const muLabelY = 18, tLabelY = 18;
+  const close = Math.abs(sx(mu) - sx(tc)) < 90;
+  svg.innerHTML =
+    (area ? '<path class="c-area" d="' + area + '"/>' : '') +
+    '<path class="c-line" d="' + line + '"/>' +
+    '<line class="c-axis" x1="' + X0 + '" y1="' + Y0 + '" x2="' + X1 + '" y2="' + Y0 + '"/>' + ticks +
+    '<line class="c-mu" x1="' + sx(mu).toFixed(1) + '" y1="' + (Y1 - 4) + '" x2="' + sx(mu).toFixed(1) + '" y2="' + Y0 + '"/>' +
+    '<text class="c-lab2" x="' + sx(mu).toFixed(1) + '" y="' + (close ? muLabelY + 0 : muLabelY) + '"' + (close && T > mu ? ' text-anchor="end" dx="-6"' : (close ? ' text-anchor="start" dx="6"' : '')) + '>Expected ' + fmt(mu, 1) + '</text>' +
+    (inRange ? '<line class="c-t" x1="' + sx(T).toFixed(1) + '" y1="' + (Y1 - 4) + '" x2="' + sx(T).toFixed(1) + '" y2="' + Y0 + '"/>' +
+      '<text class="c-lab2" x="' + sx(T).toFixed(1) + '" y="' + tLabelY + '"' + (close ? (T > mu ? ' text-anchor="start" dx="6"' : ' text-anchor="end" dx="-6"') : '') + '>Target ' + T + '</text>' : '') +
+    '<text class="c-lab" x="' + ((X0 + X1) / 2) + '" y="' + (Y0 + 38) + '">Project duration (working days)</text>';
+}
+buildPertTable();
+$('#target').addEventListener('input', updatePert);
+
+/* ---------- 08 Quiz ---------- */
+const QUIZ = [
+  {q:'Which document formally authorizes the project and names the project manager?', opts:['Scope statement','Project charter','Work breakdown structure','Stakeholder register'], a:1, why:'The charter is the formal authorization. The scope statement and WBS come later, in planning.'},
+  {q:'A soil report shows groundwater 1.2 m below grade where footings go down to 1.5 m. Which feasibility dimension does this mainly affect?', opts:['Technical','Operational','Environmental','Regulatory'], a:0, why:'It changes how the foundations are built: dewatering and drainage. Its cost then shows up in the financial review.'},
+  {q:'A stakeholder has high power but low interest. What is the usual approach?', opts:['Manage closely','Keep satisfied','Keep informed','Monitor'], a:1, why:'Meet their requirements and consult them early, without loading them with detail they do not need.'},
+  {q:'In a RACI chart, how many people should be accountable (A) for each task?', opts:['Exactly one','At least one','One per company','As many as needed'], a:0, why:'One accountable person per task removes doubt about who signs off. Several people can be responsible.'},
+  {q:'What is the lowest level of a work breakdown structure?', opts:['Phase','Activity','Work package','Milestone'], a:2, why:'The WBS ends at work packages. Activities are listed in the schedule, where they get durations and dependencies.'},
+  {q:'An activity has ES = 22 and LS = 30. What is its total float?', opts:['8 days','22 days','30 days','52 days'], a:0, why:'Total float = LS − ES = 30 − 22 = 8 days.'},
+  {q:'Exterior walls (H) have 5 days of total float. The window supplier is 3 days late, so H takes 28 days. What happens to the 140-day finish?', opts:['It moves 3 days later','It stays at 140 days','It moves 5 days later','It moves 8 days later'], a:1, why:'A delay smaller than the total float is absorbed. H has 2 days of float left.'},
+  {q:'Optimistic 6 days, most likely 9 days, pessimistic 18 days. What is the PERT expected duration?', opts:['9 days','10 days','11 days','12 days'], a:1, why:'(6 + 4 × 9 + 18) / 6 = 60 / 6 = 10 days.'},
+  {q:'Which network diagram method do Primavera P6 and Microsoft Project use?', opts:['Activity on arrow (AOA)','Activity on node (AON)','Gantt chart only','Line of balance'], a:1, why:'Scheduling software uses activity on node, also called the precedence diagramming method.'},
+  {q:'Which phase includes final inspections, handover and recording lessons learned?', opts:['Execution','Monitoring and control','Closure','Planning'], a:2, why:'Closure covers handover, contract close-out and lessons learned.'}
+];
+function updateScore(){
+  const cards = $$('#quizSet .q'), done = cards.filter(c => c.dataset.done), right = cards.filter(c => c.dataset.done === 'right');
+  $('#score').textContent = done.length ? right.length + ' of ' + done.length + ' correct' + (done.length < cards.length ? ' · ' + (cards.length - done.length) + ' to go' : '') : QUIZ.length + ' questions';
+}
+const resetQuiz = mcqSet($('#quizSet'), QUIZ, null, updateScore, true);
+$('#quizReset').addEventListener('click', () => resetQuiz());
+
+/* ---------- Start ---------- */
+renderFeas(); updateDecision();
+renderSH(); renderRaci();
+refreshCPM(); updatePert();
+applyClassMode();
+const fromHash = (location.hash || '').replace('#', '');
+showTab(TABS.some(t => t[0] === fromHash) ? fromHash : (store.get('bf-tab') || 'brief'), false);
+})();
+</script>
+
+<nav class="hub-back" aria-label="Course hub"><a href="index.html">&larr; Back to course hub</a></nav>

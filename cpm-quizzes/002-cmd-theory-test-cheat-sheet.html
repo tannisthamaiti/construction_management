@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>002-CMD Theory Test Cheat Sheet</title>
+<style>
+  :root{
+    --bg:#f4f6f8;
+    --card:#ffffff;
+    --ink:#1f2933;
+    --muted:#6b7683;
+    --line:#d9e0e6;
+    --accent:#0b6b6b;
+    --accent-soft:#e3f1f1;
+    --model:#1a5e2a;
+    --model-soft:#e9f6ec;
+    --expl:#274b8f;
+    --expl-soft:#eaf0fb;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+  }
+  header{
+    background:var(--accent);
+    color:#fff;
+    padding:28px 20px;
+    text-align:center;
+  }
+  header h1{margin:0 0 6px;font-size:1.5rem;}
+  header p{margin:2px 0;font-size:.9rem;opacity:.92;}
+  .wrap{max-width:900px;margin:0 auto;padding:24px 18px 60px;}
+  .intro{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:16px 20px;
+    margin-bottom:20px;
+    font-size:.92rem;
+  }
+  .intro b{color:var(--accent);}
+  .marksheet{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:12px;
+    font-size:.88rem;
+  }
+  .marksheet th,.marksheet td{
+    border:1px solid var(--line);
+    padding:7px 10px;
+    text-align:left;
+  }
+  .marksheet th{background:var(--accent-soft);color:var(--accent);}
+  .controls{
+    position:sticky;top:0;z-index:10;
+    background:var(--bg);
+    padding:10px 0;
+    margin-bottom:16px;
+    display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+    border-bottom:1px solid var(--line);
+  }
+  .controls button{
+    border:1px solid var(--accent);
+    background:var(--accent);
+    color:#fff;
+    padding:8px 16px;
+    border-radius:6px;
+    font-size:.85rem;
+    cursor:pointer;
+  }
+  .controls button.secondary{background:#fff;color:var(--accent);}
+  .controls .score{margin-left:auto;font-weight:700;color:var(--accent);font-size:.9rem;}
+  footer{text-align:center;color:var(--muted);font-size:.82rem;padding:20px;}
+  .section-banner{
+    background:var(--accent);
+    color:#fff;
+    font-size:1.05rem;
+    font-weight:600;
+    padding:12px 16px;
+    border-radius:8px;
+    margin:30px 0 6px;
+    scroll-margin-top:60px;
+  }
+  .section-banner small{display:block;font-size:.8rem;font-weight:400;opacity:.9;margin-top:2px;}
+  .mcq{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:16px 20px;
+    margin-bottom:16px;
+    box-shadow:0 1px 2px rgba(0,0,0,.03);
+  }
+  .mcq-q{font-weight:600;margin-bottom:10px;}
+  .mcq-q .num{color:var(--accent);margin-right:6px;}
+  .opt{
+    display:block;
+    width:100%;
+    text-align:left;
+    border:1px solid var(--line);
+    background:#fbfcfd;
+    border-radius:7px;
+    padding:9px 13px;
+    margin-bottom:7px;
+    font-size:.93rem;
+    font-family:inherit;
+    color:var(--ink);
+    cursor:pointer;
+    transition:.12s;
+  }
+  .opt:hover:not(:disabled){background:#eef3f5;border-color:var(--accent);}
+  .opt:disabled{cursor:default;}
+  .opt.correct{background:var(--model-soft);border-color:var(--model);color:var(--model);font-weight:600;}
+  .opt.wrong{background:#fdecec;border-color:#c0392b;color:#c0392b;}
+  .opt .tick{float:right;font-weight:700;}
+  .mcq-feedback{font-size:.85rem;margin-top:6px;min-height:18px;font-weight:600;}
+  .mcq-feedback.right{color:var(--model);}
+  .mcq-feedback.miss{color:#c0392b;}
+  .mcq-expl{
+    display:none;
+    margin-top:10px;
+    background:var(--expl-soft);
+    border-left:4px solid var(--expl);
+    border-radius:8px;
+    padding:10px 14px;
+    font-size:.9rem;
+  }
+  .mcq-expl.show{display:block;}
+  .mcq-expl b{color:var(--expl);}
+</style>
+</head>
+<body>
+<style>.hub-back{max-width:1100px;margin:0 auto;padding:12px 16px;box-sizing:border-box;width:100%;font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;z-index:5}.hub-back a{color:inherit;opacity:.85;text-decoration:none;border-bottom:1px solid currentColor}.hub-back a:hover,.hub-back a:focus-visible{opacity:1}@media print{.hub-back{display:none}}</style>
+<nav class="hub-back" aria-label="Course hub"><a href="index.html">&larr; Back to course hub</a></nav>
+
+<header>
+  <h1>002-CMD Theory Test Cheat Sheet</h1>
+  <p>Construction Management &mdash; Computer Applications</p>
+  <p>Word Commands Test Memorandum (002-CA) &middot; Time Allowed: 120 Minutes</p>
+</header>
+
+<div class="wrap">
+  <div class="intro">
+    <b>Section A &ndash; Multiple choice.</b> Read the following questions carefully and select the best answer.
+    Circle the correct answer.
+    <p style="margin:10px 0 0;">Click an option to see whether it is right or wrong, the memorandum&rsquo;s answer, and a
+    short <b>Why</b> explanation.</p>
+    <table class="marksheet">
+      <tr><th>Question</th><th>Possible mark</th></tr>
+      <tr><td>Section A &ndash; Multiple choice</td><td>20</td></tr>
+      <tr><td><b>TOTAL</b></td><td><b>20</b></td></tr>
+      <tr><td><b>PERCENTAGE</b></td><td><b>100</b></td></tr>
+    </table>
+  </div>
+
+  <div class="controls">
+    <button onclick="resetQuiz()">Reset all answers</button>
+    <button class="secondary" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top</button>
+    <span class="score" id="score"></span>
+  </div>
+
+  <div id="quiz"></div>
+</div>
+
+<footer>002-CA Memorandum &middot; Section A &middot; 20 marks</footer>
+
+<script>
+const letters = ['A','B','C','D'];
+let answered = {};
+let mcqCounter = 0;
+const mcqRegistry = {};
+
+const sections = [
+  {
+    id:'SECA',
+    title:'Section A &ndash; Multiple Choice',
+    subtitle:'20 questions &middot; 20 marks',
+    mcqs:[
+      {q:'In which view Headers and Footers are visible',
+       opts:['Normal View','Page Layout View','Print Layout View','Draft View'], correct:2,
+       expl:'Print Layout View shows the page exactly as it will print, including the top and bottom margin areas where headers and footers sit. Draft View strips the page down to the body text, so those areas are hidden.'},
+      {q:'The process of removing unwanted part of an image is called',
+       opts:['Hiding','Bordering','Cropping','Cutting'], correct:2,
+       expl:'Cropping trims away the edges of a picture you do not want to show, keeping the rest at its original size. Cutting would remove the whole image from the document.'},
+      {q:'To apply centre alignment to a paragraph we can press',
+       opts:['Ctrl + S','Ctrl + C','Ctrl + C + A','Ctrl + E'], correct:3,
+       expl:'Ctrl + E centres the current paragraph. Ctrl + S saves the document and Ctrl + C copies the selection, so neither affects alignment.'},
+      {q:'The space left between the margin and the start of a paragraph is called',
+       opts:['Spacing','Gutter','Indentation','Alignment'], correct:2,
+       expl:'Indentation is the extra space between the page margin and where the paragraph text begins. Margins apply to the whole page, while indentation is set paragraph by paragraph.'},
+      {q:'Text-styling feature of MS word is',
+       opts:['WordColor','WordFont','WordArt','WordFill'], correct:2,
+       expl:'WordArt turns ordinary text into a styled graphic with effects such as outlines, shadows and curves. The other three are not Word features.'},
+      {q:'Which items are placed at the end of a document?',
+       opts:['Footer','Footnote','End Note','Header'], correct:2,
+       expl:'An endnote collects its reference at the very end of the document. A footnote stays at the bottom of the page it belongs to, and headers and footers repeat on every page.'},
+      {q:'To change line height to 1.5 we use shortcut key :',
+       opts:['Ctrl+1','Ctrl + 2','Ctrl + 3','Ctrl + 5'], correct:3,
+       expl:'Ctrl + 5 sets 1.5 line spacing. Ctrl + 1 gives single spacing and Ctrl + 2 gives double spacing.'},
+      {q:'Letters that appears as half the size above the normal text is called :',
+       opts:['Superscript','Subscript','Supertext','Toptext'], correct:0,
+       expl:'Superscript raises small characters above the baseline, as in m&sup2; or a footnote marker.'},
+      {q:'Letters that appear as half the size below the normal text is called :',
+       opts:['Superscript','Subscript','Supertext','Toptext'], correct:1,
+       expl:'Subscript drops small characters below the baseline, as in H&#8322;O. It is the opposite of superscript.'},
+      {q:'We can insert a page number at',
+       opts:['Header','Footer','Both A and B','None'], correct:2,
+       expl:'Insert &rarr; Page Number offers both Top of Page and Bottom of Page, so the number can go in either the header or the footer.'},
+      {q:'Which one can be used as a watermark in a word document?',
+       opts:['Text','Image','Both A and B','None'], correct:2,
+       expl:'Word&rsquo;s watermark options let you use text such as CONFIDENTIAL or DRAFT, or a picture, so either will work.'},
+      {q:'Which item appears dimly behind the main body text',
+       opts:['Water Colour','Background','Watermark','Back Colour'], correct:2,
+       expl:'A watermark is deliberately faded so it sits behind the body text without making it hard to read.'},
+      {q:'Which feature starts a new line whenever a word or sentence reached a border',
+       opts:['Text Line','New Line','Text Wrapping','Text Align'], correct:2,
+       expl:'Text wrapping moves a word to the next line automatically once it reaches the edge, so you do not press Enter at the end of each line.'},
+      {q:'The direction of a rectangular page for viewing and printing is called',
+       opts:['Orientation','Direction','Print Layout','Preview'], correct:0,
+       expl:'Orientation is whether the page is set up portrait (tall) or landscape (wide).'},
+      {q:'We can remove / hide the border of a shape by selecting &hellip;',
+       opts:['No Line','No Outline','White Line','No Border'], correct:1,
+       expl:'A shape&rsquo;s border is its outline, so Shape Outline &rarr; No Outline removes it. A white line would only hide it against a white background.'},
+      {q:'We can change the thickness of a line from ___',
+       opts:['Line width','Line Height','Line Thick','Line Style'], correct:3,
+       expl:'How thick a line is drawn is one of the Line Style settings, alongside its dash pattern and cap type.'},
+      {q:'What item contains detailed information about something in the text ?',
+       opts:['Footer','Footnote','Header','Head Note'], correct:1,
+       expl:'A footnote carries the extra detail or source for a marked point in the text. A footer just repeats the same information on every page.'},
+      {q:'Which item is printed at the bottom of each page?',
+       opts:['Header','Footnote','Title','Footer'], correct:3,
+       expl:'The footer is the bottom margin area that repeats on every page. The header does the same at the top.'},
+      {q:'Colour and pattern used to fill a closed shape is called',
+       opts:['Shape','WordArt','Fill Style','Fill Back'], correct:2,
+       expl:'Fill style covers what goes inside a closed shape &mdash; solid colour, gradient, pattern or picture &mdash; as opposed to the outline around it.'},
+      {q:'Where footnotes appear in a document',
+       opts:['End of document','Bottom of a Page','End of Heading','None'], correct:1,
+       expl:'A footnote prints at the bottom of the same page as its reference mark. Notes gathered at the end of the document are endnotes.'}
+    ]
+  }
+];
+
+const quiz = document.getElementById('quiz');
+
+sections.forEach(sec=>{
+  const banner = document.createElement('div');
+  banner.className = 'section-banner';
+  banner.id = sec.id;
+  banner.innerHTML = `${sec.title}<small>${sec.subtitle}</small>`;
+  quiz.appendChild(banner);
+
+  sec.mcqs.forEach(item=>{
+    mcqCounter++;
+    const id = mcqCounter;
+    mcqRegistry[id] = item;
+    const div = document.createElement('div');
+    div.className = 'mcq';
+    const optsHtml = item.opts.map((o,i)=>
+      `<button class="opt" onclick="pick(${id},${i},this)"><b>${letters[i]})</b> ${o}</button>`
+    ).join('');
+    div.innerHTML = `
+      <div class="mcq-q"><span class="num">${id}.</span>${item.q}</div>
+      ${optsHtml}
+      <div class="mcq-feedback" id="fb-${id}"></div>
+      <div class="mcq-expl" id="ex-${id}"><b>Why:</b> ${item.expl}</div>
+    `;
+    quiz.appendChild(div);
+  });
+});
+
+function pick(id, chosen, btn){
+  if(answered[id]!==undefined) return;
+  const item = mcqRegistry[id];
+  const group = btn.parentElement;
+  const buttons = group.querySelectorAll('.opt');
+  buttons.forEach((b,i)=>{
+    b.disabled = true;
+    if(i===item.correct){b.classList.add('correct');b.insertAdjacentHTML('beforeend','<span class="tick">&#10003;</span>');}
+  });
+  const fb = document.getElementById('fb-'+id);
+  if(chosen===item.correct){
+    fb.textContent = 'Correct';
+    fb.className = 'mcq-feedback right';
+    answered[id] = true;
+  } else {
+    btn.classList.add('wrong');
+    btn.insertAdjacentHTML('beforeend','<span class="tick">&#10007;</span>');
+    fb.textContent = 'Incorrect. Answer: '+letters[item.correct];
+    fb.className = 'mcq-feedback miss';
+    answered[id] = false;
+  }
+  document.getElementById('ex-'+id).classList.add('show');
+  updateScore();
+}
+
+function updateScore(){
+  const total = mcqCounter;
+  const done = Object.keys(answered).length;
+  const right = Object.values(answered).filter(Boolean).length;
+  const el = document.getElementById('score');
+  el.textContent = done ? `Score: ${right} / ${done} answered (of ${total})` : '';
+}
+
+function resetQuiz(){
+  answered = {};
+  document.querySelectorAll('.opt').forEach(b=>{
+    b.disabled=false;b.classList.remove('correct','wrong');
+    const tick=b.querySelector('.tick');if(tick)tick.remove();
+  });
+  document.querySelectorAll('.mcq-feedback').forEach(f=>{f.textContent='';f.className='mcq-feedback';});
+  document.querySelectorAll('.mcq-expl').forEach(e=>e.classList.remove('show'));
+  updateScore();
+}
+</script>
+<nav class="hub-back" aria-label="Course hub"><a href="index.html">&larr; Back to course hub</a></nav>
+</body>
+</html>

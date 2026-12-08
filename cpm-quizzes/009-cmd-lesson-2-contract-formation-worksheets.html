@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 2 Worksheets: Formation of Construction Contracts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E9ECEF; --sheet:#FFFFFF; --ink:#14233B; --muted:#56637A; --line:#C6CDD7; --grid:rgba(47,93,140,.07);
+  --blue:#2F5D8C; --blue-soft:#DCE7F2; --hivis:#F2C230; --hivis-soft:#FDF3CC; --red:#B8322A; --red-soft:#F7DEDB; --ok:#2E7D4F; --ok-soft:#DAEFE2;
+  --body:"Barlow", "Segoe UI", system-ui, sans-serif;
+  --cond:"Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F151E; --sheet:#171F2B; --ink:#E4E9F0; --muted:#9AA7B8; --line:#2E3A4B; --grid:rgba(127,168,214,.06);
+    --blue:#86AEDB; --blue-soft:#1E2E43; --hivis:#F2C230; --hivis-soft:#3A3217; --red:#E57A70; --red-soft:#3D2220; --ok:#6CC592; --ok-soft:#1C3527;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F151E; --sheet:#171F2B; --ink:#E4E9F0; --muted:#9AA7B8; --line:#2E3A4B; --grid:rgba(127,168,214,.06);
+  --blue:#86AEDB; --blue-soft:#1E2E43; --hivis:#F2C230; --hivis-soft:#3A3217; --red:#E57A70; --red-soft:#3D2220; --ok:#6CC592; --ok-soft:#1C3527;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.5;background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--hivis);outline-offset:2px}
+h1,h2,h3,h4{font-family:var(--cond);font-weight:700;line-height:1.1;margin:0}
+p{margin:0 0 .8em}
+
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ink);color:var(--paper);display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding:12px 20px}
+.course{font-family:var(--cond);font-size:22px;font-weight:600;margin-right:auto}
+.course small{font-family:var(--body);font-weight:400;font-size:15px;opacity:.75;margin-left:8px}
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.clock{font-family:var(--cond);font-size:34px;font-weight:700;min-width:5ch;text-align:right;font-variant-numeric:tabular-nums}
+.clock.over{color:var(--hivis)}
+.tbtn{background:transparent;border:1.5px solid currentColor;border-radius:4px;padding:4px 12px;font-size:15px}
+.tbtn:hover{background:rgba(255,255,255,.08)}
+a.tbtn{text-decoration:none;color:inherit;display:inline-block}
+
+.stages{display:flex;overflow-x:auto;background:var(--sheet);border-bottom:1px solid var(--line)}
+.stage{flex:1 0 auto;border:0;background:transparent;padding:10px 14px 8px;text-align:left;border-bottom:4px solid transparent;font-size:14px;color:var(--muted);white-space:nowrap}
+.stage b{display:block;font-family:var(--cond);font-size:19px;color:var(--ink);font-weight:600}
+.stage[aria-current="step"]{border-bottom-color:var(--hivis);background:var(--hivis-soft)}
+.stage.done b{color:var(--muted)}
+
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px;max-width:1360px;margin:0 auto;padding:24px 20px 48px}
+.wrap.single{grid-template-columns:minmax(0,1fr);max-width:1040px}
+@media (max-width:980px){.wrap{grid-template-columns:1fr}}
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:28px 32px}
+@media (max-width:600px){.sheet{padding:20px 18px}}
+.seg-head{margin-bottom:18px}
+.seg-head .part{font-size:15px;color:var(--blue);font-weight:600}
+.seg-head h2{font-size:clamp(34px,4.5vw,50px)}
+.seg-head .mins{color:var(--muted);font-size:16px}
+.lead{font-size:21px;max-width:62ch}
+.block{margin-top:30px}
+.block h3{font-size:27px;margin-bottom:10px}
+.hint{color:var(--muted);font-size:16px}
+.prompt{border-left:6px solid var(--hivis);background:var(--hivis-soft);padding:14px 18px;border-radius:0 4px 4px 0;font-size:20px;font-weight:500;max-width:64ch;margin:16px 0}
+.prompt small{display:block;font-size:15px;font-weight:400;color:var(--muted);margin-top:4px}
+.fix{margin-top:18px;border:1.5px solid var(--red);border-radius:6px;padding:12px 16px;background:var(--red-soft);font-size:16px;max-width:70ch}
+.fix strong{color:var(--red)}
+.law{margin-top:16px;background:var(--blue-soft);border-left:6px solid var(--blue);padding:12px 16px;border-radius:0 4px 4px 0;max-width:70ch}
+.law h4{font-size:20px;margin-bottom:4px}
+.btn{border:1.5px solid var(--ink);background:var(--sheet);border-radius:4px;padding:8px 16px;font-weight:500}
+.btn:hover:not(:disabled){background:var(--blue-soft)}
+.btn.primary{background:var(--ink);color:var(--sheet)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.result{margin-top:12px;font-weight:600}
+.notes{margin-top:32px;border:1px dashed var(--line);border-radius:6px;padding:14px 18px;font-size:16px;color:var(--muted)}
+.notes[hidden]{display:none}
+.notes h4{margin:0 0 6px;font-size:19px;color:var(--ink)}
+.notes ul{margin:0;padding-left:20px}
+
+/* Essentials cards */
+.ess{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:860px){.ess{grid-template-columns:1fr 1fr}}
+@media (max-width:540px){.ess{grid-template-columns:1fr}}
+.ecard{border:1.5px solid var(--line);border-radius:6px;background:var(--sheet);text-align:left;padding:14px;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.ecard .num{font-family:var(--cond);font-size:15px;color:var(--muted);font-weight:600}
+.ecard h4{font-size:25px}
+.ecard .more{font-size:16px}
+.ecard .more[hidden]{display:none}
+.ecard[aria-expanded="true"]{border-color:var(--ink);box-shadow:inset 0 5px 0 var(--hivis)}
+.ecard .fails{color:var(--red);font-weight:500}
+
+/* Mirror demo */
+.offer{border:2px solid var(--ink);border-radius:4px;padding:14px 16px;max-width:560px;font-size:17px}
+.offer .lbl{font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.06em;color:var(--muted)}
+.replies{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+@media (max-width:760px){.replies{grid-template-columns:1fr}}
+.reply{border:1.5px solid var(--line);background:var(--sheet);border-radius:4px;padding:12px;text-align:left;font-size:16px}
+.reply .verdict{display:block;margin-top:8px;font-weight:600}
+.reply .verdict[hidden]{display:none}
+.reply.yes{border-color:var(--ok);background:var(--ok-soft)}
+.reply.no{border-color:var(--red);background:var(--red-soft)}
+
+/* Types */
+.ptabs{display:flex;flex-wrap:wrap;border-bottom:2px solid var(--ink)}
+.ptabs button{border:0;background:transparent;padding:10px 16px;font-family:var(--cond);font-size:20px;font-weight:600;color:var(--muted);border-bottom:4px solid transparent;margin-bottom:-2px}
+.ptabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--hivis)}
+.tpanel{padding-top:16px}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:760px){.tgrid{grid-template-columns:1fr}}
+.risk{margin:6px 0 12px}
+.risk label{display:flex;justify-content:space-between;font-size:16px;font-weight:500}
+.bar{height:14px;background:var(--paper);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);transition:width .4s ease}
+.bar.c i{background:var(--hivis)}
+.tgrid ul{margin:0;padding-left:20px;font-size:17px}
+.tgrid h4{font-size:20px;margin:8px 0 4px}
+
+/* Hook */
+.story{font-size:20px;max-width:62ch;border-left:4px solid var(--line);padding-left:16px}
+.story p{margin:0 0 .5em}
+.votes{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.vote{border:1.5px solid var(--ink);background:var(--sheet);border-radius:4px;padding:10px 16px;font-size:17px}
+.vote b{font-family:var(--cond);font-size:22px;margin-left:8px}
+.revealbox{margin-top:14px;max-width:66ch}
+.revealbox[hidden]{display:none}
+
+/* LOI doc */
+.loi{border:1px solid var(--line);background:var(--sheet);padding:20px 24px;max-width:720px;font-family:Georgia,"Times New Roman",serif;font-size:17px;box-shadow:4px 4px 0 var(--line)}
+.loi h4{font-family:Georgia,"Times New Roman",serif;font-size:20px;margin-bottom:10px}
+
+/* Quiz */
+.q{margin-top:18px}
+.q p{font-weight:600;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1.5px solid var(--line);background:var(--sheet);border-radius:4px;padding:6px 14px;font-size:16px}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.fb{font-size:16px;color:var(--muted);margin-top:6px;min-height:1em}
+
+/* Case panel */
+.case{position:sticky;top:150px;align-self:start;background:var(--sheet);border:2px solid var(--ink);border-radius:2px}
+@media (max-width:980px){.case{position:static}}
+.case .tb{display:grid;grid-template-columns:1fr auto;border-bottom:2px solid var(--ink)}
+.case .tb div{padding:8px 12px;font-size:14px;color:var(--muted)}
+.case .tb div + div{border-left:1px solid var(--ink)}
+.case .tb strong{display:block;font-family:var(--cond);font-size:21px;color:var(--ink);font-weight:700;line-height:1.1}
+.case .brief{padding:12px;font-size:15px;border-bottom:1px solid var(--line)}
+.issues{list-style:none;margin:0;padding:8px}
+.issue{display:flex;gap:10px;padding:8px;border-radius:4px;font-size:15px;border:2px solid transparent;color:var(--muted);transition:background .3s,border-color .3s,color .3s}
+.issue .tag{font-family:var(--cond);font-weight:700;font-size:17px;min-width:1.6em;color:var(--ink)}
+.issue.lit{color:var(--ink);border:2px dashed var(--hivis);background:var(--hivis-soft)}
+.case .foot{border-top:1px solid var(--line);padding:8px 12px;font-size:13px;color:var(--muted)}
+
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:32px;flex-wrap:wrap}
+.breakscreen{text-align:center;padding:40px 0}
+.breakscreen .big{font-family:var(--cond);font-size:clamp(60px,10vw,120px);font-weight:700;line-height:1}
+
+/* Worksheets */
+.wtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.wtabs button{border:1.5px solid var(--line);background:var(--sheet);border-radius:999px;padding:6px 16px;font-size:16px}
+.wtabs button[aria-selected="true"]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.wsec + .wsec{margin-top:44px;padding-top:28px;border-top:2px solid var(--ink)}
+.wsec h3{font-size:28px;margin-bottom:6px}
+.tablewrap{overflow-x:auto}
+.ws{width:100%;border-collapse:collapse;font-size:17px}
+.ws th,.ws td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top;text-align:left}
+.ws th{font-family:var(--cond);font-size:19px}
+.ws td.n{font-family:var(--cond);font-weight:700;font-size:19px;width:2.2em}
+.ws select{border:1.5px solid var(--line);border-radius:4px;padding:6px 8px;background:var(--sheet);max-width:100%}
+.ws tr.right td{background:var(--ok-soft)}
+.ws tr.wrong td{background:var(--red-soft)}
+.ans{font-size:15px;color:var(--muted);margin-top:6px}
+.ans[hidden]{display:none}
+.extra{margin-top:16px}
+.extra textarea{width:100%;min-height:80px;border:1.5px solid var(--line);border-radius:4px;padding:8px 10px;background:var(--sheet);font-size:17px}
+.model{margin-top:8px;font-size:16px;background:var(--blue-soft);padding:10px 12px;border-radius:4px}
+.model[hidden]{display:none}
+.namebar{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.namebar label{display:flex;flex-direction:column;font-size:15px;color:var(--muted);flex:1 1 220px}
+.namebar input{border:1.5px solid var(--line);border-radius:4px;padding:8px 10px;background:var(--sheet);font-size:18px;color:var(--ink)}
+
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+@media print{
+  body{background:#fff;color:#000;font-size:14px}
+  .top,.stages,.no-print,.row,.wtabs{display:none!important}
+  .sheet{border:0;padding:0}
+  .wrap{padding:0;display:block}
+  .wsec{break-inside:avoid-page}
+  .ws select{border:1px solid #999}
+}
+
+.intro h1{font-size:clamp(36px,5vw,54px)}
+.intro .sub{font-size:19px;color:var(--muted);margin-top:6px}
+.checklist{margin:18px 0 0;padding-left:20px;font-size:17px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="course">Law and Contracts for Construction <small>Lesson 2 worksheets</small></div>
+  <div class="tools">
+    <a class="tbtn no-print" href="index.html">&larr; Course hub</a>
+    <button class="tbtn" id="printBtn" type="button">Print or save as PDF</button>
+    <button class="tbtn" id="clearBtn" type="button">Clear all answers</button>
+    <button class="tbtn" id="themeBtn" type="button" aria-label="Switch light or dark">Theme</button>
+  </div>
+</header>
+
+<div class="wrap single">
+  <main class="sheet">
+    <div class="intro">
+      <h1>Formation of Construction Contracts</h1>
+      <p class="sub">Lesson 2 worksheets: W1 to W4</p>
+    </div>
+    <div class="namebar" style="margin-top:20px">
+      <label>Name<input id="sname" type="text" autocomplete="name"></label>
+      <label>Group<input id="sgroup" type="text"></label>
+      <label>Date<input id="sdate" type="text"></label>
+    </div>
+    <div class="law" style="margin-top:0">
+      <h4>Case: Westdale Clinic addition (fictional)</h4>
+      <p style="margin:0">Westdale Dental Ltd. is adding 1,200 sq ft to its clinic in Hamilton, Ontario. It negotiates with Brightline Builders Inc., signs a letter of intent so steel can be ordered before the permit is issued, and then signs a CCDC 2 stipulated price contract for $372,000.</p>
+    </div>
+    <ul class="checklist hint">
+      <li>Choose an answer for every item, then select <b>Check answers</b> to see feedback.</li>
+      <li>Your answers are saved in this browser, so you can come back later.</li>
+    </ul>
+    <div id="wsroot" class="block"></div>
+  </main>
+</div>
+
+<script>
+/* Shared worksheets for Lesson 2 */
+var Worksheets = (function(){
+  "use strict";
+  var SHEETS = [
+    {
+      id:"w1", tab:"W1: Missing essential", title:"W1. Is this a valid contract?",
+      intro:"For each situation, choose the essential element that is missing. If nothing is missing, choose Valid contract.",
+      colA:"Situation", colB:"Missing element",
+      opts:["Valid contract","No offer","No acceptance","No consideration","No intention to create legal relations","No capacity","Illegal purpose"],
+      rows:[
+        {s:"A contractor's flyer says 'Basements finished from $25,000'. A homeowner phones and says 'I accept, start Monday.'", a:1, why:"An advertisement is an invitation to treat, not an offer. The homeowner's call is itself an offer the contractor can accept or refuse."},
+        {s:"A builder emails a quote: '$48,000 for the deck, open for 30 days.' The owner replies: 'Agreed, but at $44,000.'", a:2, why:"Changing the price makes the reply a counteroffer, not acceptance (the mirror image rule)."},
+        {s:"A supplier promises in writing to deliver 20 pallets of brick next month at no charge. The builder gives nothing in return.", a:3, why:"The builder gives nothing of value in return, so there is no consideration. (A promise made under seal would be an exception.)"},
+        {s:"Two company directors joke over drinks that one will 'build the other a castle for a dollar'.", a:4, why:"A joke in a social setting shows no intention to be legally bound, even between business people."},
+        {s:"A 16-year-old signs a contract to buy a $30,000 excavator for a summer business.", a:5, why:"A minor lacks full capacity. Contracts with minors (other than for necessaries) can generally be avoided by the minor."},
+        {s:"A developer signs a contract for a 10-storey tower on land zoned for 4 storeys, with no plan to seek rezoning or a permit.", a:6, why:"The purpose breaks zoning law, so the contract is illegal and unenforceable."},
+        {s:"A contractor mails a signed quote to an owner who is abroad and never sees it. The contractor starts work anyway.", a:2, why:"Silence is not acceptance, and the owner did nothing to accept by conduct because they did not know of the offer."},
+        {s:"An owner and a contractor, both corporations acting through authorized officers, sign a CCDC 2 contract for a $2.1 million warehouse. Permits are in place.", a:0, why:"All six essentials are present."}
+      ]
+    },
+    {
+      id:"w2", tab:"W2: Westdale timeline", title:"W2. When was the contract formed?",
+      intro:"Westdale Dental Ltd. wants a 1,200 sq ft addition to its Hamilton clinic. Classify each step in the negotiation with Brightline Builders.",
+      colA:"Step", colB:"What is it?",
+      opts:["Invitation to treat","Offer","Request for information","Counteroffer","Acceptance"],
+      rows:[
+        {s:"Westdale emails three contractors: 'We are planning a 1,200 sq ft addition. Please send us pricing.'", a:0, why:"Asking for prices invites offers. It is not an offer itself."},
+        {s:"Brightline sends a signed quote: $385,000, completion by March 31, open for 14 days.", a:1, why:"Definite terms, communicated, and capable of acceptance. This is an offer."},
+        {s:"Westdale asks: 'Would you ever consider finishing by March 15?'", a:2, why:"A question that does not reject or change the terms. The $385,000 offer is still open."},
+        {s:"Westdale replies: 'We accept at $360,000.'", a:3, why:"Changing the price is a counteroffer. It also rejects Brightline's original offer."},
+        {s:"Brightline replies: 'We can do $372,000. All other terms as before.'", a:3, why:"Another counteroffer, which is a new offer that Westdale can accept."},
+        {s:"On day 5, Westdale signs and returns Brightline's $372,000 terms with no changes.", a:4, why:"Unconditional acceptance of the latest offer, communicated in writing. The contract is formed here."}
+      ],
+      extra:{q:"After step 4, could Westdale change its mind and accept the original $385,000 offer?", a:"No. A counteroffer rejects the original offer, which then ends (Hyde v Wrench, 1840). Westdale could only propose $385,000 as a new offer for Brightline to accept."}
+    },
+    {
+      id:"w3", tab:"W3: Contract type", title:"W3. Choose the best contract type",
+      intro:"Choose the contract type that best fits each project.",
+      colA:"Project", colB:"Contract type",
+      opts:["Lump sum (stipulated price)","Unit price","Cost-plus","Time and materials","Design-build"],
+      rows:[
+        {s:"A school board has complete drawings for a new elementary school and needs price certainty for its budget.", a:0, why:"Well-defined scope and a need for a fixed price. Canadian form: CCDC 2."},
+        {s:"A city is resurfacing roads, but the amount of damaged base to replace is unknown until the old asphalt is removed.", a:1, why:"Quantities vary but the work can be measured, so pay a fixed rate per unit. Canadian form: CCDC 4."},
+        {s:"An owner is restoring a heritage building. Conditions behind the walls are unknown, and the owner wants to see every cost.", a:2, why:"Scope cannot be defined upfront and the owner wants transparency. A maximum price cap is often added. Canadian form: CCDC 3."},
+        {s:"A water main bursts in an apartment basement overnight and must be repaired immediately.", a:3, why:"Urgent work with unknown extent. Pay for hours and materials, ideally with a not-to-exceed amount."},
+        {s:"A logistics company needs a warehouse fast and wants one company responsible for both design and construction.", a:4, why:"One point of responsibility, with design and construction overlapping. Canadian form: CCDC 14."},
+        {s:"A site must be excavated, but the depth to rock is uncertain. The owner will pay per cubic metre removed.", a:1, why:"Measurable quantities that are hard to estimate. A classic unit price job."}
+      ]
+    },
+    {
+      id:"w4", tab:"W4: Letter of intent", title:"W4. Which parts of this LOI are binding?",
+      intro:"Before the contract was signed, Westdale sent Brightline the letter of intent below. Classify each clause.",
+      letter:true,
+      colA:"Clause", colB:"Classification",
+      opts:["Binding","Non-binding","Condition precedent","Depends on wording and conduct"],
+      rows:[
+        {s:"1. Westdale intends to enter into a CCDC 2 stipulated price contract with Brightline for $372,000.", a:1, why:"A statement of intention. Price and scope are stated, but the formal contract is still to come."},
+        {s:"2. Until the contract is signed, Brightline may order structural steel. Westdale will reimburse these costs up to $40,000.", a:0, why:"A specific, capped promise that Brightline relies on. Clauses like this are usually intended to bind."},
+        {s:"3. Both parties will keep pricing and drawings confidential.", a:0, why:"Confidentiality clauses in LOIs are usually meant to bind, and are often expressly stated to be binding."},
+        {s:"4. The formal contract will be signed once the City of Hamilton issues the building permit.", a:2, why:"An event that must happen before the formal contract is signed."},
+        {s:"5. For 30 days, Westdale will not negotiate with any other contractor.", a:0, why:"Exclusivity for a set period is usually intended to bind."},
+        {s:"6. The parties will negotiate the remaining terms in good faith.", a:3, why:"Canadian courts have been reluctant to enforce agreements to agree when essential terms are left open (Bawitko Investments v Kernels Popcorn, ONCA 1991). How clear the obligation is, and how the parties act, both matter."}
+      ],
+      extra:{q:"Write one sentence Westdale could add to make clear which clauses are binding.", a:"For example: 'Except for sections 2, 3 and 5, which are legally binding, this letter is not a binding agreement and no contract will exist until the parties sign a formal contract.'"}
+    }
+  ];
+
+  function el(html){ var d=document.createElement("div"); d.innerHTML=html; return d.firstElementChild; }
+
+  function sheetHTML(sh){
+    var o = '<option value="">Choose...</option>' + sh.opts.map(function(x,i){return '<option value="'+i+'">'+x+'</option>';}).join("");
+    var letter = sh.letter ? '<div class="loi" style="margin:14px 0 18px"><h4>Letter of intent</h4><p>From: Westdale Dental Ltd.<br>To: Brightline Builders Inc.<br>Re: Clinic addition, Hamilton, Ontario</p><p>This letter sets out our intentions regarding the proposed addition. Each numbered clause appears in the table below.</p></div>' : "";
+    var rows = sh.rows.map(function(r,i){
+      return '<tr data-row="'+i+'"><td class="n">'+(i+1)+'</td><td>'+r.s+'</td><td><select data-sel="'+i+'" aria-label="'+sh.colB+' for item '+(i+1)+'">'+o+'</select><div class="ans" data-ans="'+i+'" hidden></div></td></tr>';
+    }).join("");
+    var extra = sh.extra ? '<div class="extra"><p><b>Discuss:</b> '+sh.extra.q+'</p><textarea aria-label="Your answer"></textarea><div class="row" style="margin-top:8px"><button class="btn" type="button" data-model>Show model answer</button></div><div class="model" hidden>'+sh.extra.a+'</div></div>' : "";
+    return '<section class="wsec" data-sheet="'+sh.id+'">' +
+      '<h3>'+sh.title+'</h3><p class="hint">'+sh.intro+'</p>' + letter +
+      '<div class="tablewrap"><table class="ws"><thead><tr><th></th><th>'+sh.colA+'</th><th>'+sh.colB+'</th></tr></thead><tbody>'+rows+'</tbody></table></div>' +
+      '<div class="row" style="margin-top:14px"><button class="btn primary" type="button" data-check>Check answers</button><button class="btn" type="button" data-reset>Reset</button></div>' +
+      '<p class="result" aria-live="polite"></p>' + extra + '</section>';
+  }
+
+  function wireSheet(sec, sh, save){
+    var result = sec.querySelector(".result");
+    function clear(){
+      sec.querySelectorAll("tr[data-row]").forEach(function(t){t.classList.remove("right","wrong");});
+      sec.querySelectorAll(".ans").forEach(function(a){a.hidden=true;});
+      result.textContent="";
+    }
+    sec.querySelectorAll("select[data-sel]").forEach(function(s){
+      s.addEventListener("change", function(){ clear(); save(); });
+    });
+    sec.querySelector("[data-check]").addEventListener("click", function(){
+      var right=0, done=0;
+      sh.rows.forEach(function(r,i){
+        var v = sec.querySelector('select[data-sel="'+i+'"]').value;
+        var tr = sec.querySelector('tr[data-row="'+i+'"]');
+        var ok = v!=="" && +v===r.a; if(v!=="") done++; if(ok) right++;
+        tr.classList.toggle("right", ok); tr.classList.toggle("wrong", !ok);
+        var a = sec.querySelector('[data-ans="'+i+'"]');
+        a.textContent = (ok ? "Correct. " : "Answer: " + sh.opts[r.a] + ". ") + r.why;
+        a.hidden = false;
+      });
+      result.textContent = right + " of " + sh.rows.length + " correct" + (done<sh.rows.length ? " (" + (sh.rows.length-done) + " not answered)." : ".");
+    });
+    sec.querySelector("[data-reset]").addEventListener("click", function(){
+      sec.querySelectorAll("select[data-sel]").forEach(function(s){s.value="";});
+      clear(); save();
+    });
+    var m = sec.querySelector("[data-model]");
+    if(m){
+      m.addEventListener("click", function(){ var d=sec.querySelector(".model"); d.hidden=!d.hidden; m.textContent = d.hidden ? "Show model answer" : "Hide model answer"; });
+      sec.querySelector("textarea").addEventListener("input", save);
+    }
+  }
+
+  /* opts: {layout:"tabs"|"stack", storeKey:string} */
+  function mount(root, opts){
+    opts = opts || {};
+    var key = opts.storeKey || "l2ws";
+    function load(){ try{ return JSON.parse(localStorage.getItem(key)) || {}; }catch(e){ return {}; } }
+    function save(){
+      var data = load();
+      root.querySelectorAll(".wsec").forEach(function(sec){
+        var id = sec.dataset.sheet;
+        data[id] = { sel: Array.prototype.map.call(sec.querySelectorAll("select[data-sel]"), function(s){return s.value;}) };
+        var ta = sec.querySelector("textarea"); if(ta) data[id].text = ta.value;
+      });
+      try{ localStorage.setItem(key, JSON.stringify(data)); }catch(e){}
+    }
+    function restore(){
+      var data = load();
+      root.querySelectorAll(".wsec").forEach(function(sec){
+        var d = data[sec.dataset.sheet]; if(!d) return;
+        (d.sel||[]).forEach(function(v,i){ var s=sec.querySelector('select[data-sel="'+i+'"]'); if(s) s.value=v; });
+        var ta = sec.querySelector("textarea"); if(ta && d.text) ta.value = d.text;
+      });
+    }
+
+    if(opts.layout === "tabs"){
+      var current = 0;
+      root.innerHTML = '<div class="wtabs" role="tablist">' + SHEETS.map(function(s,i){return '<button role="tab" type="button" data-w="'+i+'" aria-selected="'+(i===0)+'">'+s.tab+'</button>';}).join("") + '</div><div class="wpanel" role="tabpanel"></div>';
+      var panel = root.querySelector(".wpanel");
+      var show = function(i){
+        save(); current = i;
+        root.querySelectorAll("[data-w]").forEach(function(b){ b.setAttribute("aria-selected", +b.dataset.w===i); });
+        panel.innerHTML = sheetHTML(SHEETS[i]);
+        restore();
+        wireSheet(panel.querySelector(".wsec"), SHEETS[i], save);
+      };
+      root.querySelector(".wtabs").addEventListener("click", function(e){ var b=e.target.closest("[data-w]"); if(b) show(+b.dataset.w); });
+      panel.innerHTML = sheetHTML(SHEETS[0]); restore(); wireSheet(panel.querySelector(".wsec"), SHEETS[0], save);
+    } else {
+      root.innerHTML = SHEETS.map(sheetHTML).join("");
+      restore();
+      root.querySelectorAll(".wsec").forEach(function(sec,i){ wireSheet(sec, SHEETS[i], save); });
+    }
+    return {
+      resetAll:function(){ try{ localStorage.removeItem(key); }catch(e){} mount(root, opts); }
+    };
+  }
+  return { mount:mount, sheets:SHEETS };
+})();
+
+</script>
+<script>
+(function(){
+  "use strict";
+  var KEY="l2:ws-student";
+  var ws = Worksheets.mount(document.getElementById("wsroot"), {layout:"stack", storeKey:KEY});
+  ["sname","sgroup","sdate"].forEach(function(id){
+    var el=document.getElementById(id);
+    try{ el.value = localStorage.getItem("l2:"+id) || ""; }catch(e){}
+    el.addEventListener("input", function(){ try{ localStorage.setItem("l2:"+id, el.value); }catch(e){} });
+  });
+  document.getElementById("printBtn").addEventListener("click", function(){ window.print(); });
+  document.getElementById("clearBtn").addEventListener("click", function(){
+    if(!confirm("Clear all your answers?")) return;
+    ws.resetAll();
+  });
+  document.getElementById("themeBtn").addEventListener("click", function(){
+    var root=document.documentElement;
+    var dark = root.dataset.theme ? root.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark?"light":"dark";
+    try{ localStorage.setItem("l2:theme", JSON.stringify(root.dataset.theme)); }catch(e){}
+  });
+  try{ var t=JSON.parse(localStorage.getItem("l2:theme")); if(t) document.documentElement.dataset.theme=t; }catch(e){}
+})();
+</script>
+</body>
+</html>

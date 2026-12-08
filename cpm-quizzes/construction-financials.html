@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Construction Financial Statements: Assets, Liabilities and Equity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --concrete:#E4E5E1;
+    --slab:#F8F8F6;
+    --ink:#1B2429;
+    --steel:#5D6B72;
+    --rule:#C6C8C2;
+    --hivis:#F0B90B;
+    --flag:#A83B2A;
+    --level:#3F6B4E;
+    --pad:clamp(16px,3vw,34px);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--concrete);
+    color:var(--ink);
+    font-family:"IBM Plex Sans",system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.55;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:0 var(--pad) 80px}
+
+  /* ---------- masthead ---------- */
+  header.top{
+    border-bottom:3px solid var(--ink);
+    padding:26px 0 18px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 28px;
+    align-items:baseline;
+  }
+  h1{
+    font-family:"Barlow Condensed",Impact,sans-serif;
+    font-weight:700;
+    font-size:clamp(30px,5.4vw,54px);
+    line-height:.98;
+    letter-spacing:-.01em;
+    margin:0;
+    max-width:16ch;
+  }
+  .lede{
+    color:var(--steel);
+    max-width:46ch;
+    margin:0;
+    font-size:15px;
+  }
+
+  /* ---------- the scale ---------- */
+  .scalebox{
+    background:var(--slab);
+    border:1px solid var(--rule);
+    border-top:6px solid var(--ink);
+    margin-top:26px;
+    padding:22px var(--pad) 18px;
+  }
+  .equation{
+    font-family:"Barlow Condensed",sans-serif;
+    font-size:clamp(20px,3vw,28px);
+    font-weight:600;
+    letter-spacing:.01em;
+    margin:0 0 4px;
+  }
+  .equation span{border-bottom:3px solid var(--hivis);padding-bottom:1px}
+  #scaleSvg{width:100%;height:auto;display:block;margin:6px 0 2px}
+  .verdict{
+    display:inline-flex;align-items:center;gap:9px;
+    font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:500;
+    border:1px solid var(--rule);background:#fff;padding:6px 12px;
+  }
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--level);flex:none}
+  .verdict.off .dot{background:var(--flag)}
+  .verdict.off{border-color:var(--flag);color:var(--flag)}
+
+  /* ---------- tabs ---------- */
+  nav.tabs{display:flex;flex-wrap:wrap;gap:0;margin:30px 0 0;border-bottom:2px solid var(--ink)}
+  nav.tabs button{
+    font-family:"Barlow Condensed",sans-serif;
+    font-size:19px;font-weight:600;letter-spacing:.01em;
+    background:none;border:0;border-bottom:5px solid transparent;
+    color:var(--steel);padding:8px 16px 7px;margin-bottom:-2px;cursor:pointer;
+  }
+  nav.tabs button:hover{color:var(--ink)}
+  nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--hivis)}
+  .panel{display:none;padding-top:26px}
+  .panel.on{display:block}
+
+  h2{
+    font-family:"Barlow Condensed",sans-serif;
+    font-size:clamp(22px,3.2vw,30px);font-weight:700;margin:0 0 4px;line-height:1.05;
+  }
+  h3{
+    font-family:"Barlow Condensed",sans-serif;
+    font-size:20px;font-weight:600;margin:30px 0 6px;
+  }
+  .note{color:var(--steel);max-width:68ch;margin:0 0 18px;font-size:15px}
+
+  /* ---------- tables ---------- */
+  .scroller{overflow-x:auto;border:1px solid var(--rule);background:var(--slab)}
+  table{border-collapse:collapse;width:100%;min-width:560px}
+  caption{text-align:left;padding:12px 14px;font-weight:600;border-bottom:1px solid var(--rule)}
+  th,td{padding:9px 14px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+  th:first-child,td:first-child{text-align:left;white-space:normal}
+  thead th{
+    font-family:"Barlow Condensed",sans-serif;font-size:17px;font-weight:600;
+    background:var(--ink);color:var(--concrete);border-bottom:0;
+  }
+  tbody tr:last-child td{border-bottom:0}
+  tr.group td{background:#EDEEEA;font-weight:600;font-family:"Barlow Condensed",sans-serif;font-size:18px}
+  tr.sum td{border-top:2px solid var(--ink);font-weight:600}
+  tr.grand td{background:var(--ink);color:var(--concrete);font-weight:600;border-top:0}
+  td.num,th.num{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;font-size:14.5px}
+  td.indent{padding-left:30px}
+  .neg{color:var(--flag)}
+  tr.grand .neg{color:var(--hivis)}
+
+  input.amt{
+    font-family:"IBM Plex Mono",monospace;font-size:14.5px;font-variant-numeric:tabular-nums;
+    width:11ch;text-align:right;color:var(--ink);
+    background:#fff;border:1px solid var(--rule);border-radius:0;padding:4px 7px;
+  }
+  input.amt:hover{border-color:var(--steel)}
+  input.amt:focus{outline:3px solid var(--hivis);outline-offset:1px;border-color:var(--ink)}
+
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 0}
+  button.act{
+    font-family:"IBM Plex Sans",sans-serif;font-size:14px;font-weight:500;
+    background:#fff;color:var(--ink);border:1px solid var(--ink);padding:7px 14px;cursor:pointer;
+  }
+  button.act:hover{background:var(--hivis);border-color:var(--hivis)}
+  button.act[aria-pressed="true"]{background:var(--ink);color:var(--concrete)}
+  button.act:focus-visible,nav.tabs button:focus-visible{outline:3px solid var(--hivis);outline-offset:2px}
+  .hint{color:var(--steel);font-size:13.5px}
+
+  /* ---------- chart ---------- */
+  .chartbox{background:var(--slab);border:1px solid var(--rule);padding:16px var(--pad) 10px;margin-top:22px}
+  #chart{width:100%;height:auto;display:block}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--steel);margin-top:8px}
+  .key{display:inline-block;width:13px;height:13px;margin-right:6px;vertical-align:-2px}
+
+  /* ---------- glossary ---------- */
+  dl.terms{margin:0;border-top:2px solid var(--ink)}
+  dl.terms div{border-bottom:1px solid var(--rule);padding:14px 0;display:grid;grid-template-columns:170px 1fr;gap:6px 22px}
+  dl.terms dt{font-family:"Barlow Condensed",sans-serif;font-size:22px;font-weight:700;margin:0}
+  dl.terms dd{margin:0;color:var(--steel);max-width:62ch}
+  ul.linked{padding-left:0;list-style:none;margin:0}
+  ul.linked li{border-left:4px solid var(--hivis);padding:2px 0 2px 14px;margin-bottom:16px;max-width:68ch}
+  ul.linked strong{font-weight:600}
+  footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);color:var(--steel);font-size:13.5px}
+  @media (max-width:620px){
+    dl.terms div{grid-template-columns:1fr}
+    .lede{font-size:14.5px}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    #beam,#panA,#panL{transition:transform .45s cubic-bezier(.22,.9,.3,1)}
+  }
+</style>
+</head>
+<body>
+<style>.hub-back{max-width:1100px;margin:0 auto;padding:12px 16px;box-sizing:border-box;width:100%;font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;z-index:5}.hub-back a{color:inherit;opacity:.85;text-decoration:none;border-bottom:1px solid currentColor}.hub-back a:hover,.hub-back a:focus-visible{opacity:1}@media print{.hub-back{display:none}}</style>
+<nav class="hub-back" aria-label="Course hub"><a href="index.html">&larr; Back to course hub</a></nav>
+
+<div class="wrap">
+
+  <header class="top">
+    <h1>Six months of a construction company, in three statements</h1>
+    <p class="lede">Every figure below can be changed. Totals, the profit chart and the balance scale all recalculate as you type.</p>
+  </header>
+
+  <section class="scalebox" aria-labelledby="eqheading">
+    <p class="equation" id="eqheading"><span>Assets</span> = <span>Liabilities</span> + <span>Equity</span></p>
+    <svg id="scaleSvg" viewBox="0 0 620 232" role="img" aria-labelledby="scaleTitle"><title id="scaleTitle">Balance scale comparing total assets against liabilities plus equity</title></svg>
+    <p class="verdict" id="verdict" role="status"><span class="dot"></span><span id="verdictText">In balance</span></p>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="Financial statements">
+    <button role="tab" id="tab-income" aria-controls="panel-income" aria-selected="true">Income statement</button>
+    <button role="tab" id="tab-balance" aria-controls="panel-balance" aria-selected="false">Balance sheet</button>
+    <button role="tab" id="tab-cash" aria-controls="panel-cash" aria-selected="false">Cash flow</button>
+    <button role="tab" id="tab-links" aria-controls="panel-links" aria-selected="false">How they connect</button>
+  </nav>
+
+  <!-- INCOME -->
+  <section class="panel on" id="panel-income" role="tabpanel" aria-labelledby="tab-income">
+    <h2>Revenue, costs and profit, month by month</h2>
+    <p class="note">Profit or loss is revenue from construction contracts minus direct costs minus overhead. Month 5 loses money: billings were too low to cover the overhead that runs whether or not the crews are busy.</p>
+    <div class="scroller">
+      <table id="incomeTable">
+        <thead><tr>
+          <th scope="col">Month</th>
+          <th scope="col" class="num">Construction revenue</th>
+          <th scope="col" class="num">Direct costs (materials &amp; labor)</th>
+          <th scope="col" class="num">Overhead costs</th>
+          <th scope="col" class="num">Profit / (loss)</th>
+        </tr></thead>
+        <tbody id="incomeBody"></tbody>
+      </table>
+    </div>
+    <div class="controls">
+      <button class="act" id="resetIncome">Reset to the example</button>
+      <span class="hint">Six-month profit carries into retained earnings on the balance sheet.</span>
+    </div>
+
+    <div class="chartbox">
+      <svg id="chart" viewBox="0 0 620 250" role="img" aria-labelledby="chartTitle"><title id="chartTitle">Monthly revenue, total cost and profit</title></svg>
+      <p class="legend">
+        <span><i class="key" style="background:#1B2429"></i>Revenue</span>
+        <span><i class="key" style="background:#8C9AA1"></i>Direct + overhead cost</span>
+        <span><i class="key" style="background:#F0B90B"></i>Profit</span>
+        <span><i class="key" style="background:#A83B2A"></i>Loss</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- BALANCE -->
+  <section class="panel" id="panel-balance" role="tabpanel" aria-labelledby="tab-balance">
+    <h2>What the business owns, owes and is worth</h2>
+    <p class="note">A balance sheet is a single moment, not a period: this one is dated December 31, 2026. Assets sit on one side, liabilities and equity on the other, and the two sides have to agree.</p>
+    <div class="controls" style="margin:0 0 16px">
+      <button class="act" id="btnBasic" aria-pressed="false">Basic version</button>
+      <button class="act" id="btnConstruction" aria-pressed="true">With construction accounts</button>
+    </div>
+    <div class="scroller">
+      <table id="bsTable">
+        <thead><tr>
+          <th scope="col">Account category</th>
+          <th scope="col">Line item</th>
+          <th scope="col" class="num">Amount</th>
+          <th scope="col" class="num">Subtotal</th>
+        </tr></thead>
+        <tbody id="bsBody"></tbody>
+      </table>
+    </div>
+    <div class="controls">
+      <button class="act" id="resetBalance">Reset to the example</button>
+      <span class="hint">Change any amount and watch the scale at the top of the page tip.</span>
+    </div>
+
+    <h3>The construction-specific accounts</h3>
+    <ul class="linked">
+      <li><strong>Retainage receivables.</strong> Usually 5 to 10 percent of each progress billing, held back by the owner or general contractor until the job reaches substantial completion. You have earned it, but you cannot spend it yet, so it is tracked apart from ordinary receivables.</li>
+      <li><strong>Work-in-progress.</strong> Labor, subcontractor and material costs already incurred on active jobs that have earned revenue but have not been billed yet. Bill ahead of actual progress and it flips to the other side of the sheet as a liability, called overbillings.</li>
+      <li><strong>Current versus fixed.</strong> Receivables, retainage, work-in-progress and inventory are short-term. Equipment is a long-term physical asset that will be on the books for years.</li>
+    </ul>
+  </section>
+
+  <!-- CASH -->
+  <section class="panel" id="panel-cash" role="tabpanel" aria-labelledby="tab-cash">
+    <h2>Cash in and cash out over the same six months</h2>
+    <p class="note">Profit and cash are different questions. This statement splits every movement of money into operating, investing and financing activities, then reconciles the opening balance to the closing one.</p>
+    <div class="scroller">
+      <table id="cfTable">
+        <thead><tr>
+          <th scope="col">Cash flow category</th>
+          <th scope="col">Line item</th>
+          <th scope="col" class="num">Cash amount</th>
+          <th scope="col" class="num">Net</th>
+        </tr></thead>
+        <tbody id="cfBody"></tbody>
+      </table>
+    </div>
+    <div class="controls">
+      <button class="act" id="resetCash">Reset to the example</button>
+      <span class="hint">Money leaving the business is entered as a negative number.</span>
+    </div>
+  </section>
+
+  <!-- LINKS -->
+  <section class="panel" id="panel-links" role="tabpanel" aria-labelledby="tab-links">
+    <h2>The three statements are one story</h2>
+    <p class="note" id="linkIntro"></p>
+    <ul class="linked" id="linkList"></ul>
+
+    <h3>The three words that hold it together</h3>
+    <dl class="terms">
+      <div><dt>Assets</dt><dd>Everything the business owns or is owed: cash, ordinary receivables, retainage held back on your jobs, unbilled work-in-progress, raw materials in the yard, machinery and vehicles.</dd></div>
+      <div><dt>Liabilities</dt><dd>Everything the business owes to someone else: supplier and subcontractor invoices sitting in accounts payable, and bank loans.</dd></div>
+      <div><dt>Equity</dt><dd>What is left for the owner once every liability is settled. It grows two ways: capital the owner puts in, and profits kept in the business as retained earnings rather than drawn out.</dd></div>
+    </dl>
+  </section>
+
+  <footer>Figures follow the six-month construction example: $360,000 of revenue, $245,000 of direct costs and $50,000 of overhead, against a December 31, 2026 balance sheet.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var SEED = {
+    income:[
+      {m:"Month 1",rev:50000,dc:35000,oh:8000},
+      {m:"Month 2",rev:65000,dc:42000,oh:8000},
+      {m:"Month 3",rev:40000,dc:30000,oh:8000},
+      {m:"Month 4",rev:80000,dc:52000,oh:8500},
+      {m:"Month 5",rev:30000,dc:28000,oh:8500},
+      {m:"Month 6",rev:95000,dc:58000,oh:9000}
+    ],
+    basic:{
+      assets:[["Accounts receivable",25000],["Inventory",35000],["Equipment",60000]],
+      liabilities:[["Accounts payable",15000],["Bank loans",30000]],
+      equity:[["Owner's capital",50000],["Retained earnings",25000]]
+    },
+    construction:{
+      assets:[["Accounts receivable (standard invoices)",25000],["Retainage receivables",15000],["Work-in-progress (unbilled costs & earnings)",20000],["Inventory (unused raw materials)",20000],["Equipment (machinery & vehicles)",60000]],
+      liabilities:[["Accounts payable",25000],["Bank loans",40000]],
+      equity:[["Owner's capital",50000],["Retained earnings",25000]]
+    },
+    cash:{
+      operating:[["Cash received from customers",320000],["Cash paid for direct costs (materials & labor)",-220000],["Cash paid for overhead costs",-50000]],
+      investing:[["Purchase of construction equipment",-20000]],
+      financing:[["Proceeds from bank loan",15000],["Owner's capital contribution",10000]],
+      opening:10000
+    }
+  };
+
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+  var state = {
+    income: clone(SEED.income),
+    variant: "construction",
+    bs: { basic: clone(SEED.basic), construction: clone(SEED.construction) },
+    cash: clone(SEED.cash)
+  };
+
+  /* ---------- helpers ---------- */
+  function money(n){
+    var s = Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return n < 0 ? "($" + s + ")" : "$" + s;
+  }
+  function parseAmt(v){
+    var neg = /^\s*\(.*\)\s*$/.test(v) || /-/.test(v);
+    var digits = String(v).replace(/[^0-9.]/g, "");
+    var n = parseFloat(digits);
+    if (isNaN(n)) n = 0;
+    return neg ? -n : n;
+  }
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function numCell(value, extraClass){
+    var td = el("td", "num" + (extraClass ? " " + extraClass : ""));
+    td.textContent = value === null ? "" : money(value);
+    if (typeof value === "number" && value < 0) td.classList.add("neg");
+    return td;
+  }
+  function inputCell(value, label, onchange){
+    var td = el("td", "num");
+    var input = el("input", "amt");
+    input.type = "text";
+    input.inputMode = "numeric";
+    input.value = money(value);
+    input.setAttribute("aria-label", label);
+    input.addEventListener("focus", function(){ input.value = String(Math.round(parseAmt(input.value))); input.select(); });
+    input.addEventListener("blur", function(){
+      var n = parseAmt(input.value);
+      input.value = money(n);
+      onchange(n);
+    });
+    input.addEventListener("keydown", function(ev){ if (ev.key === "Enter") input.blur(); });
+    td.appendChild(input);
+    return td;
+  }
+
+  /* ---------- totals ---------- */
+  function incomeTotals(){
+    var t = {rev:0, dc:0, oh:0, profit:0};
+    state.income.forEach(function(r){
+      t.rev += r.rev; t.dc += r.dc; t.oh += r.oh;
+      t.profit += r.rev - r.dc - r.oh;
+    });
+    return t;
+  }
+  function sumRows(rows){ return rows.reduce(function(a,r){ return a + r[1]; }, 0); }
+  function bs(){ return state.bs[state.variant]; }
+  function bsTotals(){
+    var b = bs();
+    var a = sumRows(b.assets), l = sumRows(b.liabilities), e = sumRows(b.equity);
+    return {assets:a, liabilities:l, equity:e, right:l + e, gap:a - (l + e)};
+  }
+  function cashTotals(){
+    var c = state.cash;
+    var op = sumRows(c.operating), inv = sumRows(c.investing), fin = sumRows(c.financing);
+    var net = op + inv + fin;
+    return {op:op, inv:inv, fin:fin, net:net, ending:c.opening + net};
+  }
+
+  /* ---------- income table ---------- */
+  function renderIncome(){
+    var body = document.getElementById("incomeBody");
+    body.innerHTML = "";
+    state.income.forEach(function(row, i){
+      var tr = el("tr");
+      tr.appendChild(el("th", null, row.m)).setAttribute("scope", "row");
+      ["rev","dc","oh"].forEach(function(key){
+        tr.appendChild(inputCell(row[key], row.m + " " + key, function(n){
+          state.income[i][key] = n; renderIncome(); renderChart();
+        }));
+      });
+      tr.appendChild(numCell(row.rev - row.dc - row.oh));
+      body.appendChild(tr);
+    });
+    var t = incomeTotals();
+    var tot = el("tr", "sum");
+    tot.appendChild(el("th", null, "Six-month total")).setAttribute("scope", "row");
+    tot.appendChild(numCell(t.rev));
+    tot.appendChild(numCell(t.dc));
+    tot.appendChild(numCell(t.oh));
+    tot.appendChild(numCell(t.profit));
+    body.appendChild(tot);
+    renderLinks();
+  }
+
+  /* ---------- chart ---------- */
+  function renderChart(){
+    var svg = document.getElementById("chart");
+    var W = 620, H = 250, padL = 54, padR = 12, padT = 14, padB = 34;
+    var rows = state.income;
+    var maxV = 1, minV = 0;
+    rows.forEach(function(r){
+      var cost = r.dc + r.oh, p = r.rev - cost;
+      maxV = Math.max(maxV, r.rev, cost, p);
+      minV = Math.min(minV, p);
+    });
+    var top = Math.ceil(maxV / 20000) * 20000;
+    var bottom = Math.floor(minV / 20000) * 20000;
+    var range = top - bottom || 1;
+    var plotH = H - padT - padB;
+    var y = function(v){ return padT + (top - v) / range * plotH; };
+    var slot = (W - padL - padR) / rows.length;
+    var bw = Math.min(20, slot / 4.2);
+    var parts = [];
+
+    for (var g = bottom; g <= top; g += 20000){
+      var gy = y(g);
+      parts.push('<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" stroke="' + (g === 0 ? "#1B2429" : "#D5D7D1") + '" stroke-width="' + (g === 0 ? 1.5 : 1) + '"/>');
+      parts.push('<text x="' + (padL - 8) + '" y="' + (gy + 4) + '" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5D6B72">' + (g / 1000) + 'k</text>');
+    }
+    rows.forEach(function(r, i){
+      var cx = padL + slot * i + slot / 2;
+      var cost = r.dc + r.oh, p = r.rev - cost;
+      var trio = [
+        {v:r.rev, c:"#1B2429", off:-1.1},
+        {v:cost, c:"#8C9AA1", off:0},
+        {v:p, c:(p < 0 ? "#A83B2A" : "#F0B90B"), off:1.1}
+      ];
+      trio.forEach(function(b){
+        var x = cx + b.off * (bw + 3) - bw / 2;
+        var yTop = y(Math.max(0, b.v));
+        var h = Math.abs(y(b.v) - y(0));
+        parts.push('<rect x="' + x.toFixed(1) + '" y="' + yTop.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, h).toFixed(1) + '" fill="' + b.c + '"/>');
+      });
+      parts.push('<text x="' + cx + '" y="' + (H - 12) + '" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="14" fill="#1B2429">' + r.m.replace("Month ", "M") + '</text>');
+    });
+    svg.innerHTML = '<title id="chartTitle">Monthly revenue, total cost and profit</title>' + parts.join("");
+  }
+
+  /* ---------- balance sheet ---------- */
+  function sectionRows(body, label, rows, key){
+    var head = el("tr", "group");
+    var td = el("td", null, label);
+    td.colSpan = 4;
+    head.appendChild(td);
+    body.appendChild(head);
+    rows.forEach(function(row, i){
+      var tr = el("tr");
+      tr.appendChild(el("td"));
+      tr.appendChild(el("td", "indent", row[0]));
+      tr.appendChild(inputCell(row[1], row[0], function(n){
+        bs()[key][i][1] = n; renderBalance(); renderScale(); renderLinks();
+      }));
+      tr.appendChild(el("td", "num"));
+      body.appendChild(tr);
+    });
+    var sum = el("tr", "sum");
+    sum.appendChild(el("td"));
+    sum.appendChild(el("td", null, "Total " + label.toLowerCase()));
+    sum.appendChild(el("td", "num"));
+    sum.appendChild(numCell(sumRows(rows)));
+    body.appendChild(sum);
+  }
+  function renderBalance(){
+    var body = document.getElementById("bsBody");
+    body.innerHTML = "";
+    var b = bs();
+    sectionRows(body, "Assets", b.assets, "assets");
+    sectionRows(body, "Liabilities", b.liabilities, "liabilities");
+    sectionRows(body, "Equity", b.equity, "equity");
+    var t = bsTotals();
+    var grand = el("tr", "grand");
+    grand.appendChild(el("td", null, "Total liabilities & equity"));
+    grand.appendChild(el("td"));
+    grand.appendChild(el("td", "num"));
+    grand.appendChild(numCell(t.right));
+    body.appendChild(grand);
+    document.getElementById("btnBasic").setAttribute("aria-pressed", state.variant === "basic");
+    document.getElementById("btnConstruction").setAttribute("aria-pressed", state.variant === "construction");
+  }
+
+  /* ---------- cash flow ---------- */
+  function cashSection(body, label, rows, key, netLabel){
+    var head = el("tr", "group");
+    var td = el("td", null, label);
+    td.colSpan = 4;
+    head.appendChild(td);
+    body.appendChild(head);
+    rows.forEach(function(row, i){
+      var tr = el("tr");
+      tr.appendChild(el("td"));
+      tr.appendChild(el("td", "indent", row[0]));
+      tr.appendChild(inputCell(row[1], row[0], function(n){
+        state.cash[key][i][1] = n; renderCash(); renderLinks();
+      }));
+      tr.appendChild(el("td", "num"));
+      body.appendChild(tr);
+    });
+    var sum = el("tr", "sum");
+    sum.appendChild(el("td"));
+    sum.appendChild(el("td", null, netLabel));
+    sum.appendChild(el("td", "num"));
+    sum.appendChild(numCell(sumRows(rows)));
+    body.appendChild(sum);
+  }
+  function renderCash(){
+    var body = document.getElementById("cfBody");
+    body.innerHTML = "";
+    cashSection(body, "Operating activities", state.cash.operating, "operating", "Net cash from operating activities");
+    cashSection(body, "Investing activities", state.cash.investing, "investing", "Net cash used in investing activities");
+    cashSection(body, "Financing activities", state.cash.financing, "financing", "Net cash from financing activities");
+    var t = cashTotals();
+
+    var head = el("tr", "group");
+    var td = el("td", null, "Summary");
+    td.colSpan = 4;
+    head.appendChild(td);
+    body.appendChild(head);
+
+    var inc = el("tr");
+    inc.appendChild(el("td"));
+    inc.appendChild(el("td", null, "Net increase in cash"));
+    inc.appendChild(el("td", "num"));
+    inc.appendChild(numCell(t.net));
+    body.appendChild(inc);
+
+    var open = el("tr");
+    open.appendChild(el("td"));
+    open.appendChild(el("td", null, "Opening cash balance (day 1)"));
+    open.appendChild(inputCell(state.cash.opening, "Opening cash balance", function(n){
+      state.cash.opening = n; renderCash();
+    }));
+    open.appendChild(el("td", "num"));
+    body.appendChild(open);
+
+    var end = el("tr", "grand");
+    end.appendChild(el("td", null, "Closing cash balance (month 6)"));
+    end.appendChild(el("td"));
+    end.appendChild(el("td", "num"));
+    end.appendChild(numCell(t.ending));
+    body.appendChild(end);
+  }
+
+  /* ---------- the scale ---------- */
+  function renderScale(){
+    var t = bsTotals();
+    var svg = document.getElementById("scaleSvg");
+    var cx = 310, cy = 118, arm = 232;
+    var scaleRef = Math.max(Math.abs(t.assets), Math.abs(t.right), 1);
+    var tilt = Math.max(-0.19, Math.min(0.19, (t.gap / scaleRef) * 0.9));
+    var cos = Math.cos(tilt), sin = Math.sin(tilt);
+    var lx = cx - arm * cos, ly = cy + arm * sin;
+    var rx = cx + arm * cos, ry = cy - arm * sin;
+
+    function pan(x, yTop, label, amount){
+      var w = 208, h = 62, px = x - w / 2;
+      return '<line x1="' + x.toFixed(1) + '" y1="' + yTop.toFixed(1) + '" x2="' + x.toFixed(1) + '" y2="' + (yTop + 26).toFixed(1) + '" stroke="#1B2429" stroke-width="1.5"/>' +
+        '<rect x="' + px.toFixed(1) + '" y="' + (yTop + 26).toFixed(1) + '" width="' + w + '" height="' + h + '" fill="#FFFFFF" stroke="#1B2429" stroke-width="1.5"/>' +
+        '<text x="' + x.toFixed(1) + '" y="' + (yTop + 47).toFixed(1) + '" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="17" fill="#5D6B72">' + label + '</text>' +
+        '<text x="' + x.toFixed(1) + '" y="' + (yTop + 74).toFixed(1) + '" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="19" fill="#1B2429">' + amount + '</text>';
+    }
+
+    var svgParts = '<title id="scaleTitle">Balance scale comparing total assets against liabilities plus equity</title>' +
+      '<polygon points="' + cx + ',' + cy + ' ' + (cx - 26) + ',' + (cy + 74) + ' ' + (cx + 26) + ',' + (cy + 74) + '" fill="#C6C8C2" stroke="#1B2429" stroke-width="1.5"/>' +
+      '<rect x="' + (cx - 52) + '" y="' + (cy + 72) + '" width="104" height="8" fill="#1B2429"/>' +
+      '<line x1="' + lx.toFixed(1) + '" y1="' + ly.toFixed(1) + '" x2="' + rx.toFixed(1) + '" y2="' + ry.toFixed(1) + '" stroke="#1B2429" stroke-width="8" stroke-linecap="round"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="8" fill="' + (Math.abs(t.gap) < 0.5 ? "#F0B90B" : "#A83B2A") + '" stroke="#1B2429" stroke-width="1.5"/>' +
+      pan(lx, ly, "Assets", money(t.assets)) +
+      pan(rx, ry, "Liabilities + equity", money(t.right));
+
+    svg.innerHTML = svgParts;
+
+    var v = document.getElementById("verdict");
+    var vt = document.getElementById("verdictText");
+    if (Math.abs(t.gap) < 0.5){
+      v.classList.remove("off");
+      vt.textContent = "In balance: " + money(t.assets) + " of assets against " + money(t.liabilities) + " of liabilities plus " + money(t.equity) + " of equity.";
+    } else {
+      v.classList.add("off");
+      vt.textContent = t.gap > 0
+        ? "Out by " + money(t.gap) + ": assets exceed liabilities plus equity."
+        : "Out by " + money(-t.gap) + ": liabilities plus equity exceed assets.";
+    }
+  }
+
+  /* ---------- connections ---------- */
+  function renderLinks(){
+    var inc = incomeTotals(), c = cashTotals(), b = bsTotals();
+    var uncollected = inc.rev - state.cash.operating[0][1];
+    var unpaid = inc.dc + state.cash.operating[1][1];
+    var equip = -state.cash.investing[0][1];
+
+    document.getElementById("linkIntro").textContent =
+      "The income statement covers six months of trading, the cash flow statement covers the same six months of banking, and the balance sheet is the snapshot left at the end. Change a number anywhere and the sentences below follow it.";
+
+    var items = [
+      ["Revenue is not collection", "Revenue of " + money(inc.rev) + " was earned, but only " + money(state.cash.operating[0][1]) + " arrived in the bank. The remaining " + money(uncollected) + " is still sitting on the balance sheet as accounts receivable and retainage receivables."],
+      ["Costs are not payments", "Direct costs of " + money(inc.dc) + " were incurred, while " + money(-state.cash.operating[1][1]) + " was actually paid out. The unpaid " + money(unpaid) + " is accounts payable, a liability owed to suppliers and subcontractors."],
+      ["Spending becomes an asset", money(equip) + " of cash left under investing activities to buy machinery, and it did not disappear: the equipment now appears on the asset side of the balance sheet."],
+      ["Profit becomes equity", "The six months produced " + money(inc.profit) + " of profit. Profit kept in the business rather than drawn out is retained earnings, which is part of equity, currently " + money(b.equity) + " in total."],
+      ["Cash has its own answer", "Cash rose by " + money(c.net) + " across the six months, closing at " + money(c.ending) + ". A profitable month and a positive cash month are not the same month."]
+    ];
+
+    var list = document.getElementById("linkList");
+    list.innerHTML = "";
+    items.forEach(function(it){
+      var li = el("li");
+      li.appendChild(el("strong", null, it[0] + "."));
+      li.appendChild(document.createTextNode(" " + it[1]));
+      list.appendChild(li);
+    });
+  }
+
+  /* ---------- tabs ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('nav.tabs button'));
+  function selectTab(btn){
+    tabs.forEach(function(t){
+      var on = t === btn;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      document.getElementById(t.getAttribute("aria-controls")).classList.toggle("on", on);
+    });
+  }
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){ selectTab(t); });
+    t.addEventListener("keydown", function(ev){
+      var i = tabs.indexOf(t);
+      if (ev.key === "ArrowRight" || ev.key === "ArrowLeft"){
+        var next = tabs[(i + (ev.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        selectTab(next); next.focus(); ev.preventDefault();
+      }
+    });
+  });
+
+  /* ---------- buttons ---------- */
+  document.getElementById("btnBasic").addEventListener("click", function(){
+    state.variant = "basic"; renderBalance(); renderScale(); renderLinks();
+  });
+  document.getElementById("btnConstruction").addEventListener("click", function(){
+    state.variant = "construction"; renderBalance(); renderScale(); renderLinks();
+  });
+  document.getElementById("resetIncome").addEventListener("click", function(){
+    state.income = clone(SEED.income); renderIncome(); renderChart();
+  });
+  document.getElementById("resetBalance").addEventListener("click", function(){
+    state.bs.basic = clone(SEED.basic);
+    state.bs.construction = clone(SEED.construction);
+    renderBalance(); renderScale(); renderLinks();
+  });
+  document.getElementById("resetCash").addEventListener("click", function(){
+    state.cash = clone(SEED.cash); renderCash(); renderLinks();
+  });
+
+  renderIncome();
+  renderChart();
+  renderBalance();
+  renderCash();
+  renderScale();
+  renderLinks();
+})();
+</script>
+<nav class="hub-back" aria-label="Course hub"><a href="index.html">&larr; Back to course hub</a></nav>
+</body>
+</html>

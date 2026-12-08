@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>009-CMD Test Cheat Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#071633;
+  --field:#0D2350;
+  --sky:#9FCCE8;
+  --sky-deep:#4E8FBF;
+  --sky-soft:#E7F0F8;
+  --paper:#F5F7FA;
+  --card:#FFFFFF;
+  --rule:#D6DEE8;
+  --muted:#5B6B84;
+  --bad:#C2453A;
+  --bad-soft:#FBEDEC;
+  --good:#1F7A5C;
+  --good-soft:#E9F5F0;
+  --shadow:0 1px 2px rgba(7,22,51,.06),0 8px 24px rgba(7,22,51,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:'Oswald',system-ui,sans-serif;font-weight:700;letter-spacing:.01em;margin:0;line-height:1.12}
+.mono{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+a{color:var(--sky-deep)}
+
+.hero{background:var(--ink);color:#fff;padding:40px 0 34px;border-bottom:6px solid var(--sky)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+.home-link{display:inline-block;font-family:'Oswald',system-ui,sans-serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);text-decoration:none;border:1px solid rgba(159,204,232,.45);border-radius:2px;padding:6px 13px;margin-bottom:22px;transition:background .15s,color .15s}
+.home-link:hover{background:var(--sky);color:var(--ink)}
+.home-link.on-paper{color:var(--sky-deep);border-color:var(--rule);margin-bottom:0}
+.home-link.on-paper:hover{background:var(--field);border-color:var(--field);color:#fff}
+.eyebrow{font-family:'Oswald',sans-serif;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--sky);font-weight:600}
+.hero h1{font-size:clamp(28px,4.6vw,46px);text-transform:uppercase;margin:12px 0 0}
+.hero h1 span{display:block;color:var(--sky)}
+.hero .sub{color:#C8D7E6;margin:14px 0 0;font-size:16px;max-width:66ch}
+
+/* ---------- cover block ---------- */
+.shell{max-width:1000px;margin:0 auto;padding:26px 24px 40px}
+.cover{background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:22px 24px;margin-bottom:22px;box-shadow:var(--shadow)}
+.cover h2{font-size:19px;text-transform:uppercase;letter-spacing:.05em}
+.fields{display:flex;gap:26px;flex-wrap:wrap;margin:14px 0 18px}
+.field{font-size:14.5px}
+.field .lab{font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block}
+.field .val{font-weight:600}
+.field .blank{display:inline-block;min-width:170px;border-bottom:1px solid var(--rule);height:1.3em}
+
+table.marks{width:100%;border-collapse:collapse;font-size:14.5px;max-width:620px}
+table.marks th,table.marks td{border:1px solid var(--rule);padding:8px 12px;text-align:left}
+table.marks th{background:var(--field);color:#fff;font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:11.5px}
+table.marks td.num{text-align:right;font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+table.marks td.achieved{font-weight:600;color:var(--sky-deep)}
+table.marks tr.total td{font-weight:700;background:#FAFCFD}
+table.marks tr.pct td{background:#FAFCFD}
+.cover-note{font-size:13.5px;color:var(--muted);margin:14px 0 0;max-width:78ch}
+
+/* ---------- sections ---------- */
+.section{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--sky-deep);border-radius:3px;padding:22px 26px;margin-bottom:22px;box-shadow:var(--shadow);scroll-margin-top:20px}
+.section-head .tag{display:inline-block;font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;background:var(--sky-soft);color:var(--sky-deep);padding:3px 10px;border-radius:2px;margin-bottom:8px}
+.section-head h2{font-size:24px;text-transform:uppercase;letter-spacing:.03em}
+.rubric{font-size:14.5px;color:var(--muted);margin:8px 0 0;max-width:76ch}
+.split{display:block;margin-top:5px;font-size:13.5px;font-weight:400;color:var(--muted)}
+
+/* ---------- lesson map ---------- */
+.lmap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.lmap-card{border:1px solid var(--rule);border-radius:2px;padding:14px 16px;background:#FBFCFD;min-width:0}
+.lmap-card h3{font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--field)}
+.lmap-card h3 b{font-family:'IBM Plex Mono',monospace;color:var(--sky-deep);font-weight:600;margin-right:6px}
+.lmap-card ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px}
+.lmap-card li{display:flex;gap:10px;align-items:baseline;justify-content:space-between;font-size:14px;border-top:1px dashed var(--rule);padding-top:7px}
+.lmap-card li:first-child{border-top:0;padding-top:0}
+.lmap-card .sname{min-width:0}
+.lmap-card .sname i{font-style:normal;font-family:'IBM Plex Mono',monospace;color:var(--muted);margin-right:6px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;flex-shrink:0;max-width:55%}
+.chip{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;text-decoration:none;padding:1px 7px;border-radius:2px;border:1px solid var(--rule);background:#fff;color:var(--sky-deep)}
+.chip.b{background:var(--sky-soft);border-color:var(--sky)}
+.chip:hover{background:var(--field);border-color:var(--field);color:#fff}
+.chips .none{font-size:12px;color:#9AA8BB}
+
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0 18px;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+.controls button{
+  font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--rule);background:#fff;color:var(--muted);padding:6px 13px;border-radius:2px;cursor:pointer;
+}
+.controls button:hover{border-color:var(--sky-deep);color:var(--sky-deep);background:var(--sky-soft)}
+
+.q{padding:16px 0;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.q:last-child{border-bottom:none}
+.q:target{background:linear-gradient(90deg,var(--sky-soft),transparent 60%)}
+.q-head{display:flex;gap:11px;align-items:baseline}
+.q-num{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--sky-deep);flex-shrink:0}
+.q-text{margin:0;font-size:15.5px;font-weight:600}
+.q-marks{margin-left:auto;flex-shrink:0;font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--sky-soft);padding:2px 9px;border-radius:2px}
+.q-note{font-size:13.5px;color:var(--muted);font-style:italic;margin:5px 0 0 33px}
+
+.opts{list-style:none;margin:11px 0 0 33px;padding:0;display:grid;gap:6px}
+.opt{
+  width:100%;display:flex;gap:10px;align-items:baseline;text-align:left;
+  border:1px solid var(--rule);background:#fff;border-radius:2px;padding:8px 12px;
+  font-family:inherit;font-size:14.5px;color:inherit;cursor:pointer;transition:border-color .12s,background .12s;
+}
+.opt:hover:not(:disabled){border-color:var(--sky-deep);background:var(--sky-soft)}
+.opt:disabled{cursor:default}
+.opt .letter{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--muted);flex-shrink:0;min-width:2.2em}
+.opt.correct{border-color:var(--good);background:var(--good-soft)}
+.opt.correct .letter{color:var(--good)}
+.opt.incorrect{border-color:var(--bad);background:var(--bad-soft)}
+.opt.incorrect .letter{color:var(--bad)}
+.verdict{margin:10px 0 0 33px;font-size:14px;border-left:3px solid var(--rule);padding-left:11px}
+.verdict.ok{border-left-color:var(--good);color:var(--good)}
+.verdict.no{border-left-color:var(--bad);color:var(--bad)}
+
+.answerbox{
+  width:calc(100% - 33px);margin:11px 0 0 33px;min-height:96px;resize:vertical;
+  font-family:inherit;font-size:14.5px;line-height:1.55;color:inherit;
+  border:1px solid var(--rule);border-radius:2px;padding:10px 12px;background:#FBFCFD;
+}
+.answerbox:focus{outline:2px solid var(--sky-deep);outline-offset:-1px;background:#fff}
+.b-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:11px 0 0 33px}
+.b-actions button{
+  font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--sky-deep);background:#fff;color:var(--sky-deep);padding:6px 13px;border-radius:2px;cursor:pointer;
+}
+.b-actions button:hover{background:var(--sky-soft)}
+.selfmark{margin-left:auto;display:flex;align-items:center;gap:7px;font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.selfmark input{
+  width:66px;font-family:'IBM Plex Mono',monospace;font-size:14px;text-align:right;
+  border:1px solid var(--rule);border-radius:2px;padding:5px 8px;color:inherit;background:#fff;
+}
+.reveal{display:none;margin:13px 0 0 33px;border-left:3px solid var(--sky);background:#FAFCFD;padding:13px 16px;border-radius:0 2px 2px 0}
+.reveal.show{display:block}
+.reveal h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky-deep);margin-bottom:8px}
+.reveal p{font-size:14.5px;margin:0 0 9px}
+.reveal p:last-child{margin-bottom:0}
+.reveal p.model-text{font-weight:600;line-height:1.75}
+.reveal p.ex{font-size:13.5px;color:var(--muted);background:var(--sky-soft);padding:7px 11px;border-radius:2px}
+.reveal p.ex b{color:var(--field)}
+/* mark ticks: one (√) = one mark */
+.tick{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:600;color:var(--good);background:var(--good-soft);border:1px solid #BFE0D2;border-radius:2px;padding:0 4px;margin:0 2px;line-height:1.35;vertical-align:1px}
+
+/* lesson references under each answer */
+.src{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--rule)}
+.src .src-lab{font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+.src ul.src-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.src li{margin:0;font-size:13px;line-height:1.4;background:#fff;border:1px solid var(--rule);border-left:3px solid var(--sky-deep);border-radius:2px;padding:4px 9px}
+.src li b{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--sky-deep)}
+.src li .pg{font-family:'IBM Plex Mono',monospace;color:var(--field);white-space:nowrap}
+.src.close li{border-left-color:#B9C6D6}
+.src .src-note{font-size:12.5px;color:var(--muted);font-style:italic;margin:6px 0 0}
+
+.endpaper{text-align:center;font-family:'Oswald',sans-serif;letter-spacing:.2em;text-transform:uppercase;font-size:13px;color:var(--muted);padding:8px 0 4px}
+.bottom-nav{max-width:1000px;margin:0 auto;padding:6px 24px 30px}
+footer{background:var(--ink);color:#A9BDD4;padding:30px 0;font-size:13px;border-top:6px solid var(--sky)}
+footer b{color:#fff}
+
+@media print{
+  .controls,.b-actions,.home-link,.hero{display:none}
+  .reveal{display:block}
+  .answerbox{display:none}
+  .section,.cover{page-break-inside:avoid;box-shadow:none;border-left-width:1px}
+  body{background:#fff}
+}
+@media (max-width:640px){
+  .section,.cover{padding:18px 16px}
+  .wrap,.shell,.bottom-nav{padding-left:16px;padding-right:16px}
+  .opts,.verdict,.answerbox,.b-actions,.reveal,.q-note{margin-left:0}
+  .answerbox{width:100%}
+  .selfmark{margin-left:0;width:100%}
+  .lmap{grid-template-columns:1fr}
+}
+</style>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="home-link" href="index.html">&larr; Back to course hub</a>
+    <div class="eyebrow">Construction Management Diploma &middot; Test Cheat Sheet</div>
+    <h1>Law &amp; Contracts<span>for Construction</span></h1>
+    <p class="sub">Test cheat sheet (009-CMD). Every question, option, keyed answer and model answer on this page is
+    reproduced as it appears in the Law and Contracts for Construction test paper, with the lesson section that
+    teaches each answer. 120 minutes, 80 marks.</p>
+  </div>
+</header>
+
+<div class="shell">
+
+  <section class="cover" id="cover">
+    <h2>009-CMD &middot; Law and Contracts for Construction &middot; Test Paper</h2>
+    <div class="fields">
+      <div class="field"><span class="lab">Time allowed</span><span class="val">120 minutes</span></div>
+      <div class="field"><span class="lab">Date</span><span class="blank"></span></div>
+      <div class="field"><span class="lab">Student name</span><span class="blank"></span></div>
+      <div class="field"><span class="lab">Student number</span><span class="blank"></span></div>
+    </div>
+    <table class="marks">
+      <thead><tr><th>Question</th><th>Possible mark</th><th>Mark achieved</th></tr></thead>
+      <tbody>
+        <tr><td>Section A &ndash; Multiple choice</td><td class="num">25</td><td class="num achieved" id="m-a">&ndash;</td></tr>
+        <tr><td>Section B &ndash; Short questions</td><td class="num">55</td><td class="num achieved" id="m-b">&ndash;</td></tr>
+        <tr class="total"><td>Total</td><td class="num">80</td><td class="num achieved" id="m-total">&ndash;</td></tr>
+        <tr class="pct"><td>Percentage</td><td class="num">100</td><td class="num achieved" id="m-pct">&ndash;</td></tr>
+      </tbody>
+    </table>
+    <p class="cover-note">Section A totals itself as you click. Section B awards <b>one mark for every
+    <span class="tick">(√)</span></b> in the model answer, so count the ticked points your answer covers and enter that as
+    your mark.</p>
+  </section>
+
+  <section class="section" id="lesson-map">
+    <div class="section-head">
+      <span class="tag">Lesson map</span>
+      <h2>Where each question comes from</h2>
+      <p class="rubric">The seven 009-CMD lessons and their four sections each. The chips show which test questions that
+      section answers: <span class="chip">A</span> is a Section A multiple-choice question, <span class="chip b">B</span>
+      a Section B short question. Click a chip to jump to it.</p>
+    </div>
+    <div class="lmap" id="lmap"></div>
+  </section>
+
+  <section class="section" id="section-a">
+    <div class="section-head">
+      <span class="tag">Section A</span>
+      <h2>Multiple choice questions</h2>
+      <p class="rubric">Read the following questions carefully and select the best answer. Circle the correct answer.
+      <b>25 questions, 1 mark each.</b> Pick an option and it locks, shows the correct answer, a short reason
+      and the lesson section it comes from.</p>
+    </div>
+    <div class="controls">
+      <button type="button" id="a-showall">Show all answers</button>
+      <button type="button" id="a-reset">Clear section A</button>
+    </div>
+    <div id="a-list"></div>
+  </section>
+
+  <section class="section" id="section-b">
+    <div class="section-head">
+      <span class="tag">Section B</span>
+      <h2>Short questions</h2>
+      <p class="rubric">Answer ALL of the following questions. Write your answer, then reveal the model answer and award
+      yourself one mark for each <span class="tick">(√)</span> point you covered. <b>10 questions, 55 marks.</b></p>
+    </div>
+    <div class="controls">
+      <button type="button" id="b-models-on">Show all model answers</button>
+      <button type="button" id="b-models-off">Hide all model answers</button>
+      <button type="button" id="b-reset">Clear section B</button>
+    </div>
+    <div id="b-list"></div>
+  </section>
+
+  <p class="endpaper">[End of paper]</p>
+
+</div>
+
+<div class="bottom-nav"><a class="home-link on-paper" href="index.html">&larr; Back to course hub</a></div>
+
+<footer>
+  <div class="wrap">
+    <b>009-CMD Law and Contracts for Construction &mdash; Test Cheat Sheet.</b>
+    Questions, options, correct answers and model answers follow the test paper: Section A is 25 multiple choice
+    questions worth 1 mark each, Section B is 10 short questions worth 55 marks, 80 marks in total over 120 minutes.
+    No questions have been substituted. The model answers keep the <span class="tick">(√)</span> mark points exactly
+    where the test places them. Some correct answers can be argued against the lessons; in Section A these are
+    questions 1, 2, 9, 10, 17 and 24, where the explanation says what the lessons show and which letter the test
+    expects you to circle. The explanations under Section A, the &ldquo;From the lessons&rdquo; notes under Section B,
+    the lesson references (lesson, section, slide title and page in the 009-CMD lesson slides) and the lesson map are
+    added; they are not part of the test paper. Where no slide teaches an answer directly, the nearest related slide is
+    marked &ldquo;closest&rdquo;.
+    Press Ctrl+P to print the paper with every model answer shown.
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   Section A — 25 multiple choice questions, 1 mark each.
+   Questions, options and correct answers as per the test paper.
+   The "exp" line is an added explanation, not part of the test paper.
+   ============================================================ */
+const sectionA = [
+ {q:"What is a common source of construction law in Canada?",
+  o:["Customary practices","Case law","Industry guidelines","Parliamentary debates"],
+  a:1,
+  ans:"B) Case law",
+  exp:"<b>Case law</b> is judicial decisions that set legal precedents for contract disputes, liability and how statutes are read. Lesson 1 names four sources: legislation, case law, contracts, and customs and practices. Customs (A) also appear there, but only as something courts &ldquo;may consider&rdquo; when terms are ambiguous; case law is the binding source, and it is the expected answer, so circle B."},
+
+ {q:"Which principle is foundational to the formation of a valid construction contract?",
+  o:["Certainty of terms","Intention to create legal relations","Formality of documentation","Unilateral consent"],
+  a:1,
+  ans:"B) Intention to create legal relations",
+  exp:"Lesson 1 gives the formation principles as <b>offer, acceptance, consideration and intention to create legal relations</b>, and Lesson 2 adds that without that intention an agreement &ldquo;may be seen as a non-binding arrangement&rdquo;. Certainty (A) matters too, but it is not on the lessons' list; the expected answer is B. A contract needs agreement by both sides, so unilateral consent (D) is wrong."},
+
+ {q:"What type of contract involves a fixed price for the construction work?",
+  o:["Cost-plus contract","Unit price contract","Lump sum contract","Time and materials contract"],
+  a:2,
+  ans:"C) Lump sum contract",
+  exp:"A <b>lump sum contract, also known as a fixed-price contract</b>, is for a predetermined price agreed before work begins, whatever the actual cost. Cost-plus reimburses actual costs plus a fee, unit price pays per unit of work, and time and materials pays for hours and materials used."},
+
+ {q:"Who are typically the parties involved in a construction contract?",
+  o:["Contractor and subcontractor","Contractor and client","Architect and engineer","All of the above"],
+  a:3,
+  ans:"D) All of the above",
+  exp:"Lesson 3 lists the common parties as the <b>contractor, the client/owner, subcontractors, and consultants/engineers</b> (architects, structural, civil, mechanical and electrical engineers). Each pairing in A to C is a real contract on a project, so all of them are correct."},
+
+ {q:"What is a common method for resolving disputes in the construction industry before formal legal action?",
+  o:["Negotiation","Arbitration","Litigation","Expert determination"],
+  a:0,
+  ans:"A) Negotiation",
+  exp:"<b>Negotiation</b> is the parties talking directly, without an intermediary. It is voluntary, informal and aims for a win-win. It is the first step before any third party is brought in. Litigation <i>is</i> formal legal action, and arbitration and expert determination both hand the decision to a third party."},
+
+ {q:"Which regulatory aspect of construction law focuses on worker safety?",
+  o:["Environmental regulations","Occupational health and safety laws","Construction insurance requirements","Building code compliance"],
+  a:1,
+  ans:"B) Occupational health and safety laws",
+  exp:"<b>Occupational health and safety laws</b> protect workers from site hazards through fall protection, PPE, training, safe work procedures and accident reporting. In Canada they are overseen by the CCOHS and provincial bodies such as WorkSafeBC. Environmental rules protect the environment, and building codes protect the building and its users."},
+
+ {q:"What is the primary purpose of a letter of intent in construction contracts?",
+  o:["To specify project timelines","To outline payment terms","To express an intention to enter into a contract","To define project scope"],
+  a:2,
+  ans:"C) To express an intention to enter into a contract",
+  exp:"A Letter of Intent is <b>a preliminary document expressing a party's intention to enter into a future contract</b>, and it is usually non-binding. It may sketch timelines, costs and scope (A, B, D), but only as groundwork; stating the intent is its purpose."},
+
+ {q:"Which legal concept allows parties to a contract to enforce unwritten terms based on industry customs?",
+  o:["Implied terms","Express terms","Void terms","Condition precedents"],
+  a:0,
+  ans:"A) Implied terms",
+  exp:"<b>Implied terms</b> are not written into the contract but are read into it. Lesson 3 names <b>custom and practice</b> as one of their sources; for example, subcontractors are understood to be paid on agreed terms even when no schedule is stated. Express terms are the written ones, and a condition precedent is something that must happen before the contract takes effect."},
+
+ {q:"How are delays typically addressed in construction contracts?",
+  o:["Through liquidated damages","Through termination clauses","Through time extensions","Through performance bonds"],
+  a:2,
+  ans:"C) Through time extensions",
+  exp:"When a delay happens, the contractor <b>requests a time extension</b> with documentation, an explanation of the impact and a new completion date, and the contract administrator evaluates it. Liquidated damages (A) are also in Lesson 4, but as the penalty for <i>non-excusable</i> delays, not the usual way delays are handled. The expected answer is C."},
+
+ {q:"What is a common remedy for a material breach of a construction contract?",
+  o:["Specific performance","Rescission of the contract","Damages","All of the above"],
+  a:2,
+  ans:"C) Damages",
+  exp:"The expected answer is <b>C) Damages</b>, so circle C. Lesson 5 lists specific performance, rescission and reformation as remedies alongside damages, so &ldquo;All of the above&rdquo; looks tempting. But the question asks for the <i>common</i> remedy, and Lesson 5 calls compensatory damages &ldquo;the most common type of damages in contract law&rdquo;. Specific performance is granted only when money cannot fix the breach."},
+
+ {q:"Which type of contract allows for adjustments to the contract price based on actual costs?",
+  o:["Fixed-price contract","Cost-plus contract","Lump sum contract","Unit price contract"],
+  a:1,
+  ans:"B) Cost-plus contract",
+  exp:"Under a <b>cost-plus contract</b> the owner reimburses the contractor's actual costs (materials, labour and so on) plus a fixed or percentage fee, so the price moves with the real cost. A and C are the same fixed-price arrangement; unit price varies with quantities, not actual cost."},
+
+ {q:"What is the role of an expert determination in construction disputes?",
+  o:["To provide legal advice","To act as a mediator","To make a binding decision on a technical issue","To assist in negotiations"],
+  a:2,
+  ans:"C) To make a binding decision on a technical issue",
+  exp:"Expert determination appoints <b>an independent expert to evaluate the technical aspects of a dispute and render a decision</b>, such as on quality of work, delays or compliance with standards. It is not meant for legal disputes (A). The decision is binding when the parties have agreed it will be."},
+
+ {q:"What is a common characteristic of an anticipatory breach in construction contracts?",
+  o:["It occurs after the contract is terminated.","It involves a failure to perform before the performance is due.","It leads to automatic termination of the contract.","It results in punitive damages."],
+  a:1,
+  ans:"B) It involves a failure to perform before the performance is due.",
+  exp:"In an anticipatory breach the breaching party <b>makes it known ahead of time</b> that it won't perform, by words or conduct. Termination is not automatic (C): the other party may treat the contract as ended or wait for performance. Punitive damages (D) are rare in contract law."},
+
+ {q:"Which party is responsible for ensuring compliance with environmental regulations on a construction site?",
+  o:["Client","Contractor","Architect","Subcontractor"],
+  a:1,
+  ans:"B) Contractor",
+  exp:"Lesson 3 lists among the <b>contractor's</b> responsibilities &ldquo;ensuring compliance with health, safety, and environmental regulations&rdquo;. Lesson 7 adds that the law requires contractors to dispose of hazardous waste through licensed sites and to use best practices such as silt fences."},
+
+ {q:"What is the purpose of a dispute review board in construction contracts?",
+  o:["To provide legal representation","To oversee project progress","To resolve disputes promptly","To approve change orders"],
+  a:2,
+  ans:"C) To resolve disputes promptly",
+  exp:"A Dispute Review Board is a panel of independent experts, usually three, <b>set up before the project starts to resolve disputes as they arise</b>. Because it already knows the project it can act quickly, and it stops disputes escalating. It does not represent either party or approve changes."},
+
+ {q:"What legal principle ensures that contracts are clear and understandable to all parties involved?",
+  o:["Doctrine of privity","Doctrine of certainty","Doctrine of frustration","Doctrine of good faith"],
+  a:1,
+  ans:"B) Doctrine of certainty",
+  exp:"The <b>doctrine of certainty</b> requires a contract's terms to be clear enough to be understood and enforced. The lessons don't name the doctrine, but Lesson 2 says an offer &ldquo;must be clear, definite, and communicated&rdquo;, and Lesson 4 covers resolving ambiguities. Privity is about who is bound by a contract, frustration about performance becoming impossible, and good faith about honest dealing."},
+
+ {q:"Which type of contract places the risk of cost overruns primarily on the contractor?",
+  o:["Fixed-price contract","Cost-plus contract","Lump sum contract","Unit price contract"],
+  a:0,
+  ans:"A) Fixed-price contract",
+  exp:"Under a fixed price, <b>&ldquo;the contractor assumes most of the financial risk related to cost overruns&rdquo;</b>. Note that Lesson 2 calls a lump sum contract (C) &ldquo;also known as a fixed-price contract&rdquo;, so C describes the same arrangement. The expected answer is A, so circle A. Under cost-plus the owner carries the overrun risk."},
+
+ {q:"What is a common method for resolving disputes in international construction contracts?",
+  o:["Litigation in domestic courts","Arbitration","Negotiation","Expert determination"],
+  a:1,
+  ans:"B) Arbitration",
+  exp:"For international contracts, <b>arbitration is often preferred for its neutrality and its enforceability across borders under treaties like the New York Convention</b>. Litigation in one country's courts (A) raises jurisdiction problems and favours one side's legal system."},
+
+ {q:"What legal concept allows parties to a contract to request changes to the contract terms?",
+  o:["Termination clause","Variation clause","Implied warranty","Force majeure clause"],
+  a:1,
+  ans:"B) Variation clause",
+  exp:"A <b>variation clause</b> is the contract's provision for handling changes to scope, design, cost or timeline. Lesson 4 says the original contract &ldquo;should have provisions for handling changes, including the process for issuing change orders and variations&rdquo;. Force majeure (D) excuses performance after extraordinary events; it is not a way to request changes."},
+
+ {q:"Which party typically provides a performance bond in a construction contract?",
+  o:["Client","Contractor","Architect","Subcontractor"],
+  a:1,
+  ans:"B) Contractor",
+  exp:"A performance bond <b>guarantees that the contractor will complete the project according to the contract</b>, so the contractor provides it for the owner's protection. If the contractor defaults, the bond pays to finish the work or hire someone else."},
+
+ {q:"What is a common consequence of failing to obtain necessary permits for a construction project?",
+  o:["Termination of the contract","Imposition of fines or penalties","Automatic extension of project timelines","Increased insurance coverage"],
+  a:1,
+  ans:"B) Imposition of fines or penalties",
+  exp:"Lesson 1 says compliance with codes and permits is critical &ldquo;to avoid penalties&rdquo;, and Lesson 3 says <b>non-compliance can result in legal issues, fines, or costly repairs</b>. Termination (A) can follow a permit violation (Lesson 5, legal or regulatory termination), but fines are the common consequence and the expected answer."},
+
+ {q:"Which legal principle requires parties to act honestly and in good faith during contract negotiations?",
+  o:["Doctrine of privity","Doctrine of good faith","Doctrine of estoppel","Doctrine of frustration"],
+  a:1,
+  ans:"B) Doctrine of good faith",
+  exp:"The <b>duty of good faith</b> requires both parties to act honestly and fairly toward each other. Courts imply it even when it isn't written (Lesson 3). Pre-contractual agreements and letters of intent often include an express &ldquo;commitment to negotiate in good faith&rdquo; (Lesson 2)."},
+
+ {q:"What is a key consideration when drafting a change order in a construction contract?",
+  o:["Increasing the contract price","Extending project timelines","Ensuring mutual agreement","All of the above"],
+  a:3,
+  ans:"D) All of the above",
+  exp:"A change order should include <b>a revised cost estimate</b> and <b>a timeline for revised completion</b>, and both parties should <b>review and agree to it in writing</b>. All three options are parts of drafting it, so all of them are correct."},
+
+ {q:"In which situation might a construction contract be terminated for convenience?",
+  o:["Non-payment by the client","Material breach by the contractor","Changes in project scope","Unexpected delays due to weather"],
+  a:2,
+  ans:"C) Changes in project scope",
+  exp:"A termination-for-convenience clause lets one party, usually the owner, <b>end the contract without cause</b> on notice, paying the contractor for work done. A and B are terminations <i>for cause</i> (owner breach and contractor default), and weather (D) is an excusable delay. A change in scope is the only no-fault business reason given, so the expected answer is C."},
+
+ {q:"What is the purpose of construction insurance in a contract?",
+  o:["To guarantee project completion","To cover legal fees in case of disputes","To provide financial protection against risks","To replace performance bonds"],
+  a:2,
+  ans:"C) To provide financial protection against risks",
+  exp:"Insurance and bonding are risk management: they <b>provide financial protection to both contractors and project owners</b> against accidents, damage and injury, through general liability, workers' compensation and builder's risk policies. Guaranteeing completion (A) is what a performance bond does, and insurance works alongside bonds rather than replacing them (D)."}
+];
+
+/* ============================================================
+   Section B — 10 short questions, 55 marks.
+   Questions and model answers as per the test paper.
+   Each (√) is one mark, placed as in the test paper.
+   "ln" is an added note from the lessons, not part of the test paper.
+   ============================================================ */
+const sectionB = [
+ {m:4,
+  q:"What are the main principles that govern construction law?",
+  model:`<p class="model-text">The main principles of construction law include contract formation(√), performance standards(√), breach of contract(√), and dispute resolution mechanisms(√).</p>`,
+  ln:`Lesson 1 opens with the principles as slides: <b>contract formation and interpretation, dispute resolution, liability for defects or delays, regulatory compliance, risk management, occupational health and safety,</b> and <b>sustainability and green building</b>. Performance standards are taught in Lesson 3 (Section 3) and breach of contract in Lesson 5.`},
+
+ {m:6,
+  q:"Identify three primary sources of construction law in Canada.",
+  model:`<p class="model-text">The primary sources of construction law in Canada are statutory law(√) (such as the Construction Act(√)), common law(√) (case law precedents(√)), and contractual agreements(√) between parties(√).</p>`,
+  ln:`Lesson 1 calls these <b>Legislation</b> (building codes, health and safety, environmental, zoning and employment laws), <b>Case Law</b> (judicial decisions that set precedents) and <b>Contracts</b> (the binding source of law for each project). It adds a fourth, <b>Customs and Practices</b>. The Construction Act is Ontario's statute and isn't named on the slides.`},
+
+ {m:5,
+  q:"Explain the significance of pre-contractual agreements and letters of intent in construction contracts.",
+  model:`<p class="model-text">Pre-contractual agreements and letters of intent(√) serve as preliminary documents outlining the intent to enter into a formal contract(√), specifying key terms(√), and often initiating certain pre-construction activities(√), like design development or procurement(√).</p>`,
+  ln:`Lesson 2: pre-contractual agreements set <b>scope of work, basic terms and conditions, confidentiality, a commitment to negotiate in good faith,</b> and an <b>initial project framework</b>. A letter of intent states the intent to proceed, gives basic terms, may add confidentiality or exclusivity and conditions precedent (permits, financing, approvals), and is <b>typically non-binding</b>.`},
+
+ {m:4,
+  q:"What are implied terms and conditions in construction contracts? Provide two examples",
+  model:`<p class="model-text">Implied terms and conditions in construction contracts are those not expressly stated(√) but are presumed to be part of the contract based on legal interpretation(√). Examples include the duty to perform work with reasonable care and skill(√) and the obligation to complete the work within a reasonable time frame. (√)</p>`,
+  ln:`Lesson 3 teaches three implied terms: the <b>duty of good faith</b>, the <b>right to quality work</b> (work meets codes, standards and is fit for purpose, the &ldquo;reasonable care and skill&rdquo; example) and <b>timeliness</b> (completion within a reasonable time). Implied terms come from <b>legislation, custom and practice,</b> and <b>the nature of the relationship</b>.`},
+
+ {m:6,
+  q:"Describe the process of contract interpretation in the context of construction law.",
+  model:`<p class="model-text">Contract interpretation in construction law involves analyzing the language of the contract(√), considering the intentions of the parties(√), resolving ambiguities(√), and applying legal principles(√) to determine the rights(√) and obligations of each party(√).</p>`,
+  ln:`Lesson 4, Section 1 covers <b>understanding the legal language, clarifying rights and responsibilities, interpretation of clauses</b> (force majeure, termination, penalties), <b>resolving ambiguities</b> (context, previous communications, industry standards, precedent), <b>ensuring compliance, dispute resolution, change management</b> and <b>enforcing obligations</b>.`},
+
+ {m:6,
+  q:"What are change orders and variations in construction contracts? How do they impact contractual relationships?",
+  model:`<p class="model-text">Change orders and variations refer to modifications or alterations to the original contract terms(√), such as scope of work(√), materials(√), or timelines(√). They can impact contractual relationships by affecting costs(√), timelines, and the parties' obligations, often requiring formal approval and adjustments to the contract(√).</p>`,
+  ln:`Lesson 4: a <b>change order</b> is a formal written amendment for scope changes, cost adjustments or schedule modifications. A <b>variation</b> arises from unforeseen circumstances after work starts: site conditions, design changes, errors or omissions, or new regulations. To avoid disputes: <b>clear contract terms, prompt notification, mutual agreement in writing, transparency,</b> and <b>record keeping</b>.`},
+
+ {m:5,
+  q:"Discuss the role of arbitration in resolving construction disputes.",
+  model:`<p class="model-text">Arbitration in construction disputes involves appointing a neutral third party to adjudicate the dispute outside of court(√). It offers a private(√), often faster(√) and more cost-effective alternative to litigation(√), with decisions typically binding on the parties(√).</p>`,
+  ln:`Lesson 6, Section 2 lists the key features: an <b>arbitrator or panel</b> with construction expertise, a <b>binding decision</b>, <b>faster and less expensive</b>, <b>confidentiality</b>, <b>flexibility</b>, <b>enforceability</b> across borders (New York Convention) and <b>limited appeal options</b>. The disadvantages are limited appeal rights, its own costs, possible bias and enforcement in some jurisdictions.`},
+
+ {m:6,
+  q:"How do occupational health and safety laws impact the construction industry in Canada? Provide two examples.",
+  model:`<p class="model-text">Occupational health and safety laws in Canada impose duties on employers(√) to provide a safe work environment(√) and protect workers from hazards(√). Examples include requirements for safety training(√) and equipment(√) and regulations for handling hazardous materials on construction sites. (√)</p>`,
+  ln:`Lesson 7: in Canada, the <b>CCOHS</b> oversees OHS standards, with provincial rules on top (e.g. WorkSafeBC). The laws require <b>hazard identification and risk assessment, safe work procedures, site inspections, equipment maintenance and operator training, PPE</b> (hard hats, fall arrest, eye, hand, foot and hearing protection) and <b>accident reporting and workers' compensation</b>.`},
+
+ {m:5,
+  q:"What are the key elements of a construction contract that must be present for it to be considered valid?",
+  model:`<p class="model-text">The key elements of a valid construction contract include offer, acceptance(√), consideration(√), intention to create legal relations(√), capacity of the parties(√), certainty of terms(√), and legality of purpose.</p>`,
+  ln:`Lesson 2, Section 1 lists six essentials: <b>offer</b> (clear, definite, communicated), <b>acceptance</b> (exactly as offered, or it becomes a counteroffer), <b>consideration</b> (something of value exchanged), <b>intention to create legal relations, capacity to contract</b> (legal age, mental competence, authority or licensing) and <b>legality of purpose</b>. Certainty of terms is in the model answer but not on its own slide.`},
+
+ {m:8,
+  q:"Discuss the historical development of construction law in Canada and its impact on modern-day regulations.",
+  model:`<p class="model-text">The historical development of construction law in Canada traces back to common law principles (√) and statutory enactments (√). Over time, case law precedents (√) and legislative (√) changes have shaped modern regulations (√), impacting areas such as contract formation (√), dispute resolution (√), and safety standards (√).</p>`,
+  ln:`Lesson 1, Section 4 traces four stages: <b>Ancient Times</b> (the Code of Hammurabi, c. 1750 BCE, made builders liable for collapses), the <b>Middle Ages</b> (guilds set standards for materials, pricing and workers' rights), the <b>Industrial Revolution</b> (formal building regulations and the first labour laws) and the <b>Modern Era</b> (specialized frameworks for contracts, zoning, environment and safety, plus formal arbitration and mediation).`}
+];
+
+/* ============================================================
+   Lesson references — where each answer is taught in the 009-CMD
+   lesson slides: [lesson, section, slide title, page]. Not part of
+   the test paper. close:true means no slide covers the answer
+   directly, so the nearest related slide is given instead.
+   ============================================================ */
+const LESSONS = {
+  1:{t:"Introduction to Construction Law", s:["Overview of Construction Law Principles","Sources of Construction Law","Regulatory Framework in the Construction Industry","Historical Development of Construction Law"]},
+  2:{t:"Formation of Construction Contracts", s:["Essentials of Valid Contracts","Offer, Acceptance and Consideration","Types of Construction Contracts","Pre-Contractual Agreements and Letters of Intent"]},
+  3:{t:"Contractual Relationships", s:["Parties to a Construction Contract","Rights and Obligations of Parties","Performance Standards and Warranties","Implied Terms and Conditions"]},
+  4:{t:"Contract Administration", s:["Contract Interpretation","Change Orders and Variations","Payment Mechanisms","Time Extensions and Delays"]},
+  5:{t:"Breach of Contract", s:["Anticipatory Breach","Material Breach and Remedies","Termination of Construction Contracts","Damages and Liquidated Damages"]},
+  6:{t:"Dispute Resolution Mechanisms", s:["Negotiation and Mediation","Arbitration in Construction Disputes","Litigation in Construction Cases","Expert Determination and Dispute Review Boards"]},
+  7:{t:"Special Topics in Construction Law", s:["Construction Insurance and Bonding","Environmental Regulations and Permits","Occupational Health and Safety Laws","International Construction Contracts"]}
+};
+const REF_A = [
+  {r:[[1,2,"Case Law",13],[1,2,"Customs and Practices",15]]},
+  {r:[[1,1,"Contract Formation and Interpretation",4],[2,1,"Intention to Create Legal Relations",7]]},
+  {r:[[2,3,"Lump Sum Contract",15]]},
+  {r:[[3,1,"Common Parties Involved in a Construction Contract","4–7"]]},
+  {r:[[6,1,"Negotiation","4–5"],[6,1,"Comparison of Negotiation and Mediation",8]]},
+  {r:[[1,1,"Occupational Health and Safety",9],[1,3,"Health and Safety Laws",20],[7,3,"Health and Safety Regulations","22–23"]]},
+  {r:[[2,4,"Letters of Intent (LOI)",23]]},
+  {r:[[3,4,"Sources of Implied Terms",32]]},
+  {r:[[4,4,"Requesting Time Extensions",29],[4,4,"Evaluation and Approval of Time Extensions",30],[4,4,"Impact on Project Timelines",31]]},
+  {r:[[5,2,"Compensatory Damages",9],[5,2,"Specific Performance",11],[5,2,"Rescission",12],[5,4,"Compensatory Damages",25]]},
+  {r:[[2,3,"Cost-Plus Contract",17]]},
+  {r:[[6,4,"Expert Determination","30–31"]]},
+  {r:[[5,1,"Early Notification",4],[5,1,"Impact on the Non-Breaching Party",5]]},
+  {r:[[3,1,"Common Parties: Contractor",4],[7,2,"Waste Management",13]]},
+  {r:[[6,4,"Dispute Review Boards (DRBs)","32–34"]]},
+  {close:true, r:[[2,1,"Offer",4],[4,1,"Resolving Ambiguities",7]]},
+  {r:[[2,3,"Lump Sum Contract",15]]},
+  {r:[[7,4,"Key Concerns: Dispute Resolution",31],[6,2,"Enforceability",15]]},
+  {r:[[4,2,"Change Orders",13],[4,2,"Variations",14],[4,2,"Avoiding Disputes",16]]},
+  {r:[[7,1,"Types of Bonds: Performance Bond",7]]},
+  {r:[[1,1,"Regulatory Compliance",7],[3,3,"Adherence to Building Codes and Standards",17],[5,3,"Legal or Regulatory Termination",23]]},
+  {r:[[3,4,"Duty of Good Faith",29],[2,4,"Pre-Contractual Agreements",22]]},
+  {r:[[4,2,"Change Orders",13],[4,2,"Avoiding Disputes",16]]},
+  {r:[[5,3,"Termination for Convenience",19],[5,3,"Mutual Agreement",18]]},
+  {r:[[7,1,"Why Construction Insurance and Bonding are Important","10–11"],[7,1,"Types of Construction Insurance","4–6"]]}
+];
+const REF_B = [
+  {r:[[1,1,"Contract Formation and Interpretation",4],[1,1,"Dispute Resolution",5],[3,3,"Performance Standards","16–21"],[5,3,"Breach of Contract",16]]},
+  {r:[[1,2,"Legislation",12],[1,2,"Case Law",13],[1,2,"Contracts",14],[1,2,"Customs and Practices",15]]},
+  {r:[[2,4,"Pre-Contractual Agreements",22],[2,4,"Letters of Intent (LOI)",23]]},
+  {r:[[3,4,"Duty of Good Faith",29],[3,4,"Right to Quality Work",30],[3,4,"Timeliness",31],[3,4,"Sources of Implied Terms",32]]},
+  {r:[[4,1,"Understanding the Legal Language",4],[4,1,"Clarifying Rights and Responsibilities",5],[4,1,"Resolving Ambiguities",7],[4,1,"Enforcing Obligations",11]]},
+  {r:[[4,2,"Change Orders",13],[4,2,"Variations",14],[4,2,"Proper Documentation and Agreement",15],[4,2,"Avoiding Disputes",16]]},
+  {r:[[6,2,"Key Features of Arbitration","10–16"],[6,2,"Advantages of Arbitration",17],[6,2,"Disadvantages of Arbitration",18]]},
+  {r:[[7,3,"Health and Safety Regulations (Canada: CCOHS)",23],[7,3,"Safe Work Practices",24],[7,3,"Protective Gear Requirements",26],[7,3,"Key Considerations for Site Safety",28],[1,3,"Health and Safety Laws",20]]},
+  {r:[[2,1,"Offer to Legality of Purpose","4–9"],[1,1,"Contract Formation and Interpretation",4]]},
+  {r:[[1,4,"Ancient Times",25],[1,4,"Middle Ages",26],[1,4,"Industrial Revolution",27],[1,4,"Modern Era",28]]}
+];
+
+function refHTML(ref){
+  if(!ref) return "";
+  const items = ref.r.map(([l, s, t, p]) => {
+    const pg = /[–-]/.test(String(p)) ? "pp. " + p : "p. " + p;
+    return "<li><b>Lesson " + l + "</b> " + LESSONS[l].t + " &middot; Section " + s + ": " + LESSONS[l].s[s-1] +
+      " &middot; " + t + " &middot; <span class=\"pg\">" + pg + "</span></li>";
+  }).join("");
+  return "<div class=\"src" + (ref.close ? " close" : "") + "\"><span class=\"src-lab\">" +
+    (ref.close ? "Closest lesson reference" : "Lesson reference") + "</span><ul class=\"src-list\">" + items + "</ul>" +
+    (ref.close ? "<p class=\"src-note\">No slide covers this answer directly; this is the nearest related slide.</p>" : "") +
+    "</div>";
+}
+const ticks = html => html.replace(/\(√\)/g, "<span class=\"tick\">(√)</span>");
+
+/* ============================================================
+   Render and behaviour
+   ============================================================ */
+const LETTERS = ["A","B","C","D","E"];
+const answered = new Array(sectionA.length).fill(null);
+const bMarks   = new Array(sectionB.length).fill(null);
+const B_TOTAL  = sectionB.reduce((s, x) => s + x.m, 0);
+
+function el(tag, cls, html){
+  const n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(html !== undefined) n.innerHTML = html;
+  return n;
+}
+
+/* lesson map: every lesson section, with the questions whose references point at it */
+(function buildMap(){
+  const hits = {};
+  const add = (refs, kind) => refs.forEach((ref, i) => ref.r.forEach(([l, s]) => {
+    const k = l + "-" + s;
+    (hits[k] = hits[k] || []);
+    const tag = kind + (i + 1);
+    if(!hits[k].some(h => h.tag === tag)) hits[k].push({tag, kind, id: kind.toLowerCase() + "-" + (i + 1)});
+  }));
+  add(REF_A, "A");
+  add(REF_B, "B");
+  const map = document.getElementById("lmap");
+  Object.keys(LESSONS).forEach(l => {
+    const card = el("div","lmap-card");
+    card.appendChild(el("h3", null, "<b>L" + l + "</b>" + LESSONS[l].t));
+    const ol = el("ol");
+    LESSONS[l].s.forEach((name, si) => {
+      const li = el("li");
+      li.appendChild(el("span","sname","<i>" + (si + 1) + "</i>" + name));
+      const chips = el("span","chips");
+      const list = (hits[l + "-" + (si + 1)] || []).sort((x, y) => x.kind.localeCompare(y.kind) || parseInt(x.tag.slice(1)) - parseInt(y.tag.slice(1)));
+      if(list.length) list.forEach(h => {
+        const a = el("a","chip" + (h.kind === "B" ? " b" : ""), h.tag);
+        a.href = "#" + h.id;
+        chips.appendChild(a);
+      });
+      else chips.appendChild(el("span","none","not tested"));
+      li.appendChild(chips);
+      ol.appendChild(li);
+    });
+    card.appendChild(ol);
+    map.appendChild(card);
+  });
+})();
+
+const aList = document.getElementById("a-list");
+sectionA.forEach((item, i) => {
+  const wrap = el("div","q");
+  wrap.id = "a-" + (i + 1);
+  const head = el("div","q-head");
+  head.appendChild(el("span","q-num", String(i+1) + "."));
+  head.appendChild(el("p","q-text", item.q));
+  head.appendChild(el("span","q-marks","1 mark"));
+  wrap.appendChild(head);
+
+  const ul = el("ul","opts");
+  item.o.forEach((opt, j) => {
+    const li = document.createElement("li");
+    const btn = el("button","opt");
+    btn.type = "button";
+    btn.appendChild(el("span","letter", LETTERS[j].toLowerCase() + "."));
+    btn.appendChild(el("span","opt-text", opt));
+    btn.addEventListener("click", () => choose(i, j));
+    li.appendChild(btn);
+    ul.appendChild(li);
+  });
+  wrap.appendChild(ul);
+
+  const v = el("div","verdict");
+  v.style.display = "none";
+  wrap.appendChild(v);
+  wrap.appendChild(el("div","reveal explain","<h4>Why this is the answer</h4><p>" + item.exp + "</p>" + refHTML(REF_A[i])));
+  aList.appendChild(wrap);
+});
+
+function choose(i, j){
+  if(answered[i] !== null) return;
+  answered[i] = j;
+  paintA(i);
+  updateMarks();
+}
+
+function paintA(i, forceReveal){
+  const item = sectionA[i];
+  const wrap = aList.children[i];
+  const btns = wrap.querySelectorAll(".opt");
+  const picked = answered[i];
+  if(!(forceReveal || picked !== null)) return;
+
+  btns.forEach((b, j) => {
+    b.disabled = true;
+    b.classList.remove("correct","incorrect");
+    if(j === item.a) b.classList.add("correct");
+    if(picked !== null && j === picked && j !== item.a) b.classList.add("incorrect");
+  });
+
+  const v = wrap.querySelector(".verdict");
+  v.style.display = "block";
+  const ok = picked === item.a;
+  v.className = "verdict " + (picked === null ? "" : (ok ? "ok" : "no"));
+  const lead = picked === null ? "" : (ok ? "<b>Correct.</b> " : "<b>Not quite.</b> ");
+  v.innerHTML = lead + "<b>Correct Answer:</b> " + item.ans;
+  wrap.querySelector(".explain").classList.add("show");
+}
+
+document.getElementById("a-showall").addEventListener("click", () => {
+  sectionA.forEach((_, i) => paintA(i, true));
+});
+document.getElementById("a-reset").addEventListener("click", () => {
+  sectionA.forEach((_, i) => {
+    answered[i] = null;
+    const wrap = aList.children[i];
+    wrap.querySelectorAll(".opt").forEach(b => {
+      b.disabled = false;
+      b.classList.remove("correct","incorrect");
+    });
+    const v = wrap.querySelector(".verdict");
+    v.style.display = "none";
+    v.innerHTML = "";
+    wrap.querySelector(".explain").classList.remove("show");
+  });
+  updateMarks();
+});
+
+const bList = document.getElementById("b-list");
+sectionB.forEach((item, i) => {
+  const wrap = el("div","q");
+  wrap.id = "b-" + (i + 1);
+
+  const head = el("div","q-head");
+  head.appendChild(el("span","q-num", String(i+1) + "."));
+  head.appendChild(el("p","q-text", item.q));
+  head.appendChild(el("span","q-marks","(" + item.m + ")"));
+  wrap.appendChild(head);
+
+  const ta = el("textarea","answerbox");
+  ta.placeholder = "Write your answer here before revealing the model answer.";
+  ta.setAttribute("aria-label","Answer to short question " + (i+1));
+  wrap.appendChild(ta);
+
+  const acts = el("div","b-actions");
+  const mb = el("button",null,"Show model answer"); mb.type = "button";
+  acts.appendChild(mb);
+
+  const sm = el("label","selfmark");
+  sm.innerHTML = "My mark <input type=\"number\" min=\"0\" max=\"" + item.m + "\" step=\"1\" aria-label=\"Self-awarded mark for short question " + (i+1) + "\"> / " + item.m;
+  const inp = sm.querySelector("input");
+  inp.addEventListener("input", () => {
+    let v = parseFloat(inp.value);
+    if(isNaN(v)) { bMarks[i] = null; }
+    else { v = Math.max(0, Math.min(item.m, v)); bMarks[i] = v; }
+    updateMarks();
+  });
+  acts.appendChild(sm);
+  wrap.appendChild(acts);
+
+  const model = el("div","reveal model",
+      "<h4>Model answer &mdash; " + item.m + " marks &middot; one mark per (√)</h4>" + ticks(item.model) +
+      (item.ln ? "<p class=\"ex\"><b>From the lessons:</b> " + item.ln + "</p>" : "") + refHTML(REF_B[i]));
+  wrap.appendChild(model);
+
+  mb.addEventListener("click", () => {
+    model.classList.toggle("show");
+    mb.textContent = model.classList.contains("show") ? "Hide model answer" : "Show model answer";
+  });
+
+  bList.appendChild(wrap);
+});
+
+function bulkReveal(on){
+  document.querySelectorAll("#b-list .reveal.model").forEach(r => r.classList.toggle("show", on));
+  document.querySelectorAll("#b-list .b-actions > button").forEach(btn => {
+    btn.textContent = on ? "Hide model answer" : "Show model answer";
+  });
+}
+document.getElementById("b-models-on").addEventListener("click", () => bulkReveal(true));
+document.getElementById("b-models-off").addEventListener("click",() => bulkReveal(false));
+document.getElementById("b-reset").addEventListener("click", () => {
+  document.querySelectorAll("#b-list .answerbox").forEach(t => t.value = "");
+  document.querySelectorAll("#b-list .selfmark input").forEach(t => t.value = "");
+  bMarks.fill(null);
+  bulkReveal(false);
+  updateMarks();
+});
+
+function updateMarks(){
+  const aDone = answered.filter(x => x !== null).length;
+  const aScore = answered.reduce((s, x, i) => s + (x === sectionA[i].a ? 1 : 0), 0);
+  const bDone = bMarks.filter(x => x !== null).length;
+  const bScore = bMarks.reduce((s, x) => s + (x || 0), 0);
+
+  const mA = document.getElementById("m-a");
+  const mB = document.getElementById("m-b");
+  const mT = document.getElementById("m-total");
+  const mP = document.getElementById("m-pct");
+
+  mA.textContent = aDone ? aScore + (aDone < sectionA.length ? " (" + aDone + "/" + sectionA.length + " done)" : "") : "–";
+  mB.textContent = bDone ? bScore + (bDone < sectionB.length ? " (" + bDone + "/" + sectionB.length + " marked)" : "") : "–";
+  if(aDone || bDone){
+    const total = aScore + bScore;
+    mT.textContent = String(total);
+    mP.textContent = Math.round(total / (sectionA.length + B_TOTAL) * 100) + "%";
+  } else {
+    mT.textContent = "–";
+    mP.textContent = "–";
+  }
+}
+updateMarks();
+</script>
+
+</body>
+</html>
